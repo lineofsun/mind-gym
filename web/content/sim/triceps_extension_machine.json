@@ -1,0 +1,224 @@
+{
+  "id": "triceps_extension_machine",
+  "machineModel": "/models/equipment/triceps_extension_machine.glb",
+  "rig": {
+    "movingParts": [
+      {
+        "node": "TricepsArm",
+        "type": "rotate",
+        "axis": [
+          1,
+          0,
+          0
+        ],
+        "range": [
+          0,
+          -75
+        ],
+        "noteKo": "`rotate` X축 `0° → -75°`"
+      },
+      {
+        "node": "WeightStackPlate",
+        "type": "translate",
+        "axis": [
+          0,
+          1,
+          0
+        ],
+        "range": [
+          0,
+          0.25
+        ],
+        "noteKo": "`translate` Y `0 → 0.25m`"
+      }
+    ]
+  },
+  "avatar": {
+    "basePose": "seated_upright",
+    "anchors": {
+      "pelvis": "BackrestAnchor",
+      "spineUpper": "BackrestAnchor",
+      "leftElbow": "ElbowRest_L",
+      "rightElbow": "ElbowRest_R",
+      "leftHand": "PressHandle_L",
+      "rightHand": "PressHandle_R"
+    },
+    "ik": [
+      "leftArm",
+      "rightArm",
+      "spine"
+    ],
+    "keyAngles": [
+      {
+        "joint": "elbow",
+        "from": 95,
+        "to": 10
+      },
+      {
+        "joint": "shoulderFlexion",
+        "from": 15,
+        "to": 15
+      }
+    ],
+    "keyAnglesKo": "팔꿈치 굴곡 `95°(시작) → 10°(수축)`, 어깨 굴곡/외전 고정(`15°`)."
+  },
+  "phases": [
+    {
+      "name": "setup",
+      "captionKo": "팔꿈치를 패드에 고정하고 어깨는 내려요",
+      "t": [
+        0,
+        0
+      ],
+      "role": "setup",
+      "cueKo": "시트 높이를 조절해 앉았을 때 위팔이 몸통 옆(또는 암 패드 위)에 자연스럽게 고정되도록 맞춘다 / 등받이에 등과 엉덩이를 밀착하고 어깨가 귀 쪽으로 올라가지 않게 아래로 지그시 눌러 고정한다 / 양손으로 손잡이를 잡고 팔꿈치를 몸통 옆에 붙여 약 90도 구부린 자세에서 시작한다"
+    },
+    {
+      "name": "concentric",
+      "captionKo": "전완만 움직여 1.5초에 펴요 (내쉬기)",
+      "t": [
+        0,
+        1
+      ],
+      "durationSec": 1.5,
+      "breath": "out",
+      "role": "concentric",
+      "cueKo": "숨을 내쉬며 팔꿈치 위치를 고정한 채 삼두근 힘으로 손잡이를 아래(또는 앞)로 1.5초간 끝까지 펴준다"
+    },
+    {
+      "name": "peak",
+      "captionKo": "완전히 편 상태 0.5초",
+      "t": [
+        1,
+        1
+      ],
+      "durationSec": 0.5,
+      "breath": "hold",
+      "role": "pause",
+      "cueKo": "팔이 펴진 지점에서 팔 뒤쪽(삼두근)을 0.5초간 단단히 조인다"
+    },
+    {
+      "name": "eccentric",
+      "captionKo": "3초간 천천히 접어요 (들이마시기)",
+      "t": [
+        1,
+        0
+      ],
+      "durationSec": 3,
+      "breath": "in",
+      "role": "eccentric",
+      "cueKo": "숨을 들이마시며 어깨가 들리지 않는 범위(팔꿈치 약 90도)까지 3초간 천천히 구부려 돌아온다"
+    }
+  ],
+  "muscleHighlight": {
+    "primary": [
+      "triceps_brachii"
+    ],
+    "secondary": [
+      "ankoneus",
+      "anterior_deltoid",
+      "pectoralis_major"
+    ]
+  },
+  "mistakes": [
+    {
+      "id": "shoulder_shrug_torso_lean",
+      "labelKo": "내려올 때 어깨가 귀까지 올라가거나 밀 때 상체를 앞으로…",
+      "poseDelta": {
+        "shoulderElevationM": 0.05,
+        "thoracicFlexionDeg": 20
+      },
+      "mistakeKo": "내려올 때 어깨가 귀까지 올라가거나 밀 때 상체를 앞으로 숙여 체중으로 누른다",
+      "fixKo": "등을 등받이에 붙이고 어깨를 아래로 고정한 채 오직 팔꿈치 관절만 펴고 접는다",
+      "phase": "eccentric"
+    },
+    {
+      "id": "elbows_flaring_out",
+      "labelKo": "밀어낼 때 팔꿈치가 양옆으로 벌어져 가슴과 어깨 힘이…",
+      "poseDelta": {
+        "elbowFlareDeg": 30
+      },
+      "mistakeKo": "밀어낼 때 팔꿈치가 양옆으로 벌어져 가슴과 어깨 힘이 개입된다",
+      "fixKo": "팔꿈치를 옆구리(또는 패드 안쪽)에 붙인 상태를 끝까지 유지한다",
+      "phase": "peak"
+    }
+  ],
+  "camera": {
+    "demo": [
+      {
+        "pos": [
+          2.2,
+          1.4,
+          1.6
+        ],
+        "target": "BackrestAnchor",
+        "fov": 45
+      }
+    ],
+    "experience": "third_person_side"
+  },
+  "experience": {
+    "inputs": [
+      "hold",
+      "drag"
+    ],
+    "tempo": {
+      "concentric": 1.5,
+      "pause": 0.5,
+      "eccentric": 3
+    },
+    "defaultSets": 2,
+    "defaultReps": 12,
+    "loadOptionsKg": [
+      5,
+      10,
+      15,
+      20,
+      25,
+      30
+    ],
+    "beginnerLoadKg": 10,
+    "restSec": 45,
+    "loadKind": "pin_stack",
+    "loadUnit": "kg",
+    "loadGuideKo": "어깨가 들리지 않고 팔꿈치만 펴서 12~15회 가능한 무게(10~20kg)"
+  },
+  "nameKo": "트라이셉스 익스텐션 / 딥 프레스 머신",
+  "nameEn": "Triceps Extension Machine",
+  "zone": "upper",
+  "category": "machine",
+  "equipmentType": "selectorized_triceps_machine",
+  "difficulty": "beginner",
+  "movement": "rep",
+  "trainerId": "trainer_upper",
+  "research": {
+    "setup": [
+      "시트 높이를 조절해 앉았을 때 위팔이 몸통 옆(또는 암 패드 위)에 자연스럽게 고정되도록 맞춘다",
+      "등받이에 등과 엉덩이를 밀착하고 어깨가 귀 쪽으로 올라가지 않게 아래로 지그시 눌러 고정한다",
+      "양손으로 손잡이를 잡고 팔꿈치를 몸통 옆에 붙여 약 90도 구부린 자세에서 시작한다"
+    ],
+    "safety": [
+      "이완 구간에서 손잡이를 너무 높이 올려 어깨가 으쓱 들리면 견관절 충돌 위험이 있으므로 팔꿈치 90도 내외에서 멈춘다",
+      "안전벨트가 있는 시티드 딥/트라이셉스 프레스 머신은 체중이 가벼운 경우 벨트를 착용해 엉덩이 들림을 방지한다"
+    ],
+    "beginnerPrescription": {
+      "sets": "3",
+      "reps": "12-15",
+      "restSec": [
+        45,
+        60
+      ],
+      "rir": 3,
+      "loadGuideKo": "어깨가 들리지 않고 팔꿈치만 펴서 12~15회 가능한 무게(10~20kg)"
+    },
+    "consensusNotes": "Life Fitness·Technogym 매뉴얼과 ACE·NASM 모두 삼두근 머신(프리처 패드 익스텐션 및 시티드 트라이셉스 프레스)에서 견갑 하강 고정과 팔꿈치 위치 고정을 최우선 큐로 제시."
+  },
+  "sources": [
+    "src_lifefitness_manual",
+    "src_technogym_manual",
+    "src_ace_exercise_lib",
+    "src_nasm_opt_guide"
+  ],
+  "reviewStatus": "draft",
+  "generatedBy": "web/scripts/build-sim-specs.ts"
+}

@@ -1,0 +1,227 @@
+{
+  "id": "recumbent_bike",
+  "machineModel": "/models/equipment/recumbent_bike.glb",
+  "rig": {
+    "movingParts": [
+      {
+        "node": "FrontCrankAxle",
+        "type": "rotate",
+        "axis": [
+          1,
+          0,
+          0
+        ],
+        "range": [
+          0,
+          360
+        ],
+        "noteKo": "`rotate` X축 연속"
+      },
+      {
+        "node": "Pedal_L",
+        "type": "rotate",
+        "axis": [
+          1,
+          0,
+          0
+        ],
+        "range": [
+          0,
+          360
+        ],
+        "noteKo": "크랭크 회전"
+      },
+      {
+        "node": "Pedal_R",
+        "type": "rotate",
+        "axis": [
+          1,
+          0,
+          0
+        ],
+        "range": [
+          180,
+          540
+        ],
+        "noteKo": "180° 위상차"
+      }
+    ],
+    "adjustable": [
+      {
+        "node": "SeatSlide",
+        "noteKo": "`translate` Z 프리셋"
+      }
+    ]
+  },
+  "avatar": {
+    "basePose": "cycling_recumbent",
+    "anchors": {
+      "pelvis": "RecumbentSeatAnchor",
+      "spineLower": "RecumbentSeatAnchor",
+      "leftFoot": "Pedal_L",
+      "rightFoot": "Pedal_R",
+      "leftHand": "SideHandle_L",
+      "rightHand": "SideHandle_R"
+    },
+    "ik": [
+      "leftLeg",
+      "rightLeg",
+      "leftArm",
+      "rightArm",
+      "spine"
+    ],
+    "keyAngles": [
+      {
+        "joint": "knee",
+        "from": 12,
+        "to": 95
+      },
+      {
+        "joint": "hip",
+        "from": 65,
+        "to": 110
+      },
+      {
+        "joint": "trunkLeanBack",
+        "from": 20,
+        "to": 20
+      }
+    ],
+    "keyAnglesKo": "무릎 굴곡 `12°(전방 사점) ↔ 95°(후방 사점)`, 고관절 굴곡 `65° ↔ 110°`, 상체 후경사 `20°`."
+  },
+  "phases": [
+    {
+      "name": "setup",
+      "captionKo": "등을 등받이에 붙이고 시트 거리를 맞춰요",
+      "t": [
+        0,
+        0
+      ],
+      "role": "setup",
+      "cueKo": "시트 아래(또는 옆) 레버를 당겨 시트를 앞뒤로 조절하고, 한쪽 페달을 가장 멀리 뻗었을 때 무릎이 완전히 펴지지 않고 약 10~15도 살짝 구부러지는 거리로 고정한다 / 넓은 등받이에 엉덩이와 허리를 깊숙이 밀착시켜 앉고 발 스트랩에 양발을 끼운다 / 시트 양옆 손잡이(심박 센서 바)를 가볍게 잡고 어깨에 힘을 뺀다"
+    },
+    {
+      "name": "continuous_pedal",
+      "captionKo": "무릎을 다 펴지 않고 일정하게 페달링",
+      "t": [
+        0,
+        1
+      ],
+      "durationSec": 60,
+      "role": "stage",
+      "cycleSec": 0.9,
+      "cueKo": "등과 엉덩이를 등받이에 붙인 채 앞으로 부드럽게 페달을 밀어내며 분당 60~80회(RPM)의 일정한 리듬을 유지한다"
+    }
+  ],
+  "muscleHighlight": {
+    "primary": [
+      "quadriceps",
+      "hamstrings",
+      "gluteus_maximus"
+    ],
+    "secondary": [
+      "gastrocnemius",
+      "tibialis_anterior"
+    ]
+  },
+  "mistakes": [
+    {
+      "id": "seat_too_far_knee_lock",
+      "labelKo": "시트가 너무 멀어 페달을 끝까지 뻗을 때 무릎이 완전히…",
+      "poseDelta": {
+        "kneeLockout": 1,
+        "seatOffsetM": -0.1
+      },
+      "mistakeKo": "시트가 너무 멀어 페달을 끝까지 뻗을 때 무릎이 완전히 펴지거나 엉덩이가 앞으로 미끄러진다",
+      "fixKo": "시트를 한두 칸 앞으로 당겨 페달 최대 거리에서도 무릎이 살짝(10~15도) 굽혀지게 맞춘다",
+      "phase": "continuous_pedal"
+    },
+    {
+      "id": "hips_sliding_forward_slouch",
+      "labelKo": "엉덩이를 앞으로 빼서 허리와 등받이 사이에 빈 공간이 생겨…",
+      "poseDelta": {
+        "lumbarFlexionDeg": 15
+      },
+      "mistakeKo": "엉덩이를 앞으로 빼서 허리와 등받이 사이에 빈 공간이 생겨 허리가 말린다",
+      "fixKo": "엉덩이를 등받이 가장 안쪽 끝까지 밀어 넣어 요추 지지대를 온전히 받는다",
+      "phase": "continuous_pedal"
+    }
+  ],
+  "camera": {
+    "demo": [
+      {
+        "pos": [
+          2.2,
+          1.4,
+          1.6
+        ],
+        "target": "RecumbentSeatAnchor",
+        "fov": 45
+      }
+    ],
+    "experience": "third_person_side"
+  },
+  "experience": {
+    "inputs": [
+      "hold"
+    ],
+    "tempo": {
+      "concentric": 0.45,
+      "pause": 0,
+      "eccentric": 0.45
+    },
+    "defaultSets": 1,
+    "defaultReps": 67,
+    "loadOptionsKg": [
+      2,
+      3,
+      4,
+      5,
+      6,
+      7
+    ],
+    "beginnerLoadKg": 4,
+    "restSec": 0,
+    "loadKind": "cardio_level",
+    "loadUnit": "level",
+    "loadGuideKo": "RPE 5~6 (허리에 부담 없이 편안하게 대화 가능한 중강도 유산소)",
+    "cadencePerMin": 65
+  },
+  "nameKo": "리컴번트 바이크 (등받이 실내 자전거)",
+  "nameEn": "Recumbent Stationary Bike",
+  "zone": "cardio",
+  "category": "cardio",
+  "equipmentType": "recumbent_cycle_ergometer",
+  "difficulty": "beginner",
+  "movement": "cyclic",
+  "research": {
+    "setup": [
+      "시트 아래(또는 옆) 레버를 당겨 시트를 앞뒤로 조절하고, 한쪽 페달을 가장 멀리 뻗었을 때 무릎이 완전히 펴지지 않고 약 10~15도 살짝 구부러지는 거리로 고정한다",
+      "넓은 등받이에 엉덩이와 허리를 깊숙이 밀착시켜 앉고 발 스트랩에 양발을 끼운다",
+      "시트 양옆 손잡이(심박 센서 바)를 가볍게 잡고 어깨에 힘을 뺀다"
+    ],
+    "safety": [
+      "허리 통증이 있거나 균형 감각이 약한 입문자, 과체중 사용자에게 가장 안전하고 편안한 유산소 기구다",
+      "시트 앞뒤 레버가 완전히 고정되었는지 확인한 후 페달링을 시작한다"
+    ],
+    "beginnerPrescription": {
+      "sets": "1",
+      "reps": "20-30분 (저항 레벨 3~6, 60~75 RPM)",
+      "restSec": [
+        0,
+        0
+      ],
+      "rir": 3,
+      "loadGuideKo": "RPE 5~6 (허리에 부담 없이 편안하게 대화 가능한 중강도 유산소)"
+    },
+    "consensusNotes": "ACSM·NASM·Life Fitness·KSPO 모두 리컴번트 바이크가 요추 지지 등받이와 낮은 무게중심 덕분에 요통 경험자·초보자·재활 단계 사용자에게 최적의 유산소 선택지임에 일치."
+  },
+  "sources": [
+    "src_acsm_2026_rt",
+    "src_nasm_opt_guide",
+    "src_lifefitness_manual",
+    "src_kspo_nfa100"
+  ],
+  "reviewStatus": "draft",
+  "generatedBy": "web/scripts/build-sim-specs.ts"
+}

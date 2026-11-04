@@ -128,11 +128,12 @@ for (const width of [375, 768, 1024, 1440]) {
     const errors: string[] = [],
       externalRequests: string[] = [];
     page.on("pageerror", (error) => errors.push(error.message));
+    // V1: 검증 설정(playwright.v1.config.ts)은 다른 포트를 쓰므로 프로젝트 baseURL의 origin을 기준으로 한다.
+    const origin = new URL(
+      (info.project.use.baseURL as string | undefined) ?? "http://127.0.0.1:3100",
+    ).origin;
     page.on("request", (request) => {
-      if (
-        /^https?:/.test(request.url()) &&
-        !request.url().startsWith("http://127.0.0.1:3100")
-      )
+      if (/^https?:/.test(request.url()) && !request.url().startsWith(origin))
         externalRequests.push(request.url());
     });
     await page.addInitScript(() =>

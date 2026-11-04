@@ -1,0 +1,245 @@
+{
+  "id": "lat_pulldown",
+  "machineModel": "/models/equipment/lat_pulldown.glb",
+  "rig": {
+    "movingParts": [
+      {
+        "node": "PulldownBar",
+        "type": "translate",
+        "axis": [
+          0,
+          1,
+          0
+        ],
+        "range": [
+          0,
+          -0.6
+        ],
+        "noteKo": "`translate` Y `0 → -0.60m`"
+      },
+      {
+        "node": "CableSegment",
+        "type": "scale",
+        "axis": [
+          0,
+          1,
+          0
+        ],
+        "range": [
+          1,
+          1.6
+        ],
+        "noteKo": "케이블 길이 스케일"
+      },
+      {
+        "node": "WeightStackPlate",
+        "type": "translate",
+        "axis": [
+          0,
+          1,
+          0
+        ],
+        "range": [
+          0,
+          0.45
+        ],
+        "noteKo": "`translate` Y `0 → +0.45m`"
+      }
+    ]
+  },
+  "avatar": {
+    "basePose": "seated_lean_back",
+    "anchors": {
+      "pelvis": "SeatAnchor",
+      "leftFoot": "FloorFoot_L",
+      "rightFoot": "FloorFoot_R",
+      "leftHand": "WideBarGrip_L",
+      "rightHand": "WideBarGrip_R"
+    },
+    "ik": [
+      "leftLeg",
+      "rightLeg",
+      "leftArm",
+      "rightArm"
+    ],
+    "keyAngles": [
+      {
+        "joint": "shoulderAbduction",
+        "from": 165,
+        "to": 35
+      },
+      {
+        "joint": "elbow",
+        "from": 10,
+        "to": 105
+      },
+      {
+        "joint": "trunkLeanBack",
+        "from": 12,
+        "to": 12
+      }
+    ],
+    "keyAnglesKo": "어깨 외전 `165°(상단) → 35°(하단)`, 팔꿈치 굴곡 `10° → 105°`, 몸통 후경사 `12°` 고정."
+  },
+  "phases": [
+    {
+      "name": "setup",
+      "captionKo": "무릎 패드를 고정하고 어깨너비보다 넓게 잡아요",
+      "t": [
+        0,
+        0
+      ],
+      "role": "setup",
+      "cueKo": "웨이트 스택 핀을 알맞은 무게에 꽂고, 앉았을 때 허벅지가 들리지 않도록 무릎 고정 패드(Thigh Pad) 높이를 허벅지에 맞게 단단히 조인다 / 일어서서 바(Bar)를 어깨너비의 약 1.3~1.5배 넓은 오버핸드 그립으로 잡은 뒤 패드 아래로 다리를 넣어 앉는다 / 가슴을 천장 쪽으로 살짝 들어 올리고 상체를 뒤로 약 10~15도만 살짝 기울여 고정한다"
+    },
+    {
+      "name": "concentric",
+      "captionKo": "팔꿈치를 아래로 당겨 윗가슴까지 1.5초 (내쉬기)",
+      "t": [
+        0,
+        1
+      ],
+      "durationSec": 1.5,
+      "breath": "out",
+      "role": "concentric",
+      "cueKo": "숨을 내쉬며 어깨를 먼저 아래로 내린(견갑 하강) 뒤, 손이 아닌 팔꿈치를 옆구리 아래로 찍어 내리는 느낌으로 바를 윗가슴(쇄골 아래)까지 1.5초간 당긴다"
+    },
+    {
+      "name": "bottom",
+      "captionKo": "윗가슴 앞에서 0.5초, 어깨는 내린 상태",
+      "t": [
+        1,
+        1
+      ],
+      "durationSec": 0.5,
+      "breath": "hold",
+      "role": "pause",
+      "cueKo": "바가 쇄골 아래 윗가슴 부근에 닿은 상태에서 겨드랑이 아래(광배근)를 0.5초간 조인다"
+    },
+    {
+      "name": "eccentric",
+      "captionKo": "3초간 천천히 팔을 펴 올려요 (들이마시기)",
+      "t": [
+        1,
+        0
+      ],
+      "durationSec": 3,
+      "breath": "in",
+      "role": "eccentric",
+      "cueKo": "숨을 들이마시며 상체 각도를 유지한 채 광배근이 늘어나는 것을 느끼며 3초간 천천히 팔을 위로 뻗어 돌아간다"
+    }
+  ],
+  "muscleHighlight": {
+    "primary": [
+      "latissimus_dorsi",
+      "teres_major"
+    ],
+    "secondary": [
+      "rhomboids",
+      "middle_trapezius",
+      "posterior_deltoid",
+      "biceps_brachii"
+    ]
+  },
+  "mistakes": [
+    {
+      "id": "behind_neck_or_excessive_lean",
+      "labelKo": "바를 머리 뒤로 당기거나 허리를 과도하게 뒤로 젖혀 상체…",
+      "poseDelta": {
+        "torsoLeanBackDeg": 40,
+        "bounce": 1
+      },
+      "mistakeKo": "바를 머리 뒤(목 뒤)로 당기거나 허리를 과도하게 뒤로 젖혀 상체 반동으로 당긴다",
+      "fixKo": "어깨와 경추 보호를 위해 항상 얼굴 앞쪽(쇄골·윗가슴)으로 당기고 상체 기울기는 10~15도로 고정한다",
+      "phase": "bottom"
+    },
+    {
+      "id": "pulling_with_arms_shrugging",
+      "labelKo": "어깨가 귀 쪽으로 으쓱 올라간 채 팔 힘으로만 바를 배…",
+      "poseDelta": {
+        "shoulderElevationM": 0.05
+      },
+      "mistakeKo": "어깨가 귀 쪽으로 으쓱 올라간 채 팔 힘으로만 바를 배 쪽까지 끌어내린다",
+      "fixKo": "당기기 시작할 때 어깨를 귀에서 멀리 내리고(견갑 하강) 팔꿈치가 몸통 옆에 오도록 윗가슴까지만 당긴다",
+      "phase": "concentric"
+    }
+  ],
+  "camera": {
+    "demo": [
+      {
+        "pos": [
+          2.2,
+          1.4,
+          1.6
+        ],
+        "target": "SeatAnchor",
+        "fov": 45
+      }
+    ],
+    "experience": "third_person_side"
+  },
+  "experience": {
+    "inputs": [
+      "hold",
+      "drag"
+    ],
+    "tempo": {
+      "concentric": 1.5,
+      "pause": 0.5,
+      "eccentric": 3
+    },
+    "defaultSets": 2,
+    "defaultReps": 10,
+    "loadOptionsKg": [
+      10,
+      15,
+      20,
+      25,
+      30,
+      40
+    ],
+    "beginnerLoadKg": 20,
+    "restSec": 60,
+    "loadKind": "pin_stack",
+    "loadUnit": "kg",
+    "loadGuideKo": "상체 반동 없이 쇄골 아래까지 당겨 0.5초 멈출 수 있는 무게(15~30kg)"
+  },
+  "nameKo": "랫 풀다운",
+  "nameEn": "Lat Pulldown",
+  "zone": "upper",
+  "category": "machine",
+  "equipmentType": "cable_pulldown_machine",
+  "difficulty": "beginner",
+  "movement": "rep",
+  "trainerId": "trainer_upper",
+  "research": {
+    "setup": [
+      "웨이트 스택 핀을 알맞은 무게에 꽂고, 앉았을 때 허벅지가 들리지 않도록 무릎 고정 패드(Thigh Pad) 높이를 허벅지에 맞게 단단히 조인다",
+      "일어서서 바(Bar)를 어깨너비의 약 1.3~1.5배 넓은 오버핸드 그립으로 잡은 뒤 패드 아래로 다리를 넣어 앉는다",
+      "가슴을 천장 쪽으로 살짝 들어 올리고 상체를 뒤로 약 10~15도만 살짝 기울여 고정한다"
+    ],
+    "safety": [
+      "목 뒤로 당기는 비하인드 넥 풀다운은 회전근개 및 경추 부상 위험이 높으므로 초보자에게 금지하고 항상 가슴 앞으로 당긴다",
+      "세트가 끝날 때 바를 갑자기 놓지 말고 일어서면서 천천히 상단 정지 위치까지 올려놓는다"
+    ],
+    "beginnerPrescription": {
+      "sets": "3",
+      "reps": "10-15",
+      "restSec": [
+        60,
+        90
+      ],
+      "rir": 3,
+      "loadGuideKo": "상체 반동 없이 쇄골 아래까지 당겨 0.5초 멈출 수 있는 무게(15~30kg)"
+    },
+    "consensusNotes": "NSCA·ACE·NASM·Life Fitness 모두 목 뒤(비하인드 넥) 방식 대신 전면(쇄골~윗가슴) 풀다운을 표준으로 권고. 상체 후방 기울기는 바가 얼굴을 지나갈 수 있는 최소 각도(약 10~15도 고정)로 제한하고 견갑 하강 선행을 핵심 큐로 채택."
+  },
+  "sources": [
+    "src_nsca_2016_essentials",
+    "src_ace_exercise_lib",
+    "src_nasm_opt_guide",
+    "src_lifefitness_manual"
+  ],
+  "reviewStatus": "draft",
+  "generatedBy": "web/scripts/build-sim-specs.ts"
+}

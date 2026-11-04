@@ -1,0 +1,150 @@
+$ pnpm -C web exec playwright test -c playwright.v1.config.ts --project=desktop-chromium tests/e2e/t08b-graphics.spec.ts -g D9 [2026-11-04T15:16:05]
+[WebServer] (node:53212) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+[WebServer] (Use `node --trace-warnings ...` to show where the warning was created)
+[WebServer] $ next dev "--hostname" "127.0.0.1" "--port" "3310"
+[WebServer] (node:29712) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+[WebServer] (Use `node --trace-warnings ...` to show where the warning was created)
+[WebServer] (node:26940) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+[WebServer] (Use `node --trace-warnings ...` to show where the warning was created)
+[WebServer] (node:22084) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+[WebServer] (Use `node --trace-warnings ...` to show where the warning was created)
+[WebServer] ⨯ ./components/panels/honeyram-panel.tsx:526:41
+[WebServer] Error: Expected '</', got '='
+[WebServer]   524 |           className="mg-input"
+[WebServer]   525 |           value={userLevel}
+[WebServer] > 526 |           onChange={(event) = aria-label="내 운동 경력"> setUserLevel(event.target.value ...
+[WebServer]       |                                         ^
+[WebServer]   527 |         >
+[WebServer]   528 |           {Object.entries(levelLabels).map(([value, label]) => (
+[WebServer]   529 |             <option key={value} value={value}>
+[WebServer] 
+[WebServer] Parsing ecmascript source code failed
+[WebServer] 
+[WebServer] Import traces:
+[WebServer]   Client Component Browser:
+[WebServer]     ./components/panels/honeyram-panel.tsx [Client Component Browser]
+[WebServer]     ./components/hud/functional-hud.tsx [Client Component Browser]
+[WebServer]     ./app/(marketing)/landing-client.tsx [Client Component Browser]
+[WebServer]     ./app/(marketing)/landing-client.tsx [Server Component]
+[WebServer]     ./app/(marketing)/page.tsx [Server Component]
+[WebServer] 
+[WebServer]   Client Component SSR:
+[WebServer]     ./components/panels/honeyram-panel.tsx [Client Component SSR]
+[WebServer]     ./components/hud/functional-hud.tsx [Client Component SSR]
+[WebServer]     ./app/(marketing)/landing-client.tsx [Client Component SSR]
+[WebServer]     ./app/(marketing)/landing-client.tsx [Server Component]
+[WebServer]     ./app/(marketing)/page.tsx [Server Component]
+[WebServer] 
+[WebServer] 
+[WebServer] ⨯ ./components/panels/honeyram-panel.tsx:526:41
+[WebServer] Error: Expected '</', got '='
+[WebServer]   524 |           className="mg-input"
+[WebServer]   525 |           value={userLevel}
+[WebServer] > 526 |           onChange={(event) = aria-label="내 운동 경력"> setUserLevel(event.target.value ...
+[WebServer]       |                                         ^
+[WebServer]   527 |         >
+[WebServer]   528 |           {Object.entries(levelLabels).map(([value, label]) => (
+[WebServer]   529 |             <option key={value} value={value}>
+[WebServer] 
+[WebServer] Parsing ecmascript source code failed
+[WebServer] 
+[WebServer] Import traces:
+[WebServer]   Client Component Browser:
+[WebServer]     ./components/panels/honeyram-panel.tsx [Client Component Browser]
+[WebServer]     ./components/hud/functional-hud.tsx [Client Component Browser]
+[WebServer]     ./app/(marketing)/landing-client.tsx [Client Component Browser]
+[WebServer]     ./app/(marketing)/landing-client.tsx [Server Component]
+[WebServer]     ./app/(marketing)/page.tsx [Server Component]
+[WebServer] 
+[WebServer]   Client Component SSR:
+[WebServer]     ./components/panels/honeyram-panel.tsx [Client Component SSR]
+[WebServer]     ./components/hud/functional-hud.tsx [Client Component SSR]
+[WebServer]     ./app/(marketing)/landing-client.tsx [Client Component SSR]
+[WebServer]     ./app/(marketing)/landing-client.tsx [Server Component]
+[WebServer]     ./app/(marketing)/page.tsx [Server Component]
+[WebServer] 
+[WebServer] 
+[WebServer] ⨯ ./components/panels/honeyram-panel.tsx:526:41
+[WebServer] Error: Expected '</', got '='
+[WebServer]   524 |           className="mg-input"
+[WebServer]   525 |           value={userLevel}
+[WebServer] > 526 |           onChange={(event) = aria-label="내 운동 경력"> setUserLevel(event.target.value ...
+[WebServer]       |                                         ^
+[WebServer]   527 |         >
+[WebServer]   528 |           {Object.entries(levelLabels).map(([value, label]) => (
+[WebServer]   529 |             <option key={value} value={value}>
+[WebServer] 
+[WebServer] Parsing ecmascript source code failed
+[WebServer] 
+[WebServer] Import traces:
+[WebServer]   Client Component Browser:
+[WebServer]     ./components/panels/honeyram-panel.tsx [Client Component Browser]
+[WebServer]     ./components/hud/functional-hud.tsx [Client Component Browser]
+[WebServer]     ./app/(marketing)/landing-client.tsx [Client Component Browser]
+[WebServer]     ./app/(marketing)/landing-client.tsx [Server Component]
+[WebServer]     ./app/(marketing)/page.tsx [Server Component]
+[WebServer] 
+[WebServer]   Client Component SSR:
+[WebServer]     ./components/panels/honeyram-panel.tsx [Client Component SSR]
+[WebServer]     ./components/hud/functional-hud.tsx [Client Component SSR]
+[WebServer]     ./app/(marketing)/landing-client.tsx [Client Component SSR]
+[WebServer]     ./app/(marketing)/landing-client.tsx [Server Component]
+[WebServer]     ./app/(marketing)/page.tsx [Server Component]
+[WebServer] 
+[WebServer] 
+[WebServer] ⨯ ./components/panels/honeyram-panel.tsx:526:41
+[WebServer] Error: Expected '</', got '='
+[WebServer]   524 |           className="mg-input"
+[WebServer]   525 |           value={userLevel}
+[WebServer] > 526 |           onChange={(event) = aria-label="내 운동 경력"> setUserLevel(event.target.value ...
+[WebServer]       |                                         ^
+[WebServer]   527 |         >
+[WebServer]   528 |           {Object.entries(levelLabels).map(([value, label]) => (
+[WebServer]   529 |             <option key={value} value={value}>
+[WebServer] 
+[WebServer] Parsing ecmascript source code failed
+[WebServer] 
+[WebServer] Import traces:
+[WebServer]   Client Component Browser:
+[WebServer]     ./components/panels/honeyram-panel.tsx [Client Component Browser]
+[WebServer]     ./components/hud/functional-hud.tsx [Client Component Browser]
+[WebServer]     ./app/(marketing)/landing-client.tsx [Client Component Browser]
+[WebServer]     ./app/(marketing)/landing-client.tsx [Server Component]
+[WebServer]     ./app/(marketing)/page.tsx [Server Component]
+[WebServer] 
+[WebServer]   Client Component SSR:
+[WebServer]     ./components/panels/honeyram-panel.tsx [Client Component SSR]
+[WebServer]     ./components/hud/functional-hud.tsx [Client Component SSR]
+[WebServer]     ./app/(marketing)/landing-client.tsx [Client Component SSR]
+[WebServer]     ./app/(marketing)/landing-client.tsx [Server Component]
+[WebServer]     ./app/(marketing)/page.tsx [Server Component]
+[WebServer] 
+[WebServer] 
+[WebServer] ⨯ ./components/panels/honeyram-panel.tsx:526:41
+[WebServer] Error: Expected '</', got '='
+[WebServer]   524 |           className="mg-input"
+[WebServer]   525 |           value={userLevel}
+[WebServer] > 526 |           onChange={(event) = aria-label="내 운동 경력"> setUserLevel(event.target.value ...
+[WebServer]       |                                         ^
+[WebServer]   527 |         >
+[WebServer]   528 |           {Object.entries(levelLabels).map(([value, label]) => (
+[WebServer]   529 |             <option key={value} value={value}>
+[WebServer] 
+[WebServer] Parsing ecmascript source code failed
+[WebServer] 
+[WebServer] Import traces:
+[WebServer]   Client Component Browser:
+[WebServer]     ./components/panels/honeyram-panel.tsx [Client Component Browser]
+[WebServer]     ./components/hud/functional-hud.tsx [Client Component Browser]
+[WebServer]     ./app/(marketing)/landing-client.tsx [Client Component Browser]
+[WebServer]     ./app/(marketing)/landing-client.tsx [Server Component]
+[WebServer]     ./app/(marketing)/page.tsx [Server Component]
+[WebServer] 
+[WebServer]   Client Component SSR:
+[WebServer]     ./components/panels/honeyram-panel.tsx [Client Component SSR]
+[WebServer]     ./components/hud/functional-hud.tsx [Client Component SSR]
+[WebServer]     ./app/(marketing)/landing-client.tsx [Client Component SSR]
+[WebServer]     ./app/(marketing)/landing-client.tsx [Server Component]
+[WebServer]     ./app/(marketing)/page.tsx [Server Component]
+[WebServer] 
+[WebServer] 

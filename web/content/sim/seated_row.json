@@ -1,0 +1,248 @@
+{
+  "id": "seated_row",
+  "machineModel": "/models/equipment/seated_row.glb",
+  "rig": {
+    "movingParts": [
+      {
+        "node": "RowHandle",
+        "type": "translate",
+        "axis": [
+          0,
+          0,
+          1
+        ],
+        "range": [
+          0,
+          0.42
+        ],
+        "noteKo": "`translate` Z `0 → +0.42m`"
+      },
+      {
+        "node": "CableSegment",
+        "type": "scale",
+        "axis": [
+          0,
+          0,
+          1
+        ],
+        "range": [
+          1,
+          1.5
+        ],
+        "noteKo": "케이블 길이 스케일"
+      },
+      {
+        "node": "WeightStackPlate",
+        "type": "translate",
+        "axis": [
+          0,
+          1,
+          0
+        ],
+        "range": [
+          0,
+          0.35
+        ],
+        "noteKo": "`translate` Y `0 → +0.35m`"
+      }
+    ]
+  },
+  "avatar": {
+    "basePose": "seated_upright",
+    "anchors": {
+      "pelvis": "BenchSeatAnchor",
+      "leftFoot": "FootPlate_L",
+      "rightFoot": "FootPlate_R",
+      "leftHand": "VBarGrip_L",
+      "rightHand": "VBarGrip_R"
+    },
+    "ik": [
+      "leftLeg",
+      "rightLeg",
+      "leftArm",
+      "rightArm"
+    ],
+    "keyAngles": [
+      {
+        "joint": "shoulderExtension",
+        "from": -45,
+        "to": 25
+      },
+      {
+        "joint": "elbow",
+        "from": 10,
+        "to": 95
+      },
+      {
+        "joint": "knee",
+        "from": 18,
+        "to": 18
+      }
+    ],
+    "keyAnglesKo": "어깨 신전 `-45°(전방 신장) → +25°(후방 수축)`, 팔꿈치 굴곡 `10° → 95°`, 무릎 굴곡 `18°` 고정."
+  },
+  "phases": [
+    {
+      "name": "setup",
+      "captionKo": "무릎을 살짝 굽히고 가슴을 세워요",
+      "t": [
+        0,
+        0
+      ],
+      "role": "setup",
+      "cueKo": "시트에 앉아 양발을 발판에 올리고 무릎이 완전히 펴지지 않게 약 15~20도 살짝 구부린다 / 가슴 패드가 있는 머신은 가슴이 패드에 편하게 닿도록 거리를 맞추고, 케이블 로우는 허리를 곧게 세워 상체를 수직으로 고정한다 / 손잡이(뉴트럴 그립 또는 V-바)를 잡고 어깨를 귀에서 멀리 내린 상태로 팔을 앞으로 뻗어 시작한다"
+    },
+    {
+      "name": "concentric",
+      "captionKo": "팔꿈치를 뒤로 당겨 1.5초 (내쉬기)",
+      "t": [
+        0,
+        1
+      ],
+      "durationSec": 1.5,
+      "breath": "out",
+      "role": "concentric",
+      "cueKo": "숨을 내쉬며 날개뼈(견갑골)를 먼저 뒤로 모으고, 팔꿈치를 몸통 옆을 스치듯 뒤로 당겨 손잡이를 배꼽 위(명치 아래)로 1.5초간 가져온다"
+    },
+    {
+      "name": "peak",
+      "captionKo": "견갑을 모은 채 0.5초 유지",
+      "t": [
+        1,
+        1
+      ],
+      "durationSec": 0.5,
+      "breath": "hold",
+      "role": "pause",
+      "cueKo": "등 중앙(날개뼈 사이)이 단단히 조여진 상태에서 0.5초간 정지한다"
+    },
+    {
+      "name": "eccentric",
+      "captionKo": "3초간 천천히 팔을 펴요 (들이마시기)",
+      "t": [
+        1,
+        0
+      ],
+      "durationSec": 3,
+      "breath": "in",
+      "role": "eccentric",
+      "cueKo": "숨을 들이마시며 허리가 둥글게 말리지 않도록 코어를 잡은 채 3초간 천천히 팔과 날개뼈를 앞으로 늘려준다"
+    }
+  ],
+  "muscleHighlight": {
+    "primary": [
+      "latissimus_dorsi",
+      "rhomboids",
+      "middle_trapezius"
+    ],
+    "secondary": [
+      "teres_major",
+      "posterior_deltoid",
+      "biceps_brachii",
+      "erector_spinae"
+    ]
+  },
+  "mistakes": [
+    {
+      "id": "torso_swing_lumbar_flexion",
+      "labelKo": "팔을 뻗을 때 허리가 둥글게 말리고 당길 때 상체를 뒤로…",
+      "poseDelta": {
+        "lumbarFlexionDeg": 25,
+        "torsoLeanBackDeg": 25,
+        "bounce": 1
+      },
+      "mistakeKo": "팔을 뻗을 때 허리가 둥글게 말리고 당길 때 상체를 뒤로 크게 젖히는 반동을 쓴다",
+      "fixKo": "골반과 척추를 수직으로 단단히 고정하고 오직 날개뼈와 팔꿈치 움직임만으로 당긴다",
+      "phase": "eccentric"
+    },
+    {
+      "id": "shoulder_elevation_bicep_pull",
+      "labelKo": "어깨가 으쓱 올라간 채 손목과 이두근 힘으로만 가슴…",
+      "poseDelta": {
+        "shoulderElevationM": 0.05,
+        "handleRiseM": 0.06
+      },
+      "mistakeKo": "어깨가 으쓱 올라간 채 손목과 이두근 힘으로만 가슴 위쪽으로 당긴다",
+      "fixKo": "어깨를 아래로 눌러 고정하고 팔꿈치를 아랫배(배꼽 위) 방향으로 낮게 당긴다",
+      "phase": "concentric"
+    }
+  ],
+  "camera": {
+    "demo": [
+      {
+        "pos": [
+          2.2,
+          1.4,
+          1.6
+        ],
+        "target": "BenchSeatAnchor",
+        "fov": 45
+      }
+    ],
+    "experience": "third_person_side"
+  },
+  "experience": {
+    "inputs": [
+      "hold",
+      "drag"
+    ],
+    "tempo": {
+      "concentric": 1.5,
+      "pause": 0.5,
+      "eccentric": 3
+    },
+    "defaultSets": 2,
+    "defaultReps": 10,
+    "loadOptionsKg": [
+      10,
+      15,
+      20,
+      25,
+      30,
+      40
+    ],
+    "beginnerLoadKg": 20,
+    "restSec": 60,
+    "loadKind": "pin_stack",
+    "loadUnit": "kg",
+    "loadGuideKo": "상체 흔들림 없이 날개뼈를 끝까지 모아 0.5초 멈출 수 있는 무게(15~30kg)"
+  },
+  "nameKo": "시티드 로우",
+  "nameEn": "Seated Row",
+  "zone": "upper",
+  "category": "machine",
+  "equipmentType": "selectorized_or_cable_row",
+  "difficulty": "beginner",
+  "movement": "rep",
+  "trainerId": "trainer_upper",
+  "research": {
+    "setup": [
+      "시트에 앉아 양발을 발판에 올리고 무릎이 완전히 펴지지 않게 약 15~20도 살짝 구부린다",
+      "가슴 패드가 있는 머신은 가슴이 패드에 편하게 닿도록 거리를 맞추고, 케이블 로우는 허리를 곧게 세워 상체를 수직으로 고정한다",
+      "손잡이(뉴트럴 그립 또는 V-바)를 잡고 어깨를 귀에서 멀리 내린 상태로 팔을 앞으로 뻗어 시작한다"
+    ],
+    "safety": [
+      "케이블 시티드 로우에서 처음 손잡이를 잡을 때는 허리만 숙이지 말고 다리를 굽힌 상태에서 손잡이를 잡은 뒤 다리 힘으로 밀어 시작 자세를 잡는다",
+      "세트가 끝날 때도 상체를 유지한 채 다리를 굽히며 손잡이를 제자리에 내려놓는다"
+    ],
+    "beginnerPrescription": {
+      "sets": "3",
+      "reps": "10-15",
+      "restSec": [
+        60,
+        90
+      ],
+      "rir": 3,
+      "loadGuideKo": "상체 흔들림 없이 날개뼈를 끝까지 모아 0.5초 멈출 수 있는 무게(15~30kg)"
+    },
+    "consensusNotes": "ACE·NASM·NSCA·Technogym 모두 ① 무릎 약간 굴곡(15~20도) ② 척추 중립 수직 고정(요추 굴곡/과신전 반동 금지) ③ 견갑골 후인(Retraction) 선행 후 팔꿈치 신전을 표준 큐로 일치."
+  },
+  "sources": [
+    "src_ace_exercise_lib",
+    "src_nasm_opt_guide",
+    "src_nsca_2016_essentials",
+    "src_technogym_manual"
+  ],
+  "reviewStatus": "draft",
+  "generatedBy": "web/scripts/build-sim-specs.ts"
+}

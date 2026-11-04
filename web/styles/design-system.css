@@ -1436,3 +1436,18 @@ button.mg-pill {
     transition-duration: 0.01ms !important;
   }
 }
+
+/* V1 배선: 랜딩 미리보기의 T02 월드 컨테이너와 로딩 표시, 간편 보기 */
+.mg-scene-world {
+  display: flex;
+  min-height: 620px;
+}
+.mg-scene-world > * {
+  flex: 1;
+  min-height: 0;
+}
+@media (max-width: 1023px) {
+  .mg-scene-world {
+    min-height: 320px;
+  }
+}

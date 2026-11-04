@@ -1,0 +1,9 @@
+{
+  "mode": "headed (hardware GPU)",
+  "device": "desktop 1920x1080",
+  "error": "browserType.launch: spawn UNKNOWN — 이 비대화형 작업자 세션에서는 헤디드 Chromium을 띄울 수 없음(T02도 동일 현상). 실제 GPU 수치는 사용자 Chrome(확장) 측정으로 보완 예정/별도 기록.",
+  "gpuOnThisPc": [
+    "NVIDIA RTX A1000 Laptop GPU (4GB, driver 32.0.15.9595)",
+    "Intel UHD Graphics (12th Gen i7-12700H)"
+  ]
+}

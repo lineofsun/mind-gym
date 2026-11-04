@@ -1,0 +1,17 @@
+﻿[
+    {
+        "name":  "fps-desktop-swiftshader",
+        "exitCode":  1,
+        "seconds":  119.9
+    },
+    {
+        "name":  "fps-mobile-emulation",
+        "exitCode":  0,
+        "seconds":  59.7
+    },
+    {
+        "name":  "fps-desktop-gpu",
+        "exitCode":  1,
+        "seconds":  1.4
+    }
+]

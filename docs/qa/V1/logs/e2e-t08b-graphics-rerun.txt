@@ -1,0 +1,69 @@
+$ pnpm -C web exec playwright test -c playwright.v1.config.ts --project=desktop-chromium --project=mobile-chromium tests/e2e/t08b-graphics.spec.ts [2026-11-04T15:13:44]
+[WebServer] (node:39864) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+[WebServer] (Use `node --trace-warnings ...` to show where the warning was created)
+[WebServer] $ next dev "--hostname" "127.0.0.1" "--port" "3310"
+[WebServer] (node:57804) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+[WebServer] (Use `node --trace-warnings ...` to show where the warning was created)
+[WebServer] (node:27016) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+[WebServer] (Use `node --trace-warnings ...` to show where the warning was created)
+
+Running 6 tests using 1 worker
+
+(node:63304) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+(Use `node --trace-warnings ...` to show where the warning was created)
+[WebServer] [browser] THREE.Clock: This module has been deprecated. Please use THREE.Timer instead.
+[WebServer] [browser] THREE.Clock: This module has been deprecated. Please use THREE.Timer instead.
+  ok 1 [desktop-chromium] › tests\e2e\t08b-graphics.spec.ts:43:5 › PC Medium·휴대폰 Low 기본과 간편 보기 설정이 새로고침 후 유지된다 (27.2s)
+  ok 2 [desktop-chromium] › tests\e2e\t08b-graphics.spec.ts:86:5 › WebGL이 없어도 가입·자동 출석·문의 패널을 사용할 수 있다 (6.1s)
+  x  3 [desktop-chromium] › tests\e2e\t08b-graphics.spec.ts:136:5 › D9 루틴 처방이 기본 초급에서 중급으로 선택한 경력을 따라 바뀐다 (22.1s)
+(node:55336) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+(Use `node --trace-warnings ...` to show where the warning was created)
+[WebServer] [browser] THREE.Clock: This module has been deprecated. Please use THREE.Timer instead.
+[WebServer] [browser] THREE.Clock: This module has been deprecated. Please use THREE.Timer instead.
+  ok 4 [mobile-chromium] › tests\e2e\t08b-graphics.spec.ts:43:5 › PC Medium·휴대폰 Low 기본과 간편 보기 설정이 새로고침 후 유지된다 (11.0s)
+  ok 5 [mobile-chromium] › tests\e2e\t08b-graphics.spec.ts:86:5 › WebGL이 없어도 가입·자동 출석·문의 패널을 사용할 수 있다 (5.5s)
+  -  6 [mobile-chromium] › tests\e2e\t08b-graphics.spec.ts:136:5 › D9 루틴 처방이 기본 초급에서 중급으로 선택한 경력을 따라 바뀐다
+
+
+  1) [desktop-chromium] › tests\e2e\t08b-graphics.spec.ts:136:5 › D9 루틴 처방이 기본 초급에서 중급으로 선택한 경력을 따라 바뀐다 
+
+    Error: expect(locator).toHaveValue(expected) failed
+
+    Locator: getByRole('combobox', { name: '내 운동 경력', exact: true })
+    Expected: "beginner"
+    Timeout: 15000ms
+    Error: element(s) not found
+
+    Call log:
+      - Expect "toHaveValue" getByRole('combobox', { name: '내 운동 경력', exact: true }) with timeout 15000ms
+      - waiting for getByRole('combobox', { name: '내 운동 경력', exact: true })
+
+
+      165 |   await expect(
+      166 |     page.getByRole("combobox", { name: "내 운동 경력", exact: true }),
+    > 167 |   ).toHaveValue("beginner");
+          |     ^
+      168 |   await page
+      169 |     .getByRole("combobox", { name: "주차 선택", exact: true })
+      170 |     .selectOption("2");
+        at C:\Users\dohwa\orca\workspaces\MIND GYM\mg-verify\web\tests\e2e\t08b-graphics.spec.ts:167:5
+
+    attachment #1: screenshot (image/png) ──────────────────────────────────────────────────────────
+    test-results\t08b-graphics-D9-루틴-처방이-기본-초급에서-중급으로-선택한-경력을-따라-바뀐다-desktop-chromium\test-failed-1.png
+    ────────────────────────────────────────────────────────────────────────────────────────────────
+
+    Error Context: test-results\t08b-graphics-D9-루틴-처방이-기본-초급에서-중급으로-선택한-경력을-따라-바뀐다-desktop-chromium\error-context.md
+
+    attachment #3: trace (application/zip) ─────────────────────────────────────────────────────────
+    test-results\t08b-graphics-D9-루틴-처방이-기본-초급에서-중급으로-선택한-경력을-따라-바뀐다-desktop-chromium\trace.zip
+    Usage:
+
+        pnpm exec playwright show-trace test-results\t08b-graphics-D9-루틴-처방이-기본-초급에서-중급으로-선택한-경력을-따라-바뀐다-desktop-chromium\trace.zip
+
+    ────────────────────────────────────────────────────────────────────────────────────────────────
+
+  1 failed
+    [desktop-chromium] › tests\e2e\t08b-graphics.spec.ts:136:5 › D9 루틴 처방이 기본 초급에서 중급으로 선택한 경력을 따라 바뀐다 
+  1 skipped
+  4 passed (1.6m)
+exit=1 seconds=100.7 finished=2026-11-04T15:15:25

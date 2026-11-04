@@ -1,0 +1,3 @@
+$ pnpm -C web typecheck [2026-11-04T14:52:57]
+$ tsc --noEmit
+exit=0

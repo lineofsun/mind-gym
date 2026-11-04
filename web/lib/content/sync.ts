@@ -1,3 +1,4 @@
+import type { Dirent } from "node:fs";
 import { mkdir, readFile, readdir, unlink, writeFile } from "node:fs/promises";
 import { resolve, relative, sep } from "node:path";
 import {
@@ -26,6 +27,8 @@ export type ContentSyncResult = {
   written: number;
   unchanged: number;
   removed: number;
+  /** --check: 원본과 다른(또는 원본에 없는) 사본·생성 카탈로그 경로. 쓰기 모드에서는 빈 배열. */
+  stale: string[];
   checkOnly: boolean;
 };
 
@@ -198,9 +201,48 @@ export async function syncContent(
     written: 0,
     unchanged: 0,
     removed: 0,
+    stale: [],
     checkOnly: options.checkOnly ?? false,
   };
-  if (options.checkOnly) return result;
+  if (options.checkOnly) {
+    // V1: --check는 파일을 쓰지 않되, 사본·생성 카탈로그가 원본과 같은지(드리프트)를 보고한다.
+    const display = (path: string) =>
+      (nested(contentRoot, path)
+        ? `content/${relative(contentRoot, path)}`
+        : `lib/content/${relative(catalogRoot, path)}`
+      )
+        .split(sep)
+        .join("/");
+    for (const [path, bytes] of pending) {
+      let existing: Buffer | undefined;
+      try {
+        existing = await readFile(path);
+      } catch (error) {
+        if ((error as NodeJS.ErrnoException).code !== "ENOENT") throw error;
+      }
+      if (!existing?.equals(bytes)) result.stale.push(display(path));
+    }
+    for (const group of contentGroups) {
+      let entries: Dirent[] = [];
+      try {
+        entries = await readdir(resolve(contentRoot, group), {
+          withFileTypes: true,
+        });
+      } catch (error) {
+        if ((error as NodeJS.ErrnoException).code !== "ENOENT") throw error;
+      }
+      for (const entry of entries) {
+        const path = resolve(contentRoot, group, entry.name);
+        if (
+          entry.isFile() &&
+          entry.name.endsWith(".json") &&
+          !pending.has(path)
+        )
+          result.stale.push(`${display(path)} (원본에 없음)`);
+      }
+    }
+    return result;
+  }
   for (const group of contentGroups)
     await mkdir(resolve(contentRoot, group), { recursive: true });
   await mkdir(catalogRoot, { recursive: true });

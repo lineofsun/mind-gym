@@ -1,0 +1,4 @@
+﻿start 2026-11-04T15:34:39
+server pid=55192
+ready=True after 4s
+stopped 2026-11-04T15:37:57; listeners=0

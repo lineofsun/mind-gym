@@ -1,0 +1,320 @@
+$ pnpm -C web exec playwright test -c playwright.v1.config.ts --project=desktop-chromium --project=mobile-chromium [2026-11-04T14:52:21]
+[WebServer] (node:58280) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+[WebServer] (Use `node --trace-warnings ...` to show where the warning was created)
+[WebServer] $ next dev "--hostname" "127.0.0.1" "--port" "3310"
+[WebServer] (node:17824) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+[WebServer] (Use `node --trace-warnings ...` to show where the warning was created)
+[WebServer] (node:35020) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+[WebServer] (Use `node --trace-warnings ...` to show where the warning was created)
+[WebServer] (node:44576) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+[WebServer] (Use `node --trace-warnings ...` to show where the warning was created)
+[WebServer] (node:30832) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+[WebServer] (Use `node --trace-warnings ...` to show where the warning was created)
+
+Running 70 tests using 1 worker
+
+(node:65216) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+(Use `node --trace-warnings ...` to show where the warning was created)
+[WebServer] [browser] THREE.Clock: This module has been deprecated. Please use THREE.Timer instead.
+[WebServer] [browser] THREE.Clock: This module has been deprecated. Please use THREE.Timer instead.
+  ok  1 [desktop-chromium] › tests\e2e\home.spec.ts:4:5 › 홈에서 WebGL 장면을 표시하고 회전과 동작 줄이기를 지원한다 (5.5s)
+[WebServer] [browser] THREE.Clock: This module has been deprecated. Please use THREE.Timer instead.
+  ok  2 [desktop-chromium] › tests\e2e\sim-experience.spec.ts:92:7 › 시연·체험 샌드박스 › 스쿼트 시연에서 자막·속도·일시정지·실수 고스트가 동작한다 (4.1s)
+[WebServer] [browser] THREE.Clock: This module has been deprecated. Please use THREE.Timer instead.
+[WebServer] [browser] THREE.Clock: This module has been deprecated. Please use THREE.Timer instead.
+  ok  3 [desktop-chromium] › tests\e2e\sim-experience.spec.ts:119:7 › 시연·체험 샌드박스 › 체험 모드 레슨 6단계를 끝내면 요약 카드가 뜬다 (48.8s)
+  ok  4 [desktop-chromium] › tests\e2e\t01b-keyboard.spec.ts:47:5 › 대화상자는 키보드 초점을 가두고 Esc로 시작 버튼에 돌아간다 (5.0s)
+  ok  5 [desktop-chromium] › tests\e2e\t01b-keyboard.spec.ts:70:5 › 바텀시트 높이를 키보드로 바꾸고 25%에서도 입력에 접근한다 (3.9s)
+  ok  6 [desktop-chromium] › tests\e2e\t01b-keyboard.spec.ts:122:5 › 토글·라디오·탭은 키보드로 선택되고 PIN의 앞자리 0이 유지된다 (1.8s)
+[WebServer] [browser] THREE.Clock: This module has been deprecated. Please use THREE.Timer instead.
+[WebServer] [browser] THREE.Clock: This module has been deprecated. Please use THREE.Timer instead.
+[WebServer] [browser] THREE.Clock: This module has been deprecated. Please use THREE.Timer instead.
+  ok  7 [desktop-chromium] › tests\e2e\t01b-ui.spec.ts:7:7 › T01b 375px (23.7s)
+[WebServer] [browser] THREE.Clock: This module has been deprecated. Please use THREE.Timer instead.
+[WebServer] [browser] THREE.Clock: This module has been deprecated. Please use THREE.Timer instead.
+[WebServer] [browser] THREE.Clock: This module has been deprecated. Please use THREE.Timer instead.
+  ok  8 [desktop-chromium] › tests\e2e\t01b-ui.spec.ts:7:7 › T01b 768px (30.5s)
+[WebServer] [browser] THREE.Clock: This module has been deprecated. Please use THREE.Timer instead.
+[WebServer] [browser] THREE.Clock: This module has been deprecated. Please use THREE.Timer instead.
+[WebServer] [browser] THREE.Clock: This module has been deprecated. Please use THREE.Timer instead.
+  ok  9 [desktop-chromium] › tests\e2e\t01b-ui.spec.ts:7:7 › T01b 1024px (36.3s)
+[WebServer] [browser] THREE.Clock: This module has been deprecated. Please use THREE.Timer instead.
+[WebServer] [browser] THREE.Clock: This module has been deprecated. Please use THREE.Timer instead.
+[WebServer] [browser] THREE.Clock: This module has been deprecated. Please use THREE.Timer instead.
+[WebServer] [browser] THREE.Clock: This module has been deprecated. Please use THREE.Timer instead.
+  ok 10 [desktop-chromium] › tests\e2e\t01b-ui.spec.ts:7:7 › T01b 1440px (32.4s)
+[WebServer] (node:50184) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+[WebServer] (Use `node --trace-warnings ...` to show where the warning was created)
+  ok 11 [desktop-chromium] › tests\e2e\t05-console.spec.ts:5:5 › 담당자 로그인 → PIN 열람 → 루틴표 답변 (4.3s)
+  ok 12 [desktop-chromium] › tests\e2e\t05-console.spec.ts:48:5 › 권한 없는 관리자 화면은 운영 정보를 표시하지 않는다 (731ms)
+  ok 13 [desktop-chromium] › tests\e2e\t05-console.spec.ts:55:5 › AI 초안 승인과 철회는 각각 PIN을 확인하고 자동 게시 기본값은 꺼져 있다 (2.0s)
+[WebServer] [browser] THREE.Clock: This module has been deprecated. Please use THREE.Timer instead.
+[WebServer] [browser] THREE.Clock: This module has been deprecated. Please use THREE.Timer instead.
+[WebServer] [browser] THREE.Clock: This module has been deprecated. Please use THREE.Timer instead.
+[WebServer] [browser] THREE.Clock: This module has been deprecated. Please use THREE.Timer instead.
+  ok 14 [desktop-chromium] › tests\e2e\t08-features.spec.ts:121:7 › T08 기록·문의·안내 375px (58.7s)
+[WebServer] [browser] THREE.Clock: This module has been deprecated. Please use THREE.Timer instead.
+[WebServer] [browser] THREE.Clock: This module has been deprecated. Please use THREE.Timer instead.
+[WebServer] [browser] THREE.Clock: This module has been deprecated. Please use THREE.Timer instead.
+[WebServer] [browser] THREE.Clock: This module has been deprecated. Please use THREE.Timer instead.
+  ok 15 [desktop-chromium] › tests\e2e\t08-features.spec.ts:121:7 › T08 기록·문의·안내 768px (1.3m)
+[WebServer] [browser] THREE.Clock: This module has been deprecated. Please use THREE.Timer instead.
+[WebServer] [browser] THREE.Clock: This module has been deprecated. Please use THREE.Timer instead.
+[WebServer] [browser] THREE.Clock: This module has been deprecated. Please use THREE.Timer instead.
+[WebServer] [browser] THREE.Clock: This module has been deprecated. Please use THREE.Timer instead.
+  ok 16 [desktop-chromium] › tests\e2e\t08-features.spec.ts:121:7 › T08 기록·문의·안내 1024px (1.5m)
+[WebServer] [browser] THREE.Clock: This module has been deprecated. Please use THREE.Timer instead.
+[WebServer] [browser] THREE.Clock: This module has been deprecated. Please use THREE.Timer instead.
+[WebServer] [browser] THREE.Clock: This module has been deprecated. Please use THREE.Timer instead.
+[WebServer] [browser] THREE.Clock: This module has been deprecated. Please use THREE.Timer instead.
+  ok 17 [desktop-chromium] › tests\e2e\t08-features.spec.ts:121:7 › T08 기록·문의·안내 1440px (1.0m)
+[WebServer] [browser] THREE.Clock: This module has been deprecated. Please use THREE.Timer instead.
+[WebServer] [browser] THREE.Clock: This module has been deprecated. Please use THREE.Timer instead.
+  ok 18 [desktop-chromium] › tests\e2e\t08-features.spec.ts:322:5 › D10 AI 처리에 동의하지 않아도 관리자 직접 답변으로 접수할 수 있다 (9.9s)
+[WebServer] [browser] THREE.Clock: This module has been deprecated. Please use THREE.Timer instead.
+[WebServer] [browser] THREE.Clock: This module has been deprecated. Please use THREE.Timer instead.
+  ok 19 [desktop-chromium] › tests\e2e\t08-features.spec.ts:376:5 › D10 브리지 오프라인은 대기열 상태를 표시하고 외부 AI 요청을 보내지 않는다 (11.0s)
+[WebServer] [browser] THREE.Clock: This module has been deprecated. Please use THREE.Timer instead.
+[WebServer] [browser] THREE.Clock: This module has been deprecated. Please use THREE.Timer instead.
+[WebServer] [browser] THREE.Clock: This module has been deprecated. Please use THREE.Timer instead.
+[WebServer] [browser] THREE.Clock: This module has been deprecated. Please use THREE.Timer instead.
+[WebServer] [browser] THREE.Clock: This module has been deprecated. Please use THREE.Timer instead.
+  ok 20 [desktop-chromium] › tests\e2e\t08-features.spec.ts:409:5 › D10 AI 답변은 PIN 뒤에 출처·관리자 검토 상태를 표시하고 철회된 본문을 숨긴다 (32.3s)
+  ok 21 [desktop-chromium] › tests\e2e\t08-features.spec.ts:498:7 › D10 정책 페이지 안내·접근성 375px (7.9s)
+  ok 22 [desktop-chromium] › tests\e2e\t08-features.spec.ts:498:7 › D10 정책 페이지 안내·접근성 768px (2.7s)
+  ok 23 [desktop-chromium] › tests\e2e\t08-features.spec.ts:498:7 › D10 정책 페이지 안내·접근성 1024px (3.3s)
+  ok 24 [desktop-chromium] › tests\e2e\t08-features.spec.ts:498:7 › D10 정책 페이지 안내·접근성 1440px (3.0s)
+[WebServer] [browser] THREE.Clock: This module has been deprecated. Please use THREE.Timer instead.
+[WebServer] [browser] THREE.Clock: This module has been deprecated. Please use THREE.Timer instead.
+[WebServer] [browser] THREE.Clock: This module has been deprecated. Please use THREE.Timer instead.
+  ok 25 [desktop-chromium] › tests\e2e\t08-features.spec.ts:559:5 › 문의 PIN은 5회 실패하면 새로고침 후에도 잠긴다 (16.9s)
+  ok 26 [desktop-chromium] › tests\e2e\t08b-bridge.spec.ts:97:5 › T08b NPC 문의는 선택한 담당자·분류의 미제출 초안을 연다 (3.8s)
+  ok 27 [desktop-chromium] › tests\e2e\t08b-bridge.spec.ts:130:5 › T08b 하니램봇 FAQ와 루틴 이벤트는 해당 화면으로 직접 진입한다 (5.7s)
+  ok 28 [desktop-chromium] › tests\e2e\t08b-bridge.spec.ts:162:5 › T08b 식단 설계 이벤트도 별도 동의와 PIN 확인을 생략하지 않는다 (5.0s)
+  ok 29 [desktop-chromium] › tests\e2e\t08b-bridge.spec.ts:200:5 › T08b 클래스 알림은 요가 담당자와 현재 탭의 안내를 연다 (2.9s)
+[WebServer] [browser] THREE.Clock: This module has been deprecated. Please use THREE.Timer instead.
+[WebServer] [browser] THREE.Clock: This module has been deprecated. Please use THREE.Timer instead.
+  x  30 [desktop-chromium] › tests\e2e\t08b-graphics.spec.ts:43:5 › PC Medium·휴대폰 Low 기본과 간편 보기 설정이 새로고침 후 유지된다 (1.7m)
+(node:62184) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+(Use `node --trace-warnings ...` to show where the warning was created)
+  x  31 [desktop-chromium] › tests\e2e\t08b-graphics.spec.ts:86:5 › WebGL이 없어도 가입·자동 출석·문의 패널을 사용할 수 있다 (19.0s)
+(node:14740) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+(Use `node --trace-warnings ...` to show where the warning was created)
+  x  32 [desktop-chromium] › tests\e2e\t08b-graphics.spec.ts:132:5 › D9 루틴 처방이 기본 초급에서 중급으로 선택한 경력을 따라 바뀐다 (1.5m)
+(node:5372) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+(Use `node --trace-warnings ...` to show where the warning was created)
+[WebServer] [browser] THREE.Clock: This module has been deprecated. Please use THREE.Timer instead.
+[WebServer] [browser] THREE.Clock: This module has been deprecated. Please use THREE.Timer instead.
+[WebServer] [browser] THREE.Clock: This module has been deprecated. Please use THREE.Timer instead.
+[WebServer] [browser] THREE.Clock: This module has been deprecated. Please use THREE.Timer instead.
+  ok 33 [desktop-chromium] › tests\e2e\v1-core-flow.spec.ts:21:7 › V1 핵심 흐름 › 입장 → 이동 → 기구 → 시연 → 체험 (26.6s)
+[WebServer] [browser] THREE.Clock: This module has been deprecated. Please use THREE.Timer instead.
+[WebServer] [browser] THREE.Clock: This module has been deprecated. Please use THREE.Timer instead.
+  ok 34 [desktop-chromium] › tests\e2e\v1-core-flow.spec.ts:77:7 › V1 핵심 흐름 › 문의 목 흐름: 새 문의 작성 → PIN 설정 → 접수 → PIN 열람 (11.2s)
+[WebServer] [browser] THREE.Clock: This module has been deprecated. Please use THREE.Timer instead.
+  ok 35 [desktop-chromium] › tests\e2e\world-preview.spec.ts:26:7 › 월드 프리뷰 입장·이동 › 전체 뷰 → 입장 → 구역 걸어가기 → 1인칭 도착 (19.4s)
+(node:29476) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+(Use `node --trace-warnings ...` to show where the warning was created)
+[WebServer] [browser] THREE.Clock: This module has been deprecated. Please use THREE.Timer instead.
+[WebServer] [browser] THREE.Clock: This module has been deprecated. Please use THREE.Timer instead.
+  ok 36 [mobile-chromium] › tests\e2e\home.spec.ts:4:5 › 홈에서 WebGL 장면을 표시하고 회전과 동작 줄이기를 지원한다 (4.2s)
+[WebServer] [browser] THREE.Clock: This module has been deprecated. Please use THREE.Timer instead.
+  ok 37 [mobile-chromium] › tests\e2e\sim-experience.spec.ts:92:7 › 시연·체험 샌드박스 › 스쿼트 시연에서 자막·속도·일시정지·실수 고스트가 동작한다 (3.7s)
+[WebServer] [browser] THREE.Clock: This module has been deprecated. Please use THREE.Timer instead.
+[WebServer] [browser] THREE.Clock: This module has been deprecated. Please use THREE.Timer instead.
+  ok 38 [mobile-chromium] › tests\e2e\sim-experience.spec.ts:119:7 › 시연·체험 샌드박스 › 체험 모드 레슨 6단계를 끝내면 요약 카드가 뜬다 (48.3s)
+  ok 39 [mobile-chromium] › tests\e2e\t01b-keyboard.spec.ts:47:5 › 대화상자는 키보드 초점을 가두고 Esc로 시작 버튼에 돌아간다 (4.7s)
+  ok 40 [mobile-chromium] › tests\e2e\t01b-keyboard.spec.ts:70:5 › 바텀시트 높이를 키보드로 바꾸고 25%에서도 입력에 접근한다 (2.8s)
+  ok 41 [mobile-chromium] › tests\e2e\t01b-keyboard.spec.ts:122:5 › 토글·라디오·탭은 키보드로 선택되고 PIN의 앞자리 0이 유지된다 (1.7s)
+  -  42 [mobile-chromium] › tests\e2e\t01b-ui.spec.ts:7:7 › T01b 375px
+  -  43 [mobile-chromium] › tests\e2e\t01b-ui.spec.ts:7:7 › T01b 768px
+  -  44 [mobile-chromium] › tests\e2e\t01b-ui.spec.ts:7:7 › T01b 1024px
+  -  45 [mobile-chromium] › tests\e2e\t01b-ui.spec.ts:7:7 › T01b 1440px
+  ok 46 [mobile-chromium] › tests\e2e\t05-console.spec.ts:5:5 › 담당자 로그인 → PIN 열람 → 루틴표 답변 (1.9s)
+[WebServer] (node:59852) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+[WebServer] (Use `node --trace-warnings ...` to show where the warning was created)
+  ok 47 [mobile-chromium] › tests\e2e\t05-console.spec.ts:48:5 › 권한 없는 관리자 화면은 운영 정보를 표시하지 않는다 (1.1s)
+  ok 48 [mobile-chromium] › tests\e2e\t05-console.spec.ts:55:5 › AI 초안 승인과 철회는 각각 PIN을 확인하고 자동 게시 기본값은 꺼져 있다 (1.8s)
+  -  49 [mobile-chromium] › tests\e2e\t08-features.spec.ts:121:7 › T08 기록·문의·안내 375px
+  -  50 [mobile-chromium] › tests\e2e\t08-features.spec.ts:121:7 › T08 기록·문의·안내 768px
+  -  51 [mobile-chromium] › tests\e2e\t08-features.spec.ts:121:7 › T08 기록·문의·안내 1024px
+  -  52 [mobile-chromium] › tests\e2e\t08-features.spec.ts:121:7 › T08 기록·문의·안내 1440px
+  -  53 [mobile-chromium] › tests\e2e\t08-features.spec.ts:322:5 › D10 AI 처리에 동의하지 않아도 관리자 직접 답변으로 접수할 수 있다
+  -  54 [mobile-chromium] › tests\e2e\t08-features.spec.ts:376:5 › D10 브리지 오프라인은 대기열 상태를 표시하고 외부 AI 요청을 보내지 않는다
+  -  55 [mobile-chromium] › tests\e2e\t08-features.spec.ts:409:5 › D10 AI 답변은 PIN 뒤에 출처·관리자 검토 상태를 표시하고 철회된 본문을 숨긴다
+  -  56 [mobile-chromium] › tests\e2e\t08-features.spec.ts:498:7 › D10 정책 페이지 안내·접근성 375px
+  -  57 [mobile-chromium] › tests\e2e\t08-features.spec.ts:498:7 › D10 정책 페이지 안내·접근성 768px
+  -  58 [mobile-chromium] › tests\e2e\t08-features.spec.ts:498:7 › D10 정책 페이지 안내·접근성 1024px
+  -  59 [mobile-chromium] › tests\e2e\t08-features.spec.ts:498:7 › D10 정책 페이지 안내·접근성 1440px
+  -  60 [mobile-chromium] › tests\e2e\t08-features.spec.ts:559:5 › 문의 PIN은 5회 실패하면 새로고침 후에도 잠긴다
+  -  61 [mobile-chromium] › tests\e2e\t08b-bridge.spec.ts:97:5 › T08b NPC 문의는 선택한 담당자·분류의 미제출 초안을 연다
+  -  62 [mobile-chromium] › tests\e2e\t08b-bridge.spec.ts:130:5 › T08b 하니램봇 FAQ와 루틴 이벤트는 해당 화면으로 직접 진입한다
+  -  63 [mobile-chromium] › tests\e2e\t08b-bridge.spec.ts:162:5 › T08b 식단 설계 이벤트도 별도 동의와 PIN 확인을 생략하지 않는다
+  -  64 [mobile-chromium] › tests\e2e\t08b-bridge.spec.ts:200:5 › T08b 클래스 알림은 요가 담당자와 현재 탭의 안내를 연다
+[WebServer] [browser] THREE.Clock: This module has been deprecated. Please use THREE.Timer instead.
+[WebServer] [browser] THREE.Clock: This module has been deprecated. Please use THREE.Timer instead.
+  ok 65 [mobile-chromium] › tests\e2e\t08b-graphics.spec.ts:43:5 › PC Medium·휴대폰 Low 기본과 간편 보기 설정이 새로고침 후 유지된다 (11.8s)
+  x  66 [mobile-chromium] › tests\e2e\t08b-graphics.spec.ts:86:5 › WebGL이 없어도 가입·자동 출석·문의 패널을 사용할 수 있다 (18.8s)
+(node:62204) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+(Use `node --trace-warnings ...` to show where the warning was created)
+  -  67 [mobile-chromium] › tests\e2e\t08b-graphics.spec.ts:132:5 › D9 루틴 처방이 기본 초급에서 중급으로 선택한 경력을 따라 바뀐다
+[WebServer] [browser] THREE.Clock: This module has been deprecated. Please use THREE.Timer instead.
+[WebServer] [browser] THREE.Clock: This module has been deprecated. Please use THREE.Timer instead.
+[WebServer] [browser] THREE.Clock: This module has been deprecated. Please use THREE.Timer instead.
+[WebServer] [browser] THREE.Clock: This module has been deprecated. Please use THREE.Timer instead.
+  ok 68 [mobile-chromium] › tests\e2e\v1-core-flow.spec.ts:21:7 › V1 핵심 흐름 › 입장 → 이동 → 기구 → 시연 → 체험 (20.3s)
+[WebServer] [browser] THREE.Clock: This module has been deprecated. Please use THREE.Timer instead.
+[WebServer] [browser] THREE.Clock: This module has been deprecated. Please use THREE.Timer instead.
+  ok 69 [mobile-chromium] › tests\e2e\v1-core-flow.spec.ts:77:7 › V1 핵심 흐름 › 문의 목 흐름: 새 문의 작성 → PIN 설정 → 접수 → PIN 열람 (8.4s)
+[WebServer] [browser] THREE.Clock: This module has been deprecated. Please use THREE.Timer instead.
+  ok 70 [mobile-chromium] › tests\e2e\world-preview.spec.ts:26:7 › 월드 프리뷰 입장·이동 › 전체 뷰 → 입장 → 구역 걸어가기 → 1인칭 도착 (14.3s)
+
+
+  1) [desktop-chromium] › tests\e2e\t08b-graphics.spec.ts:43:5 › PC Medium·휴대폰 Low 기본과 간편 보기 설정이 새로고침 후 유지된다 
+
+    Test timeout of 90000ms exceeded.
+
+    Error: locator.selectOption: Test timeout of 90000ms exceeded.
+    Call log:
+      - waiting for getByRole('combobox', { name: '그래픽 품질', exact: true })
+
+
+      63 |   await page
+      64 |     .getByRole("combobox", { name: "그래픽 품질", exact: true })
+    > 65 |     .selectOption("low");
+         |      ^
+      66 |   await page
+      67 |     .getByRole("combobox", { name: "화면 방식", exact: true })
+      68 |     .selectOption("simple");
+        at C:\Users\dohwa\orca\workspaces\MIND GYM\mg-verify\web\tests\e2e\t08b-graphics.spec.ts:65:6
+
+    attachment #1: screenshot (image/png) ──────────────────────────────────────────────────────────
+    test-results\t08b-graphics-PC-Medium·휴대폰-Low-기본과-간편-보기-설정이-새로고침-후-유지된다-desktop-chromium\test-failed-1.png
+    ────────────────────────────────────────────────────────────────────────────────────────────────
+
+    Error Context: test-results\t08b-graphics-PC-Medium·휴대폰-Low-기본과-간편-보기-설정이-새로고침-후-유지된다-desktop-chromium\error-context.md
+
+    attachment #3: trace (application/zip) ─────────────────────────────────────────────────────────
+    test-results\t08b-graphics-PC-Medium·휴대폰-Low-기본과-간편-보기-설정이-새로고침-후-유지된다-desktop-chromium\trace.zip
+    Usage:
+
+        pnpm exec playwright show-trace test-results\t08b-graphics-PC-Medium·휴대폰-Low-기본과-간편-보기-설정이-새로고침-후-유지된다-desktop-chromium\trace.zip
+
+    ────────────────────────────────────────────────────────────────────────────────────────────────
+
+  2) [desktop-chromium] › tests\e2e\t08b-graphics.spec.ts:86:5 › WebGL이 없어도 가입·자동 출석·문의 패널을 사용할 수 있다 
+
+    Error: expect(locator).toBeVisible() failed
+
+    Locator: getByText('오늘 출석 완료').first()
+    Expected: visible
+    Timeout: 15000ms
+    Error: element(s) not found
+
+    Call log:
+      - Expect "toBeVisible" getByText('오늘 출석 완료').first() with timeout 15000ms
+      - waiting for getByText('오늘 출석 완료').first()
+
+
+      121 |   await expect(
+      122 |     page.getByText("오늘 출석 완료", { exact: false }).first(),
+    > 123 |   ).toBeVisible();
+          |     ^
+      124 |   await page.getByRole("button", { name: "출석 닫기", exact: true }).click();
+      125 |   await page.getByRole("button", { name: "문의 열기", exact: true }).click();
+      126 |   await expect(
+        at C:\Users\dohwa\orca\workspaces\MIND GYM\mg-verify\web\tests\e2e\t08b-graphics.spec.ts:123:5
+
+    attachment #1: screenshot (image/png) ──────────────────────────────────────────────────────────
+    test-results\t08b-graphics-WebGL이-없어도-가입·자동-출석·문의-패널을-사용할-수-있다-desktop-chromium\test-failed-1.png
+    ────────────────────────────────────────────────────────────────────────────────────────────────
+
+    Error Context: test-results\t08b-graphics-WebGL이-없어도-가입·자동-출석·문의-패널을-사용할-수-있다-desktop-chromium\error-context.md
+
+    attachment #3: trace (application/zip) ─────────────────────────────────────────────────────────
+    test-results\t08b-graphics-WebGL이-없어도-가입·자동-출석·문의-패널을-사용할-수-있다-desktop-chromium\trace.zip
+    Usage:
+
+        pnpm exec playwright show-trace test-results\t08b-graphics-WebGL이-없어도-가입·자동-출석·문의-패널을-사용할-수-있다-desktop-chromium\trace.zip
+
+    ────────────────────────────────────────────────────────────────────────────────────────────────
+
+  3) [desktop-chromium] › tests\e2e\t08b-graphics.spec.ts:132:5 › D9 루틴 처방이 기본 초급에서 중급으로 선택한 경력을 따라 바뀐다 
+
+    Test timeout of 90000ms exceeded.
+
+    Error: locator.click: Test timeout of 90000ms exceeded.
+    Call log:
+      - waiting for getByRole('list', { name: '루틴 목록' }).locator('li').filter({ hasText: '특화' }).first().getByRole('button', { name: /루틴 보기/ })
+
+
+      157 |     .filter({ hasText: "특화" })
+      158 |     .first();
+    > 159 |   await card.getByRole("button", { name: /루틴 보기/ }).click();
+          |                                                     ^
+      160 |   await expect(
+      161 |     page.getByRole("combobox", { name: "내 운동 경력", exact: true }),
+      162 |   ).toHaveValue("beginner");
+        at C:\Users\dohwa\orca\workspaces\MIND GYM\mg-verify\web\tests\e2e\t08b-graphics.spec.ts:159:53
+
+    attachment #1: screenshot (image/png) ──────────────────────────────────────────────────────────
+    test-results\t08b-graphics-D9-루틴-처방이-기본-초급에서-중급으로-선택한-경력을-따라-바뀐다-desktop-chromium\test-failed-1.png
+    ────────────────────────────────────────────────────────────────────────────────────────────────
+
+    Error Context: test-results\t08b-graphics-D9-루틴-처방이-기본-초급에서-중급으로-선택한-경력을-따라-바뀐다-desktop-chromium\error-context.md
+
+    attachment #3: trace (application/zip) ─────────────────────────────────────────────────────────
+    test-results\t08b-graphics-D9-루틴-처방이-기본-초급에서-중급으로-선택한-경력을-따라-바뀐다-desktop-chromium\trace.zip
+    Usage:
+
+        pnpm exec playwright show-trace test-results\t08b-graphics-D9-루틴-처방이-기본-초급에서-중급으로-선택한-경력을-따라-바뀐다-desktop-chromium\trace.zip
+
+    ────────────────────────────────────────────────────────────────────────────────────────────────
+
+  4) [mobile-chromium] › tests\e2e\t08b-graphics.spec.ts:86:5 › WebGL이 없어도 가입·자동 출석·문의 패널을 사용할 수 있다 
+
+    Error: expect(locator).toBeVisible() failed
+
+    Locator: getByText('오늘 출석 완료').first()
+    Expected: visible
+    Timeout: 15000ms
+    Error: element(s) not found
+
+    Call log:
+      - Expect "toBeVisible" getByText('오늘 출석 완료').first() with timeout 15000ms
+      - waiting for getByText('오늘 출석 완료').first()
+
+
+      121 |   // 자동 출석의 증거: HUD 알림("오늘 출석 완료", 5초 뒤 사라짐)이 아니라 출석 패널의 연속 출석 일수(≥1)를 본다.
+      122 |   await expect(
+    > 123 |     page
+          |     ^
+      124 |       .getByRole("dialog", { name: "출석", exact: true })
+      125 |       .locator("strong", { hasText: /^[1-9]\d*일$/ })
+      126 |       .first(),
+        at C:\Users\dohwa\orca\workspaces\MIND GYM\mg-verify\web\tests\e2e\t08b-graphics.spec.ts:123:5
+
+    attachment #1: screenshot (image/png) ──────────────────────────────────────────────────────────
+    test-results\t08b-graphics-WebGL이-없어도-가입·자동-출석·문의-패널을-사용할-수-있다-mobile-chromium\test-failed-1.png
+    ────────────────────────────────────────────────────────────────────────────────────────────────
+
+    Error Context: test-results\t08b-graphics-WebGL이-없어도-가입·자동-출석·문의-패널을-사용할-수-있다-mobile-chromium\error-context.md
+
+    attachment #3: trace (application/zip) ─────────────────────────────────────────────────────────
+    test-results\t08b-graphics-WebGL이-없어도-가입·자동-출석·문의-패널을-사용할-수-있다-mobile-chromium\trace.zip
+    Usage:
+
+        pnpm exec playwright show-trace test-results\t08b-graphics-WebGL이-없어도-가입·자동-출석·문의-패널을-사용할-수-있다-mobile-chromium\trace.zip
+
+    ────────────────────────────────────────────────────────────────────────────────────────────────
+
+  Slow test file: [desktop-chromium] › tests\e2e\t08-features.spec.ts (6.2m)
+  Consider running tests from slow files in parallel. See: https://playwright.dev/docs/test-parallel
+  4 failed
+    [desktop-chromium] › tests\e2e\t08b-graphics.spec.ts:43:5 › PC Medium·휴대폰 Low 기본과 간편 보기 설정이 새로고침 후 유지된다 
+    [desktop-chromium] › tests\e2e\t08b-graphics.spec.ts:86:5 › WebGL이 없어도 가입·자동 출석·문의 패널을 사용할 수 있다 
+    [desktop-chromium] › tests\e2e\t08b-graphics.spec.ts:132:5 › D9 루틴 처방이 기본 초급에서 중급으로 선택한 경력을 따라 바뀐다 
+    [mobile-chromium] › tests\e2e\t08b-graphics.spec.ts:86:5 › WebGL이 없어도 가입·자동 출석·문의 패널을 사용할 수 있다 ─
+  21 skipped
+  45 passed (17.3m)
+exit=1 seconds=1040.7 finished=2026-11-04T15:09:42 freeMB=844

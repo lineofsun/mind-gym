@@ -1,0 +1,200 @@
+{
+  "id": "stair_climber",
+  "machineModel": "/models/equipment/stair_climber.glb",
+  "rig": {
+    "movingParts": [
+      {
+        "node": "StepCarousel",
+        "type": "scroll",
+        "axis": [
+          0,
+          -0.7071,
+          0.7071
+        ],
+        "range": [
+          0,
+          1
+        ],
+        "noteKo": "사선 하방 순환 루프(한 주기 = 한 계단)"
+      }
+    ],
+    "adjustable": [
+      {
+        "node": "SideRail_L"
+      },
+      {
+        "node": "SideRail_R"
+      }
+    ]
+  },
+  "avatar": {
+    "basePose": "stepping",
+    "anchors": {
+      "leftFoot": "ActiveStep_L",
+      "rightFoot": "ActiveStep_R",
+      "leftHand": "SideRailLightTouch_L",
+      "rightHand": "SideRailLightTouch_R"
+    },
+    "ik": [
+      "leftLeg",
+      "rightLeg",
+      "leftArm",
+      "rightArm"
+    ],
+    "keyAngles": [
+      {
+        "joint": "knee",
+        "from": 75,
+        "to": 15
+      },
+      {
+        "joint": "hip",
+        "from": 70,
+        "to": 10
+      },
+      {
+        "joint": "trunkLean",
+        "from": 8,
+        "to": 8
+      }
+    ],
+    "keyAnglesKo": "디딤발 무릎 굴곡 `75° → 15°`, 고관절 굴곡 `70° → 10°`, 몸통 전경사 `8°`."
+  },
+  "phases": [
+    {
+      "name": "setup",
+      "captionKo": "손잡이는 가볍게, 발 전체를 계단에",
+      "t": [
+        0,
+        0
+      ],
+      "role": "setup",
+      "cueKo": "계단이 완전히 멈춰 있는지 확인하고 양옆 손잡이를 잡은 채 발판을 밟고 안전하게 올라선다 / 비상 정지 센서나 안전 장치를 확인하고 가장 낮은 속도(레벨 2~4)로 시작한다 / 손잡이는 균형을 잡기 위해 손끝만 가볍게 얹고 상체를 곧게 세운다"
+    },
+    {
+      "name": "continuous_step",
+      "captionKo": "발바닥 전체로 디디며 상체를 세워요",
+      "t": [
+        0,
+        1
+      ],
+      "durationSec": 60,
+      "role": "stage",
+      "cycleSec": 1.2,
+      "cueKo": "상체를 앞으로 살짝(약 5~10도)만 숙여 무게중심을 앞발에 두고, 발끝이 아닌 발바닥 전체를 계단 안쪽에 딛으며 엉덩이와 허벅지 힘으로 한 계단씩 올라간다"
+    }
+  ],
+  "muscleHighlight": {
+    "primary": [
+      "gluteus_maximus",
+      "quadriceps",
+      "gastrocnemius"
+    ],
+    "secondary": [
+      "hamstrings",
+      "gluteus_medius",
+      "core_stabilizers"
+    ]
+  },
+  "mistakes": [
+    {
+      "id": "leaning_heavily_on_rails",
+      "labelKo": "속도를 너무 높여 놓고 양팔과 손목으로 손잡이나 콘솔을…",
+      "poseDelta": {
+        "torsoLeanDeg": 45,
+        "handrailLeanDeg": 45
+      },
+      "mistakeKo": "속도를 너무 높여 놓고 양팔과 손목으로 손잡이나 콘솔을 짚어 상체 체중을 매달듯 기댄다",
+      "fixKo": "손잡이에 기대지 않고도 걸을 수 있는 속도(레벨 3~6)로 낮추고 손은 균형 보조용으로만 가볍게 댄다",
+      "phase": "continuous_step"
+    },
+    {
+      "id": "stepping_on_tiptoes_knee_valgus",
+      "labelKo": "계단 끝에 앞발끝만 살짝 걸치고 오르거나 디딜 때 무릎이…",
+      "poseDelta": {
+        "heelLiftM": 0.06,
+        "kneeIn": 1
+      },
+      "mistakeKo": "계단 끝에 앞발끝만 살짝 걸치고 오르거나 디딜 때 무릎이 안쪽으로 모인다",
+      "fixKo": "발뒤꿈치까지 계단 위에 온전히 올려 딛고 무릎이 발끝 방향을 향하도록 둔근으로 밀어 올린다",
+      "phase": "continuous_step"
+    }
+  ],
+  "camera": {
+    "demo": [
+      {
+        "pos": [
+          2.6,
+          1.6,
+          2.2
+        ],
+        "target": "AvatarPelvis",
+        "fov": 45
+      }
+    ],
+    "experience": "third_person_rear_quarter"
+  },
+  "experience": {
+    "inputs": [
+      "hold"
+    ],
+    "tempo": {
+      "concentric": 0.6,
+      "pause": 0,
+      "eccentric": 0.6
+    },
+    "defaultSets": 1,
+    "defaultReps": 50,
+    "loadOptionsKg": [
+      2,
+      3,
+      4,
+      5,
+      6,
+      7
+    ],
+    "beginnerLoadKg": 4,
+    "restSec": 0,
+    "loadKind": "cardio_level",
+    "loadUnit": "level",
+    "loadGuideKo": "손잡이에 체중을 싣지 않고 15분간 일정한 호흡으로 오를 수 있는 저~중속 레벨",
+    "cadencePerMin": 50
+  },
+  "nameKo": "스텝밀 / 스테어 클라이머 (천국의 계단)",
+  "nameEn": "Stair Climber / Stepmill",
+  "zone": "cardio",
+  "category": "cardio",
+  "equipmentType": "revolving_staircase_ergometer",
+  "difficulty": "intermediate",
+  "movement": "cyclic",
+  "research": {
+    "setup": [
+      "계단이 완전히 멈춰 있는지 확인하고 양옆 손잡이를 잡은 채 발판을 밟고 안전하게 올라선다",
+      "비상 정지 센서나 안전 장치를 확인하고 가장 낮은 속도(레벨 2~4)로 시작한다",
+      "손잡이는 균형을 잡기 위해 손끝만 가볍게 얹고 상체를 곧게 세운다"
+    ],
+    "safety": [
+      "기구 뒤쪽 하단에는 발 끼임 방지 적외선 센서가 있으므로 너무 아래쪽 계단까지 내려오지 않고 중간 계단 높이를 유지한다",
+      "땀으로 계단이 미끄러울 수 있으므로 운동화 끈을 단단히 묶고 완전히 정지한 뒤 하단 발판으로 내려온다"
+    ],
+    "beginnerPrescription": {
+      "sets": "1",
+      "reps": "15-20분 (레벨 3~6, 분당 40~60 스텝)",
+      "restSec": [
+        0,
+        0
+      ],
+      "rir": 3,
+      "loadGuideKo": "손잡이에 체중을 싣지 않고 15분간 일정한 호흡으로 오를 수 있는 저~중속 레벨"
+    },
+    "consensusNotes": "NASM·ACSM·ACE·Life Fitness 모두 스텝밀에서 가장 흔한 오류인 \"핸드레일에 상체 체중 기대기\"가 에너지 소비와 둔근·코어 활성도를 크게 떨어뜨리고 손목·어깨 부담을 높인다고 지적. 발바닥 전체 접지와 직립 자세 유지가 가능한 속도를 표준으로 채택."
+  },
+  "sources": [
+    "src_nasm_opt_guide",
+    "src_acsm_2026_rt",
+    "src_ace_exercise_lib",
+    "src_lifefitness_manual"
+  ],
+  "reviewStatus": "draft",
+  "generatedBy": "web/scripts/build-sim-specs.ts"
+}

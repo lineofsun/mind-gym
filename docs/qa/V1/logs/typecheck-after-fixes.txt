@@ -1,0 +1,5 @@
+$ pnpm -C web typecheck [2026-11-04T14:12:38]
+$ tsc --noEmit
+tests/e2e/sim-experience.spec.ts(42,11): error TS7022: 'drive' implicitly has type 'any' because it does not have a type annotation and is referenced directly or indirectly in its own initializer.
+[ELIFECYCLE] Command failed with exit code 2.
+exit=2

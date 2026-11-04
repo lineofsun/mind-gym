@@ -1,0 +1,7 @@
+﻿$ node docs/qa/V1/measure-fps.cjs --url http://127.0.0.1:3311 --out docs/qa/V1/fps-mobile-emulation.json --mobile --tiers low,medium --seconds 8  [2026-11-04T15:36:50]
+GPU: ANGLE (Google, Vulkan 1.3.0 (SwiftShader Device (Subzero) (0x0000C0DE)), SwiftShader driver)
+auto tier: {"quality":"low","qualityMode":"auto","calls":31,"triangles":8654,"buffer":[281,609],"dpr":0.75,"overlayFps":47.07286348832384}
+world {"tier":"low","quality":"low","qualityMode":"low","calls":31,"triangles":8654,"buffer":[281,609],"dpr":0.75,"overlayFps":57.078383220932736,"frames":455,"seconds":8.02,"avgFps":56.76,"p50ms":16.7,"p95ms":33.3,"maxMs":50}
+world {"tier":"medium","quality":"medium","qualityMode":"medium","calls":31,"triangles":8654,"buffer":[375,812],"dpr":1,"overlayFps":36.56708231186468,"frames":272,"seconds":8.03,"avgFps":33.86,"p50ms":16.7,"p95ms":83.4,"maxMs":266.6}
+saved docs/qa/V1/fps-mobile-emulation.json pageErrors: 0
+exit=0 seconds=59.7

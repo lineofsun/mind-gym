@@ -1,0 +1,233 @@
+{
+  "id": "glute_machine",
+  "machineModel": "/models/equipment/glute_machine.glb",
+  "rig": {
+    "movingParts": [
+      {
+        "node": "KickArm",
+        "type": "rotate",
+        "axis": [
+          1,
+          0,
+          0
+        ],
+        "range": [
+          0,
+          -48
+        ],
+        "noteKo": "`rotate` X축 `0° → -48°`"
+      },
+      {
+        "node": "WeightStackPlate",
+        "type": "translate",
+        "axis": [
+          0,
+          1,
+          0
+        ],
+        "range": [
+          0,
+          0.26
+        ],
+        "noteKo": "`translate` Y `0 → 0.26m`"
+      }
+    ]
+  },
+  "avatar": {
+    "basePose": "standing_torso_pad",
+    "anchors": {
+      "spineUpper": "TorsoPadAnchor",
+      "pelvis": "TorsoPadAnchor",
+      "leftFoot": "SupportFootPlate",
+      "rightFoot": "KickFootPlate",
+      "leftHand": "FrontHandle_L",
+      "rightHand": "FrontHandle_R"
+    },
+    "ik": [
+      "leftLeg",
+      "rightLeg",
+      "leftArm",
+      "rightArm",
+      "spine"
+    ],
+    "keyAngles": [
+      {
+        "joint": "hip",
+        "from": 60,
+        "to": -15,
+        "side": "right"
+      },
+      {
+        "joint": "knee",
+        "from": 85,
+        "to": 15,
+        "side": "right"
+      },
+      {
+        "joint": "lumbar",
+        "from": 0,
+        "to": 0
+      }
+    ],
+    "keyAnglesKo": "우측 고관절 굴곡 `60°(시작) → -15°(후방 신전)`, 우측 무릎 굴곡 `85° → 15°`, 요추 `0°` 고정."
+  },
+  "phases": [
+    {
+      "name": "setup",
+      "captionKo": "가슴을 패드에 대고 한 발을 발판에",
+      "t": [
+        0,
+        0
+      ],
+      "role": "setup",
+      "cueKo": "가슴/복부 지지 패드에 상체를 가볍게 기대고 양손으로 손잡이를 잡아 척추를 중립으로 고정한다 / 지탱하는 발은 바닥 발판에 단단히 딛고 무릎을 살짝 구부리며, 운동할 쪽 발바닥 중앙을 뒤쪽 풋플레이트(발판)에 올린다 / 복부에 힘을 주어 허리가 꺾이지 않도록 골반을 안정시킨다"
+    },
+    {
+      "name": "concentric",
+      "captionKo": "발판을 뒤로 1.5초 밀어요, 허리는 중립 (내쉬기)",
+      "t": [
+        0,
+        1
+      ],
+      "durationSec": 1.5,
+      "breath": "out",
+      "role": "concentric",
+      "cueKo": "숨을 내쉬며 발뒤꿈치로 발판을 뒤쪽 사선 아래로 밀어내듯 1.5초간 다리를 뻗어 엉덩이(대둔근)를 강하게 수축한다"
+    },
+    {
+      "name": "peak",
+      "captionKo": "둔근 수축 0.5초",
+      "t": [
+        1,
+        1
+      ],
+      "durationSec": 0.5,
+      "breath": "hold",
+      "role": "pause",
+      "cueKo": "다리가 뒤로 뻗어진 지점에서 허리가 꺾이지 않게 유지하며 둔근을 0.5~1초간 조인다"
+    },
+    {
+      "name": "eccentric",
+      "captionKo": "3초간 천천히 돌아와요 (들이마시기)",
+      "t": [
+        1,
+        0
+      ],
+      "durationSec": 3,
+      "breath": "in",
+      "role": "eccentric",
+      "cueKo": "숨을 들이마시며 둔근의 긴장을 유지한 채 무릎이 골반 아래로 올 때까지 3초간 천천히 돌아온다"
+    }
+  ],
+  "muscleHighlight": {
+    "primary": [
+      "gluteus_maximus"
+    ],
+    "secondary": [
+      "hamstrings",
+      "gluteus_medius",
+      "core_stabilizers"
+    ]
+  },
+  "mistakes": [
+    {
+      "id": "lumbar_hyperextension",
+      "labelKo": "다리를 뒤로 더 높이 차 올리려고 허리를 과도하게 꺾어…",
+      "poseDelta": {
+        "lumbarExtensionDeg": 22
+      },
+      "mistakeKo": "다리를 뒤로 더 높이 차 올리려고 허리를 과도하게 꺾어 요추에 통증을 유발한다",
+      "fixKo": "복부를 패드에 밀착해 골반을 고정하고 고관절 신전 가능 범위(약 15~20도)까지만 뒤로 밀어낸다",
+      "phase": "concentric"
+    },
+    {
+      "id": "pelvic_rotation_momentum",
+      "labelKo": "밀어낼 때 골반이 옆으로 열리거나 반동으로 발판을 쾅 찬다",
+      "poseDelta": {
+        "pelvisRotationDeg": 20,
+        "bounce": 1
+      },
+      "mistakeKo": "밀어낼 때 골반이 옆으로 열리거나 반동으로 발판을 쾅 찬다",
+      "fixKo": "양쪽 골반이 정면 패드를 똑바로 바라보게 유지하고 뒤꿈치로 지그시 밀어낸다",
+      "phase": "peak"
+    }
+  ],
+  "camera": {
+    "demo": [
+      {
+        "pos": [
+          2.4,
+          1.5,
+          2
+        ],
+        "target": "TorsoPadAnchor",
+        "fov": 45
+      }
+    ],
+    "experience": "third_person_side"
+  },
+  "experience": {
+    "inputs": [
+      "hold",
+      "drag"
+    ],
+    "tempo": {
+      "concentric": 1.5,
+      "pause": 0.5,
+      "eccentric": 3
+    },
+    "defaultSets": 2,
+    "defaultReps": 12,
+    "loadOptionsKg": [
+      10,
+      15,
+      20,
+      25,
+      30,
+      40
+    ],
+    "beginnerLoadKg": 20,
+    "restSec": 45,
+    "loadKind": "pin_stack",
+    "loadUnit": "kg",
+    "loadGuideKo": "허리 꺾임 없이 엉덩이 수축만으로 12~15회 밀 수 있는 무게(10~20kg)"
+  },
+  "nameKo": "글루트 머신 (리어 킥 / 힙 쓰러스트 머신)",
+  "nameEn": "Glute Kickback Machine",
+  "zone": "lower",
+  "category": "machine",
+  "equipmentType": "selectorized_glute_kickback",
+  "difficulty": "beginner",
+  "movement": "rep",
+  "trainerId": "trainer_lower",
+  "research": {
+    "setup": [
+      "가슴/복부 지지 패드에 상체를 가볍게 기대고 양손으로 손잡이를 잡아 척추를 중립으로 고정한다",
+      "지탱하는 발은 바닥 발판에 단단히 딛고 무릎을 살짝 구부리며, 운동할 쪽 발바닥 중앙을 뒤쪽 풋플레이트(발판)에 올린다",
+      "복부에 힘을 주어 허리가 꺾이지 않도록 골반을 안정시킨다"
+    ],
+    "safety": [
+      "한쪽 다리 세트가 끝나면 발판이 완전히 제자리로 돌아온 것을 확인한 뒤 반대쪽 다리로 교대한다",
+      "허리 통증이 느껴지면 가동범위를 줄이고 복부 브레이싱을 먼저 다시 잡는다"
+    ],
+    "beginnerPrescription": {
+      "sets": "3 (좌우 각각)",
+      "reps": "12-15",
+      "restSec": [
+        45,
+        60
+      ],
+      "rir": 3,
+      "loadGuideKo": "허리 꺾임 없이 엉덩이 수축만으로 12~15회 밀 수 있는 무게(10~20kg)"
+    },
+    "consensusNotes": "Life Fitness·Technogym 리어 킥(Glute) 매뉴얼과 ACE·NASM 모두 고관절 신전 시 요추 과신전(Anterior Pelvic Tilt) 보상을 막기 위해 복부 지지 패드 밀착과 코어 브레이싱을 최우선으로 강조."
+  },
+  "sources": [
+    "src_lifefitness_manual",
+    "src_technogym_manual",
+    "src_ace_exercise_lib",
+    "src_nasm_opt_guide"
+  ],
+  "reviewStatus": "draft",
+  "generatedBy": "web/scripts/build-sim-specs.ts"
+}

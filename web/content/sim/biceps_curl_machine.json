@@ -1,0 +1,228 @@
+{
+  "id": "biceps_curl_machine",
+  "machineModel": "/models/equipment/biceps_curl_machine.glb",
+  "rig": {
+    "movingParts": [
+      {
+        "node": "CurlArm",
+        "type": "rotate",
+        "axis": [
+          1,
+          0,
+          0
+        ],
+        "range": [
+          15,
+          125
+        ],
+        "noteKo": "`rotate` X축 `15° → 125°`"
+      },
+      {
+        "node": "WeightStackPlate",
+        "type": "translate",
+        "axis": [
+          0,
+          1,
+          0
+        ],
+        "range": [
+          0,
+          0.24
+        ],
+        "noteKo": "`translate` Y `0 → 0.24m`"
+      }
+    ]
+  },
+  "avatar": {
+    "basePose": "seated_forward_lean",
+    "anchors": {
+      "pelvis": "SeatAnchor",
+      "leftElbow": "ArmPadAnchor_L",
+      "rightElbow": "ArmPadAnchor_R",
+      "leftHand": "SwivelHandle_L",
+      "rightHand": "SwivelHandle_R"
+    },
+    "ik": [
+      "leftArm",
+      "rightArm"
+    ],
+    "keyAngles": [
+      {
+        "joint": "elbow",
+        "from": 15,
+        "to": 125
+      },
+      {
+        "joint": "shoulderFlexion",
+        "from": 45,
+        "to": 45
+      },
+      {
+        "joint": "wrist",
+        "from": 0,
+        "to": 0
+      }
+    ],
+    "keyAnglesKo": "팔꿈치 굴곡 `15°(하단 소프트락) → 125°(상단 수축)`, 어깨 굴곡 `45°` 고정, 손목 중립(`0°`)."
+  },
+  "phases": [
+    {
+      "name": "setup",
+      "captionKo": "팔꿈치를 패드 축에 맞추고 손목은 중립",
+      "t": [
+        0,
+        0
+      ],
+      "role": "setup",
+      "cueKo": "시트 높이를 조절해 겨드랑이와 삼두근(위팔 뒤쪽 전체)이 암 패드(프리처 패드)에 빈틈없이 밀착되게 앉는다 / 팔꿈치 관절이 머신의 회전축(피벗 마커)과 정확히 일직선이 되도록 위치를 맞춘다 / 손바닥이 위를 향하는 언더핸드(회외) 그립으로 회전 손잡이를 가볍게 감싸 쥔다"
+    },
+    {
+      "name": "concentric",
+      "captionKo": "1.5초 동안 팔을 접어요 (내쉬기)",
+      "t": [
+        0,
+        1
+      ],
+      "durationSec": 1.5,
+      "breath": "out",
+      "role": "concentric",
+      "cueKo": "숨을 내쉬며 위팔을 패드에 고정한 채 팔꿈치만 접어 손잡이를 어깨 쪽으로 1.5초간 감아 올린다"
+    },
+    {
+      "name": "peak",
+      "captionKo": "최대 수축 0.5초",
+      "t": [
+        1,
+        1
+      ],
+      "durationSec": 0.5,
+      "breath": "hold",
+      "role": "pause",
+      "cueKo": "상단에서 이두근을 0.5초간 강하게 쥐어짠다"
+    },
+    {
+      "name": "eccentric",
+      "captionKo": "3초간 천천히 펴요, 팔꿈치는 패드에 (들이마시기)",
+      "t": [
+        1,
+        0
+      ],
+      "durationSec": 3,
+      "breath": "in",
+      "role": "eccentric",
+      "cueKo": "숨을 들이마시며 팔꿈치가 과신전되지 않도록 살짝(약 10도) 구부러진 지점까지 3초간 천천히 내린다"
+    }
+  ],
+  "muscleHighlight": {
+    "primary": [
+      "biceps_brachii",
+      "brachialis"
+    ],
+    "secondary": [
+      "brachioradialis",
+      "forearm_flexors"
+    ]
+  },
+  "mistakes": [
+    {
+      "id": "elbows_lifting_off_pad",
+      "labelKo": "올릴 때 팔꿈치와 겨드랑이가 패드에서 들리며 어깨 힘으로…",
+      "poseDelta": {
+        "elbowLiftM": 0.06,
+        "torsoLeanBackDeg": 15
+      },
+      "mistakeKo": "올릴 때 팔꿈치와 겨드랑이가 패드에서 들리며 어깨 힘으로 당긴다",
+      "fixKo": "겨드랑이를 패드 상단에 밀착시키고 위팔 뒤쪽 전체로 패드를 누르며 감아 올린다",
+      "phase": "peak"
+    },
+    {
+      "id": "wrist_flexion_bottom_drop",
+      "labelKo": "손목을 과도하게 꺾어 감거나 하단에서 팔을 툭 떨어뜨려…",
+      "poseDelta": {
+        "wristFlexionDeg": 35,
+        "elbowLockout": 1
+      },
+      "mistakeKo": "손목을 과도하게 꺾어 감거나 하단에서 팔을 툭 떨어뜨려 팔꿈치를 완전히 편다",
+      "fixKo": "손목은 전완과 일직선(중립)으로 유지하고 하단 직전(팔꿈치 10~15도 굴곡)에서 멈춘다",
+      "phase": "eccentric"
+    }
+  ],
+  "camera": {
+    "demo": [
+      {
+        "pos": [
+          2.2,
+          1.4,
+          1.6
+        ],
+        "target": "SeatAnchor",
+        "fov": 45
+      }
+    ],
+    "experience": "third_person_side"
+  },
+  "experience": {
+    "inputs": [
+      "hold",
+      "drag"
+    ],
+    "tempo": {
+      "concentric": 1.5,
+      "pause": 0.5,
+      "eccentric": 3
+    },
+    "defaultSets": 2,
+    "defaultReps": 12,
+    "loadOptionsKg": [
+      5,
+      10,
+      15,
+      20,
+      25,
+      30
+    ],
+    "beginnerLoadKg": 10,
+    "restSec": 45,
+    "loadKind": "pin_stack",
+    "loadUnit": "kg",
+    "loadGuideKo": "팔꿈치가 패드에서 들리지 않고 12~15회 통제 가능한 가벼운 무게(5~15kg)"
+  },
+  "nameKo": "바이셉스 컬 머신 (프리처 컬)",
+  "nameEn": "Biceps Curl Machine",
+  "zone": "upper",
+  "category": "machine",
+  "equipmentType": "selectorized_arm_curl_machine",
+  "difficulty": "beginner",
+  "movement": "rep",
+  "trainerId": "trainer_upper",
+  "research": {
+    "setup": [
+      "시트 높이를 조절해 겨드랑이와 삼두근(위팔 뒤쪽 전체)이 암 패드(프리처 패드)에 빈틈없이 밀착되게 앉는다",
+      "팔꿈치 관절이 머신의 회전축(피벗 마커)과 정확히 일직선이 되도록 위치를 맞춘다",
+      "손바닥이 위를 향하는 언더핸드(회외) 그립으로 회전 손잡이를 가볍게 감싸 쥔다"
+    ],
+    "safety": [
+      "프리처 패드 각도에서 팔꿈치를 180도로 완전히 펴고 반동을 주면 이두근 원위부 힘줄 부상 위험이 있으므로 하단에서 절대 힘을 풀지 않는다",
+      "세트가 끝날 때는 일어서면서 천천히 손잡이를 시작 받침대에 내려놓는다"
+    ],
+    "beginnerPrescription": {
+      "sets": "3",
+      "reps": "12-15",
+      "restSec": [
+        45,
+        60
+      ],
+      "rir": 3,
+      "loadGuideKo": "팔꿈치가 패드에서 들리지 않고 12~15회 통제 가능한 가벼운 무게(5~15kg)"
+    },
+    "consensusNotes": "Life Fitness·Technogym 매뉴얼과 ACE·NASM 모두 ① 위팔 전체의 패드 밀착 ② 팔꿈치-기구 피벗축 정렬 ③ 하단에서 팔꿈치 완전 신전(Lockout) 방지를 통한 이두근 건 보호에 일치."
+  },
+  "sources": [
+    "src_lifefitness_manual",
+    "src_technogym_manual",
+    "src_ace_exercise_lib",
+    "src_nasm_opt_guide"
+  ],
+  "reviewStatus": "draft",
+  "generatedBy": "web/scripts/build-sim-specs.ts"
+}

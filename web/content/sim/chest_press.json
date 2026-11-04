@@ -1,0 +1,233 @@
+{
+  "id": "chest_press",
+  "machineModel": "/models/equipment/chest_press.glb",
+  "rig": {
+    "movingParts": [
+      {
+        "node": "PressArm_L",
+        "type": "rotate",
+        "axis": [
+          1,
+          0,
+          0
+        ],
+        "range": [
+          0,
+          38
+        ],
+        "noteKo": "`rotate` X/Y 수렴 축 `0° → 38°`"
+      },
+      {
+        "node": "PressArm_R",
+        "type": "rotate",
+        "axis": [
+          1,
+          0,
+          0
+        ],
+        "range": [
+          0,
+          38
+        ],
+        "noteKo": "`rotate` X/Y 수렴 축 `0° → 38°`"
+      },
+      {
+        "node": "WeightStackPlate",
+        "type": "translate",
+        "axis": [
+          0,
+          1,
+          0
+        ],
+        "range": [
+          0,
+          0.3
+        ],
+        "noteKo": "`translate` Y `0 → 0.30m`"
+      }
+    ]
+  },
+  "avatar": {
+    "basePose": "seated_upright",
+    "anchors": {
+      "pelvis": "BackrestAnchor",
+      "spineUpper": "BackrestAnchor",
+      "leftFoot": "FloorFoot_L",
+      "rightFoot": "FloorFoot_R",
+      "leftHand": "Handle_L",
+      "rightHand": "Handle_R"
+    },
+    "ik": [
+      "leftLeg",
+      "rightLeg",
+      "leftArm",
+      "rightArm",
+      "spine"
+    ],
+    "keyAngles": [
+      {
+        "joint": "shoulderHorizontalAdduction",
+        "from": -15,
+        "to": 75
+      },
+      {
+        "joint": "elbow",
+        "from": 95,
+        "to": 10
+      },
+      {
+        "joint": "shoulderAbduction",
+        "from": 65,
+        "to": 65
+      }
+    ],
+    "keyAnglesKo": "어깨 수평 내전 `-15°(이완) → +75°(수축)`, 팔꿈치 굴곡 `95° → 10°`, 외전각 `65°`."
+  },
+  "phases": [
+    {
+      "name": "setup",
+      "captionKo": "핸들이 가슴 중앙 높이, 등 상부를 패드에",
+      "t": [
+        0,
+        0
+      ],
+      "role": "setup",
+      "cueKo": "시트 높이를 조절해 양쪽 손잡이가 가슴 정중앙(유두선~아랫가슴 높이)과 수평이 되도록 맞춘다 / 엉덩이와 등 상부를 등받이에 완전히 붙이고 양발을 바닥에 평평하게 딛는다 / 어깨를 뒤로 모아 아래로 내린(견갑골 후인·하강) 상태에서 손잡이를 잡는다(팔꿈치는 어깨보다 살짝 아래 위치)"
+    },
+    {
+      "name": "concentric",
+      "captionKo": "핸들을 앞으로 1.5초 밀어요 (내쉬기)",
+      "t": [
+        0,
+        1
+      ],
+      "durationSec": 1.5,
+      "breath": "out",
+      "role": "concentric",
+      "cueKo": "숨을 내쉬며 등받이에서 어깨가 떨어지지 않게 유지하면서 1.5초 동안 손잡이를 앞으로 밀어낸다(팔꿈치를 끝에서 튕기듯 잠그지 않는다)"
+    },
+    {
+      "name": "eccentric",
+      "captionKo": "3초간 천천히 돌아와요 (들이마시기)",
+      "t": [
+        1,
+        0
+      ],
+      "durationSec": 3,
+      "breath": "in",
+      "role": "eccentric",
+      "cueKo": "숨을 들이마시며 가슴이 넓어지는 느낌으로 손잡이가 가슴 옆선(팔꿈치가 몸통 수평선 부근)에 올 때까지 3초간 천천히 돌아온다"
+    }
+  ],
+  "muscleHighlight": {
+    "primary": [
+      "pectoralis_major",
+      "anterior_deltoid",
+      "triceps_brachii"
+    ],
+    "secondary": [
+      "serratus_anterior"
+    ]
+  },
+  "mistakes": [
+    {
+      "id": "seat_too_low_elbow_flare",
+      "labelKo": "시트가 너무 낮아 손잡이가 어깨 높이에 위치하고 팔꿈치가…",
+      "poseDelta": {
+        "seatOffsetM": -0.08,
+        "elbowFlareDeg": 90
+      },
+      "mistakeKo": "시트가 너무 낮아 손잡이가 어깨 높이에 위치하고 팔꿈치가 90도로 들려 어깨에 무리가 간다",
+      "fixKo": "시트를 올려 손잡이가 가슴 중앙에 오게 하고 팔꿈치를 어깨보다 약간 낮은 각도(약 60~70도)로 유지한다",
+      "phase": "setup"
+    },
+    {
+      "id": "shoulders_rolling_forward",
+      "labelKo": "밀어낼 때 날개뼈가 풀리면서 어깨가 등받이에서 앞으로 딸려…",
+      "poseDelta": {
+        "shoulderProtractionM": 0.06
+      },
+      "mistakeKo": "밀어낼 때 날개뼈가 풀리면서 어깨가 등받이에서 앞으로 딸려 나간다",
+      "fixKo": "가슴을 내밀고 날개뼈를 등받이에 붙여 고정한 범위까지만 팔을 뻗는다",
+      "phase": "concentric"
+    }
+  ],
+  "camera": {
+    "demo": [
+      {
+        "pos": [
+          2.2,
+          1.4,
+          1.6
+        ],
+        "target": "BackrestAnchor",
+        "fov": 45
+      }
+    ],
+    "experience": "third_person_side"
+  },
+  "experience": {
+    "inputs": [
+      "hold",
+      "drag"
+    ],
+    "tempo": {
+      "concentric": 1.5,
+      "pause": 0,
+      "eccentric": 3
+    },
+    "defaultSets": 2,
+    "defaultReps": 10,
+    "loadOptionsKg": [
+      10,
+      15,
+      20,
+      25,
+      30,
+      40
+    ],
+    "beginnerLoadKg": 20,
+    "restSec": 60,
+    "loadKind": "pin_stack",
+    "loadUnit": "kg",
+    "loadGuideKo": "어깨가 들리지 않고 12~15회 부드럽게 밀 수 있는 무게(15~25kg)"
+  },
+  "nameKo": "체스트 프레스 머신",
+  "nameEn": "Chest Press Machine",
+  "zone": "upper",
+  "category": "machine",
+  "equipmentType": "selectorized_machine",
+  "difficulty": "beginner",
+  "movement": "rep",
+  "trainerId": "trainer_upper",
+  "research": {
+    "setup": [
+      "시트 높이를 조절해 양쪽 손잡이가 가슴 정중앙(유두선~아랫가슴 높이)과 수평이 되도록 맞춘다",
+      "엉덩이와 등 상부를 등받이에 완전히 붙이고 양발을 바닥에 평평하게 딛는다",
+      "어깨를 뒤로 모아 아래로 내린(견갑골 후인·하강) 상태에서 손잡이를 잡는다(팔꿈치는 어깨보다 살짝 아래 위치)"
+    ],
+    "safety": [
+      "보조 발판(풋 레버)이 있는 기구는 시작할 때 발판을 밟아 손잡이를 앞으로 내민 뒤 잡고, 끝날 때도 발판을 밟아 천천히 내려놓는다",
+      "시작 지점이 몸통보다 너무 뒤에 있으면 어깨 앞쪽에 무리가 가므로 시작 각도 조절 핀을 내 유연성에 맞게 설정한다"
+    ],
+    "beginnerPrescription": {
+      "sets": "3",
+      "reps": "10-15",
+      "restSec": [
+        60,
+        90
+      ],
+      "rir": 3,
+      "loadGuideKo": "어깨가 들리지 않고 12~15회 부드럽게 밀 수 있는 무게(15~25kg)"
+    },
+    "consensusNotes": "ACE·NASM·Life Fitness·Technogym 모두 ① 핸들 높이를 가슴 중앙에 맞추는 시트 조절 ② 견갑골을 등받이에 고정 ③ 이완 시 팔꿈치가 몸통 뒤로 과도하게 넘어가지 않도록 통제하는 것에 일치."
+  },
+  "sources": [
+    "src_ace_exercise_lib",
+    "src_lifefitness_manual",
+    "src_technogym_manual",
+    "src_nasm_opt_guide"
+  ],
+  "reviewStatus": "draft",
+  "generatedBy": "web/scripts/build-sim-specs.ts"
+}

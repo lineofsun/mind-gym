@@ -1,5 +1,4 @@
 "use client";
-import dynamic from "next/dynamic";
 import Link from "next/link";
 import { useEffect, useRef, useState, type FormEvent } from "react";
 import {
@@ -19,17 +18,27 @@ import {
 import { Button, Input, SegmentedControl, Toast } from "@/components/ui/kit";
 import { HudShell } from "@/components/hud/hud-shell";
 import { LoadingScreen } from "@/components/hud/loading-screen";
-import {
-  GraphicsBoundary,
-  WorldLoading,
-} from "@/components/hud/graphics-boundary";
+import { GraphicsBoundary } from "@/components/hud/graphics-boundary";
 import type { ClientApi } from "@/lib/client-api";
-const LandingScene = dynamic(() => import("./landing-scene"), {
-  ssr: false,
-  loading: () => <WorldLoading />,
-});
-// V1 병합 후 위 import를 @/components/world의 LandingScene으로 교체합니다.
-// entered / onEntered / className 계약은 T02의 공개 API와 같습니다.
+import { LandingScene } from "@/components/world";
+import type { HudWorldActions } from "@/components/hud/hud-shell";
+import { exerciseIdForEquipment } from "@/lib/world/equipment-exercise";
+import type { Equipment } from "@/lib/world/types";
+// V1 배선: T02 월드(LandingScene)를 직접 연결한다. 로딩·간편 보기·WebGL 실패 처리는
+// T08b 그래픽 모듈(GraphicsBoundary, lib/graphics)이 맡는다(ADR-007: 구동·의미 전달 > 그래픽).
+/** HudShell의 renderWorld 슬롯(모듈 수준이라 재렌더 시 월드가 다시 마운트되지 않는다). */
+function HudWorld(actions: HudWorldActions) {
+  return (
+    <LandingScene
+      entered
+      className="mg-scene-hud"
+      onEquipmentSelect={(equipment: Equipment) => {
+        const id = exerciseIdForEquipment(equipment);
+        if (id) actions.onEquipmentSelect(id);
+      }}
+    />
+  );
+}
 export default function LandingClient() {
   const authRef = useRef<AuthClient | null>(null);
   const [mode, setMode] = useState<"signup" | "signin">("signup");
@@ -117,6 +126,7 @@ export default function LandingClient() {
         <HudShell
           api={clientApi}
           nickname={visitor.nickname}
+          renderWorld={HudWorld}
           onLogout={async () => {
             try {
               await authRef.current?.signOut();
@@ -127,9 +137,7 @@ export default function LandingClient() {
               setError("로그아웃하지 못했어요. 잠시 후 다시 시도해 주세요.");
             }
           }}
-        >
-          <LandingScene entered className="mg-scene-hud" />
-        </HudShell>
+        />
         {error && <Toast message={error} onDismiss={() => setError("")} />}
       </>
     );
@@ -313,7 +321,13 @@ export default function LandingClient() {
           aria-label="가상 헬스장 미리보기"
         >
           <GraphicsBoundary className="min-h-[360px] sm:min-h-[620px]">
-            <LandingScene entered={false} />
+            <div className="mg-scene mg-scene-world">
+              <LandingScene
+                entered={false}
+                showControls={false}
+                interactive={false}
+              />
+            </div>
           </GraphicsBoundary>
           <div className="mg-welcome-note">
             <span className="mg-welcome-dot" />

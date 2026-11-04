@@ -1,0 +1,226 @@
+{
+  "id": "goblet_squat",
+  "machineModel": "/models/equipment/goblet_squat.glb",
+  "rig": {
+    "movingParts": [
+      {
+        "node": "GobletDumbbell",
+        "type": "translate",
+        "axis": [
+          0,
+          1,
+          0
+        ],
+        "range": [
+          0,
+          -0.6
+        ],
+        "noteKo": "`ChestGobletAnchor` 추적, `t∈[0,1]`에 따라 아바타 골반과 함께 수직 이동 `-0.60m`"
+      }
+    ]
+  },
+  "avatar": {
+    "basePose": "standing_goblet",
+    "anchors": {
+      "leftFoot": "FloorFoot_L",
+      "rightFoot": "FloorFoot_R",
+      "leftHand": "DumbbellCup_L",
+      "rightHand": "DumbbellCup_R"
+    },
+    "ik": [
+      "leftLeg",
+      "rightLeg",
+      "leftArm",
+      "rightArm"
+    ],
+    "keyAngles": [
+      {
+        "joint": "knee",
+        "from": 0,
+        "to": 100
+      },
+      {
+        "joint": "hip",
+        "from": 0,
+        "to": 90
+      },
+      {
+        "joint": "trunkLean",
+        "from": 0,
+        "to": 17.5
+      }
+    ],
+    "keyAnglesKo": "무릎 굴곡 `0° → 95°~105°`, 고관절 굴곡 `0° → 90°`, 몸통 전경사 `0° → 15°~20°`(백스쿼트보다 직립)."
+  },
+  "phases": [
+    {
+      "name": "setup",
+      "captionKo": "덤벨을 가슴에 밀착하고 발끝은 15~30도 바깥",
+      "t": [
+        0,
+        0
+      ],
+      "role": "setup",
+      "cueKo": "양발을 어깨너비보다 약간 넓게 벌리고 발끝을 바깥쪽으로 10~20도 돌려 선다 / 덤벨의 한쪽 원판 끝(또는 케틀벨 뿔)을 양손으로 감싸 쥐어 가슴 바로 앞(쇄골 아래)에 붙여 든다 / 팔꿈치를 아래로 모아 갈비뼈 앞에 두고 가슴을 펴며 복부에 힘을 준다"
+    },
+    {
+      "name": "eccentric",
+      "captionKo": "팔꿈치가 무릎 안쪽으로 가도록 3초간 내려가요 (들이마시기)",
+      "t": [
+        0,
+        1
+      ],
+      "durationSec": 3,
+      "breath": "in",
+      "role": "eccentric",
+      "cueKo": "숨을 들이마시며 엉덩이를 뒤로 살짝 빼는 동시에 무릎을 굽혀 팔꿈치가 허벅지 안쪽에 닿을 듯 3초간 내려간다"
+    },
+    {
+      "name": "bottom",
+      "captionKo": "하단에서 가슴을 세운 채 0.5초",
+      "t": [
+        1,
+        1
+      ],
+      "durationSec": 0.5,
+      "breath": "hold",
+      "role": "pause",
+      "cueKo": "허벅지가 바닥과 평행한 지점에서 상체를 곧게 세운 채 0.5초간 정지한다"
+    },
+    {
+      "name": "concentric",
+      "captionKo": "발바닥 전체로 밀며 1.5초에 일어나요 (내쉬기)",
+      "t": [
+        1,
+        0
+      ],
+      "durationSec": 1.5,
+      "breath": "out",
+      "role": "concentric",
+      "cueKo": "발뒤꿈치와 발바닥 중앙으로 바닥을 밀며 1.5초 동안 일어나면서 숨을 내쉰다"
+    }
+  ],
+  "muscleHighlight": {
+    "primary": [
+      "quadriceps",
+      "gluteus_maximus"
+    ],
+    "secondary": [
+      "hamstrings",
+      "adductors",
+      "core_stabilizers",
+      "upper_back"
+    ]
+  },
+  "mistakes": [
+    {
+      "id": "weight_drifting_forward",
+      "labelKo": "덤벨이 가슴에서 멀어져 팔과 허리에 부담이 쏠리고 상체가…",
+      "poseDelta": {
+        "loadForwardM": 0.12,
+        "thoracicFlexionDeg": 15
+      },
+      "mistakeKo": "덤벨이 가슴에서 멀어져 팔과 허리에 부담이 쏠리고 상체가 숙여진다",
+      "fixKo": "덤벨을 쇄골 아래 가슴에 밀착시켜 무게중심 카운터밸런스로 활용한다",
+      "phase": "concentric"
+    },
+    {
+      "id": "knee_valgus_heels_up",
+      "labelKo": "무릎이 안쪽으로 모이거나 발뒤꿈치가 바닥에서 들린다",
+      "poseDelta": {
+        "kneeIn": 0.55,
+        "heelLiftM": 0.03
+      },
+      "mistakeKo": "무릎이 안쪽으로 모이거나 발뒤꿈치가 바닥에서 들린다",
+      "fixKo": "팔꿈치로 무릎 안쪽을 살짝 밀어내는 느낌으로 발끝 방향을 맞추고 발바닥 전체를 붙인다",
+      "phase": "concentric"
+    }
+  ],
+  "camera": {
+    "demo": [
+      {
+        "pos": [
+          2.4,
+          1.5,
+          2
+        ],
+        "target": "AvatarPelvis",
+        "fov": 45
+      },
+      {
+        "pos": [
+          2.2,
+          1,
+          1.8
+        ],
+        "target": "AvatarPelvis",
+        "fov": 45,
+        "phase": "bottom"
+      }
+    ],
+    "experience": "third_person_side"
+  },
+  "experience": {
+    "inputs": [
+      "hold",
+      "drag"
+    ],
+    "tempo": {
+      "concentric": 1.5,
+      "pause": 0.5,
+      "eccentric": 3
+    },
+    "defaultSets": 2,
+    "defaultReps": 10,
+    "loadOptionsKg": [
+      6,
+      8,
+      10,
+      12,
+      16
+    ],
+    "beginnerLoadKg": 8,
+    "restSec": 60,
+    "loadKind": "dumbbell",
+    "loadUnit": "kg",
+    "loadGuideKo": "체중과 근력에 따라 6~12kg 덤벨 또는 케틀벨(상체를 곧게 세우고 12회 가능한 무게)"
+  },
+  "nameKo": "고블릿 스쿼트",
+  "nameEn": "Goblet Squat",
+  "zone": "free",
+  "category": "free_weight",
+  "equipmentType": "dumbbell_or_kettlebell",
+  "difficulty": "beginner",
+  "movement": "rep",
+  "trainerId": "trainer_free",
+  "research": {
+    "setup": [
+      "양발을 어깨너비보다 약간 넓게 벌리고 발끝을 바깥쪽으로 10~20도 돌려 선다",
+      "덤벨의 한쪽 원판 끝(또는 케틀벨 뿔)을 양손으로 감싸 쥐어 가슴 바로 앞(쇄골 아래)에 붙여 든다",
+      "팔꿈치를 아래로 모아 갈비뼈 앞에 두고 가슴을 펴며 복부에 힘을 준다"
+    ],
+    "safety": [
+      "덤벨을 세로로 잡을 때 손가락이 미끄러지지 않도록 양손 손바닥으로 원판 밑면을 받쳐 든다",
+      "운동 전후 덤벨을 내려놓을 때도 허리를 둥글게 말지 말고 무릎을 굽혀 내려놓는다"
+    ],
+    "beginnerPrescription": {
+      "sets": "3",
+      "reps": "10-12",
+      "restSec": [
+        60,
+        90
+      ],
+      "rir": 3,
+      "loadGuideKo": "체중과 근력에 따라 6~12kg 덤벨 또는 케틀벨(상체를 곧게 세우고 12회 가능한 무게)"
+    },
+    "consensusNotes": "NASM·NSCA·ACE 모두 바벨 백스쿼트 전 단계의 대표 입문 하체 운동으로 고블릿 스쿼트를 권장. 전면 부하가 카운터밸런스 역할을 해 상체 직립 유지와 고관절·무릎 굴곡 패턴 습득에 유리하다는 점에 일치."
+  },
+  "sources": [
+    "src_nasm_opt_guide",
+    "src_nsca_2016_essentials",
+    "src_ace_exercise_lib",
+    "src_kspo_nfa100"
+  ],
+  "reviewStatus": "draft",
+  "generatedBy": "web/scripts/build-sim-specs.ts"
+}

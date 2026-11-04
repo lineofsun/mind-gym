@@ -1,0 +1,4 @@
+gif-frames/
+!build.log
+!lint.log
+!typecheck.log

@@ -1,0 +1,69 @@
+{
+  "url": "http://127.0.0.1:3311",
+  "mode": "headless (SwiftShader software)",
+  "device": "Pixel 7 emulation 375x812 (에뮬레이션, 실제 휴대폰 아님)",
+  "startedAt": "2026-11-04T06:36:58.967Z",
+  "gpu": {
+    "renderer": "ANGLE (Google, Vulkan 1.3.0 (SwiftShader Device (Subzero) (0x0000C0DE)), SwiftShader driver)",
+    "vendor": "Google Inc. (Google)",
+    "version": "WebGL 2.0 (OpenGL ES 3.0 Chromium)",
+    "devicePixelRatio": 2.625,
+    "hardwareConcurrency": 20,
+    "userAgent": "Mozilla/5.0 (Linux; Android 14; Pixel 7) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/156.0.8078.4 Mobile Safari/537.36"
+  },
+  "autoTier": {
+    "quality": "low",
+    "qualityMode": "auto",
+    "calls": 31,
+    "triangles": 8654,
+    "buffer": [
+      281,
+      609
+    ],
+    "dpr": 0.75,
+    "overlayFps": 47.07286348832384
+  },
+  "world": [
+    {
+      "tier": "low",
+      "quality": "low",
+      "qualityMode": "low",
+      "calls": 31,
+      "triangles": 8654,
+      "buffer": [
+        281,
+        609
+      ],
+      "dpr": 0.75,
+      "overlayFps": 57.078383220932736,
+      "frames": 455,
+      "seconds": 8.02,
+      "avgFps": 56.76,
+      "p50ms": 16.7,
+      "p95ms": 33.3,
+      "maxMs": 50
+    },
+    {
+      "tier": "medium",
+      "quality": "medium",
+      "qualityMode": "medium",
+      "calls": 31,
+      "triangles": 8654,
+      "buffer": [
+        375,
+        812
+      ],
+      "dpr": 1,
+      "overlayFps": 36.56708231186468,
+      "frames": 272,
+      "seconds": 8.03,
+      "avgFps": 33.86,
+      "p50ms": 16.7,
+      "p95ms": 83.4,
+      "maxMs": 266.6
+    }
+  ],
+  "sim": null,
+  "pageErrors": [],
+  "finishedAt": "2026-11-04T06:37:33.792Z"
+}

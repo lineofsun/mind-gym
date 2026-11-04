@@ -46,6 +46,8 @@ import { DietPanel } from "@/components/panels/diet-panel";
 import { WorkoutPanel } from "@/components/panels/workout-panel";
 import { GrowthPanel } from "@/components/panels/growth-panel";
 import { EquipmentPanel } from "@/components/panels/equipment-panel";
+import { getExercise } from "@/lib/content";
+import type { SimSummary } from "@/lib/sim";
 import { InquiryPanel } from "@/components/panels/inquiry-panel";
 import {
   HoneyramPanel,
@@ -78,6 +80,30 @@ export interface HudShellProps {
   children?: ReactNode;
   renderWorld?: (actions: HudWorldActions) => ReactNode;
   onNavigateToEquipment?: (exerciseId: string) => void;
+}
+
+/** V1 배선: T09 체험 요약 → 운동기록 자동 입력 제안(§6.9 ⑥ "운동기록에 저장" → §6.7 제안 카드). */
+function experienceToWorkout(summary: SimSummary): WorkoutInput {
+  const sets = Math.max(1, summary.sets);
+  const reps = Math.max(1, summary.reps);
+  const score =
+    summary.formScore <= 1
+      ? Math.round(summary.formScore * 100)
+      : Math.round(summary.formScore);
+  return {
+    date: new Date(Date.now() + 9 * 3_600_000).toISOString().slice(0, 10),
+    exerciseId: summary.exerciseId,
+    exerciseName: getExercise(summary.exerciseId)?.nameKo ?? summary.exerciseId,
+    sets: Array.from({ length: sets }, () => ({
+      reps,
+      weightKg: summary.loadKg,
+      rpe: 6,
+    })),
+    durationMin: Math.max(1, Math.round((sets * reps * 6) / 60)),
+    note: `체험 모드 · 템포 정확도 ${Math.round(summary.tempoAccuracy * 100)}% · 입력 연습 점수 ${score}`,
+    source: "simulation",
+    sourceEventId: `sim-${summary.exerciseId}-${Date.now()}`,
+  };
 }
 export function HudShell({
   nickname,
@@ -234,10 +260,12 @@ export function HudShell({
       )
         return;
       const target = event.target;
+      // V1 배선: 월드 캔버스가 포커스/포인터락을 가진 동안 E는 월드의 기구 선택(마스터 §6.2)이 맡는다.
+      if (document.pointerLockElement) return;
       if (
         target instanceof HTMLElement &&
         (target.isContentEditable ||
-          ["INPUT", "TEXTAREA", "SELECT", "BUTTON", "A"].includes(
+          ["INPUT", "TEXTAREA", "SELECT", "BUTTON", "A", "CANVAS"].includes(
             target.tagName,
           ))
       )
@@ -265,7 +293,7 @@ export function HudShell({
         detail: { exerciseId: id },
       }),
     );
-    setNotice("위치 안내를 요청했어요. 가상 공간 연결 후 길 안내가 표시돼요.");
+    setNotice("위치 안내를 요청했어요. 가상 공간에서 그 기구 쪽으로 걸어갑니다.");
   }
   function requestTrainer(draft: TrainerRequest) {
     setInquiryDraft(draft);
@@ -346,6 +374,9 @@ export function HudShell({
           exerciseId={exerciseId}
           onSelect={setExerciseId}
           onNavigateToEquipment={navigate}
+          onExperienceComplete={(summary) =>
+            actions.onExperienceComplete(experienceToWorkout(summary))
+          }
         />
       );
     if (panel === "trainer")
