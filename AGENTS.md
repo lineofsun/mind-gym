@@ -16,4 +16,5 @@
 9. 설계 대안이 필요하면 `.agents/skills/brainstorming/SKILL.md` 절차(없으면 목적 → 제약 → 대안 3개 → 선택 → 검증 기준)를 따른다.
 10. 비용이 들거나 외부에 공개되는 행위(유료 플랜, 배포, 외부 계정 생성, 실사용 알림)는 하지 않는다. 필요하면 코디네이터에게 요청한다.
 11. UI·문서는 한국어, 코드·식별자는 영어.
+11-1. **Node 직접 실행 TS 규칙**: `web/scripts/**`와 콘텐츠 검증기가 끌어오는 모듈은 Node 24에서 그대로 실행돼야 한다 — 상대 경로 + `.ts` 확장자 import, `@/` 별칭 금지, 타입은 `import type`/`export type`만, enum·namespace·생성자 파라미터 프로퍼티 등 비소거 문법 금지. `web/tsconfig.json`에는 `allowImportingTsExtensions: true`(D4, Fable 결정).
 12. Orca 작업자 의무: 프리앰블의 Task·Dispatch ID를 그대로 쓰고, 끝나면 3문장 요약과 증거(명령 출력·스크린샷 경로·커밋 해시)를 담아 `worker_done`을 **정확히 한 번** `--outcome succeeded|failed`로 보낸다. 그 뒤에는 새 작업을 시작하지 않고 대기한다.
