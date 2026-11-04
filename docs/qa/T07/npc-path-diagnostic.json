@@ -1,0 +1,228 @@
+{
+  "state": {
+    "now": 1793762175225,
+    "selectedId": null,
+    "focusedId": null,
+    "actors": [
+      {
+        "id": "trainer_lower",
+        "state": "PosingTime",
+        "position": [
+          25.02671234650074,
+          0,
+          13.17522155842456
+        ],
+        "home": [
+          13.8,
+          0,
+          9.6
+        ],
+        "yaw": 0.37404670525587347,
+        "speed": 1.137199996523149,
+        "until": 1793770409207.647,
+        "path": [
+          [
+            26.740001678466797,
+            0,
+            17.540000915527344
+          ],
+          [
+            26.84000015258789,
+            0,
+            17.64000129699707
+          ],
+          [
+            27.040000915527344,
+            0,
+            17.84000015258789
+          ],
+          [
+            29.399999618530273,
+            0,
+            18.649999618530273
+          ]
+        ],
+        "lastGagAt": null,
+        "lastPosingId": "posing:1793762100000",
+        "posingPhase": "outbound",
+        "showStartedAt": null,
+        "eventId": "posing:1793762100000",
+        "lastTickAt": 1793762175098
+      },
+      {
+        "id": "trainer_upper",
+        "state": "Idle",
+        "position": [
+          22.40495424929355,
+          0,
+          6.745899614898764
+        ],
+        "home": [
+          21,
+          0,
+          9.6
+        ],
+        "yaw": 2.9957709671597246,
+        "speed": 1.0768074311946834,
+        "until": 1793762179197.5981,
+        "path": [],
+        "lastGagAt": 1793762100098,
+        "lastPosingId": null,
+        "posingPhase": null,
+        "showStartedAt": null,
+        "eventId": null,
+        "lastTickAt": 1793762175098
+      },
+      {
+        "id": "trainer_free",
+        "state": "Idle",
+        "position": [
+          24.6,
+          0,
+          13.8
+        ],
+        "home": [
+          24.6,
+          0,
+          13.8
+        ],
+        "yaw": 0,
+        "speed": 1.0209139504413183,
+        "until": 1793770404784.2073,
+        "path": [],
+        "lastGagAt": null,
+        "lastPosingId": null,
+        "posingPhase": null,
+        "showStartedAt": null,
+        "eventId": null,
+        "lastTickAt": 1793762175098
+      },
+      {
+        "id": "trainer_yoga",
+        "state": "Idle",
+        "position": [
+          7.8,
+          0,
+          13.4
+        ],
+        "home": [
+          7.8,
+          0,
+          13.4
+        ],
+        "yaw": 0,
+        "speed": 1.1460995392755253,
+        "until": 1793770406016.2263,
+        "path": [],
+        "lastGagAt": null,
+        "lastPosingId": null,
+        "posingPhase": null,
+        "showStartedAt": null,
+        "eventId": null,
+        "lastTickAt": 1793762174997
+      },
+      {
+        "id": "ai_honeyram",
+        "state": "Idle",
+        "position": [
+          17.5,
+          0,
+          16.7
+        ],
+        "home": [
+          17.5,
+          0,
+          16.7
+        ],
+        "yaw": 0,
+        "speed": 1.0239144302614074,
+        "until": 1793770404306.8042,
+        "path": [],
+        "lastGagAt": null,
+        "lastPosingId": null,
+        "posingPhase": null,
+        "showStartedAt": null,
+        "eventId": null,
+        "lastTickAt": 1793762175098
+      },
+      {
+        "id": "ai_honeyram_holo",
+        "state": "Holo",
+        "position": [
+          8.5,
+          0,
+          7.8
+        ],
+        "home": [
+          8.5,
+          0,
+          7.8
+        ],
+        "yaw": 0,
+        "speed": 0.9073276674113204,
+        "until": 1793770405319.1995,
+        "path": [],
+        "lastGagAt": null,
+        "lastPosingId": null,
+        "posingPhase": null,
+        "showStartedAt": null,
+        "eventId": null,
+        "lastTickAt": 1793762174997
+      }
+    ],
+    "availability": {
+      "status": "offline",
+      "lastHeartbeatAt": null,
+      "queueDepth": 0,
+      "autoPublish": false,
+      "demo": true
+    },
+    "reminder": false,
+    "yoga": null,
+    "yogaStatus": "idle",
+    "yogaMessage": "",
+    "logicMs": 0
+  },
+  "route": [
+    [
+      13.800000190734863,
+      0,
+      9.600000381469727
+    ],
+    [
+      23.540000915527344,
+      0,
+      9.84000015258789
+    ],
+    [
+      23.64000129699707,
+      0,
+      9.9399995803833
+    ],
+    [
+      23.84000015258789,
+      0,
+      10.139999389648438
+    ],
+    [
+      26.740001678466797,
+      0,
+      17.540000915527344
+    ],
+    [
+      26.84000015258789,
+      0,
+      17.64000129699707
+    ],
+    [
+      27.040000915527344,
+      0,
+      17.84000015258789
+    ],
+    [
+      29.399999618530273,
+      0,
+      18.649999618530273
+    ]
+  ]
+}

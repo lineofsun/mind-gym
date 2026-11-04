@@ -1,0 +1,305 @@
+{
+  "config": {
+    "argv": [
+      "C:\\Users\\dohwa\\.cache\\codex-runtimes\\codex-primary-runtime\\dependencies\\node\\bin\\node.exe",
+      "C:\\Users\\dohwa\\orca\\workspaces\\MIND GYM\\mg-npc\\web\\node_modules\\@playwright\\test\\cli.js",
+      "test",
+      "--config",
+      "../docs/qa/T07/playwright.config.ts"
+    ],
+    "configFile": "C:\\Users\\dohwa\\orca\\workspaces\\MIND GYM\\mg-npc\\docs\\qa\\T07\\playwright.config.ts",
+    "rootDir": "C:/Users/dohwa/orca/workspaces/MIND GYM/mg-npc/web/tests/e2e",
+    "failOnFlakyTests": false,
+    "forbidOnly": false,
+    "fullyParallel": false,
+    "globalSetup": null,
+    "globalTeardown": null,
+    "globalTimeout": 0,
+    "grep": {},
+    "grepInvert": null,
+    "maxFailures": 0,
+    "metadata": {
+      "actualWorkers": 1
+    },
+    "preserveOutput": "always",
+    "projects": [
+      {
+        "outputDir": "C:/Users/dohwa/orca/workspaces/MIND GYM/mg-npc/docs/qa/T07/test-results",
+        "repeatEach": 1,
+        "retries": 0,
+        "metadata": {
+          "actualWorkers": 1
+        },
+        "id": "",
+        "name": "",
+        "testDir": "C:/Users/dohwa/orca/workspaces/MIND GYM/mg-npc/web/tests/e2e",
+        "testIgnore": [],
+        "testMatch": [
+          "npc-*.spec.ts"
+        ],
+        "timeout": 120000
+      }
+    ],
+    "filteredProjects": [
+      {
+        "grep": {},
+        "grepInvert": null,
+        "outputDir": "C:\\Users\\dohwa\\orca\\workspaces\\MIND GYM\\mg-npc\\docs\\qa\\T07\\test-results",
+        "repeatEach": 1,
+        "retries": 0,
+        "metadata": {
+          "actualWorkers": 1
+        },
+        "name": "",
+        "testDir": "C:\\Users\\dohwa\\orca\\workspaces\\MIND GYM\\mg-npc\\web\\tests\\e2e",
+        "snapshotDir": "C:\\Users\\dohwa\\orca\\workspaces\\MIND GYM\\mg-npc\\web\\tests\\e2e",
+        "testIgnore": [],
+        "testMatch": "npc-*.spec.ts",
+        "timeout": 120000,
+        "use": {
+          "baseURL": "http://127.0.0.1:3407",
+          "viewport": {
+            "width": 1440,
+            "height": 900
+          },
+          "launchOptions": {
+            "args": [
+              "--use-angle=swiftshader",
+              "--enable-unsafe-swiftshader"
+            ]
+          },
+          "trace": "retain-on-failure",
+          "screenshot": "only-on-failure"
+        },
+        "dependencies": [],
+        "ignoreSnapshots": false,
+        "__projectId": ""
+      }
+    ],
+    "quiet": false,
+    "reporter": [
+      [
+        "list",
+        null
+      ],
+      [
+        "json",
+        {
+          "outputFile": "C:\\Users\\dohwa\\orca\\workspaces\\MIND GYM\\mg-npc\\docs\\qa\\T07\\browser-results.json"
+        }
+      ]
+    ],
+    "reportSlowTests": {
+      "max": 5,
+      "threshold": 300000
+    },
+    "shard": null,
+    "tags": [],
+    "updateSnapshots": "default",
+    "updateSourceMethod": "patch",
+    "version": "1.64.1",
+    "workers": 1,
+    "webServer": null
+  },
+  "suites": [
+    {
+      "title": "npc-beta.spec.ts",
+      "file": "npc-beta.spec.ts",
+      "column": 0,
+      "line": 0,
+      "specs": [
+        {
+          "title": "NPC profiles, keyboard focus, exact careers and UI bridge",
+          "ok": true,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 120000,
+              "annotations": [],
+              "expectedStatus": "passed",
+              "projectId": "",
+              "projectName": "",
+              "results": [
+                {
+                  "workerIndex": 0,
+                  "parallelIndex": 0,
+                  "status": "passed",
+                  "duration": 20699,
+                  "errors": [],
+                  "stdout": [],
+                  "stderr": [],
+                  "retry": 0,
+                  "startTime": "2026-11-04T05:31:21.585Z",
+                  "annotations": [],
+                  "attachments": []
+                }
+              ],
+              "status": "expected"
+            }
+          ],
+          "id": "394c43648dca94b79509-22fb699b85d068503912",
+          "file": "npc-beta.spec.ts",
+          "line": 22,
+          "column": 5
+        },
+        {
+          "title": "KST reminder to full yoga attendance records one workout and growth",
+          "ok": false,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 120000,
+              "annotations": [],
+              "expectedStatus": "passed",
+              "projectId": "",
+              "projectName": "",
+              "results": [
+                {
+                  "workerIndex": 0,
+                  "parallelIndex": 0,
+                  "status": "failed",
+                  "duration": 88674,
+                  "error": {
+                    "message": "Error: \u001b[2mexpect(\u001b[22m\u001b[31mlocator\u001b[39m\u001b[2m).\u001b[22mtoHaveAttribute\u001b[2m(\u001b[22m\u001b[32mexpected\u001b[39m\u001b[2m)\u001b[22m failed\n\nLocator:  getByTestId('yoga-class')\nExpected: \u001b[32m\"saved\"\u001b[39m\nReceived: \u001b[31m\"incomplete\"\u001b[39m\nTimeout:  20000ms\n\nCall log:\n\u001b[2m  - Expect \"toHaveAttribute\" getByTestId('yoga-class') with timeout 20000ms\u001b[22m\n\u001b[2m  - waiting for getByTestId('yoga-class')\u001b[22m\n\u001b[2m    3 × locator resolved to <section data-status=\"joined\" data-testid=\"yoga-class\" class=\"npc-yoga npc-panel\" aria-label=\"헐크호건의 3분 호흡 클래스\">…</section>\u001b[22m\n\u001b[2m      - unexpected value \"joined\"\u001b[22m\n\u001b[2m    40 × locator resolved to <section data-testid=\"yoga-class\" data-status=\"incomplete\" class=\"npc-yoga npc-panel\" aria-label=\"헐크호건의 3분 호흡 클래스\">…</section>\u001b[22m\n\u001b[2m       - unexpected value \"incomplete\"\u001b[22m\n",
+                    "stack": "Error: \u001b[2mexpect(\u001b[22m\u001b[31mlocator\u001b[39m\u001b[2m).\u001b[22mtoHaveAttribute\u001b[2m(\u001b[22m\u001b[32mexpected\u001b[39m\u001b[2m)\u001b[22m failed\n\nLocator:  getByTestId('yoga-class')\nExpected: \u001b[32m\"saved\"\u001b[39m\nReceived: \u001b[31m\"incomplete\"\u001b[39m\nTimeout:  20000ms\n\nCall log:\n\u001b[2m  - Expect \"toHaveAttribute\" getByTestId('yoga-class') with timeout 20000ms\u001b[22m\n\u001b[2m  - waiting for getByTestId('yoga-class')\u001b[22m\n\u001b[2m    3 × locator resolved to <section data-status=\"joined\" data-testid=\"yoga-class\" class=\"npc-yoga npc-panel\" aria-label=\"헐크호건의 3분 호흡 클래스\">…</section>\u001b[22m\n\u001b[2m      - unexpected value \"joined\"\u001b[22m\n\u001b[2m    40 × locator resolved to <section data-testid=\"yoga-class\" data-status=\"incomplete\" class=\"npc-yoga npc-panel\" aria-label=\"헐크호건의 3분 호흡 클래스\">…</section>\u001b[22m\n\u001b[2m       - unexpected value \"incomplete\"\u001b[22m\n\n    at C:\\Users\\dohwa\\orca\\workspaces\\MIND GYM\\mg-npc\\web\\tests\\e2e\\npc-beta.spec.ts:57:48",
+                    "location": {
+                      "file": "C:\\Users\\dohwa\\orca\\workspaces\\MIND GYM\\mg-npc\\web\\tests\\e2e\\npc-beta.spec.ts",
+                      "column": 48,
+                      "line": 57
+                    },
+                    "snippet": "  55 |   await page.evaluate(() => { window.requestAnimationFrame = () => 0; });\n  56 |   await page.clock.runFor(179000);\n> 57 |   await expect(page.getByTestId(\"yoga-class\")).toHaveAttribute(\"data-status\", \"saved\", { timeout: 20000 });\n     |                                                ^\n  58 |   const result = await page.evaluate(async () => {\n  59 |     const api = (window as unknown as { __NPC_PREVIEW__: { api: { workout: { list: () => Promise<unknown[]> }; growth: { points: () => Promise<{ points: number }> } } } }).__NPC_PREVIEW__.api;\n  60 |     return { logs: await api.workout.list(), points: (await api.growth.points()).points };"
+                  },
+                  "errors": [
+                    {
+                      "location": {
+                        "file": "C:\\Users\\dohwa\\orca\\workspaces\\MIND GYM\\mg-npc\\web\\tests\\e2e\\npc-beta.spec.ts",
+                        "column": 48,
+                        "line": 57
+                      },
+                      "message": "Error: \u001b[2mexpect(\u001b[22m\u001b[31mlocator\u001b[39m\u001b[2m).\u001b[22mtoHaveAttribute\u001b[2m(\u001b[22m\u001b[32mexpected\u001b[39m\u001b[2m)\u001b[22m failed\n\nLocator:  getByTestId('yoga-class')\nExpected: \u001b[32m\"saved\"\u001b[39m\nReceived: \u001b[31m\"incomplete\"\u001b[39m\nTimeout:  20000ms\n\nCall log:\n\u001b[2m  - Expect \"toHaveAttribute\" getByTestId('yoga-class') with timeout 20000ms\u001b[22m\n\u001b[2m  - waiting for getByTestId('yoga-class')\u001b[22m\n\u001b[2m    3 × locator resolved to <section data-status=\"joined\" data-testid=\"yoga-class\" class=\"npc-yoga npc-panel\" aria-label=\"헐크호건의 3분 호흡 클래스\">…</section>\u001b[22m\n\u001b[2m      - unexpected value \"joined\"\u001b[22m\n\u001b[2m    40 × locator resolved to <section data-testid=\"yoga-class\" data-status=\"incomplete\" class=\"npc-yoga npc-panel\" aria-label=\"헐크호건의 3분 호흡 클래스\">…</section>\u001b[22m\n\u001b[2m       - unexpected value \"incomplete\"\u001b[22m\n\n\n  55 |   await page.evaluate(() => { window.requestAnimationFrame = () => 0; });\n  56 |   await page.clock.runFor(179000);\n> 57 |   await expect(page.getByTestId(\"yoga-class\")).toHaveAttribute(\"data-status\", \"saved\", { timeout: 20000 });\n     |                                                ^\n  58 |   const result = await page.evaluate(async () => {\n  59 |     const api = (window as unknown as { __NPC_PREVIEW__: { api: { workout: { list: () => Promise<unknown[]> }; growth: { points: () => Promise<{ points: number }> } } } }).__NPC_PREVIEW__.api;\n  60 |     return { logs: await api.workout.list(), points: (await api.growth.points()).points };\n    at C:\\Users\\dohwa\\orca\\workspaces\\MIND GYM\\mg-npc\\web\\tests\\e2e\\npc-beta.spec.ts:57:48"
+                    }
+                  ],
+                  "stdout": [],
+                  "stderr": [],
+                  "retry": 0,
+                  "startTime": "2026-11-04T05:31:42.808Z",
+                  "annotations": [],
+                  "attachments": [
+                    {
+                      "name": "screenshot",
+                      "contentType": "image/png",
+                      "path": "C:\\Users\\dohwa\\orca\\workspaces\\MIND GYM\\mg-npc\\docs\\qa\\T07\\test-results\\npc-beta-KST-reminder-to-f-daedd-ords-one-workout-and-growth\\test-failed-1.png"
+                    },
+                    {
+                      "name": "error-context",
+                      "contentType": "text/markdown",
+                      "path": "C:\\Users\\dohwa\\orca\\workspaces\\MIND GYM\\mg-npc\\docs\\qa\\T07\\test-results\\npc-beta-KST-reminder-to-f-daedd-ords-one-workout-and-growth\\error-context.md"
+                    },
+                    {
+                      "name": "trace",
+                      "contentType": "application/zip",
+                      "path": "C:\\Users\\dohwa\\orca\\workspaces\\MIND GYM\\mg-npc\\docs\\qa\\T07\\test-results\\npc-beta-KST-reminder-to-f-daedd-ords-one-workout-and-growth\\trace.zip"
+                    }
+                  ],
+                  "errorLocation": {
+                    "file": "C:\\Users\\dohwa\\orca\\workspaces\\MIND GYM\\mg-npc\\web\\tests\\e2e\\npc-beta.spec.ts",
+                    "column": 48,
+                    "line": 57
+                  }
+                }
+              ],
+              "status": "unexpected"
+            }
+          ],
+          "id": "394c43648dca94b79509-38ed5fd1fee292fd9791",
+          "file": "npc-beta.spec.ts",
+          "line": 41,
+          "column": 5
+        },
+        {
+          "title": "upper trainer gag and posing arrival use visible state machine",
+          "ok": false,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 120000,
+              "annotations": [],
+              "expectedStatus": "passed",
+              "projectId": "",
+              "projectName": "",
+              "results": [
+                {
+                  "workerIndex": 1,
+                  "parallelIndex": 0,
+                  "status": "failed",
+                  "duration": 115292,
+                  "error": {
+                    "message": "TimeoutError: page.waitForFunction: Timeout 75000ms exceeded.",
+                    "stack": "TimeoutError: page.waitForFunction: Timeout 75000ms exceeded.\n    at C:\\Users\\dohwa\\orca\\workspaces\\MIND GYM\\mg-npc\\web\\tests\\e2e\\npc-beta.spec.ts:74:20",
+                    "location": {
+                      "file": "C:\\Users\\dohwa\\orca\\workspaces\\MIND GYM\\mg-npc\\web\\tests\\e2e\\npc-beta.spec.ts",
+                      "column": 20,
+                      "line": 74
+                    },
+                    "snippet": "  72 |   await setClock(page, \"2026-11-04T12:15:00+09:00\");\n  73 |   await expect(page.getByText(/포징 타임! 하체 트레이너/)).toBeVisible();\n> 74 |   try { await page.waitForFunction(() => {\n     |                    ^\n  75 |     const state = (window as unknown as { __MIND_GYM_NPC__: { snapshot: () => { actors: { id: string; posingPhase: string }[] } } }).__MIND_GYM_NPC__.snapshot();\n  76 |     return state.actors.find(a => a.id === \"trainer_lower\")?.posingPhase === \"show\";\n  77 |   }, undefined, { timeout: 75000 }); } finally {"
+                  },
+                  "errors": [
+                    {
+                      "location": {
+                        "file": "C:\\Users\\dohwa\\orca\\workspaces\\MIND GYM\\mg-npc\\web\\tests\\e2e\\npc-beta.spec.ts",
+                        "column": 20,
+                        "line": 74
+                      },
+                      "message": "TimeoutError: page.waitForFunction: Timeout 75000ms exceeded.\n\n  72 |   await setClock(page, \"2026-11-04T12:15:00+09:00\");\n  73 |   await expect(page.getByText(/포징 타임! 하체 트레이너/)).toBeVisible();\n> 74 |   try { await page.waitForFunction(() => {\n     |                    ^\n  75 |     const state = (window as unknown as { __MIND_GYM_NPC__: { snapshot: () => { actors: { id: string; posingPhase: string }[] } } }).__MIND_GYM_NPC__.snapshot();\n  76 |     return state.actors.find(a => a.id === \"trainer_lower\")?.posingPhase === \"show\";\n  77 |   }, undefined, { timeout: 75000 }); } finally {\n    at C:\\Users\\dohwa\\orca\\workspaces\\MIND GYM\\mg-npc\\web\\tests\\e2e\\npc-beta.spec.ts:74:20"
+                    }
+                  ],
+                  "stdout": [],
+                  "stderr": [],
+                  "retry": 0,
+                  "startTime": "2026-11-04T05:33:17.980Z",
+                  "annotations": [],
+                  "attachments": [
+                    {
+                      "name": "screenshot",
+                      "contentType": "image/png",
+                      "path": "C:\\Users\\dohwa\\orca\\workspaces\\MIND GYM\\mg-npc\\docs\\qa\\T07\\test-results\\npc-beta-upper-trainer-gag-7940b-l-use-visible-state-machine\\test-failed-1.png"
+                    },
+                    {
+                      "name": "error-context",
+                      "contentType": "text/markdown",
+                      "path": "C:\\Users\\dohwa\\orca\\workspaces\\MIND GYM\\mg-npc\\docs\\qa\\T07\\test-results\\npc-beta-upper-trainer-gag-7940b-l-use-visible-state-machine\\error-context.md"
+                    },
+                    {
+                      "name": "trace",
+                      "contentType": "application/zip",
+                      "path": "C:\\Users\\dohwa\\orca\\workspaces\\MIND GYM\\mg-npc\\docs\\qa\\T07\\test-results\\npc-beta-upper-trainer-gag-7940b-l-use-visible-state-machine\\trace.zip"
+                    }
+                  ],
+                  "errorLocation": {
+                    "file": "C:\\Users\\dohwa\\orca\\workspaces\\MIND GYM\\mg-npc\\web\\tests\\e2e\\npc-beta.spec.ts",
+                    "column": 20,
+                    "line": 74
+                  }
+                }
+              ],
+              "status": "unexpected"
+            }
+          ],
+          "id": "394c43648dca94b79509-ed4176dd51206681354f",
+          "file": "npc-beta.spec.ts",
+          "line": 66,
+          "column": 5
+        }
+      ]
+    }
+  ],
+  "errors": [],
+  "stats": {
+    "startTime": "2026-11-04T05:31:20.054Z",
+    "duration": 241420.182,
+    "expected": 1,
+    "skipped": 0,
+    "unexpected": 2,
+    "flaky": 0
+  }
+}

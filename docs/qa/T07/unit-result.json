@@ -1,0 +1,6 @@
+{
+  "stage": "unit",
+  "exitCode": 0,
+  "command": "pnpm -C web exec vitest run tests/unit/npc --no-file-parallelism --maxWorkers=1",
+  "finished": "2026-11-04T14:17:46.6457367+09:00"
+}

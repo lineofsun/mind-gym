@@ -1,0 +1,84 @@
+
+Running 3 tests using 1 worker
+
+(node:47720) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+(Use `node --trace-warnings ...` to show where the warning was created)
+  ok 1 tests\e2e\npc-beta.spec.ts:22:5 › NPC profiles, keyboard focus, exact careers and UI bridge (20.7s)
+  x  2 tests\e2e\npc-beta.spec.ts:41:5 › KST reminder to full yoga attendance records one workout and growth (1.5m)
+(node:35020) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+(Use `node --trace-warnings ...` to show where the warning was created)
+  x  3 tests\e2e\npc-beta.spec.ts:66:5 › upper trainer gag and posing arrival use visible state machine (1.9m)
+
+
+  1) tests\e2e\npc-beta.spec.ts:41:5 › KST reminder to full yoga attendance records one workout and growth 
+
+    Error: expect(locator).toHaveAttribute(expected) failed
+
+    Locator:  getByTestId('yoga-class')
+    Expected: "saved"
+    Received: "incomplete"
+    Timeout:  20000ms
+
+    Call log:
+      - Expect "toHaveAttribute" getByTestId('yoga-class') with timeout 20000ms
+      - waiting for getByTestId('yoga-class')
+        3 × locator resolved to <section data-status="joined" data-testid="yoga-class" class="npc-yoga npc-panel" aria-label="헐크호건의 3분 호흡 클래스">…</section>
+          - unexpected value "joined"
+        40 × locator resolved to <section data-testid="yoga-class" data-status="incomplete" class="npc-yoga npc-panel" aria-label="헐크호건의 3분 호흡 클래스">…</section>
+           - unexpected value "incomplete"
+
+
+      55 |   await page.evaluate(() => { window.requestAnimationFrame = () => 0; });
+      56 |   await page.clock.runFor(179000);
+    > 57 |   await expect(page.getByTestId("yoga-class")).toHaveAttribute("data-status", "saved", { timeout: 20000 });
+         |                                                ^
+      58 |   const result = await page.evaluate(async () => {
+      59 |     const api = (window as unknown as { __NPC_PREVIEW__: { api: { workout: { list: () => Promise<unknown[]> }; growth: { points: () => Promise<{ points: number }> } } } }).__NPC_PREVIEW__.api;
+      60 |     return { logs: await api.workout.list(), points: (await api.growth.points()).points };
+        at C:\Users\dohwa\orca\workspaces\MIND GYM\mg-npc\web\tests\e2e\npc-beta.spec.ts:57:48
+
+    attachment #1: screenshot (image/png) ──────────────────────────────────────────────────────────
+    ..\docs\qa\T07\test-results\npc-beta-KST-reminder-to-f-daedd-ords-one-workout-and-growth\test-failed-1.png
+    ────────────────────────────────────────────────────────────────────────────────────────────────
+
+    Error Context: ..\docs\qa\T07\test-results\npc-beta-KST-reminder-to-f-daedd-ords-one-workout-and-growth\error-context.md
+
+    attachment #3: trace (application/zip) ─────────────────────────────────────────────────────────
+    ..\docs\qa\T07\test-results\npc-beta-KST-reminder-to-f-daedd-ords-one-workout-and-growth\trace.zip
+    Usage:
+
+        pnpm exec playwright show-trace ..\docs\qa\T07\test-results\npc-beta-KST-reminder-to-f-daedd-ords-one-workout-and-growth\trace.zip
+
+    ────────────────────────────────────────────────────────────────────────────────────────────────
+
+  2) tests\e2e\npc-beta.spec.ts:66:5 › upper trainer gag and posing arrival use visible state machine 
+
+    TimeoutError: page.waitForFunction: Timeout 75000ms exceeded.
+
+      72 |   await setClock(page, "2026-11-04T12:15:00+09:00");
+      73 |   await expect(page.getByText(/포징 타임! 하체 트레이너/)).toBeVisible();
+    > 74 |   try { await page.waitForFunction(() => {
+         |                    ^
+      75 |     const state = (window as unknown as { __MIND_GYM_NPC__: { snapshot: () => { actors: { id: string; posingPhase: string }[] } } }).__MIND_GYM_NPC__.snapshot();
+      76 |     return state.actors.find(a => a.id === "trainer_lower")?.posingPhase === "show";
+      77 |   }, undefined, { timeout: 75000 }); } finally {
+        at C:\Users\dohwa\orca\workspaces\MIND GYM\mg-npc\web\tests\e2e\npc-beta.spec.ts:74:20
+
+    attachment #1: screenshot (image/png) ──────────────────────────────────────────────────────────
+    ..\docs\qa\T07\test-results\npc-beta-upper-trainer-gag-7940b-l-use-visible-state-machine\test-failed-1.png
+    ────────────────────────────────────────────────────────────────────────────────────────────────
+
+    Error Context: ..\docs\qa\T07\test-results\npc-beta-upper-trainer-gag-7940b-l-use-visible-state-machine\error-context.md
+
+    attachment #3: trace (application/zip) ─────────────────────────────────────────────────────────
+    ..\docs\qa\T07\test-results\npc-beta-upper-trainer-gag-7940b-l-use-visible-state-machine\trace.zip
+    Usage:
+
+        pnpm exec playwright show-trace ..\docs\qa\T07\test-results\npc-beta-upper-trainer-gag-7940b-l-use-visible-state-machine\trace.zip
+
+    ────────────────────────────────────────────────────────────────────────────────────────────────
+
+  2 failed
+    tests\e2e\npc-beta.spec.ts:41:5 › KST reminder to full yoga attendance records one workout and growth 
+    tests\e2e\npc-beta.spec.ts:66:5 › upper trainer gag and posing arrival use visible state machine 
+  1 passed (4.0m)

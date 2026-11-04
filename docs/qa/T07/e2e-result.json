@@ -1,0 +1,6 @@
+{
+  "stage": "e2e",
+  "exitCode": 1,
+  "command": "pnpm -C web exec playwright test --config ../docs/qa/T07/playwright.config.ts",
+  "finished": "2026-11-04T14:35:22.4817690+09:00"
+}
