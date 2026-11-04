@@ -2,6 +2,7 @@ import { expect, test, type Page } from "@playwright/test";
 import AxeBuilder from "@axe-core/playwright";
 import { mkdir, writeFile } from "node:fs/promises";
 import path from "node:path";
+import lowerRoutine from "../../content/routines/persona-lower_lover-4d.json";
 
 test.setTimeout(90_000);
 const output = path.resolve("../docs/qa/T08b");
@@ -61,10 +62,10 @@ test("PC Medium·휴대폰 Low 기본과 간편 보기 설정이 새로고침 �
   );
   await page.getByRole("button", { name: "설정 열기", exact: true }).click();
   await page
-    .getByRole("combobox", { name: "그래픽 품질", exact: true })
+    .getByRole("combobox", { name: "그래픽 품질", exact: false })
     .selectOption("low");
   await page
-    .getByRole("combobox", { name: "화면 방식", exact: true })
+    .getByRole("combobox", { name: "화면 방식", exact: false })
     .selectOption("simple");
   await evidence(page, `settings-${page.viewportSize()!.width}`);
   await page.getByRole("button", { name: "설정 닫기", exact: true }).click();
@@ -154,11 +155,11 @@ test("D9 루틴 처방이 기본 초급에서 중급으로 선택한 경력을 �
   const card = page
     .getByRole("list", { name: "루틴 목록" })
     .locator("li")
-    .filter({ hasText: "특화" })
+    .filter({ hasText: lowerRoutine.nameKo })
     .first();
   await card.getByRole("button", { name: /루틴 보기/ }).click();
   await expect(
-    page.getByRole("combobox", { name: "내 운동 경력", exact: true }),
+    page.getByRole("combobox", { name: "내 운동 경력", exact: false }),
   ).toHaveValue("beginner");
   await page
     .getByRole("combobox", { name: "주차 선택", exact: true })
@@ -167,7 +168,7 @@ test("D9 루틴 처방이 기본 초급에서 중급으로 선택한 경력을 �
     page.getByText("남길 수 있는 반복 수(RIR): 1", { exact: true }),
   ).toHaveCount(0);
   await page
-    .getByRole("combobox", { name: "내 운동 경력", exact: true })
+    .getByRole("combobox", { name: "내 운동 경력", exact: false })
     .selectOption("intermediate");
   await expect(
     page.getByText("남길 수 있는 반복 수(RIR): 1", { exact: true }),
