@@ -29,11 +29,16 @@ export function requireDatabaseResult(result: DatabaseResult): InquiryRow {
 
 export function inquirySummary(row: InquiryRow): InquirySummary {
   const relatedJob = Array.isArray(row.bot_jobs) ? row.bot_jobs[0] : row.bot_jobs;
+  const reviewedReply = Array.isArray(row.inquiry_replies) ? row.inquiry_replies[0] : row.inquiry_replies;
+  const reviewer = Array.isArray(reviewedReply?.trainer_recipients) ? reviewedReply.trainer_recipients[0] : reviewedReply?.trainer_recipients;
+  const reviewerName = row.answer_source === "ai" && ["reviewed", "edited"].includes(row.review_status ?? "") && reviewedReply?.source === "ai"
+    ? reviewer?.display_name.trim() : undefined;
   const botStatus = row.bot_status ?? relatedJob?.status ?? (row.ai_consent && ["ai_honeyram", "ai_honeyram_holo"].includes(row.trainer_id) && row.category !== "pain" && row.request_type ? "needs_human" : undefined);
   const botStatuses: Record<string, InquirySummary["status"]> = { queued: "queued", claimed: "writing", held: "reviewing", needs_human: "needs_human", cancelled: "needs_human" };
   const status: InquirySummary["status"] = row.review_status === "retracted" ? "revoked" : row.status === "answered" || row.answered_at ? (row.answer_version ?? 1) > 1 ? "updated" : "answered" : botStatuses[botStatus ?? ""] ?? "received";
   return { code: row.public_code, category: row.category, status, aiConsent: row.ai_consent === true, createdAt: row.created_at, ...(row.answered_at ? { answeredAt: row.answered_at } : {}), trainerId: row.trainer_id, demo: false,
     ...(row.answer_source ? { answerSource: row.answer_source } : {}), ...(row.answer_version ? { answerVersion: row.answer_version } : {}), ...(row.review_status ? { reviewStatus: row.review_status } : {}),
+    ...(reviewerName ? { reviewerName } : {}),
   };
 }
 

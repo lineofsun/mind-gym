@@ -31,6 +31,7 @@ export interface InquirySummary {
   answerSource?: "ai" | "human";
   answerVersion?: number;
   reviewStatus?: "unreviewed" | "reviewed" | "edited" | "retracted";
+  reviewerName?: string;
 }
 export type InquiryAttachment =
   | { type: "diet"; card: { title: string; rationale: string; meals: Array<{ meal: "breakfast" | "lunch" | "dinner" | "snack"; foodName: string; kcal: number; carbG: number; proteinG: number; fatG: number }>; note: string; demo: boolean } }
@@ -43,6 +44,10 @@ export interface InquiryDetail extends InquirySummary {
   disclaimer?: string;
 }
 export interface ReplyInput { body: string; attachments?: InquiryAttachment[] }
+export interface ReplyReviewer {
+  source: "ai" | "human";
+  trainer_recipients: { display_name: string } | Array<{ display_name: string }> | null;
+}
 export interface InquiryRow {
   id: string;
   public_code: string;
@@ -62,6 +67,7 @@ export interface InquiryRow {
   review_status?: "unreviewed" | "reviewed" | "edited" | "retracted" | null;
   bot_status?: string;
   bot_jobs?: { status: string } | Array<{ status: string }> | null;
+  inquiry_replies?: ReplyReviewer | ReplyReviewer[] | null;
 }
 export interface ReplyRow { body_enc: string; created_at: string }
 export interface Recipient { id: string; trainer_id: string }

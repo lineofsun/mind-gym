@@ -1,5 +1,5 @@
 import type { SupabaseClient } from "@supabase/supabase-js";
-import type { CreateInquiryData, DatabaseResult, InquiryRepository, InquiryRow, Recipient } from "./types.ts";
+import type { CreateInquiryData, DatabaseResult, InquiryRepository, InquiryRow, Recipient, ReplyReviewer } from "./types.ts";
 import { InquiryError } from "./types.ts";
 import { requireDatabaseResult } from "./service.ts";
 
@@ -32,7 +32,7 @@ export class SupabaseInquiryRepository implements InquiryRepository {
 
   async mine(userId: string): Promise<InquiryRow[]> {
     // This query intentionally omits all encrypted fields and hashes.
-    const { data, error } = await this.db.from("inquiries").select("id, public_code, user_id, trainer_id, category, request_type, status, created_at, answered_at, ai_consent, answer_source, answer_version, review_status, bot_jobs(status)").eq("user_id", userId).order("created_at", { ascending: false }).limit(200).returns<InquiryRow[]>();
+    const { data, error } = await this.db.from("inquiries").select("id, public_code, user_id, trainer_id, category, request_type, status, created_at, answered_at, ai_consent, answer_source, answer_version, review_status, bot_jobs(status), inquiry_replies(source,trainer_recipients(display_name))").eq("user_id", userId).order("created_at", { ascending: false }).limit(200).returns<InquiryRow[]>();
     if (error) throw new InquiryError("STORAGE_READ", "문의 목록을 불러올 수 없습니다.", 503);
     return data ?? [];
   }
@@ -61,6 +61,13 @@ export class SupabaseInquiryRepository implements InquiryRepository {
       const bot = await this.db.from("bot_jobs").select("status").eq("inquiry_id", row.id).maybeSingle();
       if (bot.error) throw new InquiryError("STORAGE_READ", "답변 준비 상태를 확인할 수 없습니다.", 503);
       row.bot_status = bot.data?.status ?? "needs_human";
+    }
+    if (result.ok && row?.answer_source === "ai" && ["reviewed", "edited"].includes(row.review_status ?? "")) {
+      // Historical reviewer metadata comes only from the actual reply's recipient relation.
+      // Never select private recipient IDs, Telegram details, or encrypted reply contents here.
+      const reviewer = await this.db.from("inquiry_replies").select("source,trainer_recipients(display_name)").eq("inquiry_id", row.id).eq("source", "ai").maybeSingle<ReplyReviewer>();
+      if (reviewer.error) throw new InquiryError("STORAGE_READ", "답변 검토 정보를 확인할 수 없습니다.", 503);
+      row.inquiry_replies = reviewer.data;
     }
     return result;
   }

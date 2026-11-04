@@ -2,7 +2,7 @@
 import { beforeEach, describe, expect, it, vi } from "vitest";
 import { createEncryption } from "../../lib/server/security/crypto.ts";
 import { hashPin, hashSecret, verifyPin, verifySecret } from "../../lib/server/security/password.ts";
-import { InquiryService, REPLY_DISCLAIMER, outboxContext, requireDatabaseResult } from "../../lib/server/inquiries/service.ts";
+import { InquiryService, REPLY_DISCLAIMER, inquirySummary, outboxContext, requireDatabaseResult } from "../../lib/server/inquiries/service.ts";
 import { parseInquiryInput, parseReplyInput, resolveTrainer } from "../../lib/server/inquiries/validation.ts";
 import { inquiryMessage, telegramTransport } from "../../lib/server/telegram/messages.ts";
 import { botContext } from "../../lib/server/bot/privacy.ts";
@@ -13,6 +13,20 @@ const now = () => new Date("2026-11-04T05:00:00.000Z");
 const visitor = "visitor-one";
 const admin = "admin-one";
 const inquiry: InquiryInput = { category: "diet", content: "운동 후 식사 구성이 궁금합니다.", pin: "4821", meta: { trainerId: "ai_honeyram", requestType: "diet_plan", weightKg: 72 } };
+
+describe("검토자 표시명 최소 공개", () => {
+  const row: InquiryRow = { id:"test-id",public_code:"MG-2611-12345678901234567890",user_id:"visitor",trainer_id:"ai_honeyram",category:"diet",request_type:"diet_plan",content_enc:"enc",meta_enc:null,pin_hash:"hash",status:"answered",created_at:now().toISOString(),answered_at:now().toISOString(),answer_source:"ai",review_status:"reviewed",inquiry_replies:{source:"ai",trainer_recipients:{display_name:"등록 관리자"}} };
+  it("검토된 AI 답변에서 실제 관계의 표시명만 제공한다", () => {
+    expect(inquirySummary(row).reviewerName).toBe("등록 관리자");
+    expect(inquirySummary({...row,review_status:"edited"}).reviewerName).toBe("등록 관리자");
+    expect(inquirySummary({...row,inquiry_replies:null}).reviewerName).toBeUndefined();
+    expect(inquirySummary(row)).not.toHaveProperty("inquiry_replies");
+  });
+  it("미검토·철회·사람 답변에는 검토자 이름을 추정하지 않는다", () => {
+    for (const review_status of ["unreviewed","retracted"] as const) expect(inquirySummary({...row,review_status}).reviewerName).toBeUndefined();
+    expect(inquirySummary({...row,answer_source:"human"}).reviewerName).toBeUndefined();
+  });
+});
 
 class MockRepository implements InquiryRepository {
   rows: InquiryRow[] = [];

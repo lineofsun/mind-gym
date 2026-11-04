@@ -126,7 +126,7 @@ export async function handleApiRequest(request: Request): Promise<Response> {
       const assigned = await db.from("inquiry_recipients").select("inquiry_id").eq("recipient_id", session.recipientId);
       if (assigned.error) throw new Error("INQUIRY_LIST_FAILED");
       if (!assigned.data.length) return [];
-      const { data, error } = await db.from("inquiries").select("id,public_code,category,status,created_at,answered_at,trainer_id,request_type,ai_consent,answer_source,answer_version,review_status,bot_jobs(status)").in("id", assigned.data.map((row) => row.inquiry_id)).order("created_at", { ascending: false }).limit(200);
+      const { data, error } = await db.from("inquiries").select("id,public_code,category,status,created_at,answered_at,trainer_id,request_type,ai_consent,answer_source,answer_version,review_status,bot_jobs(status),inquiry_replies(source,trainer_recipients(display_name))").in("id", assigned.data.map((row) => row.inquiry_id)).order("created_at", { ascending: false }).limit(200);
       if (error) throw new Error("INQUIRY_LIST_FAILED");
       return (data as InquiryRow[]).map(inquirySummary);
     }
