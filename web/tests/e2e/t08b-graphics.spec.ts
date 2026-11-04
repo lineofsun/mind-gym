@@ -118,8 +118,12 @@ test("WebGL이 없어도 가입·자동 출석·문의 패널을 사용할 수 �
   ).toBeVisible();
   await page.getByRole("button", { name: "메뉴 닫기", exact: true }).click();
   await page.getByRole("button", { name: "출석 열기", exact: true }).click();
+  // 자동 출석의 증거: HUD 알림("오늘 출석 완료", 5초 뒤 사라짐)이 아니라 출석 패널의 연속 출석 일수(≥1)를 본다.
   await expect(
-    page.getByText("오늘 출석 완료", { exact: false }).first(),
+    page
+      .getByRole("dialog", { name: "출석", exact: true })
+      .locator("strong", { hasText: /^[1-9]\d*일$/ })
+      .first(),
   ).toBeVisible();
   await page.getByRole("button", { name: "출석 닫기", exact: true }).click();
   await page.getByRole("button", { name: "문의 열기", exact: true }).click();
@@ -154,7 +158,8 @@ test("D9 루틴 처방이 기본 초급에서 중급으로 선택한 경력을 �
   const card = page
     .getByRole("list", { name: "루틴 목록" })
     .locator("li")
-    .filter({ hasText: "특화" })
+    // 콘텐츠 갱신(C02·D9)으로 루틴 이름이 "하체 특화…"에서 "하체 덕후 과학적 근비대 주 4일 루틴"으로 바뀜 — 하체 트레이너 추천 카드로 맞춘다.
+    .filter({ hasText: /하체 트레이너 추천|특화/ })
     .first();
   await card.getByRole("button", { name: /루틴 보기/ }).click();
   await expect(

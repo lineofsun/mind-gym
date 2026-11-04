@@ -88,6 +88,7 @@ export function SettingsPanel({
               <span>그래픽 품질</span>
               <select
                 className="mg-input"
+                aria-label="그래픽 품질"
                 value={preferences.quality}
                 onChange={(event) =>
                   updateGraphics({
@@ -111,6 +112,7 @@ export function SettingsPanel({
               <span>화면 방식</span>
               <select
                 className="mg-input"
+                aria-label="화면 방식"
                 value={preferences.view}
                 onChange={(event) =>
                   updateGraphics({ view: event.target.value as GraphicsView })
