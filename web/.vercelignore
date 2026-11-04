@@ -1,0 +1,13 @@
+# Vercel CLI upload exclusions (secrets and local-only artifacts)
+.env
+.env.*
+!.env.example
+.vercel
+node_modules
+.next
+out
+coverage
+playwright-report
+test-results
+tests
+*.log
