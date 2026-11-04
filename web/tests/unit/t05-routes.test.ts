@@ -53,9 +53,9 @@ describe("Route Handlers 보안·연결", () => {
   it("가입은 만14세 확인 없이 진행하지 않는다", async () => {
     const input = {nickname:"방문자",password:"test-password",gender:"male"};
     expect((await handleApiRequest(request("/api/auth/signup",input))).status).toBe(400);
-    expect((await handleApiRequest(request("/api/auth/signup",{...input,age14Confirmed:false}))).status).toBe(400);
+    expect((await handleApiRequest(request("/api/auth/signup",{...input,ageConfirmed:false}))).status).toBe(400);
     expect(mocks.signup).not.toHaveBeenCalled();
     mocks.signup.mockResolvedValue({id:"visitor"});
-    expect((await handleApiRequest(request("/api/auth/signup",{...input,age14Confirmed:true}))).status).toBe(200);
+    expect((await handleApiRequest(request("/api/auth/signup",{...input,ageConfirmed:true}))).status).toBe(200);
   });
 });

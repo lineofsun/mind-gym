@@ -233,7 +233,8 @@ create function public.mg_award_experience(p_event_id text,p_date date default (
 returns jsonb language plpgsql security definer set search_path=public,pg_temp as $$
 begin
   if auth.uid() is null then raise exception 'UNAUTHENTICATED' using errcode='42501'; end if;
-  if char_length(p_event_id) not between 1 and 160 or p_event_id is null or p_date is distinct from (now() at time zone 'Asia/Seoul')::date
+  p_event_id := btrim(p_event_id);
+  if char_length(p_event_id) not between 1 and 200 or p_event_id is null or p_date is distinct from (now() at time zone 'Asia/Seoul')::date
     then raise exception 'VALIDATION'; end if;
   perform public.mg_growth_award(auth.uid(),'experience:'||p_event_id,3);
   return public.mg_growth_status();

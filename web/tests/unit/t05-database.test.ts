@@ -207,9 +207,12 @@ describe("T05 성장 포인트", () => {
   it("체험 이벤트 재전송과 과거 날짜 포인트 조작을 거부한다", async () => {
     await db.query("select set_config('request.jwt.claim.sub',$1,true)",[owner]);
     const first=await rpc("mg_award_experience",["stable-event"]);
-    const second=await rpc("mg_award_experience",["stable-event"]);
+    const second=await rpc("mg_award_experience",[" stable-event "]);
     expect(first).toMatchObject({points:3,todayPoints:3});
     expect(second).toMatchObject({points:3,todayPoints:3});
+    expect(await rpc("mg_award_experience",["e".repeat(200)])).toMatchObject({points:6,todayPoints:6});
+    await expect(asRole("authenticated",owner,"select mg_award_experience($1)",["e".repeat(201)])).rejects.toThrow(/VALIDATION/);
+    await expect(asRole("authenticated",owner,"select mg_award_experience($1)",["   "])).rejects.toThrow(/VALIDATION/);
     await expect(asRole("authenticated",owner,"select mg_award_experience('backdate','2020-01-01')")).rejects.toThrow(/VALIDATION/);
   });
 });

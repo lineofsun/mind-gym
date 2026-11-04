@@ -17,7 +17,7 @@ import { ApiError } from "../../lib/server/http.ts";
 
 const userId = "10000000-0000-4000-8000-000000000001";
 const credentials = { nickname: "Tester", password: "example-password" };
-const signupInput = { ...credentials, gender: "male" as const, age14Confirmed: true as const };
+const signupInput = { ...credentials, gender: "male" as const, ageConfirmed: true as const };
 const request = () => new Request("https://mindgym.test/api/auth/signup", { method: "POST", headers: { origin: "https://mindgym.test" } });
 const oldCode = "ABCD1234WXYZ";
 const oldHash = `test-hash:${oldCode}`;

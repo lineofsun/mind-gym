@@ -3,7 +3,7 @@ import type { SupabaseClient } from "@supabase/supabase-js";
 import { createRealClientApi } from "../../lib/client-api/real/index.ts";
 
 const visitor = { id: "visitor-id", nickname: "운동방문자", gender: "male" as const };
-const signup = { nickname: visitor.nickname, gender: "male" as const, password: "test-password", age14Confirmed: true as const };
+const signup = { nickname: visitor.nickname, gender: "male" as const, password: "test-password", ageConfirmed: true as const };
 const growth = { points: 10, level: 1, todayPoints: 10, dailyCap: 30, nextLevelAt: 100 };
 
 function database(results: Array<{ data: unknown; error: { code: string } | null }> = []) {
@@ -23,6 +23,10 @@ function database(results: Array<{ data: unknown; error: { code: string } | null
 }
 
 describe("T05 실제 ClientApi", () => {
+  it("로그아웃은 서버 응답을 노출하지 않고 완료만 반환한다", async () => {
+    const fetcher = vi.fn<typeof fetch>().mockResolvedValue(new Response(JSON.stringify({ loggedOut: true })));
+    await expect(createRealClientApi({ fetch: fetcher }).auth.logout()).resolves.toBeUndefined();
+  });
   it("브리지 가용성은 본인 대기열 계약을 그대로 반환한다", async () => {
     const availability = { status: "offline", queueDepth: 2, lastHeartbeatAt: null, autoPublish: false, demo: false };
     const fetcher = vi.fn<typeof fetch>().mockResolvedValue(new Response(JSON.stringify(availability)));
@@ -78,7 +82,8 @@ describe("T05 실제 ClientApi", () => {
   it("만 14세 이상을 확인하지 않은 가입은 자동 동의 없이 거부한다", async () => {
     const fetcher = vi.fn<typeof fetch>();
     const api = createRealClientApi({ fetch: fetcher });
-    await expect(api.auth.signup({ ...signup, age14Confirmed: false } as never)).rejects.toMatchObject({ code: "VALIDATION" });
+    await expect(api.auth.signup({ ...signup, ageConfirmed: false })).rejects.toMatchObject({ code: "VALIDATION" });
+    await expect(api.auth.signup({ nickname: signup.nickname, gender: signup.gender, password: signup.password })).rejects.toMatchObject({ code: "VALIDATION" });
     expect(fetcher).not.toHaveBeenCalled();
   });
 
@@ -87,8 +92,9 @@ describe("T05 실제 ClientApi", () => {
     const db = database([{ data: row, error: null }]);
     const api = createRealClientApi({ supabase: db.client });
     const result = await api.workout.add({ date: row.date, exerciseId: row.exercise_id, exerciseName: row.exercise_name,
-      sets: row.sets, durationMin: 10, source: "simulation", sourceEventId: "sim-event-1" });
+      sets: row.sets, durationMin: 10, source: "simulation", sourceEventId: " sim-event-1 " });
     expect(result.id).toBe("workout-1");
+    expect(db.calls).toContainEqual({ table: "workout_logs", method: "eq", args: ["source_event_id", "sim-event-1"] });
     expect(db.calls.some((call) => call.method === "insert")).toBe(false);
   });
 
@@ -102,9 +108,14 @@ describe("T05 실제 ClientApi", () => {
 
   it("성장 수치는 서버 RPC만 사용하고 클라이언트에서 올리지 않는다", async () => {
     const db = database();
-    const api = createRealClientApi({ supabase: db.client });
-    await expect(api.growth.awardExperience({ id: "experience-1", date: "2026-11-04" })).resolves.toEqual(growth);
+    const api = createRealClientApi({ supabase: db.client, now: () => new Date("2026-11-04T12:00:00Z") });
+    await expect(api.growth.awardExperience({ id: " experience-1 ", date: "2026-11-04" })).resolves.toEqual(growth);
     expect(db.rpc).toHaveBeenCalledWith("mg_award_experience", { p_event_id: "experience-1", p_date: "2026-11-04" });
+    await expect(api.growth.awardExperience({ id: "e".repeat(200) })).resolves.toEqual(growth);
+    await expect(api.growth.awardExperience({ id: "e".repeat(201) })).rejects.toMatchObject({ code: "VALIDATION" });
+    await expect(api.growth.awardExperience({ id: " " })).rejects.toMatchObject({ code: "VALIDATION" });
+    await expect(api.growth.awardExperience({ id: "event", date: "2026-11-03" })).rejects.toMatchObject({ code: "VALIDATION" });
+    expect(db.rpc).toHaveBeenCalledTimes(2);
     expect(db.from).not.toHaveBeenCalled();
   });
 

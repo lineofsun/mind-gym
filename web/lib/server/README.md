@@ -31,6 +31,7 @@
 5. 크론은 서버 Bearer로 `/api/cron/outbox`, `/api/cron/reminders`, `/api/cron/bot`을 호출한다. outbox는 2분 lease와 fencing 토큰을 사용하며, 재시도는 최대 6회·지수 backoff, PIN 암호문 TTL은 24시간이다. 발송 성공/TTL 만료/최대 실패 시 payload를 지운다.
 6. 텔레그램 승인 G4 후에만 발송 플래그와 webhook을 연결한다. 등록·알림은 private chat와 Telegram user ID의 일치를 요구한다. `/start reg_…`·`/status` 응답도 아웃박스로 전달한다.
 7. D10 브리지 실연결은 별도 승인 후 한다. 첫 운영 설정 `autoPublish=false`는 관리자 승인 모드다. 서비스에 별도 LLM SDK/API 호출은 없다.
+8. T01의 `web/content/exercises/*.json`을 통합하고 API 빌드 추적 파일에 해당 JSON이 포함되는지 확인한다. `research/out/exercises`는 별도 브랜치의 로컬 개발 fallback이며 프로젝트 밖 파일은 기본 Next 배포 추적에 포함되지 않으므로 운영에서 의존하지 않는다. 서버는 두 운동 폴더로 파일 접근을 한정한다.
 
 Telegram API에는 발송 멱등 키가 없으므로 네트워크 단절이 ‘전달 성공 후 응답 유실’에 발생하면 드물게 알림이 중복될 수 있다. DB lease는 동시 발송을 막지만 외부 전송의 exactly-once를 보장하지는 않는다. 알림에는 문의 본문이 없다.
 

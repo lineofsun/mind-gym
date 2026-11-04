@@ -173,7 +173,7 @@ export function createRealClientApi(options: RealClientApiOptions = {}): RealCli
     demo: false,
     auth: {
       async signup(input) {
-        if (!("age14Confirmed" in input) || input.age14Confirmed !== true) {
+        if (!("ageConfirmed" in input) || input.ageConfirmed !== true) {
           throw new ClientApiError("VALIDATION", "만 14세 이상 확인이 필요합니다.");
         }
         const result = await request<Visitor & { recoveryCode?: string; authenticated?: boolean }>("/api/auth/signup", {
@@ -184,7 +184,7 @@ export function createRealClientApi(options: RealClientApiOptions = {}): RealCli
         return { id: result.id, nickname: result.nickname, gender: result.gender };
       },
       login: (input) => request<Visitor>("/api/auth/login", input),
-      logout: () => request<void>("/api/auth/logout", {}),
+      async logout() { await request("/api/auth/logout", {}); },
       session: () => request<Visitor | null>("/api/auth/session"),
     },
     async recover(input) {
@@ -267,14 +267,14 @@ export function createRealClientApi(options: RealClientApiOptions = {}): RealCli
         const parsed = workoutSchema.safeParse(input);
         if (!parsed.success) throw new ClientApiError("VALIDATION", "운동 입력을 확인해 주세요.");
         const uid = await userId();
-        if (input.sourceEventId) {
-          const existing = await db().from("workout_logs").select().eq("user_id", uid).eq("source_event_id", input.sourceEventId).maybeSingle();
+        if (parsed.data.sourceEventId) {
+          const existing = await db().from("workout_logs").select().eq("user_id", uid).eq("source_event_id", parsed.data.sourceEventId).maybeSingle();
           if (existing.error) failure(existing.error);
           if (existing.data) return workoutFromRow(existing.data as WorkoutRow);
         }
         const { data, error } = await db().from("workout_logs").insert({ user_id: uid, ...workoutToRow(parsed.data) }).select().single();
-        if (error?.code === "23505" && input.sourceEventId) {
-          const duplicate = await db().from("workout_logs").select().eq("user_id", uid).eq("source_event_id", input.sourceEventId).single();
+        if (error?.code === "23505" && parsed.data.sourceEventId) {
+          const duplicate = await db().from("workout_logs").select().eq("user_id", uid).eq("source_event_id", parsed.data.sourceEventId).single();
           if (duplicate.error) failure(duplicate.error);
           return workoutFromRow(duplicate.data as WorkoutRow);
         }
@@ -339,7 +339,9 @@ export function createRealClientApi(options: RealClientApiOptions = {}): RealCli
       async level() { return (await points()).level; },
       async awardExperience({ id, date = today() }) {
         validDate(date);
-        const { data, error } = await db().rpc("mg_award_experience", { p_event_id: id, p_date: date });
+        const eventId = id.trim();
+        if (!eventId || eventId.length > 200 || date !== today()) throw new ClientApiError("VALIDATION", "체험 이벤트와 날짜를 확인해 주세요.");
+        const { data, error } = await db().rpc("mg_award_experience", { p_event_id: eventId, p_date: date });
         if (error) failure(error, true);
         return data as GrowthStatus;
       },

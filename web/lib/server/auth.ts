@@ -7,7 +7,7 @@ import { hashSecret, verifySecret } from "./security/password.ts";
 
 const nickname = z.string().trim().transform((value) => value.normalize("NFKC")).pipe(z.string().regex(/^[가-힣a-zA-Z0-9]{2,12}$/));
 export const credentialsSchema = z.object({ nickname, password: z.string().min(8).max(128) });
-export const signupSchema = credentialsSchema.extend({ gender: z.enum(["male", "female"]), age14Confirmed: z.literal(true), turnstileToken: z.string().max(4096).optional() });
+export const signupSchema = credentialsSchema.extend({ gender: z.enum(["male", "female"]), ageConfirmed: z.literal(true), turnstileToken: z.string().max(4096).optional() });
 export const recoverSchema = z.object({ nickname, recoveryCode: z.string().length(12), password: z.string().min(8).max(128) });
 
 export function normalizeNickname(value: string) { return nickname.parse(value).toLowerCase(); }
