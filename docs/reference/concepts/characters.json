@@ -1,14 +1,17 @@
 {
-  "taskId": "task_aff2bc623b03",
-  "dispatchId": "ctx_9bee60e53db2",
+  "taskId": "task_1fd166811142",
+  "dispatchId": "ctx_c9c57febb5f4",
   "generationTool": "image_gen (built-in)",
   "referenceImages": [
     "assets-src/characters/trainer_upper/concept/concept-sheet-v1-stringer.png",
     "assets-src/characters/ai_honeyram/concept/concept-sheet-v1-original.png",
-    "assets-src/characters/trainer_lower/concept/concept-sheet-v1-curly.png"
+    "assets-src/characters/trainer_lower/concept/concept-sheet-v1-curly.png",
+    "assets-src/characters/trainer_lower/concept/concept-sheet-v2-tank.png",
+    "assets-src/characters/trainer_free/concept/concept-sheet.png",
+    "assets-src/characters/trainer_yoga/concept/concept-sheet.png"
   ],
   "assemblyAuthorization": "코디네이터 ask 응답: 생성 결과의 정면 크롭·배열·흑백 실루엣 마스크를 Pillow로 제작 승인",
-  "approvalGate": "G1 pending",
+  "approvalGate": "조건부 승인(Fable 2026-11-04, ADR-003)",
   "characters": [
     {
       "id": "trainer_lower",
@@ -19,7 +22,7 @@
       "shoulderWaistTarget": 1.55,
       "thighWaistTarget": 0.72,
       "source": "마스터 §5.2 NPC-1",
-      "silhouette": "균형을 조정한 굵은 하체의 X자",
+      "silhouette": "오버핏 티·굵은 종아리·레깅스 쇼츠",
       "silhouetteCode": "A",
       "frontCrop": [
         8,
@@ -27,8 +30,8 @@
         418,
         934
       ],
-      "generatedSourceFile": "exec-43cb9c5f-67f3-408c-9087-ed6e81265dd3.png",
-      "generatedSourceSha256": "d29ec768f501e1de94ba88dc95cdf013bc58a278584c0a5da7dd904b4ee877ad",
+      "generatedSourceFile": "exec-4cc356e5-66ed-467f-a199-7d8fe1c9432f.png",
+      "generatedSourceSha256": "2ced4772b9b71bfac596e13520bcfef000d27407f7024ed0e3a34b4f90966025",
       "conceptPath": "assets-src/characters/trainer_lower/concept/concept-sheet.png",
       "promptsPath": "assets-src/characters/trainer_lower/concept/prompts.md",
       "previousVersion": {
@@ -36,7 +39,15 @@
         "sha256": "008aee7ff6cee3a92bf23b9aab600e9533dded5fb3b7eceb891f09c680103426",
         "generatedSourceFile": "exec-7187f736-f6c2-477b-8de9-2b04ebbc4f67.png"
       },
-      "revisionNote": "하체 볼륨 소폭 축소, 짧은 숏컷과 굵은 눈썹·선명한 턱선의 남성적인 얼굴"
+      "revisionNote": "하체 볼륨 소폭 축소·숏컷·남성적인 얼굴 유지; 최신 사용자 요청 회색 오버핏 반팔 티·검정 7인치 레깅스 쇼츠·무상표 로우컷 캔버스화",
+      "additionalPreviousVersions": [
+        {
+          "path": "assets-src/characters/trainer_lower/concept/concept-sheet-v2-tank.png",
+          "sha256": "d29ec768f501e1de94ba88dc95cdf013bc58a278584c0a5da7dd904b4ee877ad",
+          "generatedSourceFile": "exec-43cb9c5f-67f3-408c-9087-ed6e81265dd3.png",
+          "description": "사용자 숏컷·남성형 얼굴·다리 축소 반영 후 의상 변경 전 시트"
+        }
+      ]
     },
     {
       "id": "trainer_upper",
@@ -64,7 +75,9 @@
         "sha256": "ce6ef1af9c91dd18a3375dff565cc7bcfea048412c10e65581c0c002bd531464",
         "generatedSourceFile": "exec-a83190c3-19d4-4bc9-b91d-a9a12974daef.png"
       },
-      "revisionNote": "검정 스트링어를 흰색 긴팔 컴프레션으로 변경"
+      "revisionNote": "검정 스트링어를 흰색 긴팔 컴프레션으로 변경",
+      "thighWaistTargetOperator": "<=",
+      "thighWaistTargetSource": "ADR-003 D5"
     },
     {
       "id": "trainer_free",
@@ -73,7 +86,7 @@
       "weightKg": 95,
       "bodyFatPercent": 9,
       "shoulderWaistTarget": 1.5,
-      "thighWaistTarget": 0.72,
+      "thighWaistTarget": 0.66,
       "source": "마스터 §5.2 NPC-3",
       "silhouette": "넓고 두꺼운 사각 덩어리",
       "silhouetteCode": "C",
@@ -86,7 +99,9 @@
       "generatedSourceFile": "exec-617549b7-01a3-4be5-a77b-10311ff42ab7.png",
       "generatedSourceSha256": "b3df9aae0aca1a5ea62ecd1c8c2f9cf7f6325b33a2ecfefd65dcc6ec8d1ccd64",
       "conceptPath": "assets-src/characters/trainer_free/concept/concept-sheet.png",
-      "promptsPath": "assets-src/characters/trainer_free/concept/prompts.md"
+      "promptsPath": "assets-src/characters/trainer_free/concept/prompts.md",
+      "thighWaistTargetOperator": "<=",
+      "thighWaistTargetSource": "ADR-003 D5"
     },
     {
       "id": "trainer_yoga",
@@ -108,7 +123,18 @@
       "generatedSourceFile": "exec-1f42fd03-f25e-4eb7-8270-3c0aa00cd916.png",
       "generatedSourceSha256": "09b32d383d0e87b3af781aec4eb9b18ba69e41695e4b59040d11cbf32bfc52d6",
       "conceptPath": "assets-src/characters/trainer_yoga/concept/concept-sheet.png",
-      "promptsPath": "assets-src/characters/trainer_yoga/concept/prompts.md"
+      "promptsPath": "assets-src/characters/trainer_yoga/concept/prompts.md",
+      "reviewSource": {
+        "path": "assets-src/characters/trainer_yoga/concept/addendum-g1.png",
+        "sha256": "575e1c2fec79b1702ea534258443b4c904e190552aed457b0469004fccadff94",
+        "frontCrop": [
+          345,
+          52,
+          722,
+          918
+        ],
+        "reason": "ADR-003 G1 의상 보강"
+      }
     },
     {
       "id": "ai_honeyram",
@@ -183,7 +209,7 @@
       "promptsPath": "assets-src/characters/visitor_female/concept/prompts.md"
     }
   ],
-  "referenceImagePolicy": "최초 7종은 텍스트만 생성. 사용자 직접 수정 3종은 자체 생성 시트만 편집 대상으로 사용; 저작권 레퍼런스·실존 인물 사진 입력 없음.",
+  "referenceImagePolicy": "최초 7종 텍스트 생성, 사용자 직접 수정 4회와 T04b 보강 시도 3회는 자체 오리지널 시트만 사용; D5에 따라 하체 보강은 미채택, 최종 보강은 프리웨이트·요가 2종; 저작권 레퍼런스·실존 인물 사진 입력 없음.",
   "revision": {
     "authority": "direct-user-request",
     "date": "2026-11-04",
@@ -198,9 +224,90 @@
       },
       {
         "characterId": "trainer_lower",
-        "description": "하체 볼륨 소폭 축소, 짧은 숏컷과 굵은 눈썹·선명한 턱선의 남성적인 얼굴"
+        "description": "하체 볼륨 소폭 축소·숏컷·남성적인 얼굴 유지; 최신 사용자 요청 회색 오버핏 반팔 티·검정 7인치 레깅스 쇼츠·무상표 로우컷 캔버스화"
       }
     ],
-    "originalDispatchAlreadySettled": true
+    "originalDispatchAlreadySettled": true,
+    "latestDirectUserRequest": "T04b 진행 중 하체 복장 추가 변경: 회색 오버핏 티·부담스럽지 않은 5~7인치 레깅스 쇼츠·하이탑 대신 낮은 캔버스화"
+  },
+  "originTask": {
+    "taskId": "task_aff2bc623b03",
+    "dispatchId": "ctx_9bee60e53db2"
+  },
+  "approvalG1": "조건부 승인(Fable 2026-11-04, ADR-003)",
+  "approvalBasis": {
+    "decisionPath": "docs/decisions/ADR-003-g1-concept-approval.md",
+    "reviewedInitialCommit": "7d9714711cb7a9cd8e4ae5c461fc352f2c336ea2",
+    "userRevisionCommit": "e7ff714afcd9a1e3936137355bd9f5ba2d4f20bd",
+    "addendumReview": "Claude V2 대기",
+    "blocksT06": false,
+    "revision": "D5: 사용자 직접 수정 우선; T04b-1 취소, T04b-2·3 유지",
+    "latestDirectUserRevision": "하체 오버핏 티·7인치 레깅스 쇼츠·로우컷 신발 반영, 보강과 함께 Claude V2 확인"
+  },
+  "frontWriteScope": [
+    "trainer_lower",
+    "trainer_free",
+    "trainer_yoga"
+  ],
+  "additionalManifestPaths": [
+    "docs/handoff/progress/T04b.md"
+  ],
+  "g1Addenda": [
+    {
+      "characterId": "trainer_free",
+      "nameKo": "프리웨이트 트레이너",
+      "path": "assets-src/characters/trainer_free/concept/addendum-g1.png",
+      "sha256": "b39f0dd52f60447b43538cea872857f7f58a9735b33124683bd937efa92923f1",
+      "generatedSourceFile": "exec-2f56619d-13a8-43dc-95ba-d31edf70b165.png",
+      "editSourcePath": "assets-src/characters/trainer_free/concept/concept-sheet.png",
+      "editSourceSha256": "b3df9aae0aca1a5ea62ecd1c8c2f9cf7f6325b33a2ecfefd65dcc6ec8d1ccd64",
+      "change": "포징 타임용 검정 딥컷 스트링어와 얇은 앰버 트림의 정면·후면",
+      "identityReview": "제작자 육안 확인: 동일 인물로 읽힘; Claude V2 확인 대기",
+      "reviewUse": "포징 타임 전용 변형; 기본 오버핏 티 유지"
+    },
+    {
+      "characterId": "trainer_yoga",
+      "nameKo": "요가·명상 트레이너",
+      "path": "assets-src/characters/trainer_yoga/concept/addendum-g1.png",
+      "sha256": "575e1c2fec79b1702ea534258443b4c904e190552aed457b0469004fccadff94",
+      "generatedSourceFile": "exec-58e2114c-1531-48cd-9643-06cbc5254aba.png",
+      "editSourcePath": "assets-src/characters/trainer_yoga/concept/concept-sheet.png",
+      "editSourceSha256": "09b32d383d0e87b3af781aec4eb9b18ba69e41695e4b59040d11cbf32bfc52d6",
+      "change": "후드를 제거하고 스탠드 칼라로 바꾼 크롭 집업의 정면·후면",
+      "identityReview": "제작자 육안 확인: 동일 인물로 읽힘; Claude V2 확인 대기",
+      "reviewUse": "기본 정면 검토에 적용"
+    }
+  ],
+  "g1Cancelled": [
+    {
+      "characterId": "trainer_lower",
+      "taskItem": "T04b-1",
+      "status": "취소: ADR-003 D5 / coordinator msg_8e308942d0fb",
+      "reason": "사용자 직접 수정으로 기존 시그니처 조합이 이미 변경됨",
+      "retainedDesign": "D5는 원형 안경·회색 탱크 유지를 지시했으나 이후 사용자 직접 요청으로 회색 오버핏 티·7인치 레깅스 쇼츠·로우컷 캔버스화로 갱신; 원형 안경 유지",
+      "generatedSourceFile": "exec-767ce29f-7524-4724-8911-516f016caa81.png",
+      "unusedOutputSha256": "a3295965d161bd0414a643b4f5ab36667faa3244e2d508024f0f3d51a899f594",
+      "delivered": false,
+      "editSourcePath": "assets-src/characters/trainer_lower/concept/concept-sheet-v2-tank.png",
+      "editSourceSha256": "d29ec768f501e1de94ba88dc95cdf013bc58a278584c0a5da7dd904b4ee877ad"
+    }
+  ],
+  "ratioConstraintsG1": {
+    "source": "ADR-003 D5",
+    "assessmentStage": "T06 3D 기본 메시",
+    "lowerThighWaist": 0.72,
+    "lowerTargetTolerance": 0.1,
+    "freeThighWaistMax": 0.66,
+    "upperThighWaistMax": 0.55,
+    "lowerVsFreeMin": 1.1,
+    "lowerVsUpperMin": 1.3,
+    "upperShoulderHipMin": 1.35,
+    "lowerShoulderHipMax": 1.2,
+    "priority": "절대값보다 순서 제약 우선"
+  },
+  "posingOverrideG1": {
+    "source": "ADR-003 D5",
+    "trainer_upper": "같은 흰 컴프레션의 민소매 버전; 기본 긴팔 유지; 상의 탈의 없음; 별도 패널 생성 없음",
+    "bodybuilders": "ADR-003 D5: 포징 타임 상의 탈의 없음; 하체는 후속 사용자 지정 오버핏 티를 우선 적용"
   }
 }

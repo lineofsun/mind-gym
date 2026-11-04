@@ -1,7 +1,7 @@
 {
-  "taskId": "task_aff2bc623b03",
-  "dispatchId": "ctx_9bee60e53db2",
-  "fileCountIncludingManifest": 38,
+  "taskId": "task_1fd166811142",
+  "dispatchId": "ctx_c9c57febb5f4",
+  "fileCountIncludingManifest": 44,
   "manifestSelfHashExcluded": true,
   "files": [
     {
@@ -30,6 +30,11 @@
       "sha256": "5bbc786ad2fb2a990ebc679498cb063db9570605f55364aaee5c799dc3e2022f"
     },
     {
+      "path": "assets-src/characters/trainer_free/concept/addendum-g1.png",
+      "bytes": 1346436,
+      "sha256": "b39f0dd52f60447b43538cea872857f7f58a9735b33124683bd937efa92923f1"
+    },
+    {
       "path": "assets-src/characters/trainer_free/concept/concept-sheet.png",
       "bytes": 1755757,
       "sha256": "b3df9aae0aca1a5ea62ecd1c8c2f9cf7f6325b33a2ecfefd65dcc6ec8d1ccd64"
@@ -46,8 +51,8 @@
     },
     {
       "path": "assets-src/characters/trainer_free/concept/prompts.md",
-      "bytes": 4062,
-      "sha256": "25da7c973c3e34506ecf25db0af91d46300983e490c02ebf5d7aa1368019a1c3"
+      "bytes": 7462,
+      "sha256": "c82b29a32503b406b7bfeaa8fe91a0f7cbd2bffad1a2f104f9d936d7b38971d7"
     },
     {
       "path": "assets-src/characters/trainer_lower/concept/concept-sheet-v1-curly.png",
@@ -55,24 +60,29 @@
       "sha256": "008aee7ff6cee3a92bf23b9aab600e9533dded5fb3b7eceb891f09c680103426"
     },
     {
-      "path": "assets-src/characters/trainer_lower/concept/concept-sheet.png",
+      "path": "assets-src/characters/trainer_lower/concept/concept-sheet-v2-tank.png",
       "bytes": 2020669,
       "sha256": "d29ec768f501e1de94ba88dc95cdf013bc58a278584c0a5da7dd904b4ee877ad"
     },
     {
+      "path": "assets-src/characters/trainer_lower/concept/concept-sheet.png",
+      "bytes": 1846365,
+      "sha256": "2ced4772b9b71bfac596e13520bcfef000d27407f7024ed0e3a34b4f90966025"
+    },
+    {
       "path": "assets-src/characters/trainer_lower/concept/front-silhouette.png",
-      "bytes": 6664,
-      "sha256": "5dd354080cbaa14a0ffeba73fa27ff5a331389656f9602cc5be8f19b057fc668"
+      "bytes": 6458,
+      "sha256": "a110fcdd1ce2467358048a4f63c34b75062475b9571c6b777796a3359bca26bb"
     },
     {
       "path": "assets-src/characters/trainer_lower/concept/front.png",
-      "bytes": 290380,
-      "sha256": "cbab457ce56512a487fb7c04e04a0c998f41a25a9fcaefbdbfe321c278866c89"
+      "bytes": 265040,
+      "sha256": "666b87f3a78c2c02bdf7eb63c12aa84f2ea0b562725038576368f315b7d5b0f5"
     },
     {
       "path": "assets-src/characters/trainer_lower/concept/prompts.md",
-      "bytes": 7275,
-      "sha256": "bcc12a9bf1f805dbdfbeb39155209ad457da7da9621b6ea838969b7c9dae3a09"
+      "bytes": 15659,
+      "sha256": "e42ea35042d304c6dc96e159a569398885c085214c1c13c83308a68ec0ab1585"
     },
     {
       "path": "assets-src/characters/trainer_upper/concept/concept-sheet-v1-stringer.png",
@@ -100,24 +110,29 @@
       "sha256": "25020f5eb8aeb136964a9259699b4ef1c0157be08e6baad9d7bf0e0177a0e71b"
     },
     {
+      "path": "assets-src/characters/trainer_yoga/concept/addendum-g1.png",
+      "bytes": 1227390,
+      "sha256": "575e1c2fec79b1702ea534258443b4c904e190552aed457b0469004fccadff94"
+    },
+    {
       "path": "assets-src/characters/trainer_yoga/concept/concept-sheet.png",
       "bytes": 1794978,
       "sha256": "09b32d383d0e87b3af781aec4eb9b18ba69e41695e4b59040d11cbf32bfc52d6"
     },
     {
       "path": "assets-src/characters/trainer_yoga/concept/front-silhouette.png",
-      "bytes": 6123,
-      "sha256": "4e0c1498fcb813647c2171f9744128e3130f87a96193be3ea4dbca43bc5878b8"
+      "bytes": 6201,
+      "sha256": "ae48d9a58238ea6ec318504ced8f5ed633e84031ceede95ad21ef391cb4345b0"
     },
     {
       "path": "assets-src/characters/trainer_yoga/concept/front.png",
-      "bytes": 198122,
-      "sha256": "fe0ce7c9f0f74e9a1aa02c4febadd9323cfd19814bf5d6434d57d4151f939afb"
+      "bytes": 195407,
+      "sha256": "6452b8cdab743580b742f8ac8dad84403246227ccdf45064b95c5644fc50eeaa"
     },
     {
       "path": "assets-src/characters/trainer_yoga/concept/prompts.md",
-      "bytes": 4100,
-      "sha256": "421ac1d8088b6140e124d6dd6a08d8a72a4c07601efce3cf52228fcfc9e389ed"
+      "bytes": 6807,
+      "sha256": "6080e32ce3057293e92b156e135a05591c2a730822e8a1d5e1946868f20293f7"
     },
     {
       "path": "assets-src/characters/visitor_female/concept/concept-sheet.png",
@@ -150,24 +165,39 @@
       "sha256": "189a29da42d913837a31079491c1f34222072af954337dae66c61e9d3f98b982"
     },
     {
+      "path": "docs/handoff/progress/T04b.md",
+      "bytes": 1901,
+      "sha256": "d526c6c4da33892f94b3d3f4667b01d68c4f7de02cfa896bc6365d61467597db"
+    },
+    {
+      "path": "docs/reference/concepts/addenda-contact-sheet.png",
+      "bytes": 2080703,
+      "sha256": "86725598b9cecb8504e565ff27243a3303ef9644ca5b7fe6d74f5c7bb8ada521"
+    },
+    {
       "path": "docs/reference/concepts/build_review_sheets.py",
-      "bytes": 9836,
-      "sha256": "5350bcbae6296575567fa81a388eace7e9a66fd626c8235f460bc1ea104ced49"
+      "bytes": 12503,
+      "sha256": "e8db319e9d6cd48c342782c96c628b11bfce773fcfc8a87382981cf84d9ef549"
     },
     {
       "path": "docs/reference/concepts/characters.json",
-      "bytes": 8068,
-      "sha256": "bb9f3e98d6b40e377a4f15239b761f449045d897f64b245ec8166fc6c3afc783"
+      "bytes": 13787,
+      "sha256": "47067d1835cec1378d3df19a68f0df9e20ee6e3a444d674ec5772bb0291544f0"
     },
     {
       "path": "docs/reference/concepts/contact-sheet.png",
-      "bytes": 1939513,
-      "sha256": "3b3389b240877a86b821f73a8f67156059a133274ada95a990237c8df66c550b"
+      "bytes": 1921706,
+      "sha256": "7b977092b61a0e833e21c044f780fa80ec3aefeacc5e1a0a6fb38c1a2d2cb669"
     },
     {
       "path": "docs/reference/concepts/file-list.md",
-      "bytes": 2299,
-      "sha256": "64a8b2dd0bf6ac6b09c3c3cb53437f633728e58679ef213e6a3748ec45b9535f"
+      "bytes": 2614,
+      "sha256": "89d11883e8ac773fd993f71f4f4494c9374440855e0185513ed7d5d432e93df0"
+    },
+    {
+      "path": "docs/reference/concepts/G1-overrides.md",
+      "bytes": 4640,
+      "sha256": "911000c27c8df9bba54038501b031d9b704c3fd63a99e02c00e3bf12ab4df418"
     },
     {
       "path": "docs/reference/concepts/progress.md",
@@ -176,18 +206,18 @@
     },
     {
       "path": "docs/reference/concepts/qa.json",
-      "bytes": 6987,
-      "sha256": "83563328cd99959b49b97fb72cfed5226e06ed45aced115f1b6f539c41291455"
+      "bytes": 13054,
+      "sha256": "3da7a2004f0e2481cf926fcb6433b716ed1ae6a5f6e271367e222803fc14565a"
     },
     {
       "path": "docs/reference/concepts/silhouettes.png",
-      "bytes": 55446,
-      "sha256": "5d4a1fe0d680e527b48132c8c93dbe585ef1c6dfe36636557bcaeca0d3c3ddfa"
+      "bytes": 55245,
+      "sha256": "1b62b2c8e243a1c4b6b6c9c3792106f94eb2413b51505b617c16a0a69525da77"
     },
     {
       "path": "docs/reference/concepts/summary.md",
-      "bytes": 11061,
-      "sha256": "f84e0923b619a7e4ce3e4c7d8fb4e6aab3c0000a514726f1b527338ae2f9a593"
+      "bytes": 14932,
+      "sha256": "9ba25d45a17510d47c830251af13f1ccb9834f32f425b94b8b3c8c1facf7b30a"
     }
   ]
 }
