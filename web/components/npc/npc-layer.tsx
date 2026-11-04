@@ -16,6 +16,7 @@ import { NpcMannequin } from "./mannequin";
 import { npcVisualState } from "@/lib/npc/visual-state";
 import { PosingShow } from "../posing/posing-show";
 import { posingRoutines } from "@/lib/posing/catalog";
+import { POSING_STAGE } from "@/lib/posing/types";
 
 function Actor({
   actor,
@@ -32,7 +33,9 @@ function Actor({
       : undefined;
   useFrame(() => {
     if (group.current) {
-      group.current.position.set(...actor.position);
+      group.current.position.set(
+        ...(routine ? POSING_STAGE.position : actor.position),
+      );
       group.current.rotation.y = actor.yaw;
     }
   });

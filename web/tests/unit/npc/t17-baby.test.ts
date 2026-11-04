@@ -57,7 +57,7 @@ describe("T17 아기 NPC 상태 유지", () => {
   });
   it("새 키 비율과 이름표의 머리 위 여백을 보장한다", () => {
     expect(BABY_HEIGHT.visitor).toBeCloseTo(1.095, 2);
-    expect(BABY_HEIGHT.trainer / BABY_HEIGHT.visitor).toBeCloseTo(0.9 / 0.7);
+    expect(BABY_HEIGHT.trainer).toBeCloseTo(BABY_HEIGHT.visitor);
     expect(BABY_TRAINER_CARD_Y - 0.71 / 2).toBeGreaterThan(
       BABY_HEIGHT.trainer + 0.1,
     );

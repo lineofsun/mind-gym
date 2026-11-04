@@ -2,39 +2,27 @@
   "errors": [],
   "models": [
     {
+      "url": "http://127.0.0.1:3630/models/characters/trainer_lower/lod1.glb",
+      "status": 200
+    },
+    {
+      "url": "http://127.0.0.1:3630/models/characters/trainer_upper/lod1.glb",
+      "status": 200
+    },
+    {
+      "url": "http://127.0.0.1:3630/models/characters/trainer_yoga/lod1.glb",
+      "status": 200
+    },
+    {
+      "url": "http://127.0.0.1:3630/models/characters/trainer_free/lod1.glb",
+      "status": 200
+    },
+    {
       "url": "http://127.0.0.1:3630/models/characters/visitor_base/lod0.glb",
       "status": 200
     },
     {
-      "url": "http://127.0.0.1:3630/models/characters/trainer_lower/lod0.glb",
-      "status": 200
-    },
-    {
-      "url": "http://127.0.0.1:3630/models/characters/trainer_upper/lod0.glb",
-      "status": 200
-    },
-    {
-      "url": "http://127.0.0.1:3630/models/characters/trainer_free/lod0.glb",
-      "status": 200
-    },
-    {
-      "url": "http://127.0.0.1:3630/models/characters/trainer_yoga/lod0.glb",
-      "status": 200
-    },
-    {
-      "url": "http://127.0.0.1:3630/models/characters/trainer_lower/lod0.glb",
-      "status": 200
-    },
-    {
-      "url": "http://127.0.0.1:3630/models/characters/trainer_free/lod0.glb",
-      "status": 200
-    },
-    {
-      "url": "http://127.0.0.1:3630/models/characters/trainer_upper/lod0.glb",
-      "status": 200
-    },
-    {
-      "url": "http://127.0.0.1:3630/models/characters/trainer_yoga/lod0.glb",
+      "url": "http://127.0.0.1:3630/models/characters/visitor_base/lod1.glb",
       "status": 200
     },
     {
@@ -50,19 +38,11 @@
       "status": 200
     },
     {
+      "url": "http://127.0.0.1:3630/models/characters/trainer_free/lod1.glb",
+      "status": 200
+    },
+    {
       "url": "http://127.0.0.1:3630/models/characters/visitor_base/lod0.glb",
-      "status": 200
-    },
-    {
-      "url": "http://127.0.0.1:3630/models/characters/trainer_upper/lod1.glb",
-      "status": 200
-    },
-    {
-      "url": "http://127.0.0.1:3630/models/characters/trainer_lower/lod1.glb",
-      "status": 200
-    },
-    {
-      "url": "http://127.0.0.1:3630/models/characters/trainer_yoga/lod1.glb",
       "status": 200
     },
     {
@@ -75,6 +55,14 @@
     },
     {
       "url": "http://127.0.0.1:3630/models/characters/trainer_free/lod1.glb",
+      "status": 200
+    },
+    {
+      "url": "http://127.0.0.1:3630/models/characters/trainer_lower/lod0.glb",
+      "status": 200
+    },
+    {
+      "url": "http://127.0.0.1:3630/models/characters/trainer_lower/lod0.glb",
       "status": 200
     },
     {
@@ -103,6 +91,48 @@
     "포징 타임\n\n피지크 프론트 · 아기 트레이너의 간단 포징\n\n10초 남음"
   ],
   "passed": true,
+  "firstLoading": {
+    "characterResponses": 0,
+    "scope": "Character requests held until first-loading.png; no human mannequin fallback is rendered."
+  },
+  "careers": [
+    {
+      "text": "현 바이오업계 연구원 · 보디빌딩 선수",
+      "title": "현 바이오업계 연구원 · 보디빌딩 선수",
+      "whiteSpace": "nowrap",
+      "fontSize": "11.534px",
+      "width": 302,
+      "scrollWidth": 302
+    },
+    {
+      "text": "단백질분자공학 전공 석사",
+      "title": "단백질분자공학 전공 석사",
+      "whiteSpace": "nowrap",
+      "fontSize": "11.534px",
+      "width": 302,
+      "scrollWidth": 302
+    },
+    {
+      "text": "WNGP 고양 클래식피지크 체급 1위 · 그랑프리",
+      "title": "WNGP 고양 클래식피지크 체급 1위 · 그랑프리",
+      "whiteSpace": "nowrap",
+      "fontSize": "11.534px",
+      "width": 302,
+      "scrollWidth": 302
+    },
+    {
+      "text": "WNGP 고양 보디빌딩 체급 1위 · 그랑프리",
+      "title": "WNGP 고양 보디빌딩 체급 1위 · 그랑프리",
+      "whiteSpace": "nowrap",
+      "fontSize": "11.534px",
+      "width": 302,
+      "scrollWidth": 302
+    }
+  ],
+  "yogaProfile": {
+    "historyVisible": 0,
+    "portraitCount": 0
+  },
   "camera": {
     "position": [
       29.4,
@@ -110,9 +140,9 @@
       17.4
     ],
     "direction": [
-      2.7949839471695503e-8,
-      -0.4349655341112301,
-      0.9004471023526766
+      -2.357415546454526e-8,
+      -0.4349655341112304,
+      0.9004471023526768
     ],
     "fov": 72,
     "near": 0.05,
@@ -124,26 +154,26 @@
       "id": "trainer_lower",
       "state": "PosingTime",
       "position": [
-        29.4,
+        29.202526334464388,
         0,
-        18.65
+        18.58222300804939
       ],
       "home": [
         13.8,
         0,
         9.6
       ],
-      "yaw": 0,
-      "speed": 1.0340704763143291,
-      "until": 1793761623873.0527,
+      "yaw": -1.9014186995585658,
+      "speed": 1.0439057574554236,
+      "until": 1793761626455.698,
       "path": [],
       "lastGagAt": null,
       "lastPosingId": "posing:1793762100000",
       "posingPhase": "return",
-      "showStartedAt": 1793762100028,
+      "showStartedAt": 1793762100040,
       "eventId": "posing:1793762100000",
-      "lastTickAt": 1793762160061,
-      "avoidanceRetryAt": 1793761618511,
+      "lastTickAt": 1793762160272,
+      "avoidanceRetryAt": 1793761615336,
       "demonstrationTarget": null
     }
   },

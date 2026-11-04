@@ -1,4 +1,4 @@
-// T17 geometry is already resized in the GLBs. Do not multiply model scale again.
+// T18 trainers and visitors share the baked 0.7 scale. Do not rescale at runtime.
 const SOURCE_SCALE = 2.525399138085589;
 const NECK_Y = 0.34325;
 const SOURCE_TOP = 0.69;
@@ -12,7 +12,7 @@ export const BABY_HEIGHT = {
   trainer:
     (NECK_Y + (SOURCE_TOP - NECK_Y) * BABY_HEAD_SCALE - SOURCE_FLOOR) *
     SOURCE_SCALE *
-    0.9,
+    0.7,
 } as const;
 export const BABY_VISITOR_LABEL_Y = BABY_HEIGHT.visitor + 0.16;
 export const BABY_TRAINER_CARD_Y = BABY_HEIGHT.trainer + 0.48;

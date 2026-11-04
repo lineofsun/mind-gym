@@ -72,24 +72,19 @@
   display: grid;
   gap: 8px;
 }
-.npc-portrait {
-  float: left;
-  width: 86px;
-  height: 102px;
-  margin: 0 16px 12px 0;
-  display: grid;
-  place-content: center;
-  text-align: center;
-  background: #213248;
-  border: 2px solid;
-  border-radius: 16px;
-  color: #f5f8ff;
+.npc-profile {
+  min-width: 0;
+  container-type: inline-size;
 }
-.npc-portrait span {
-  font-size: 40px;
+.npc-profile .npc-careers {
+  padding-left: 14px;
 }
-.npc-portrait small {
-  font-size: 10px;
+.npc-careers li {
+  min-width: 0;
+  white-space: nowrap;
+  font-size: clamp(10px, 3.65cqi, 14px);
+  overflow: hidden;
+  text-overflow: ellipsis;
 }
 .npc-muted {
   font-size: 12px;

@@ -15,6 +15,7 @@ export function NpcProfilePanel({
   const { store } = useNpc();
   const [line, setLine] = useState(profile.greetings[0]);
   const robot = profile.id.startsWith("ai_");
+  const careers = profile.careers.filter((career) => career !== "이력 준비 중");
   const action = (value: NpcUiAction) => {
     dispatchNpcAction(value);
     close();
@@ -35,29 +36,19 @@ export function NpcProfilePanel({
       description={profile.title}
     >
       <div className="npc-profile">
-        <div
-          className="npc-portrait"
-          style={{ borderColor: profile.color }}
-          role="img"
-          aria-label={`${profile.displayName} 플레이스홀더 초상`}
-        >
-          <span aria-hidden="true">{robot ? "🤖" : "●"}</span>
-          <small>
-            {robot ? "AI GUIDE" : "TRAINER"}
-            {profile.id.endsWith("holo") ? " · HOLO" : ""}
-          </small>
-        </div>
         <p>{profile.introduction ?? profile.personality}</p>
         <p className="npc-muted">대사 검토 중 · 정해진 안내 대본</p>
-        <h3>이력</h3>
-        {profile.careers.length ? (
-          <ul>
-            {profile.careers.map((career) => (
-              <li key={career}>{career}</li>
-            ))}
-          </ul>
-        ) : (
-          <p>AI 안내 로봇입니다.</p>
+        {careers.length > 0 && (
+          <>
+            <h3>이력</h3>
+            <ul className="npc-careers">
+              {careers.map((career) => (
+                <li key={career} title={career}>
+                  {career}
+                </li>
+              ))}
+            </ul>
+          </>
         )}
         <div className="npc-tags">
           {profile.tags.map((tag) => (

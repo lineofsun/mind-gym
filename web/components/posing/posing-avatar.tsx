@@ -7,8 +7,6 @@ import { MeshoptDecoder } from "three/addons/libs/meshopt_decoder.module.js";
 import { clone } from "three/addons/utils/SkeletonUtils.js";
 import { getPosePreset, nextPoseYaw } from "../../lib/posing/presets.ts";
 import { createPoseRig } from "../../lib/posing/rig.ts";
-import type { PosingVector3 } from "../../lib/posing/types.ts";
-import { PosingBodyBatch, PosingHeadBatch } from "./posing-body-batch";
 import {
   applyCharacterToonMaterials,
   disposeCharacterModel,
@@ -24,34 +22,7 @@ export interface PosingAvatarProps {
   facing?: string;
   mirror?: boolean;
 }
-const skin = "#e8bb97";
-function Part({
-  size,
-  position = [0, 0, 0],
-  color,
-  batch = true,
-}: {
-  size: PosingVector3;
-  position?: PosingVector3;
-  color: string;
-  batch?: boolean;
-}) {
-  if (batch)
-    return (
-      <group
-        position={position}
-        userData={{ posingBodyPart: true, size, color }}
-      />
-    );
-  return (
-    <mesh position={position}>
-      <boxGeometry args={size} />
-      <meshStandardMaterial color={color} roughness={0.92} />
-    </mesh>
-  );
-}
-
-/** 존재하는 GLB만 시도하고, 로드 실패·부재 시 같은 관절 프리셋의 마네킹을 유지합니다. */
+/** GLB 로딩 중에는 성인 크기 마네킹을 표시하지 않습니다. */
 function useCharacterModel(id: string | undefined, color: string) {
   const [loaded, setLoaded] = useState<{ id: string; object: Group } | null>(
     null,
@@ -178,7 +149,6 @@ export function PosingAvatar({
   poseId = null,
   color = "#4bb9ca",
   npcId,
-  hideHead = false,
   instant = false,
   facing,
   mirror = false,
@@ -223,78 +193,9 @@ export function PosingAvatar({
     }
     rig?.apply(preset, speed);
   }, -0.6);
-  const shoulder = npcId === "trainer_free" ? 0.3 : 0.26;
   return (
     <group ref={root} name="posing-avatar-rig">
-      {model ? (
-        <primitive object={model} />
-      ) : npcId?.startsWith("trainer_") ? null : (
-        <group name="posing-mannequin">
-          <PosingBodyBatch root={root} />
-          <Part
-            size={[shoulder * 2, 0.47, 0.27]}
-            position={[0, 1.24, 0]}
-            color={color}
-          />
-          <Part
-            size={[0.34, 0.22, 0.24]}
-            position={[0, 0.91, 0]}
-            color="#263f55"
-          />
-          <group name="posing-head" visible={!hideHead}>
-            <PosingHeadBatch female={false} />
-          </group>
-          {([1, -1] as const).map((side) => (
-            <group key={side}>
-              <group
-                name={side === 1 ? "leftArm" : "rightArm"}
-                position={[side * shoulder, 1.42, 0]}
-              >
-                <Part
-                  size={[0.15, 0.28, 0.16]}
-                  position={[0, -0.14, 0]}
-                  color={skin}
-                />
-                <group
-                  name={side === 1 ? "leftForeArm" : "rightForeArm"}
-                  position={[0, -0.28, 0]}
-                >
-                  <Part
-                    size={[0.12, 0.26, 0.13]}
-                    position={[0, -0.13, 0]}
-                    color={skin}
-                  />
-                  <Part
-                    size={[0.12, 0.11, 0.12]}
-                    position={[0, -0.29, 0]}
-                    color={skin}
-                  />
-                </group>
-              </group>
-              <group
-                name={side === 1 ? "leftThigh" : "rightThigh"}
-                position={[side * 0.12, 0.83, 0]}
-              >
-                <Part
-                  size={[npcId === "trainer_lower" ? 0.24 : 0.19, 0.37, 0.21]}
-                  position={[0, -0.18, 0]}
-                  color="#263f55"
-                />
-                <Part
-                  size={[0.14, 0.34, 0.15]}
-                  position={[0, -0.52, 0]}
-                  color={skin}
-                />
-                <Part
-                  size={[0.17, 0.1, 0.29]}
-                  position={[0, -0.73, 0.06]}
-                  color="#e8eff4"
-                />
-              </group>
-            </group>
-          ))}
-        </group>
-      )}
+      {model && <primitive object={model} />}
     </group>
   );
 }

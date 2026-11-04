@@ -32,8 +32,8 @@ describe("T18 아기 NPC 포징 쇼", () => {
     ).toBeUndefined();
   });
 
-  it.each(["trainer_lower", "trainer_upper", "trainer_free"])(
-    "%s 실제 0.9배 GLB의 네 본이 6포즈 방향을 따르며 크기는 보존된다",
+  it.each(["trainer_lower", "trainer_upper", "trainer_free", "trainer_yoga"])(
+    "%s 실제 0.7배 GLB의 네 본이 6포즈 방향을 따르며 크기는 보존된다",
     async (id) => {
       const bytes = readFileSync(
         new URL(
@@ -52,7 +52,8 @@ describe("T18 아기 NPC 포징 쇼", () => {
         );
       const root = model.scene;
       const baby = root.getObjectByName("TrainerBaby")!;
-      expect(baby.userData.relativeToT16).toBe(0.9);
+      expect(baby.userData.relativeToT16).toBe(0.7);
+      expect(baby.userData.headScale).toBe(0.8);
       const scale = baby.scale.clone();
       const rig = createPoseRig(root);
       expect(rig.jointCount).toBe(4);

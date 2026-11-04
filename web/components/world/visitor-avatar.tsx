@@ -4,7 +4,6 @@ import { useFrame } from "@react-three/fiber";
 import { AnimationMixer, CanvasTexture, Group, SRGBColorSpace } from "three";
 import { GLTFLoader, type GLTF } from "three/addons/loaders/GLTFLoader.js";
 import { MeshoptDecoder } from "three/addons/libs/meshopt_decoder.module.js";
-import { NpcMannequin } from "../npc/mannequin";
 import { useWorldValue } from "./world-context";
 import { BABY_VISITOR_LABEL_Y } from "@/lib/characters/baby-dimensions";
 import type { WorldCanvasProps } from "@/lib/world/types";
@@ -58,7 +57,7 @@ function VisitorModel({ nickname, low }: { nickname: string; low: boolean }) {
         setModel(asset);
       })
       .catch(() => {
-        /* 에셋 오류 시 마네킹으로 계속 둘러봅니다. */
+        /* 로딩·오류 중에는 성인 크기 폴백을 표시하지 않습니다. */
       });
     return () => {
       active = false;
@@ -91,11 +90,7 @@ function VisitorModel({ nickname, low }: { nickname: string; low: boolean }) {
   useFrame((_, delta) => mixer.current?.update(Math.min(delta, 0.1)));
   return (
     <group ref={root}>
-      {model ? (
-        <primitive object={model.scene} />
-      ) : (
-        <NpcMannequin id="visitor" state={moving ? "Wander" : "Idle"} />
-      )}
+      {model && <primitive object={model.scene} />}
       {view === "third" && (
         <sprite position={[0, BABY_VISITOR_LABEL_Y, 0]} scale={[0.65, 0.11, 1]}>
           <spriteMaterial map={nameTexture} transparent depthWrite={false} />
