@@ -3,7 +3,10 @@
   "nameKo": "하체 트레이너 추천: 하체 덕후 과학적 근비대 주 4일 루틴 (하체 2 · 상체 2)",
   "nameEn": "Lower-Body Trainer Persona: Quad & Glute Science 4-Day Split",
   "trainerId": "trainer_lower",
-  "level": "intermediate",
+  "level": [
+    "beginner",
+    "intermediate"
+  ],
   "levelKo": "초~중급 (하체 집중)",
   "goal": "hypertrophy",
   "goalKo": "하체 특화 근비대 (X-프레임)",
@@ -507,7 +510,10 @@
                 60,
                 75
               ],
-              "rir": 2
+              "rir": {
+                "beginner": 2,
+                "intermediate": 1
+              }
             },
             {
               "exerciseId": "calf_raise",
@@ -517,7 +523,10 @@
                 45,
                 60
               ],
-              "rir": 2
+              "rir": {
+                "beginner": 2,
+                "intermediate": 1
+              }
             }
           ]
         },
@@ -597,7 +606,10 @@
                 60,
                 75
               ],
-              "rir": 2
+              "rir": {
+                "beginner": 2,
+                "intermediate": 1
+              }
             },
             {
               "exerciseId": "glute_machine",
@@ -607,7 +619,10 @@
                 60,
                 75
               ],
-              "rir": 2
+              "rir": {
+                "beginner": 2,
+                "intermediate": 1
+              }
             },
             {
               "exerciseId": "hip_abduction",
@@ -617,7 +632,10 @@
                 45,
                 60
               ],
-              "rir": 2
+              "rir": {
+                "beginner": 2,
+                "intermediate": 1
+              }
             },
             {
               "exerciseId": "hip_adduction",
@@ -627,7 +645,10 @@
                 45,
                 60
               ],
-              "rir": 2
+              "rir": {
+                "beginner": 2,
+                "intermediate": 1
+              }
             }
           ]
         },
@@ -662,7 +683,10 @@
                 60,
                 75
               ],
-              "rir": 2
+              "rir": {
+                "beginner": 2,
+                "intermediate": 1
+              }
             },
             {
               "exerciseId": "biceps_curl_machine",
@@ -672,7 +696,10 @@
                 45,
                 60
               ],
-              "rir": 2
+              "rir": {
+                "beginner": 2,
+                "intermediate": 1
+              }
             },
             {
               "exerciseId": "triceps_extension_machine",
@@ -682,7 +709,10 @@
                 45,
                 60
               ],
-              "rir": 2
+              "rir": {
+                "beginner": 2,
+                "intermediate": 1
+              }
             }
           ]
         }
@@ -934,6 +964,6 @@
     "src_acsm_2009_progression",
     "src_nsca_2016_essentials"
   ],
-  "consensusNotes": "Schoenfeld 등(2017, 2019)의 주 2회 빈도·고볼륨 근비대 근거와 Escamilla(2001)의 슬관절/고관절 우세 생체역학 분리를 결합한 하체 특화 루틴. [C02 Claude 검증 2026-11-04] Schoenfeld 등(2019)은 볼륨 동일 시 빈도 효과가 유의하지 않다고 결론지었으므로 '주 2회'는 하체 18세트를 두 세션에 나누기 위한 실용적 배치로 해석한다. [C02 Claude 검증 2026-11-04 · D6] 코디네이터(Fable D6) 결정 반영: 대상이 '초~중급'이므로 전 종목 RIR을 2 이상으로 통일(레그 익스텐션·레그컬의 RIR 1 → 2). 프리웨이트 복합 운동(백스쿼트·RDL·벤치프레스 등)은 수준과 무관하게 RIR ≥ 2를 유지하고, 중급(3대 운동 자세 체크 통과자)에 한해 레그 익스텐션·레그컬·카프레이즈·힙 어브덕션 같은 머신 고립 운동만 3주 차 RIR 1을 허용하며 초급은 RIR 2를 유지한다(§7.3에 수준별 필드가 없어 값은 RIR 2로 통일하고 중급 허용은 본 노트와 progression에만 기재). 근거: IUSCA(2021) Table 1 — 입문·초급은 실패 근접 없이도 충분한 근비대, 실패 훈련은 단관절·머신 운동에 한정 권고; ACSM(2009) — 입문 8~12RM 중강도, 중급부터 주기화된 강도 상승; Schoenfeld 등(2017) — 근비대 효과는 주간 세트 수에 의해 좌우되므로 RIR 1→2 조정이 자극을 크게 줄이지 않음.",
+  "consensusNotes": "Schoenfeld 등(2017, 2019)의 주 2회 빈도·고볼륨 근비대 근거와 Escamilla(2001)의 슬관절/고관절 우세 생체역학 분리를 결합한 하체 특화 루틴. [C02 Claude 검증 2026-11-04] Schoenfeld 등(2019)은 볼륨 동일 시 빈도 효과가 유의하지 않다고 결론지었으므로 '주 2회'는 하체 18세트를 두 세션에 나누기 위한 실용적 배치로 해석한다. [C02 Claude 검증 2026-11-04 · D6] 코디네이터(Fable D6) 결정 반영: 대상이 '초~중급'이므로 전 종목 RIR을 2 이상으로 통일(레그 익스텐션·레그컬의 RIR 1 → 2). 프리웨이트 복합 운동(백스쿼트·RDL·벤치프레스 등)은 수준과 무관하게 RIR ≥ 2를 유지하고, 중급(3대 운동 자세 체크 통과자)에 한해 레그 익스텐션·레그컬·카프레이즈·힙 어브덕션 같은 머신 고립 운동만 3주 차 RIR 1을 허용하며 초급은 RIR 2를 유지한다(D9 수준별 필드 적용: 3주 차 머신 고립 9종은 beginner 2·intermediate 1을 기록하고, 다른 주차와 프리웨이트 복합 운동은 스칼라 RIR 2 유지). 근거: IUSCA(2021) Table 1 — 입문·초급은 실패 근접 없이도 충분한 근비대, 실패 훈련은 단관절·머신 운동에 한정 권고; ACSM(2009) — 입문 8~12RM 중강도, 중급부터 주기화된 강도 상승; Schoenfeld 등(2017) — 근비대 효과는 주간 세트 수에 의해 좌우되므로 RIR 1→2 조정이 자극을 크게 줄이지 않음.",
   "reviewStatus": "claude_reviewed"
 }

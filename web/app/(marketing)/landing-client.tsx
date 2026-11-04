@@ -19,14 +19,14 @@ import {
 import { Button, Input, SegmentedControl, Toast } from "@/components/ui/kit";
 import { HudShell } from "@/components/hud/hud-shell";
 import { LoadingScreen } from "@/components/hud/loading-screen";
+import {
+  GraphicsBoundary,
+  WorldLoading,
+} from "@/components/hud/graphics-boundary";
 import type { ClientApi } from "@/lib/client-api";
 const LandingScene = dynamic(() => import("./landing-scene"), {
   ssr: false,
-  loading: () => (
-    <div className="mg-scene mg-scene-wait">
-      공간 미리보기를 준비하고 있어요.
-    </div>
-  ),
+  loading: () => <WorldLoading />,
 });
 // V1 병합 후 위 import를 @/components/world의 LandingScene으로 교체합니다.
 // entered / onEntered / className 계약은 T02의 공개 API와 같습니다.
@@ -312,7 +312,9 @@ export default function LandingClient() {
           className="mg-landing-visual"
           aria-label="가상 헬스장 미리보기"
         >
-          <LandingScene entered={false} />
+          <GraphicsBoundary className="min-h-[360px] sm:min-h-[620px]">
+            <LandingScene entered={false} />
+          </GraphicsBoundary>
           <div className="mg-welcome-note">
             <span className="mg-welcome-dot" />
             <span>운동을 몰라도, 둘러보기부터.</span>
@@ -323,7 +325,7 @@ export default function LandingClient() {
         <span>잘하는 것보다, 시작하는 마음.</span>
         <span>아직은 체험 공간이에요. 함께 채워갈 준비 중입니다.</span>
       </footer>
-      {pending && <LoadingScreen progress={65} />}
+      {pending && <LoadingScreen />}
     </main>
   );
 }

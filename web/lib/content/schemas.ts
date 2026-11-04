@@ -1,4 +1,12 @@
 import { z } from "zod";
+import { beginnerRoutineSafetyIssues } from "./routine-safety.ts";
+
+export type {
+  LevelValue,
+  PrescriptionLevel,
+  RoutineLevel,
+  UserLevel,
+} from "./level-values.ts";
 
 // Every object is loose: research additions remain available at every depth.
 export const contentIdSchema = z.string().regex(/^[a-z][a-z0-9_-]*$/);
@@ -15,6 +23,40 @@ const restRange = z
     ([min, max]) => min <= max,
     "휴식 범위의 최소값이 최대값보다 큽니다.",
   );
+
+export function levelValueSchema<T extends z.ZodType>(scalar: T) {
+  return z.union([
+    scalar,
+    z
+      .looseObject({
+        beginner: scalar.optional(),
+        intermediate: scalar.optional(),
+        advanced: scalar.optional(),
+      })
+      .refine(
+        (value) =>
+          ["beginner", "intermediate", "advanced"].some(
+            (level) => value[level] !== undefined,
+          ),
+        "수준별 값은 beginner/intermediate/advanced 중 하나 이상을 포함해야 합니다.",
+      ),
+  ]);
+}
+
+const userLevelSchema = z.enum([
+  "novice",
+  "beginner",
+  "intermediate",
+  "advanced",
+]);
+export const routineExerciseSchema = z.looseObject({
+  exerciseId: contentIdSchema,
+  sets: levelValueSchema(text),
+  reps: levelValueSchema(text),
+  restSec: levelValueSchema(restRange),
+  rir: levelValueSchema(z.number().min(0).max(10)),
+  tempo: levelValueSchema(text).optional(),
+});
 
 export const sourceSchema = z.looseObject({
   title: text,
@@ -119,7 +161,16 @@ export const routineSchema = z
     id: contentIdSchema,
     nameKo: text,
     nameEn: text,
-    level: z.enum(["novice", "beginner", "intermediate", "advanced"]),
+    level: z.union([
+      userLevelSchema,
+      z
+        .array(userLevelSchema)
+        .min(1)
+        .refine(
+          (levels) => new Set(levels).size === levels.length,
+          "루틴 수준 라벨은 중복될 수 없습니다.",
+        ),
+    ]),
     goal: z.enum(["fat_loss", "hypertrophy", "strength", "health"]),
     daysPerWeek: z.number().int().min(1).max(7),
     sessionMinutes: z.number().positive(),
@@ -132,17 +183,7 @@ export const routineSchema = z
             .array(
               z.looseObject({
                 day: text,
-                exercises: z
-                  .array(
-                    z.looseObject({
-                      exerciseId: contentIdSchema,
-                      sets: text,
-                      reps: text,
-                      restSec: restRange,
-                      rir: z.number().min(0).max(10),
-                    }),
-                  )
-                  .min(1),
+                exercises: z.array(routineExerciseSchema).min(1),
               }),
             )
             .min(1),
@@ -175,6 +216,9 @@ export const routineSchema = z
           message: "주간 세션 수와 daysPerWeek가 다릅니다.",
         });
     });
+    for (const issue of beginnerRoutineSafetyIssues(routine)) {
+      context.addIssue({ code: "custom", ...issue });
+    }
   });
 
 export const poseSchema = z.looseObject({
@@ -234,6 +278,7 @@ export const poseRoutinesSchema = z.looseObject({
 
 export type Exercise = z.infer<typeof exerciseSchema>;
 export type Routine = z.infer<typeof routineSchema>;
+export type RoutineExercise = z.infer<typeof routineExerciseSchema>;
 export type Pose = z.infer<typeof poseSchema>;
 export type SourceRegistry = z.infer<typeof sourceRegistrySchema>;
 export type ContentSource = z.infer<typeof sourceSchema> & { id: string };

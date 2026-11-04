@@ -95,7 +95,16 @@ function InquirySession({
   const [dietaryRestrictions, setDietaryRestrictions] = useState(
     initialMeta?.dietaryRestrictions ?? "",
   );
-  const [requestType, setRequestType] = useState(initialMeta?.requestType);
+  const [requestType, setRequestType] = useState(
+    initialMeta?.requestType ??
+      (["ai_honeyram", "ai_honeyram_holo"].includes(initialTrainerId)
+        ? initialCategory === "diet"
+          ? "diet_plan"
+          : initialCategory === "exercise"
+            ? "routine_plan"
+            : undefined
+        : undefined),
+  );
   const [answerMethod, setAnswerMethod] = useState<"ai" | "human">("ai");
   const [aiConsent, setAiConsent] = useState(false);
   const [pin, setPin] = useState("");
@@ -125,8 +134,11 @@ function InquirySession({
       !readCodes.includes(`${item.code}:${item.answerVersion ?? 1}`),
   ).length;
   const isHoneyramFlow =
-    ["ai_honeyram", "ai_honeyram_holo"].includes(initialTrainerId) ||
-    ["ai_honeyram", "ai_honeyram_holo"].includes(initialMeta?.trainerId ?? "");
+    category !== "cardio" &&
+    (["ai_honeyram", "ai_honeyram_holo"].includes(initialTrainerId) ||
+      ["ai_honeyram", "ai_honeyram_holo"].includes(
+        initialMeta?.trainerId ?? "",
+      ));
   const recipientId =
     category === "pain"
       ? "trainer_free"

@@ -7,8 +7,21 @@ export type {
   Exercise,
   Pose,
   Routine,
+  RoutineExercise,
   SourceRegistry,
 } from "./schemas.ts";
+
+export {
+  resolveLevelValue,
+  routineLevels,
+  normalizeUserLevel,
+} from "./level-values.ts";
+export type {
+  LevelValue,
+  PrescriptionLevel,
+  RoutineLevel,
+  UserLevel,
+} from "./level-values.ts";
 
 export const allExercises: Exercise[] = exercises;
 export const exerciseCatalog: Readonly<Record<string, Exercise>> =

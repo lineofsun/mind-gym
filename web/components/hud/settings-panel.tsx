@@ -3,6 +3,12 @@
 import * as Dialog from "@radix-ui/react-dialog";
 import { LogOut, X } from "lucide-react";
 import { useState, type RefObject } from "react";
+import {
+  graphicsPolicy,
+  type GraphicsQuality,
+  type GraphicsView,
+} from "@/lib/graphics";
+import { useGraphicsStore } from "@/lib/graphics-store";
 
 export type HudPreferences = {
   quality: "auto" | "low" | "medium" | "high";
@@ -29,6 +35,14 @@ export function SettingsPanel({
   sound?: boolean;
   onSoundChange?: (enabled: boolean) => void;
 }) {
+  const {
+    capabilities,
+    preferences,
+    update: updateGraphics,
+  } = useGraphicsStore();
+  const policy = capabilities
+    ? graphicsPolicy(capabilities, preferences)
+    : null;
   const [settings, setSettings] = useState<HudPreferences>({
     quality: "auto",
     sound: false,
@@ -66,20 +80,19 @@ export function SettingsPanel({
             </Dialog.Close>
           </div>
           <Dialog.Description className="mg-hud-demo-note">
-            설정 화면 미리보기예요. 선택은 이 체험 동안 유지되며, 실제 3D
-            환경에는 아직 적용되지 않아요.
+            그래픽과 화면 방식은 이 기기에 저장돼요. 그림자와 후처리를 끄고
+            가볍게 시작해요.
           </Dialog.Description>
           <div className="mg-settings-grid">
             <label className="mg-settings-field">
               <span>그래픽 품질</span>
               <select
                 className="mg-input"
-                value={settings.quality}
+                value={preferences.quality}
                 onChange={(event) =>
-                  update(
-                    "quality",
-                    event.target.value as HudPreferences["quality"],
-                  )
+                  updateGraphics({
+                    quality: event.target.value as GraphicsQuality,
+                  })
                 }
               >
                 <option value="auto">기기에 맞게 자동</option>
@@ -87,6 +100,31 @@ export function SettingsPanel({
                 <option value="medium">균형 있게</option>
                 <option value="high">선명하게</option>
               </select>
+              <small>
+                자동 설정: PC는 균형 있게, 휴대폰은 가볍게
+                {policy
+                  ? ` · 현재 ${policy.tier === "low" ? "가볍게" : policy.tier === "medium" ? "균형 있게" : "선명하게"}`
+                  : ""}
+              </small>
+            </label>
+            <label className="mg-settings-field">
+              <span>화면 방식</span>
+              <select
+                className="mg-input"
+                value={preferences.view}
+                onChange={(event) =>
+                  updateGraphics({ view: event.target.value as GraphicsView })
+                }
+              >
+                <option value="auto">기기에 맞게 자동</option>
+                <option value="3d" disabled={capabilities?.webgl === false}>
+                  3D 공간 보기
+                </option>
+                <option value="simple">간편 보기 · 기록과 문의</option>
+              </select>
+              <small>
+                간편 보기에서는 3D 없이 모든 기록과 문의를 사용할 수 있어요.
+              </small>
             </label>
             <label className="mg-settings-field mg-settings-switch-row">
               <span>환경음</span>
