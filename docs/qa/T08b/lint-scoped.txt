@@ -1,0 +1,2 @@
+Command: pnpm -C web exec eslint --max-warnings=0 -- <TypeScript files from 20c33c1 and 9daf2f1>
+Result: exit 0; no errors or warnings.

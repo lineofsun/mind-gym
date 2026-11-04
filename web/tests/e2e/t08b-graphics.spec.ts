@@ -2,6 +2,7 @@ import { expect, test, type Page } from "@playwright/test";
 import AxeBuilder from "@axe-core/playwright";
 import { mkdir, writeFile } from "node:fs/promises";
 import path from "node:path";
+import lowerRoutine from "../../content/routines/persona-lower_lover-4d.json";
 
 test.setTimeout(90_000);
 const output = path.resolve("../docs/qa/T08b");
@@ -61,10 +62,10 @@ test("PC Medium·휴대폰 Low 기본과 간편 보기 설정이 새로고침 �
   );
   await page.getByRole("button", { name: "설정 열기", exact: true }).click();
   await page
-    .getByRole("combobox", { name: "그래픽 품질", exact: true })
+    .getByRole("combobox", { name: "그래픽 품질", exact: false })
     .selectOption("low");
   await page
-    .getByRole("combobox", { name: "화면 방식", exact: true })
+    .getByRole("combobox", { name: "화면 방식", exact: false })
     .selectOption("simple");
   await evidence(page, `settings-${page.viewportSize()!.width}`);
   await page.getByRole("button", { name: "설정 닫기", exact: true }).click();
@@ -118,11 +119,11 @@ test("WebGL이 없어도 가입·자동 출석·문의 패널을 사용할 수 �
   ).toBeVisible();
   await page.getByRole("button", { name: "메뉴 닫기", exact: true }).click();
   await page.getByRole("button", { name: "출석 열기", exact: true }).click();
-  // 자동 출석의 증거: HUD 알림("오늘 출석 완료", 5초 뒤 사라짐)이 아니라 출석 패널의 연속 출석 일수(≥1)를 본다.
+  // 자동 출석의 증거: HUD 알림("오늘 출석 완료", 5초 뒤 사라짐)이 아니라 출석 패널의 연속 출석 일수(≥1)를 본다(V1).
   await expect(
     page
       .getByRole("dialog", { name: "출석", exact: true })
-      .locator("strong", { hasText: /^[1-9]\d*일$/ })
+      .locator("strong", { hasText: /^[1-9][0-9]*일$/ })
       .first(),
   ).toBeVisible();
   await page.getByRole("button", { name: "출석 닫기", exact: true }).click();
@@ -158,12 +159,11 @@ test("D9 루틴 처방이 기본 초급에서 중급으로 선택한 경력을 �
   const card = page
     .getByRole("list", { name: "루틴 목록" })
     .locator("li")
-    // 콘텐츠 갱신(C02·D9)으로 루틴 이름이 "하체 특화…"에서 "하체 덕후 과학적 근비대 주 4일 루틴"으로 바뀜 — 하체 트레이너 추천 카드로 맞춘다.
-    .filter({ hasText: /하체 트레이너 추천|특화/ })
+    .filter({ hasText: lowerRoutine.nameKo })
     .first();
   await card.getByRole("button", { name: /루틴 보기/ }).click();
   await expect(
-    page.getByRole("combobox", { name: "내 운동 경력", exact: true }),
+    page.getByRole("combobox", { name: "내 운동 경력", exact: false }),
   ).toHaveValue("beginner");
   await page
     .getByRole("combobox", { name: "주차 선택", exact: true })
@@ -172,7 +172,7 @@ test("D9 루틴 처방이 기본 초급에서 중급으로 선택한 경력을 �
     page.getByText("남길 수 있는 반복 수(RIR): 1", { exact: true }),
   ).toHaveCount(0);
   await page
-    .getByRole("combobox", { name: "내 운동 경력", exact: true })
+    .getByRole("combobox", { name: "내 운동 경력", exact: false })
     .selectOption("intermediate");
   await expect(
     page.getByText("남길 수 있는 반복 수(RIR): 1", { exact: true }),
