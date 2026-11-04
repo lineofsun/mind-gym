@@ -1,0 +1,3490 @@
+[
+  {
+    "sourceId": "33558",
+    "id": "dumbbell-light",
+    "nameKo": "경량 육각 덤벨",
+    "category": "freeweights",
+    "zones": [
+      "free-weights"
+    ],
+    "maxTriangles": 3000,
+    "targetWidth": 0.36,
+    "localSource": "C:\\Users\\dohwa\\AppData\\Local\\MIND_GYM\\downloads\\3dassets\\20261104-T15\\dumbbell-light.glb",
+    "source": {
+      "retrievedAt": "2026-11-04T09:59:27.709560+00:00",
+      "metadataUrl": "https://3dassets.dev/api/v1/packs/gym-and-fitness-studio",
+      "pageUrl": "https://3dassets.dev/assets/gym-and-fitness-studio-dumbbell-single-light-18066779",
+      "downloadUrl": "https://cdn.3dassets.dev/assets/33558/v1/model.glb",
+      "downloadedFilename": "dumbbell-light.glb",
+      "sha256": "dac9c26231d88d75d93bc0dd343052f7b8d473f6aeb07cfc42678984951891b3",
+      "bytes": 15584,
+      "asset": {
+        "id": "33558",
+        "slug": "gym-and-fitness-studio-dumbbell-single-light-18066779",
+        "title": "Rubber Hex Dumbbell, Light (Gym and Fitness Studio)",
+        "summary": "A light rubber hex dumbbell, 360 mm long, built to the same pattern as the 20 kg unit with smaller heads and a shorter handle.",
+        "description": "A light rubber hex dumbbell, 360 mm long, built to the same pattern as the 20 kg unit with smaller heads and a shorter handle. Metre units, +Y up, the user side toward +Z, resting on y=0. Static geometry; no rig, collision or navigation data.",
+        "status": "published",
+        "url": "https://3dassets.dev/assets/gym-and-fitness-studio-dumbbell-single-light-18066779",
+        "cdnUrl": "https://cdn.3dassets.dev/assets/33558/v1/model.glb",
+        "downloadUrl": "https://3dassets.dev/download/gym-and-fitness-studio-dumbbell-single-light-18066779",
+        "thumbnailUrl": "https://cdn.3dassets.dev/assets/33558/v1/thumb.webp",
+        "posterUrl": "https://cdn.3dassets.dev/assets/33558/v1/poster.webp",
+        "blurhash": "U26Hy8Rl00-=-;?cM|M{00xu~qD%0000?b%N",
+        "category": {
+          "slug": "props",
+          "title": "Props & Furniture"
+        },
+        "tags": [
+          {
+            "slug": "modern",
+            "title": "Modern"
+          },
+          {
+            "slug": "realistic",
+            "title": "Realistic"
+          },
+          {
+            "slug": "interior",
+            "title": "Interior"
+          }
+        ],
+        "license": {
+          "slug": "cc0-1.0",
+          "name": "CC0 1.0 Universal",
+          "url": "https://creativecommons.org/publicdomain/zero/1.0/",
+          "attributionRequired": false
+        },
+        "contributor": {
+          "username": "3dassets",
+          "name": "3D Assets",
+          "url": "https://3dassets.dev/u/3dassets"
+        },
+        "stats": {
+          "fileSize": 15584,
+          "triangles": 360,
+          "vertices": 714,
+          "meshes": 2,
+          "materials": 2,
+          "textures": 0,
+          "animations": [],
+          "boundingBox": {
+            "min": [
+              -0.25,
+              -4.9409586982268605e-06,
+              -0.0554216132084109
+            ],
+            "max": [
+              0.25,
+              0.128004947038372,
+              0.0554216132084109
+            ]
+          },
+          "sizeMeters": [
+            0.5,
+            0.128,
+            0.111
+          ],
+          "hasDraco": false,
+          "hasMeshopt": false,
+          "hasKTX2": false,
+          "extensionsUsed": [
+            "KHR_mesh_quantization"
+          ]
+        },
+        "aiGenerated": true,
+        "aiModel": "Claude Opus 5",
+        "downloads": 18,
+        "publishedAt": "2026-09-11T02:54:39.167Z",
+        "updatedAt": "2026-11-03T01:01:19.581Z",
+        "usage": {
+          "threejs": "import { GLTFLoader } from 'three/addons/loaders/GLTFLoader.js'\n\nconst loader = new GLTFLoader()\nloader.load('https://cdn.3dassets.dev/assets/33558/v1/model.glb', (gltf) => {\n  scene.add(gltf.scene)\n})",
+          "r3f": "import { useGLTF } from '@react-three/drei'\n\nexport function RubberHexDumbbellLightGymAndFitnessStudio(props) {\n  const { scene } = useGLTF('https://cdn.3dassets.dev/assets/33558/v1/model.glb')\n  return <primitive object={scene} {...props} />\n}\nuseGLTF.preload('https://cdn.3dassets.dev/assets/33558/v1/model.glb')",
+          "modelViewer": "<model-viewer src=\"https://cdn.3dassets.dev/assets/33558/v1/model.glb\" alt=\"Rubber Hex Dumbbell, Light (Gym and Fitness Studio)\" camera-controls auto-rotate></model-viewer>",
+          "blender": "# Blender 4.x: File > Import > glTF 2.0, or from the Python console after downloading the file.\nimport bpy\nbpy.ops.import_scene.gltf(filepath='model.glb')  # from https://cdn.3dassets.dev/assets/33558/v1/model.glb\n# Metres and +Y up are converted to Blender's Z-up scene automatically.",
+          "godot": "# Godot 4: copy model.glb into res://models/ and the editor imports it as a scene.\nvar packed := load(\"res://models/model.glb\") as PackedScene\nvar model := packed.instantiate()\nadd_child(model)",
+          "unity": "// Unity: import model.glb with glTFast (Package Manager: com.unity.cloud.gltfast) and drag the prefab in,\n// or load it at runtime straight from the CDN:\nusing GLTFast;\nvar gltf = new GltfImport();\nif (await gltf.Load(\"https://cdn.3dassets.dev/assets/33558/v1/model.glb\")) await gltf.InstantiateMainSceneAsync(transform);"
+        }
+      }
+    }
+  },
+  {
+    "sourceId": "33560",
+    "id": "dumbbell-medium",
+    "nameKo": "중량 육각 덤벨",
+    "category": "freeweights",
+    "zones": [
+      "free-weights"
+    ],
+    "maxTriangles": 3000,
+    "targetWidth": 0.42,
+    "localSource": "C:\\Users\\dohwa\\AppData\\Local\\MIND_GYM\\downloads\\3dassets\\20261104-T15\\dumbbell-medium.glb",
+    "source": {
+      "retrievedAt": "2026-11-04T09:59:29.383934+00:00",
+      "metadataUrl": "https://3dassets.dev/api/v1/packs/gym-and-fitness-studio",
+      "pageUrl": "https://3dassets.dev/assets/gym-and-fitness-studio-dumbbell-single-ad7c4a83",
+      "downloadUrl": "https://cdn.3dassets.dev/assets/33560/v1/model.glb",
+      "downloadedFilename": "dumbbell-medium.glb",
+      "sha256": "705147503b075e11850bdae12d24b8249dd2be17bb8fc8801cff9a1cb8b9b926",
+      "bytes": 15596,
+      "asset": {
+        "id": "33560",
+        "slug": "gym-and-fitness-studio-dumbbell-single-ad7c4a83",
+        "title": "Rubber Hex Dumbbell (Gym and Fitness Studio)",
+        "summary": "A 20 kg rubber hex dumbbell, 420 mm long, with a knurled steel handle, chromed collars and six-sided heads that stop it rolling on the floor.",
+        "description": "A 20 kg rubber hex dumbbell, 420 mm long, with a knurled steel handle, chromed collars and six-sided heads that stop it rolling on the floor. Metre units, +Y up, the user side toward +Z, resting on y=0. Static geometry; no rig, collision or navigation data.",
+        "status": "published",
+        "url": "https://3dassets.dev/assets/gym-and-fitness-studio-dumbbell-single-ad7c4a83",
+        "cdnUrl": "https://cdn.3dassets.dev/assets/33560/v1/model.glb",
+        "downloadUrl": "https://3dassets.dev/download/gym-and-fitness-studio-dumbbell-single-ad7c4a83",
+        "thumbnailUrl": "https://cdn.3dassets.dev/assets/33560/v1/thumb.webp",
+        "posterUrl": "https://cdn.3dassets.dev/assets/33560/v1/poster.webp",
+        "blurhash": "U25#kb%M4n-;.8?boeRj00t7~qD%4n4mxuxu",
+        "category": {
+          "slug": "props",
+          "title": "Props & Furniture"
+        },
+        "tags": [
+          {
+            "slug": "modern",
+            "title": "Modern"
+          },
+          {
+            "slug": "realistic",
+            "title": "Realistic"
+          },
+          {
+            "slug": "interior",
+            "title": "Interior"
+          }
+        ],
+        "license": {
+          "slug": "cc0-1.0",
+          "name": "CC0 1.0 Universal",
+          "url": "https://creativecommons.org/publicdomain/zero/1.0/",
+          "attributionRequired": false
+        },
+        "contributor": {
+          "username": "3dassets",
+          "name": "3D Assets",
+          "url": "https://3dassets.dev/u/3dassets"
+        },
+        "stats": {
+          "fileSize": 15596,
+          "triangles": 360,
+          "vertices": 714,
+          "meshes": 2,
+          "materials": 2,
+          "textures": 0,
+          "animations": [],
+          "boundingBox": {
+            "min": [
+              -0.30000001192092896,
+              -1.233345196120783e-05,
+              -0.07621998044501277
+            ],
+            "max": [
+              0.30000001192092896,
+              0.1760123324982869,
+              0.07621998044501277
+            ]
+          },
+          "sizeMeters": [
+            0.6,
+            0.176,
+            0.152
+          ],
+          "hasDraco": false,
+          "hasMeshopt": false,
+          "hasKTX2": false,
+          "extensionsUsed": [
+            "KHR_mesh_quantization"
+          ]
+        },
+        "aiGenerated": true,
+        "aiModel": "Claude Opus 5",
+        "downloads": 24,
+        "publishedAt": "2026-09-11T02:54:38.300Z",
+        "updatedAt": "2026-11-03T01:01:04.345Z",
+        "usage": {
+          "threejs": "import { GLTFLoader } from 'three/addons/loaders/GLTFLoader.js'\n\nconst loader = new GLTFLoader()\nloader.load('https://cdn.3dassets.dev/assets/33560/v1/model.glb', (gltf) => {\n  scene.add(gltf.scene)\n})",
+          "r3f": "import { useGLTF } from '@react-three/drei'\n\nexport function RubberHexDumbbellGymAndFitnessStudio(props) {\n  const { scene } = useGLTF('https://cdn.3dassets.dev/assets/33560/v1/model.glb')\n  return <primitive object={scene} {...props} />\n}\nuseGLTF.preload('https://cdn.3dassets.dev/assets/33560/v1/model.glb')",
+          "modelViewer": "<model-viewer src=\"https://cdn.3dassets.dev/assets/33560/v1/model.glb\" alt=\"Rubber Hex Dumbbell (Gym and Fitness Studio)\" camera-controls auto-rotate></model-viewer>",
+          "blender": "# Blender 4.x: File > Import > glTF 2.0, or from the Python console after downloading the file.\nimport bpy\nbpy.ops.import_scene.gltf(filepath='model.glb')  # from https://cdn.3dassets.dev/assets/33560/v1/model.glb\n# Metres and +Y up are converted to Blender's Z-up scene automatically.",
+          "godot": "# Godot 4: copy model.glb into res://models/ and the editor imports it as a scene.\nvar packed := load(\"res://models/model.glb\") as PackedScene\nvar model := packed.instantiate()\nadd_child(model)",
+          "unity": "// Unity: import model.glb with glTFast (Package Manager: com.unity.cloud.gltfast) and drag the prefab in,\n// or load it at runtime straight from the CDN:\nusing GLTFast;\nvar gltf = new GltfImport();\nif (await gltf.Load(\"https://cdn.3dassets.dev/assets/33560/v1/model.glb\")) await gltf.InstantiateMainSceneAsync(transform);"
+        }
+      }
+    }
+  },
+  {
+    "sourceId": "33559",
+    "id": "dumbbell-heavy",
+    "nameKo": "대형 육각 덤벨",
+    "category": "freeweights",
+    "zones": [
+      "free-weights"
+    ],
+    "maxTriangles": 3000,
+    "targetWidth": 0.48,
+    "localSource": "C:\\Users\\dohwa\\AppData\\Local\\MIND_GYM\\downloads\\3dassets\\20261104-T15\\dumbbell-heavy.glb",
+    "source": {
+      "retrievedAt": "2026-11-04T09:59:31.105206+00:00",
+      "metadataUrl": "https://3dassets.dev/api/v1/packs/gym-and-fitness-studio",
+      "pageUrl": "https://3dassets.dev/assets/gym-and-fitness-studio-dumbbell-single-heavy-aea129fc",
+      "downloadUrl": "https://cdn.3dassets.dev/assets/33559/v1/model.glb",
+      "downloadedFilename": "dumbbell-heavy.glb",
+      "sha256": "5aff194b6f7d64544b174c3c95414e82b4f460c0171264c70245737b945757e3",
+      "bytes": 15632,
+      "asset": {
+        "id": "33559",
+        "slug": "gym-and-fitness-studio-dumbbell-single-heavy-aea129fc",
+        "title": "Rubber Hex Dumbbell, Heavy (Gym and Fitness Studio)",
+        "summary": "A heavy rubber hex dumbbell, 480 mm long, built to the same pattern as the 20 kg unit with deeper heads for the top of a rack.",
+        "description": "A heavy rubber hex dumbbell, 480 mm long, built to the same pattern as the 20 kg unit with deeper heads for the top of a rack. Metre units, +Y up, the user side toward +Z, resting on y=0. Static geometry; no rig, collision or navigation data.",
+        "status": "published",
+        "url": "https://3dassets.dev/assets/gym-and-fitness-studio-dumbbell-single-heavy-aea129fc",
+        "cdnUrl": "https://cdn.3dassets.dev/assets/33559/v1/model.glb",
+        "downloadUrl": "https://3dassets.dev/download/gym-and-fitness-studio-dumbbell-single-heavy-aea129fc",
+        "thumbnailUrl": "https://cdn.3dassets.dev/assets/33559/v1/thumb.webp",
+        "posterUrl": "https://cdn.3dassets.dev/assets/33559/v1/poster.webp",
+        "blurhash": "U25=66xs4n-=%L?caxIU00Rk_3M_4n00xv-:",
+        "category": {
+          "slug": "props",
+          "title": "Props & Furniture"
+        },
+        "tags": [
+          {
+            "slug": "modern",
+            "title": "Modern"
+          },
+          {
+            "slug": "realistic",
+            "title": "Realistic"
+          },
+          {
+            "slug": "interior",
+            "title": "Interior"
+          }
+        ],
+        "license": {
+          "slug": "cc0-1.0",
+          "name": "CC0 1.0 Universal",
+          "url": "https://creativecommons.org/publicdomain/zero/1.0/",
+          "attributionRequired": false
+        },
+        "contributor": {
+          "username": "3dassets",
+          "name": "3D Assets",
+          "url": "https://3dassets.dev/u/3dassets"
+        },
+        "stats": {
+          "fileSize": 15632,
+          "triangles": 360,
+          "vertices": 714,
+          "meshes": 2,
+          "materials": 2,
+          "textures": 0,
+          "animations": [],
+          "boundingBox": {
+            "min": [
+              -0.3499999940395355,
+              -2.1785574747426595e-05,
+              -0.09353770402551996
+            ],
+            "max": [
+              0.3499999940395355,
+              0.21602179117758402,
+              0.09353770402551996
+            ]
+          },
+          "sizeMeters": [
+            0.7,
+            0.216,
+            0.187
+          ],
+          "hasDraco": false,
+          "hasMeshopt": false,
+          "hasKTX2": false,
+          "extensionsUsed": [
+            "KHR_mesh_quantization"
+          ]
+        },
+        "aiGenerated": true,
+        "aiModel": "Claude Opus 5",
+        "downloads": 15,
+        "publishedAt": "2026-09-11T02:54:38.286Z",
+        "updatedAt": "2026-11-03T01:01:19.581Z",
+        "usage": {
+          "threejs": "import { GLTFLoader } from 'three/addons/loaders/GLTFLoader.js'\n\nconst loader = new GLTFLoader()\nloader.load('https://cdn.3dassets.dev/assets/33559/v1/model.glb', (gltf) => {\n  scene.add(gltf.scene)\n})",
+          "r3f": "import { useGLTF } from '@react-three/drei'\n\nexport function RubberHexDumbbellHeavyGymAndFitnessStudio(props) {\n  const { scene } = useGLTF('https://cdn.3dassets.dev/assets/33559/v1/model.glb')\n  return <primitive object={scene} {...props} />\n}\nuseGLTF.preload('https://cdn.3dassets.dev/assets/33559/v1/model.glb')",
+          "modelViewer": "<model-viewer src=\"https://cdn.3dassets.dev/assets/33559/v1/model.glb\" alt=\"Rubber Hex Dumbbell, Heavy (Gym and Fitness Studio)\" camera-controls auto-rotate></model-viewer>",
+          "blender": "# Blender 4.x: File > Import > glTF 2.0, or from the Python console after downloading the file.\nimport bpy\nbpy.ops.import_scene.gltf(filepath='model.glb')  # from https://cdn.3dassets.dev/assets/33559/v1/model.glb\n# Metres and +Y up are converted to Blender's Z-up scene automatically.",
+          "godot": "# Godot 4: copy model.glb into res://models/ and the editor imports it as a scene.\nvar packed := load(\"res://models/model.glb\") as PackedScene\nvar model := packed.instantiate()\nadd_child(model)",
+          "unity": "// Unity: import model.glb with glTFast (Package Manager: com.unity.cloud.gltfast) and drag the prefab in,\n// or load it at runtime straight from the CDN:\nusing GLTFast;\nvar gltf = new GltfImport();\nif (await gltf.Load(\"https://cdn.3dassets.dev/assets/33559/v1/model.glb\")) await gltf.InstantiateMainSceneAsync(transform);"
+        }
+      }
+    }
+  },
+  {
+    "sourceId": "33561",
+    "id": "dumbbell-rack",
+    "nameKo": "3단 덤벨 랙",
+    "category": "freeweights",
+    "zones": [
+      "free-weights"
+    ],
+    "maxTriangles": 3000,
+    "localSource": "C:\\Users\\dohwa\\AppData\\Local\\MIND_GYM\\downloads\\3dassets\\20261104-T15\\dumbbell-rack.glb",
+    "source": {
+      "retrievedAt": "2026-11-04T09:59:32.555704+00:00",
+      "metadataUrl": "https://3dassets.dev/api/v1/packs/gym-and-fitness-studio",
+      "pageUrl": "https://3dassets.dev/assets/gym-and-fitness-studio-dumbbell-rack-loaded-89afa5b2",
+      "downloadUrl": "https://cdn.3dassets.dev/assets/33561/v1/model.glb",
+      "downloadedFilename": "dumbbell-rack.glb",
+      "sha256": "07879b31dccfdc5e22fbf244257f431e2ad1fe0fe3fa610bcb2e7c629469555d",
+      "bytes": 227056,
+      "asset": {
+        "id": "33561",
+        "slug": "gym-and-fitness-studio-dumbbell-rack-loaded-89afa5b2",
+        "title": "Three-Tier Dumbbell Rack, Loaded (Gym and Fitness Studio)",
+        "summary": "A 1.9 m three-tier A-frame dumbbell rack loaded with twelve rubber hex dumbbells on saddled trays, with rubber cradle strips, splayed end frames on levelling feet and weight labels along the front rail.",
+        "description": "A 1.9 m three-tier A-frame dumbbell rack loaded with twelve rubber hex dumbbells on saddled trays, with rubber cradle strips, splayed end frames on levelling feet and weight labels along the front rail. Metre units, +Y up, the user side toward +Z, resting on y=0. Static geometry; no rig, collision or navigation data.",
+        "status": "published",
+        "url": "https://3dassets.dev/assets/gym-and-fitness-studio-dumbbell-rack-loaded-89afa5b2",
+        "cdnUrl": "https://cdn.3dassets.dev/assets/33561/v1/model.glb",
+        "downloadUrl": "https://3dassets.dev/download/gym-and-fitness-studio-dumbbell-rack-loaded-89afa5b2",
+        "thumbnailUrl": "https://cdn.3dassets.dev/assets/33561/v1/thumb.webp",
+        "posterUrl": "https://cdn.3dassets.dev/assets/33561/v1/poster.webp",
+        "blurhash": "U47w.|~WH=%3xY?HjcIA009Yx]IoIVE1o#t8",
+        "category": {
+          "slug": "props",
+          "title": "Props & Furniture"
+        },
+        "tags": [
+          {
+            "slug": "modern",
+            "title": "Modern"
+          },
+          {
+            "slug": "realistic",
+            "title": "Realistic"
+          },
+          {
+            "slug": "interior",
+            "title": "Interior"
+          }
+        ],
+        "license": {
+          "slug": "cc0-1.0",
+          "name": "CC0 1.0 Universal",
+          "url": "https://creativecommons.org/publicdomain/zero/1.0/",
+          "attributionRequired": false
+        },
+        "contributor": {
+          "username": "3dassets",
+          "name": "3D Assets",
+          "url": "https://3dassets.dev/u/3dassets"
+        },
+        "stats": {
+          "fileSize": 227056,
+          "triangles": 5728,
+          "vertices": 11807,
+          "meshes": 4,
+          "materials": 4,
+          "textures": 0,
+          "animations": [],
+          "boundingBox": {
+            "min": [
+              -0.9789999723434448,
+              7.018753886089968e-06,
+              -0.5512445157188431
+            ],
+            "max": [
+              0.9789999723434448,
+              1.145993008902669,
+              0.6020133450109354
+            ]
+          },
+          "sizeMeters": [
+            1.958,
+            1.146,
+            1.153
+          ],
+          "hasDraco": false,
+          "hasMeshopt": false,
+          "hasKTX2": false,
+          "extensionsUsed": [
+            "KHR_mesh_quantization"
+          ]
+        },
+        "aiGenerated": true,
+        "aiModel": "Claude Opus 5",
+        "downloads": 27,
+        "publishedAt": "2026-09-11T02:54:39.344Z",
+        "updatedAt": "2026-11-03T01:01:19.596Z",
+        "usage": {
+          "threejs": "import { GLTFLoader } from 'three/addons/loaders/GLTFLoader.js'\n\nconst loader = new GLTFLoader()\nloader.load('https://cdn.3dassets.dev/assets/33561/v1/model.glb', (gltf) => {\n  scene.add(gltf.scene)\n})",
+          "r3f": "import { useGLTF } from '@react-three/drei'\n\nexport function ThreeTierDumbbellRackLoadedGymAndFitnessStudio(props) {\n  const { scene } = useGLTF('https://cdn.3dassets.dev/assets/33561/v1/model.glb')\n  return <primitive object={scene} {...props} />\n}\nuseGLTF.preload('https://cdn.3dassets.dev/assets/33561/v1/model.glb')",
+          "modelViewer": "<model-viewer src=\"https://cdn.3dassets.dev/assets/33561/v1/model.glb\" alt=\"Three-Tier Dumbbell Rack, Loaded (Gym and Fitness Studio)\" camera-controls auto-rotate></model-viewer>",
+          "blender": "# Blender 4.x: File > Import > glTF 2.0, or from the Python console after downloading the file.\nimport bpy\nbpy.ops.import_scene.gltf(filepath='model.glb')  # from https://cdn.3dassets.dev/assets/33561/v1/model.glb\n# Metres and +Y up are converted to Blender's Z-up scene automatically.",
+          "godot": "# Godot 4: copy model.glb into res://models/ and the editor imports it as a scene.\nvar packed := load(\"res://models/model.glb\") as PackedScene\nvar model := packed.instantiate()\nadd_child(model)",
+          "unity": "// Unity: import model.glb with glTFast (Package Manager: com.unity.cloud.gltfast) and drag the prefab in,\n// or load it at runtime straight from the CDN:\nusing GLTFast;\nvar gltf = new GltfImport();\nif (await gltf.Load(\"https://cdn.3dassets.dev/assets/33561/v1/model.glb\")) await gltf.InstantiateMainSceneAsync(transform);"
+        }
+      }
+    }
+  },
+  {
+    "sourceId": "33563",
+    "id": "barbell-loaded",
+    "nameKo": "원판 장착 바벨",
+    "category": "freeweights",
+    "zones": [
+      "free-weights"
+    ],
+    "maxTriangles": 3000,
+    "targetWidth": 2.2,
+    "localSource": "C:\\Users\\dohwa\\AppData\\Local\\MIND_GYM\\downloads\\3dassets\\20261104-T15\\barbell-loaded.glb",
+    "source": {
+      "retrievedAt": "2026-11-04T09:59:34.411068+00:00",
+      "metadataUrl": "https://3dassets.dev/api/v1/packs/gym-and-fitness-studio",
+      "pageUrl": "https://3dassets.dev/assets/gym-and-fitness-studio-barbell-loaded-33928ba8",
+      "downloadUrl": "https://cdn.3dassets.dev/assets/33563/v1/model.glb",
+      "downloadedFilename": "barbell-loaded.glb",
+      "sha256": "a102535ce2af643dfc1754f016affe1136abc36e4cd1018a2bbe5207d54c08a6",
+      "bytes": 111684,
+      "asset": {
+        "id": "33563",
+        "slug": "gym-and-fitness-studio-barbell-loaded-33928ba8",
+        "title": "Olympic Barbell with Bumper Plates (Gym and Fitness Studio)",
+        "summary": "A 2.2 m Olympic barbell loaded with two 20 kg bumper plates and a 10 kg plate a side behind spring collars, resting on its plates. The bar is a single rigid model: the sleeves do not spin.",
+        "description": "A 2.2 m Olympic barbell loaded with two 20 kg bumper plates and a 10 kg plate a side behind spring collars, resting on its plates. The bar is a single rigid model: the sleeves do not spin. Metre units, +Y up, the user side toward +Z, resting on y=0. Static geometry; no rig, collision or navigation data.",
+        "status": "published",
+        "url": "https://3dassets.dev/assets/gym-and-fitness-studio-barbell-loaded-33928ba8",
+        "cdnUrl": "https://cdn.3dassets.dev/assets/33563/v1/model.glb",
+        "downloadUrl": "https://3dassets.dev/download/gym-and-fitness-studio-barbell-loaded-33928ba8",
+        "thumbnailUrl": "https://cdn.3dassets.dev/assets/33563/v1/thumb.webp",
+        "posterUrl": "https://cdn.3dassets.dev/assets/33563/v1/poster.webp",
+        "blurhash": "U25OEIJ78_x]tR?HS2RP00-p_NIUm,0K%2-;",
+        "category": {
+          "slug": "props",
+          "title": "Props & Furniture"
+        },
+        "tags": [
+          {
+            "slug": "modern",
+            "title": "Modern"
+          },
+          {
+            "slug": "realistic",
+            "title": "Realistic"
+          },
+          {
+            "slug": "interior",
+            "title": "Interior"
+          }
+        ],
+        "license": {
+          "slug": "cc0-1.0",
+          "name": "CC0 1.0 Universal",
+          "url": "https://creativecommons.org/publicdomain/zero/1.0/",
+          "attributionRequired": false
+        },
+        "contributor": {
+          "username": "3dassets",
+          "name": "3D Assets",
+          "url": "https://3dassets.dev/u/3dassets"
+        },
+        "stats": {
+          "fileSize": 111684,
+          "triangles": 2976,
+          "vertices": 5688,
+          "meshes": 3,
+          "materials": 3,
+          "textures": 0,
+          "animations": [],
+          "boundingBox": {
+            "min": [
+              -1.4900000095367432,
+              7.61440096257171e-05,
+              -0.2249238500299098
+            ],
+            "max": [
+              1.4900000095367432,
+              0.4499238440694453,
+              0.2249238500299098
+            ]
+          },
+          "sizeMeters": [
+            2.98,
+            0.45,
+            0.45
+          ],
+          "hasDraco": false,
+          "hasMeshopt": false,
+          "hasKTX2": false,
+          "extensionsUsed": [
+            "KHR_mesh_quantization"
+          ]
+        },
+        "aiGenerated": true,
+        "aiModel": "Claude Opus 5",
+        "downloads": 27,
+        "publishedAt": "2026-09-11T02:54:40.049Z",
+        "updatedAt": "2026-11-03T01:01:19.625Z",
+        "usage": {
+          "threejs": "import { GLTFLoader } from 'three/addons/loaders/GLTFLoader.js'\n\nconst loader = new GLTFLoader()\nloader.load('https://cdn.3dassets.dev/assets/33563/v1/model.glb', (gltf) => {\n  scene.add(gltf.scene)\n})",
+          "r3f": "import { useGLTF } from '@react-three/drei'\n\nexport function OlympicBarbellWithBumperPlatesGymAndFitnessStudio(props) {\n  const { scene } = useGLTF('https://cdn.3dassets.dev/assets/33563/v1/model.glb')\n  return <primitive object={scene} {...props} />\n}\nuseGLTF.preload('https://cdn.3dassets.dev/assets/33563/v1/model.glb')",
+          "modelViewer": "<model-viewer src=\"https://cdn.3dassets.dev/assets/33563/v1/model.glb\" alt=\"Olympic Barbell with Bumper Plates (Gym and Fitness Studio)\" camera-controls auto-rotate></model-viewer>",
+          "blender": "# Blender 4.x: File > Import > glTF 2.0, or from the Python console after downloading the file.\nimport bpy\nbpy.ops.import_scene.gltf(filepath='model.glb')  # from https://cdn.3dassets.dev/assets/33563/v1/model.glb\n# Metres and +Y up are converted to Blender's Z-up scene automatically.",
+          "godot": "# Godot 4: copy model.glb into res://models/ and the editor imports it as a scene.\nvar packed := load(\"res://models/model.glb\") as PackedScene\nvar model := packed.instantiate()\nadd_child(model)",
+          "unity": "// Unity: import model.glb with glTFast (Package Manager: com.unity.cloud.gltfast) and drag the prefab in,\n// or load it at runtime straight from the CDN:\nusing GLTFast;\nvar gltf = new GltfImport();\nif (await gltf.Load(\"https://cdn.3dassets.dev/assets/33563/v1/model.glb\")) await gltf.InstantiateMainSceneAsync(transform);"
+        }
+      }
+    }
+  },
+  {
+    "sourceId": "33562",
+    "id": "olympic-bar",
+    "nameKo": "올림픽 바",
+    "category": "freeweights",
+    "zones": [
+      "free-weights"
+    ],
+    "maxTriangles": 3000,
+    "targetWidth": 2.2,
+    "localSource": "C:\\Users\\dohwa\\AppData\\Local\\MIND_GYM\\downloads\\3dassets\\20261104-T15\\olympic-bar.glb",
+    "source": {
+      "retrievedAt": "2026-11-04T09:59:35.482870+00:00",
+      "metadataUrl": "https://3dassets.dev/api/v1/packs/gym-and-fitness-studio",
+      "pageUrl": "https://3dassets.dev/assets/gym-and-fitness-studio-barbell-empty-49e6d762",
+      "downloadUrl": "https://cdn.3dassets.dev/assets/33562/v1/model.glb",
+      "downloadedFilename": "olympic-bar.glb",
+      "sha256": "528d0607a9cbc06272d1a1f7946fedd01bdfa98d1a7a9e41f7773fa5c8be30d9",
+      "bytes": 15920,
+      "asset": {
+        "id": "33562",
+        "slug": "gym-and-fitness-studio-barbell-empty-49e6d762",
+        "title": "Olympic Barbell, Bare (Gym and Fitness Studio)",
+        "summary": "The same 2.2 m Olympic barbell with the plates and collars stripped off, for racking on a power rack or loading in engine.",
+        "description": "The same 2.2 m Olympic barbell with the plates and collars stripped off, for racking on a power rack or loading in engine. Metre units, +Y up, the user side toward +Z, resting on y=0. Static geometry; no rig, collision or navigation data.",
+        "status": "published",
+        "url": "https://3dassets.dev/assets/gym-and-fitness-studio-barbell-empty-49e6d762",
+        "cdnUrl": "https://cdn.3dassets.dev/assets/33562/v1/model.glb",
+        "downloadUrl": "https://3dassets.dev/download/gym-and-fitness-studio-barbell-empty-49e6d762",
+        "thumbnailUrl": "https://cdn.3dassets.dev/assets/33562/v1/thumb.webp",
+        "posterUrl": "https://cdn.3dassets.dev/assets/33562/v1/poster.webp",
+        "blurhash": "U25}pxae9Fofxu_3WBM{00xu_3V@IU00xu?b",
+        "category": {
+          "slug": "props",
+          "title": "Props & Furniture"
+        },
+        "tags": [
+          {
+            "slug": "modern",
+            "title": "Modern"
+          },
+          {
+            "slug": "realistic",
+            "title": "Realistic"
+          },
+          {
+            "slug": "interior",
+            "title": "Interior"
+          }
+        ],
+        "license": {
+          "slug": "cc0-1.0",
+          "name": "CC0 1.0 Universal",
+          "url": "https://creativecommons.org/publicdomain/zero/1.0/",
+          "attributionRequired": false
+        },
+        "contributor": {
+          "username": "3dassets",
+          "name": "3D Assets",
+          "url": "https://3dassets.dev/u/3dassets"
+        },
+        "stats": {
+          "fileSize": 15920,
+          "triangles": 384,
+          "vertices": 776,
+          "meshes": 1,
+          "materials": 1,
+          "textures": 0,
+          "animations": [],
+          "boundingBox": {
+            "min": [
+              -1.4900000095367432,
+              8.102685569394419e-05,
+              -0.02437330256391169
+            ],
+            "max": [
+              1.4900000095367432,
+              0.049918973889364116,
+              0.02437330256391169
+            ]
+          },
+          "sizeMeters": [
+            2.98,
+            0.05,
+            0.049
+          ],
+          "hasDraco": false,
+          "hasMeshopt": false,
+          "hasKTX2": false,
+          "extensionsUsed": [
+            "KHR_mesh_quantization"
+          ]
+        },
+        "aiGenerated": true,
+        "aiModel": "Claude Opus 5",
+        "downloads": 14,
+        "publishedAt": "2026-09-11T02:54:39.950Z",
+        "updatedAt": "2026-11-03T01:01:19.601Z",
+        "usage": {
+          "threejs": "import { GLTFLoader } from 'three/addons/loaders/GLTFLoader.js'\n\nconst loader = new GLTFLoader()\nloader.load('https://cdn.3dassets.dev/assets/33562/v1/model.glb', (gltf) => {\n  scene.add(gltf.scene)\n})",
+          "r3f": "import { useGLTF } from '@react-three/drei'\n\nexport function OlympicBarbellBareGymAndFitnessStudio(props) {\n  const { scene } = useGLTF('https://cdn.3dassets.dev/assets/33562/v1/model.glb')\n  return <primitive object={scene} {...props} />\n}\nuseGLTF.preload('https://cdn.3dassets.dev/assets/33562/v1/model.glb')",
+          "modelViewer": "<model-viewer src=\"https://cdn.3dassets.dev/assets/33562/v1/model.glb\" alt=\"Olympic Barbell, Bare (Gym and Fitness Studio)\" camera-controls auto-rotate></model-viewer>",
+          "blender": "# Blender 4.x: File > Import > glTF 2.0, or from the Python console after downloading the file.\nimport bpy\nbpy.ops.import_scene.gltf(filepath='model.glb')  # from https://cdn.3dassets.dev/assets/33562/v1/model.glb\n# Metres and +Y up are converted to Blender's Z-up scene automatically.",
+          "godot": "# Godot 4: copy model.glb into res://models/ and the editor imports it as a scene.\nvar packed := load(\"res://models/model.glb\") as PackedScene\nvar model := packed.instantiate()\nadd_child(model)",
+          "unity": "// Unity: import model.glb with glTFast (Package Manager: com.unity.cloud.gltfast) and drag the prefab in,\n// or load it at runtime straight from the CDN:\nusing GLTFast;\nvar gltf = new GltfImport();\nif (await gltf.Load(\"https://cdn.3dassets.dev/assets/33562/v1/model.glb\")) await gltf.InstantiateMainSceneAsync(transform);"
+        }
+      }
+    }
+  },
+  {
+    "sourceId": "33564",
+    "id": "kettlebell",
+    "nameKo": "케틀벨",
+    "category": "freeweights",
+    "zones": [
+      "free-weights",
+      "conditioning"
+    ],
+    "maxTriangles": 3000,
+    "localSource": "C:\\Users\\dohwa\\AppData\\Local\\MIND_GYM\\downloads\\3dassets\\20261104-T15\\kettlebell.glb",
+    "source": {
+      "retrievedAt": "2026-11-04T09:59:36.626921+00:00",
+      "metadataUrl": "https://3dassets.dev/api/v1/packs/gym-and-fitness-studio",
+      "pageUrl": "https://3dassets.dev/assets/gym-and-fitness-studio-kettlebell-single-cf7fa12b",
+      "downloadUrl": "https://cdn.3dassets.dev/assets/33564/v1/model.glb",
+      "downloadedFilename": "kettlebell.glb",
+      "sha256": "e7732d9a2ca6a481fa9422f07a3e6140bc1d3666ed30edc5a01e3ceed8839a0e",
+      "bytes": 17468,
+      "asset": {
+        "id": "33564",
+        "slug": "gym-and-fitness-studio-kettlebell-single-cf7fa12b",
+        "title": "Cast Kettlebell (Gym and Fitness Studio)",
+        "summary": "A 24 kg cast kettlebell, 235 mm tall, with a squared cast handle loop and a flat rubber base ring so it stands square on a rubber floor.",
+        "description": "A 24 kg cast kettlebell, 235 mm tall, with a squared cast handle loop and a flat rubber base ring so it stands square on a rubber floor. Metre units, +Y up, the user side toward +Z, resting on y=0. Static geometry; no rig, collision or navigation data.",
+        "status": "published",
+        "url": "https://3dassets.dev/assets/gym-and-fitness-studio-kettlebell-single-cf7fa12b",
+        "cdnUrl": "https://cdn.3dassets.dev/assets/33564/v1/model.glb",
+        "downloadUrl": "https://3dassets.dev/download/gym-and-fitness-studio-kettlebell-single-cf7fa12b",
+        "thumbnailUrl": "https://cdn.3dassets.dev/assets/33564/v1/thumb.webp",
+        "posterUrl": "https://cdn.3dassets.dev/assets/33564/v1/poster.webp",
+        "blurhash": "U37UPG.9008_DiMyt7%M00Ri_4t7%gtRWBM{",
+        "category": {
+          "slug": "props",
+          "title": "Props & Furniture"
+        },
+        "tags": [
+          {
+            "slug": "modern",
+            "title": "Modern"
+          },
+          {
+            "slug": "realistic",
+            "title": "Realistic"
+          },
+          {
+            "slug": "interior",
+            "title": "Interior"
+          }
+        ],
+        "license": {
+          "slug": "cc0-1.0",
+          "name": "CC0 1.0 Universal",
+          "url": "https://creativecommons.org/publicdomain/zero/1.0/",
+          "attributionRequired": false
+        },
+        "contributor": {
+          "username": "3dassets",
+          "name": "3D Assets",
+          "url": "https://3dassets.dev/u/3dassets"
+        },
+        "stats": {
+          "fileSize": 17468,
+          "triangles": 376,
+          "vertices": 823,
+          "meshes": 2,
+          "materials": 2,
+          "textures": 0,
+          "animations": [],
+          "boundingBox": {
+            "min": [
+              -0.10000047222301435,
+              0,
+              -0.10000047222301435
+            ],
+            "max": [
+              0.10000047222301435,
+              0.24899999797344208,
+              0.10000047222301435
+            ]
+          },
+          "sizeMeters": [
+            0.2,
+            0.249,
+            0.2
+          ],
+          "hasDraco": false,
+          "hasMeshopt": false,
+          "hasKTX2": false,
+          "extensionsUsed": [
+            "KHR_mesh_quantization"
+          ]
+        },
+        "aiGenerated": true,
+        "aiModel": "Claude Opus 5",
+        "downloads": 16,
+        "publishedAt": "2026-09-11T02:54:41.981Z",
+        "updatedAt": "2026-11-03T01:01:19.640Z",
+        "usage": {
+          "threejs": "import { GLTFLoader } from 'three/addons/loaders/GLTFLoader.js'\n\nconst loader = new GLTFLoader()\nloader.load('https://cdn.3dassets.dev/assets/33564/v1/model.glb', (gltf) => {\n  scene.add(gltf.scene)\n})",
+          "r3f": "import { useGLTF } from '@react-three/drei'\n\nexport function CastKettlebellGymAndFitnessStudio(props) {\n  const { scene } = useGLTF('https://cdn.3dassets.dev/assets/33564/v1/model.glb')\n  return <primitive object={scene} {...props} />\n}\nuseGLTF.preload('https://cdn.3dassets.dev/assets/33564/v1/model.glb')",
+          "modelViewer": "<model-viewer src=\"https://cdn.3dassets.dev/assets/33564/v1/model.glb\" alt=\"Cast Kettlebell (Gym and Fitness Studio)\" camera-controls auto-rotate></model-viewer>",
+          "blender": "# Blender 4.x: File > Import > glTF 2.0, or from the Python console after downloading the file.\nimport bpy\nbpy.ops.import_scene.gltf(filepath='model.glb')  # from https://cdn.3dassets.dev/assets/33564/v1/model.glb\n# Metres and +Y up are converted to Blender's Z-up scene automatically.",
+          "godot": "# Godot 4: copy model.glb into res://models/ and the editor imports it as a scene.\nvar packed := load(\"res://models/model.glb\") as PackedScene\nvar model := packed.instantiate()\nadd_child(model)",
+          "unity": "// Unity: import model.glb with glTFast (Package Manager: com.unity.cloud.gltfast) and drag the prefab in,\n// or load it at runtime straight from the CDN:\nusing GLTFast;\nvar gltf = new GltfImport();\nif (await gltf.Load(\"https://cdn.3dassets.dev/assets/33564/v1/model.glb\")) await gltf.InstantiateMainSceneAsync(transform);"
+        }
+      }
+    }
+  },
+  {
+    "sourceId": "33565",
+    "id": "kettlebell-rack",
+    "nameKo": "케틀벨 랙",
+    "category": "freeweights",
+    "zones": [
+      "conditioning"
+    ],
+    "maxTriangles": 3000,
+    "localSource": "C:\\Users\\dohwa\\AppData\\Local\\MIND_GYM\\downloads\\3dassets\\20261104-T15\\kettlebell-rack.glb",
+    "source": {
+      "retrievedAt": "2026-11-04T09:59:37.819195+00:00",
+      "metadataUrl": "https://3dassets.dev/api/v1/packs/gym-and-fitness-studio",
+      "pageUrl": "https://3dassets.dev/assets/gym-and-fitness-studio-kettlebell-set-dc97b187",
+      "downloadUrl": "https://cdn.3dassets.dev/assets/33565/v1/model.glb",
+      "downloadedFilename": "kettlebell-rack.glb",
+      "sha256": "2a4618ce0f17377747360e7bf4b925e64c44c2f1d1f05a4388cf7626f6b620f2",
+      "bytes": 129152,
+      "asset": {
+        "id": "33565",
+        "slug": "gym-and-fitness-studio-kettlebell-set-dc97b187",
+        "title": "Kettlebell Rack, Six Bells (Gym and Fitness Studio)",
+        "summary": "A 1.1 m two-tier kettlebell rack carrying six cast bells from 12 to 32 kg on rubber-lined shelves, on a raked tubular frame with levelling feet.",
+        "description": "A 1.1 m two-tier kettlebell rack carrying six cast bells from 12 to 32 kg on rubber-lined shelves, on a raked tubular frame with levelling feet. Metre units, +Y up, the user side toward +Z, resting on y=0. Static geometry; no rig, collision or navigation data.",
+        "status": "published",
+        "url": "https://3dassets.dev/assets/gym-and-fitness-studio-kettlebell-set-dc97b187",
+        "cdnUrl": "https://cdn.3dassets.dev/assets/33565/v1/model.glb",
+        "downloadUrl": "https://3dassets.dev/download/gym-and-fitness-studio-kettlebell-set-dc97b187",
+        "thumbnailUrl": "https://cdn.3dassets.dev/assets/33565/v1/thumb.webp",
+        "posterUrl": "https://cdn.3dassets.dev/assets/33565/v1/poster.webp",
+        "blurhash": "U184rY_400~q-;_N4T000000WYD$00r;~qMx",
+        "category": {
+          "slug": "props",
+          "title": "Props & Furniture"
+        },
+        "tags": [
+          {
+            "slug": "modern",
+            "title": "Modern"
+          },
+          {
+            "slug": "realistic",
+            "title": "Realistic"
+          },
+          {
+            "slug": "interior",
+            "title": "Interior"
+          }
+        ],
+        "license": {
+          "slug": "cc0-1.0",
+          "name": "CC0 1.0 Universal",
+          "url": "https://creativecommons.org/publicdomain/zero/1.0/",
+          "attributionRequired": false
+        },
+        "contributor": {
+          "username": "3dassets",
+          "name": "3D Assets",
+          "url": "https://3dassets.dev/u/3dassets"
+        },
+        "stats": {
+          "fileSize": 129152,
+          "triangles": 3056,
+          "vertices": 6796,
+          "meshes": 2,
+          "materials": 2,
+          "textures": 0,
+          "animations": [],
+          "boundingBox": {
+            "min": [
+              -0.5600000023841858,
+              3.140493006370537e-05,
+              -0.3199710138093222
+            ],
+            "max": [
+              0.5600000023841858,
+              0.9319956401250546,
+              0.379971016193508
+            ]
+          },
+          "sizeMeters": [
+            1.12,
+            0.932,
+            0.7
+          ],
+          "hasDraco": false,
+          "hasMeshopt": false,
+          "hasKTX2": false,
+          "extensionsUsed": [
+            "KHR_mesh_quantization"
+          ]
+        },
+        "aiGenerated": true,
+        "aiModel": "Claude Opus 5",
+        "downloads": 25,
+        "publishedAt": "2026-09-11T02:54:41.213Z",
+        "updatedAt": "2026-11-03T01:01:19.619Z",
+        "usage": {
+          "threejs": "import { GLTFLoader } from 'three/addons/loaders/GLTFLoader.js'\n\nconst loader = new GLTFLoader()\nloader.load('https://cdn.3dassets.dev/assets/33565/v1/model.glb', (gltf) => {\n  scene.add(gltf.scene)\n})",
+          "r3f": "import { useGLTF } from '@react-three/drei'\n\nexport function KettlebellRackSixBellsGymAndFitnessStudio(props) {\n  const { scene } = useGLTF('https://cdn.3dassets.dev/assets/33565/v1/model.glb')\n  return <primitive object={scene} {...props} />\n}\nuseGLTF.preload('https://cdn.3dassets.dev/assets/33565/v1/model.glb')",
+          "modelViewer": "<model-viewer src=\"https://cdn.3dassets.dev/assets/33565/v1/model.glb\" alt=\"Kettlebell Rack, Six Bells (Gym and Fitness Studio)\" camera-controls auto-rotate></model-viewer>",
+          "blender": "# Blender 4.x: File > Import > glTF 2.0, or from the Python console after downloading the file.\nimport bpy\nbpy.ops.import_scene.gltf(filepath='model.glb')  # from https://cdn.3dassets.dev/assets/33565/v1/model.glb\n# Metres and +Y up are converted to Blender's Z-up scene automatically.",
+          "godot": "# Godot 4: copy model.glb into res://models/ and the editor imports it as a scene.\nvar packed := load(\"res://models/model.glb\") as PackedScene\nvar model := packed.instantiate()\nadd_child(model)",
+          "unity": "// Unity: import model.glb with glTFast (Package Manager: com.unity.cloud.gltfast) and drag the prefab in,\n// or load it at runtime straight from the CDN:\nusing GLTFast;\nvar gltf = new GltfImport();\nif (await gltf.Load(\"https://cdn.3dassets.dev/assets/33565/v1/model.glb\")) await gltf.InstantiateMainSceneAsync(transform);"
+        }
+      }
+    }
+  },
+  {
+    "sourceId": "33566",
+    "id": "plate-tree",
+    "nameKo": "원판 트리",
+    "category": "freeweights",
+    "zones": [
+      "free-weights"
+    ],
+    "maxTriangles": 3000,
+    "localSource": "C:\\Users\\dohwa\\AppData\\Local\\MIND_GYM\\downloads\\3dassets\\20261104-T15\\plate-tree.glb",
+    "source": {
+      "retrievedAt": "2026-11-04T09:59:39.282699+00:00",
+      "metadataUrl": "https://3dassets.dev/api/v1/packs/gym-and-fitness-studio",
+      "pageUrl": "https://3dassets.dev/assets/gym-and-fitness-studio-weight-plate-tree-e1ac8322",
+      "downloadUrl": "https://cdn.3dassets.dev/assets/33566/v1/model.glb",
+      "downloadedFilename": "plate-tree.glb",
+      "sha256": "3f95d7c44037a9aef523ec3237af024d3a09ce9a8a2e40a7655ea3c5c156ad11",
+      "bytes": 200328,
+      "asset": {
+        "id": "33566",
+        "slug": "gym-and-fitness-studio-weight-plate-tree-e1ac8322",
+        "title": "Weight Plate Tree, Loaded (Gym and Fitness Studio)",
+        "summary": "A 1.4 m vertical plate tree on a three-legged base with six horns, loaded with four 20 kg bumper plates and eight smaller plates, the horns staggered up the column so plates clear each other.",
+        "description": "A 1.4 m vertical plate tree on a three-legged base with six horns, loaded with four 20 kg bumper plates and eight smaller plates, the horns staggered up the column so plates clear each other. Metre units, +Y up, the user side toward +Z, resting on y=0. Static geometry; no rig, collision or navigation data.",
+        "status": "published",
+        "url": "https://3dassets.dev/assets/gym-and-fitness-studio-weight-plate-tree-e1ac8322",
+        "cdnUrl": "https://cdn.3dassets.dev/assets/33566/v1/model.glb",
+        "downloadUrl": "https://3dassets.dev/download/gym-and-fitness-studio-weight-plate-tree-e1ac8322",
+        "thumbnailUrl": "https://cdn.3dassets.dev/assets/33566/v1/thumb.webp",
+        "posterUrl": "https://cdn.3dassets.dev/assets/33566/v1/poster.webp",
+        "blurhash": "U57ArTX800i^+vR*Fwxa5PjY=|bI0|ni}sX8",
+        "category": {
+          "slug": "props",
+          "title": "Props & Furniture"
+        },
+        "tags": [
+          {
+            "slug": "modern",
+            "title": "Modern"
+          },
+          {
+            "slug": "realistic",
+            "title": "Realistic"
+          },
+          {
+            "slug": "interior",
+            "title": "Interior"
+          }
+        ],
+        "license": {
+          "slug": "cc0-1.0",
+          "name": "CC0 1.0 Universal",
+          "url": "https://creativecommons.org/publicdomain/zero/1.0/",
+          "attributionRequired": false
+        },
+        "contributor": {
+          "username": "3dassets",
+          "name": "3D Assets",
+          "url": "https://3dassets.dev/u/3dassets"
+        },
+        "stats": {
+          "fileSize": 200328,
+          "triangles": 5352,
+          "vertices": 10332,
+          "meshes": 3,
+          "materials": 3,
+          "textures": 0,
+          "animations": [],
+          "boundingBox": {
+            "min": [
+              -0.49499132163925624,
+              0,
+              -0.43607151977755026
+            ],
+            "max": [
+              0.30170850643304487,
+              1.4556976556777954,
+              0.43607151977755026
+            ]
+          },
+          "sizeMeters": [
+            0.797,
+            1.456,
+            0.872
+          ],
+          "hasDraco": false,
+          "hasMeshopt": false,
+          "hasKTX2": false,
+          "extensionsUsed": [
+            "KHR_mesh_quantization"
+          ]
+        },
+        "aiGenerated": true,
+        "aiModel": "Claude Opus 5",
+        "downloads": 38,
+        "publishedAt": "2026-09-11T02:54:42.655Z",
+        "updatedAt": "2026-11-03T01:01:19.602Z",
+        "usage": {
+          "threejs": "import { GLTFLoader } from 'three/addons/loaders/GLTFLoader.js'\n\nconst loader = new GLTFLoader()\nloader.load('https://cdn.3dassets.dev/assets/33566/v1/model.glb', (gltf) => {\n  scene.add(gltf.scene)\n})",
+          "r3f": "import { useGLTF } from '@react-three/drei'\n\nexport function WeightPlateTreeLoadedGymAndFitnessStudio(props) {\n  const { scene } = useGLTF('https://cdn.3dassets.dev/assets/33566/v1/model.glb')\n  return <primitive object={scene} {...props} />\n}\nuseGLTF.preload('https://cdn.3dassets.dev/assets/33566/v1/model.glb')",
+          "modelViewer": "<model-viewer src=\"https://cdn.3dassets.dev/assets/33566/v1/model.glb\" alt=\"Weight Plate Tree, Loaded (Gym and Fitness Studio)\" camera-controls auto-rotate></model-viewer>",
+          "blender": "# Blender 4.x: File > Import > glTF 2.0, or from the Python console after downloading the file.\nimport bpy\nbpy.ops.import_scene.gltf(filepath='model.glb')  # from https://cdn.3dassets.dev/assets/33566/v1/model.glb\n# Metres and +Y up are converted to Blender's Z-up scene automatically.",
+          "godot": "# Godot 4: copy model.glb into res://models/ and the editor imports it as a scene.\nvar packed := load(\"res://models/model.glb\") as PackedScene\nvar model := packed.instantiate()\nadd_child(model)",
+          "unity": "// Unity: import model.glb with glTFast (Package Manager: com.unity.cloud.gltfast) and drag the prefab in,\n// or load it at runtime straight from the CDN:\nusing GLTFast;\nvar gltf = new GltfImport();\nif (await gltf.Load(\"https://cdn.3dassets.dev/assets/33566/v1/model.glb\")) await gltf.InstantiateMainSceneAsync(transform);"
+        }
+      }
+    }
+  },
+  {
+    "sourceId": "33567",
+    "id": "plate-stack",
+    "nameKo": "원판 스택",
+    "category": "freeweights",
+    "zones": [
+      "free-weights"
+    ],
+    "maxTriangles": 3000,
+    "localSource": "C:\\Users\\dohwa\\AppData\\Local\\MIND_GYM\\downloads\\3dassets\\20261104-T15\\plate-stack.glb",
+    "source": {
+      "retrievedAt": "2026-11-04T09:59:40.434113+00:00",
+      "metadataUrl": "https://3dassets.dev/api/v1/packs/gym-and-fitness-studio",
+      "pageUrl": "https://3dassets.dev/assets/gym-and-fitness-studio-bumper-plate-stack-4cbca27c",
+      "downloadUrl": "https://cdn.3dassets.dev/assets/33567/v1/model.glb",
+      "downloadedFilename": "plate-stack.glb",
+      "sha256": "08e8da1e517c1c872ba22a43998b714cf1efed7b10638e211bdbba4c777b1c3a",
+      "bytes": 90404,
+      "asset": {
+        "id": "33567",
+        "slug": "gym-and-fitness-studio-bumper-plate-stack-4cbca27c",
+        "title": "Bumper Plate Stack (Gym and Fitness Studio)",
+        "summary": "Six bumper plates stacked flat on the floor, three 20 kg, two 10 kg and one 5 kg, each turned a little against the one below so the stack reads as loose rather than machined.",
+        "description": "Six bumper plates stacked flat on the floor, three 20 kg, two 10 kg and one 5 kg, each turned a little against the one below so the stack reads as loose rather than machined. Metre units, +Y up, the user side toward +Z, resting on y=0. Static geometry; no rig, collision or navigation data.",
+        "status": "published",
+        "url": "https://3dassets.dev/assets/gym-and-fitness-studio-bumper-plate-stack-4cbca27c",
+        "cdnUrl": "https://cdn.3dassets.dev/assets/33567/v1/model.glb",
+        "downloadUrl": "https://3dassets.dev/download/gym-and-fitness-studio-bumper-plate-stack-4cbca27c",
+        "thumbnailUrl": "https://cdn.3dassets.dev/assets/33567/v1/thumb.webp",
+        "posterUrl": "https://cdn.3dassets.dev/assets/33567/v1/poster.webp",
+        "blurhash": "U69P[[Xm00#+=HR*Egxa00nN}[Or0zs.^PNH",
+        "category": {
+          "slug": "props",
+          "title": "Props & Furniture"
+        },
+        "tags": [
+          {
+            "slug": "modern",
+            "title": "Modern"
+          },
+          {
+            "slug": "realistic",
+            "title": "Realistic"
+          },
+          {
+            "slug": "interior",
+            "title": "Interior"
+          }
+        ],
+        "license": {
+          "slug": "cc0-1.0",
+          "name": "CC0 1.0 Universal",
+          "url": "https://creativecommons.org/publicdomain/zero/1.0/",
+          "attributionRequired": false
+        },
+        "contributor": {
+          "username": "3dassets",
+          "name": "3D Assets",
+          "url": "https://3dassets.dev/u/3dassets"
+        },
+        "stats": {
+          "fileSize": 90404,
+          "triangles": 2400,
+          "vertices": 4572,
+          "meshes": 3,
+          "materials": 3,
+          "textures": 0,
+          "animations": [],
+          "boundingBox": {
+            "min": [
+              -0.22499999403953552,
+              2.083821001586106e-06,
+              -0.22499999403953552
+            ],
+            "max": [
+              0.22499999403953552,
+              0.3624850311567379,
+              0.22499999403953552
+            ]
+          },
+          "sizeMeters": [
+            0.45,
+            0.362,
+            0.45
+          ],
+          "hasDraco": false,
+          "hasMeshopt": false,
+          "hasKTX2": false,
+          "extensionsUsed": [
+            "KHR_mesh_quantization"
+          ]
+        },
+        "aiGenerated": true,
+        "aiModel": "Claude Opus 5",
+        "downloads": 22,
+        "publishedAt": "2026-09-11T02:54:41.799Z",
+        "updatedAt": "2026-11-03T01:01:19.576Z",
+        "usage": {
+          "threejs": "import { GLTFLoader } from 'three/addons/loaders/GLTFLoader.js'\n\nconst loader = new GLTFLoader()\nloader.load('https://cdn.3dassets.dev/assets/33567/v1/model.glb', (gltf) => {\n  scene.add(gltf.scene)\n})",
+          "r3f": "import { useGLTF } from '@react-three/drei'\n\nexport function BumperPlateStackGymAndFitnessStudio(props) {\n  const { scene } = useGLTF('https://cdn.3dassets.dev/assets/33567/v1/model.glb')\n  return <primitive object={scene} {...props} />\n}\nuseGLTF.preload('https://cdn.3dassets.dev/assets/33567/v1/model.glb')",
+          "modelViewer": "<model-viewer src=\"https://cdn.3dassets.dev/assets/33567/v1/model.glb\" alt=\"Bumper Plate Stack (Gym and Fitness Studio)\" camera-controls auto-rotate></model-viewer>",
+          "blender": "# Blender 4.x: File > Import > glTF 2.0, or from the Python console after downloading the file.\nimport bpy\nbpy.ops.import_scene.gltf(filepath='model.glb')  # from https://cdn.3dassets.dev/assets/33567/v1/model.glb\n# Metres and +Y up are converted to Blender's Z-up scene automatically.",
+          "godot": "# Godot 4: copy model.glb into res://models/ and the editor imports it as a scene.\nvar packed := load(\"res://models/model.glb\") as PackedScene\nvar model := packed.instantiate()\nadd_child(model)",
+          "unity": "// Unity: import model.glb with glTFast (Package Manager: com.unity.cloud.gltfast) and drag the prefab in,\n// or load it at runtime straight from the CDN:\nusing GLTFast;\nvar gltf = new GltfImport();\nif (await gltf.Load(\"https://cdn.3dassets.dev/assets/33567/v1/model.glb\")) await gltf.InstantiateMainSceneAsync(transform);"
+        }
+      }
+    }
+  },
+  {
+    "sourceId": "33574",
+    "id": "power-rack",
+    "nameKo": "파워랙",
+    "category": "freeweights",
+    "zones": [
+      "free-weights"
+    ],
+    "maxTriangles": 5000,
+    "localSource": "C:\\Users\\dohwa\\AppData\\Local\\MIND_GYM\\downloads\\3dassets\\20261104-T15\\power-rack.glb",
+    "source": {
+      "retrievedAt": "2026-11-04T09:59:42.690031+00:00",
+      "metadataUrl": "https://3dassets.dev/api/v1/packs/gym-and-fitness-studio",
+      "pageUrl": "https://3dassets.dev/assets/gym-and-fitness-studio-power-rack-f687de8e",
+      "downloadUrl": "https://cdn.3dassets.dev/assets/33574/v1/model.glb",
+      "downloadedFilename": "power-rack.glb",
+      "sha256": "dcff3240193303f7a95bd22464e82b6eb854efaccd94d7bf2ea48ef201cc4677",
+      "bytes": 190524,
+      "asset": {
+        "id": "33574",
+        "slug": "gym-and-fitness-studio-power-rack-f687de8e",
+        "title": "Power Rack (Gym and Fitness Studio)",
+        "summary": "A 2.3 m four-post power rack with numbered hole patterns, a knurled pull-up bar across the front, two J-hooks, full-length safety arms and a loaded Olympic bar racked at working height. Static geometry: the J-hooks and safeties are modelled where a lifter would set them.",
+        "description": "A 2.3 m four-post power rack with numbered hole patterns, a knurled pull-up bar across the front, two J-hooks, full-length safety arms and a loaded Olympic bar racked at working height. Static geometry: the J-hooks and safeties are modelled where a lifter would set them. Metre units, +Y up, the user side toward +Z, resting on y=0. Static geometry; no rig, collision or navigation data.",
+        "status": "published",
+        "url": "https://3dassets.dev/assets/gym-and-fitness-studio-power-rack-f687de8e",
+        "cdnUrl": "https://cdn.3dassets.dev/assets/33574/v1/model.glb",
+        "downloadUrl": "https://3dassets.dev/download/gym-and-fitness-studio-power-rack-f687de8e",
+        "thumbnailUrl": "https://cdn.3dassets.dev/assets/33574/v1/thumb.webp",
+        "posterUrl": "https://cdn.3dassets.dev/assets/33574/v1/poster.webp",
+        "blurhash": "U28D|h?a00My.SofIAWU00D*=e?a:*E15k-U",
+        "category": {
+          "slug": "props",
+          "title": "Props & Furniture"
+        },
+        "tags": [
+          {
+            "slug": "modern",
+            "title": "Modern"
+          },
+          {
+            "slug": "realistic",
+            "title": "Realistic"
+          },
+          {
+            "slug": "interior",
+            "title": "Interior"
+          }
+        ],
+        "license": {
+          "slug": "cc0-1.0",
+          "name": "CC0 1.0 Universal",
+          "url": "https://creativecommons.org/publicdomain/zero/1.0/",
+          "attributionRequired": false
+        },
+        "contributor": {
+          "username": "3dassets",
+          "name": "3D Assets",
+          "url": "https://3dassets.dev/u/3dassets"
+        },
+        "stats": {
+          "fileSize": 190524,
+          "triangles": 4760,
+          "vertices": 9848,
+          "meshes": 5,
+          "materials": 5,
+          "textures": 0,
+          "animations": [],
+          "boundingBox": {
+            "min": [
+              -1.0199999809265137,
+              0,
+              -0.699999988079071
+            ],
+            "max": [
+              1.0199999809265137,
+              2.319999933242798,
+              0.7949995457635836
+            ]
+          },
+          "sizeMeters": [
+            2.04,
+            2.32,
+            1.495
+          ],
+          "hasDraco": false,
+          "hasMeshopt": false,
+          "hasKTX2": false,
+          "extensionsUsed": [
+            "KHR_mesh_quantization"
+          ]
+        },
+        "aiGenerated": true,
+        "aiModel": "Claude Opus 5",
+        "downloads": 18,
+        "publishedAt": "2026-09-11T02:54:46.709Z",
+        "updatedAt": "2026-11-03T01:01:28.225Z",
+        "usage": {
+          "threejs": "import { GLTFLoader } from 'three/addons/loaders/GLTFLoader.js'\n\nconst loader = new GLTFLoader()\nloader.load('https://cdn.3dassets.dev/assets/33574/v1/model.glb', (gltf) => {\n  scene.add(gltf.scene)\n})",
+          "r3f": "import { useGLTF } from '@react-three/drei'\n\nexport function PowerRackGymAndFitnessStudio(props) {\n  const { scene } = useGLTF('https://cdn.3dassets.dev/assets/33574/v1/model.glb')\n  return <primitive object={scene} {...props} />\n}\nuseGLTF.preload('https://cdn.3dassets.dev/assets/33574/v1/model.glb')",
+          "modelViewer": "<model-viewer src=\"https://cdn.3dassets.dev/assets/33574/v1/model.glb\" alt=\"Power Rack (Gym and Fitness Studio)\" camera-controls auto-rotate></model-viewer>",
+          "blender": "# Blender 4.x: File > Import > glTF 2.0, or from the Python console after downloading the file.\nimport bpy\nbpy.ops.import_scene.gltf(filepath='model.glb')  # from https://cdn.3dassets.dev/assets/33574/v1/model.glb\n# Metres and +Y up are converted to Blender's Z-up scene automatically.",
+          "godot": "# Godot 4: copy model.glb into res://models/ and the editor imports it as a scene.\nvar packed := load(\"res://models/model.glb\") as PackedScene\nvar model := packed.instantiate()\nadd_child(model)",
+          "unity": "// Unity: import model.glb with glTFast (Package Manager: com.unity.cloud.gltfast) and drag the prefab in,\n// or load it at runtime straight from the CDN:\nusing GLTFast;\nvar gltf = new GltfImport();\nif (await gltf.Load(\"https://cdn.3dassets.dev/assets/33574/v1/model.glb\")) await gltf.InstantiateMainSceneAsync(transform);"
+        }
+      }
+    }
+  },
+  {
+    "sourceId": "33575",
+    "id": "flat-bench",
+    "nameKo": "플랫 벤치",
+    "category": "freeweights",
+    "zones": [
+      "free-weights"
+    ],
+    "maxTriangles": 5000,
+    "localSource": "C:\\Users\\dohwa\\AppData\\Local\\MIND_GYM\\downloads\\3dassets\\20261104-T15\\flat-bench.glb",
+    "source": {
+      "retrievedAt": "2026-11-04T09:59:43.737244+00:00",
+      "metadataUrl": "https://3dassets.dev/api/v1/packs/gym-and-fitness-studio",
+      "pageUrl": "https://3dassets.dev/assets/gym-and-fitness-studio-flat-bench-7fd01050",
+      "downloadUrl": "https://cdn.3dassets.dev/assets/33575/v1/model.glb",
+      "downloadedFilename": "flat-bench.glb",
+      "sha256": "62a99afef09e99df388edd85c045f5e3c7aa054d6e201a5111d3e6f7e56bbb37",
+      "bytes": 49772,
+      "asset": {
+        "id": "33575",
+        "slug": "gym-and-fitness-studio-flat-bench-7fd01050",
+        "title": "Flat Utility Bench (Gym and Fitness Studio)",
+        "summary": "A 1.24 m flat utility bench: a crowned vinyl pad on a welded tubular tripod frame with rubber feet, at the 450 mm seat height a dumbbell or barbell press is worked from.",
+        "description": "A 1.24 m flat utility bench: a crowned vinyl pad on a welded tubular tripod frame with rubber feet, at the 450 mm seat height a dumbbell or barbell press is worked from. Metre units, +Y up, the user side toward +Z, resting on y=0. Static geometry; no rig, collision or navigation data.",
+        "status": "published",
+        "url": "https://3dassets.dev/assets/gym-and-fitness-studio-flat-bench-7fd01050",
+        "cdnUrl": "https://cdn.3dassets.dev/assets/33575/v1/model.glb",
+        "downloadUrl": "https://3dassets.dev/download/gym-and-fitness-studio-flat-bench-7fd01050",
+        "thumbnailUrl": "https://cdn.3dassets.dev/assets/33575/v1/thumb.webp",
+        "posterUrl": "https://cdn.3dassets.dev/assets/33575/v1/poster.webp",
+        "blurhash": "U67d|HozD$ae?wD%Mx%M00D$s;t88^xt%hV[",
+        "category": {
+          "slug": "props",
+          "title": "Props & Furniture"
+        },
+        "tags": [
+          {
+            "slug": "modern",
+            "title": "Modern"
+          },
+          {
+            "slug": "realistic",
+            "title": "Realistic"
+          },
+          {
+            "slug": "interior",
+            "title": "Interior"
+          }
+        ],
+        "license": {
+          "slug": "cc0-1.0",
+          "name": "CC0 1.0 Universal",
+          "url": "https://creativecommons.org/publicdomain/zero/1.0/",
+          "attributionRequired": false
+        },
+        "contributor": {
+          "username": "3dassets",
+          "name": "3D Assets",
+          "url": "https://3dassets.dev/u/3dassets"
+        },
+        "stats": {
+          "fileSize": 49772,
+          "triangles": 1100,
+          "vertices": 2475,
+          "meshes": 4,
+          "materials": 4,
+          "textures": 0,
+          "animations": [],
+          "boundingBox": {
+            "min": [
+              -0.2299705564213559,
+              7.012728527218404e-07,
+              -0.621999979019165
+            ],
+            "max": [
+              0.2299705564213559,
+              0.45796919691135907,
+              0.621999979019165
+            ]
+          },
+          "sizeMeters": [
+            0.46,
+            0.458,
+            1.244
+          ],
+          "hasDraco": false,
+          "hasMeshopt": false,
+          "hasKTX2": false,
+          "extensionsUsed": [
+            "KHR_mesh_quantization"
+          ]
+        },
+        "aiGenerated": true,
+        "aiModel": "Claude Opus 5",
+        "downloads": 21,
+        "publishedAt": "2026-09-11T02:54:46.151Z",
+        "updatedAt": "2026-11-03T01:01:28.205Z",
+        "usage": {
+          "threejs": "import { GLTFLoader } from 'three/addons/loaders/GLTFLoader.js'\n\nconst loader = new GLTFLoader()\nloader.load('https://cdn.3dassets.dev/assets/33575/v1/model.glb', (gltf) => {\n  scene.add(gltf.scene)\n})",
+          "r3f": "import { useGLTF } from '@react-three/drei'\n\nexport function FlatUtilityBenchGymAndFitnessStudio(props) {\n  const { scene } = useGLTF('https://cdn.3dassets.dev/assets/33575/v1/model.glb')\n  return <primitive object={scene} {...props} />\n}\nuseGLTF.preload('https://cdn.3dassets.dev/assets/33575/v1/model.glb')",
+          "modelViewer": "<model-viewer src=\"https://cdn.3dassets.dev/assets/33575/v1/model.glb\" alt=\"Flat Utility Bench (Gym and Fitness Studio)\" camera-controls auto-rotate></model-viewer>",
+          "blender": "# Blender 4.x: File > Import > glTF 2.0, or from the Python console after downloading the file.\nimport bpy\nbpy.ops.import_scene.gltf(filepath='model.glb')  # from https://cdn.3dassets.dev/assets/33575/v1/model.glb\n# Metres and +Y up are converted to Blender's Z-up scene automatically.",
+          "godot": "# Godot 4: copy model.glb into res://models/ and the editor imports it as a scene.\nvar packed := load(\"res://models/model.glb\") as PackedScene\nvar model := packed.instantiate()\nadd_child(model)",
+          "unity": "// Unity: import model.glb with glTFast (Package Manager: com.unity.cloud.gltfast) and drag the prefab in,\n// or load it at runtime straight from the CDN:\nusing GLTFast;\nvar gltf = new GltfImport();\nif (await gltf.Load(\"https://cdn.3dassets.dev/assets/33575/v1/model.glb\")) await gltf.InstantiateMainSceneAsync(transform);"
+        }
+      }
+    }
+  },
+  {
+    "sourceId": "33577",
+    "id": "incline-bench",
+    "nameKo": "인클라인 벤치",
+    "category": "freeweights",
+    "zones": [
+      "free-weights"
+    ],
+    "maxTriangles": 5000,
+    "localSource": "C:\\Users\\dohwa\\AppData\\Local\\MIND_GYM\\downloads\\3dassets\\20261104-T15\\incline-bench.glb",
+    "source": {
+      "retrievedAt": "2026-11-04T09:59:44.943467+00:00",
+      "metadataUrl": "https://3dassets.dev/api/v1/packs/gym-and-fitness-studio",
+      "pageUrl": "https://3dassets.dev/assets/gym-and-fitness-studio-adjustable-bench-incline-af9360f6",
+      "downloadUrl": "https://cdn.3dassets.dev/assets/33577/v1/model.glb",
+      "downloadedFilename": "incline-bench.glb",
+      "sha256": "d13803227d437920888eda1665fcd1ada4c9b70eb391088a3bea16e77288ba91",
+      "bytes": 81308,
+      "asset": {
+        "id": "33577",
+        "slug": "gym-and-fitness-studio-adjustable-bench-incline-af9360f6",
+        "title": "Adjustable Bench, Inclined (Gym and Fitness Studio)",
+        "summary": "The same adjustable bench with its back section set to a 45 degree incline on the ladder bracket. The incline is baked into the geometry, so the model needs no rig to read as adjusted.",
+        "description": "The same adjustable bench with its back section set to a 45 degree incline on the ladder bracket. The incline is baked into the geometry, so the model needs no rig to read as adjusted. Metre units, +Y up, the user side toward +Z, resting on y=0. Static geometry; no rig, collision or navigation data.",
+        "status": "published",
+        "url": "https://3dassets.dev/assets/gym-and-fitness-studio-adjustable-bench-incline-af9360f6",
+        "cdnUrl": "https://cdn.3dassets.dev/assets/33577/v1/model.glb",
+        "downloadUrl": "https://3dassets.dev/download/gym-and-fitness-studio-adjustable-bench-incline-af9360f6",
+        "thumbnailUrl": "https://cdn.3dassets.dev/assets/33577/v1/thumb.webp",
+        "posterUrl": "https://cdn.3dassets.dev/assets/33577/v1/poster.webp",
+        "blurhash": "U57K;-?d9EDiNZInMxs.00V?%NR-IAt6-=og",
+        "category": {
+          "slug": "props",
+          "title": "Props & Furniture"
+        },
+        "tags": [
+          {
+            "slug": "modern",
+            "title": "Modern"
+          },
+          {
+            "slug": "realistic",
+            "title": "Realistic"
+          },
+          {
+            "slug": "interior",
+            "title": "Interior"
+          }
+        ],
+        "license": {
+          "slug": "cc0-1.0",
+          "name": "CC0 1.0 Universal",
+          "url": "https://creativecommons.org/publicdomain/zero/1.0/",
+          "attributionRequired": false
+        },
+        "contributor": {
+          "username": "3dassets",
+          "name": "3D Assets",
+          "url": "https://3dassets.dev/u/3dassets"
+        },
+        "stats": {
+          "fileSize": 81308,
+          "triangles": 1840,
+          "vertices": 4103,
+          "meshes": 5,
+          "materials": 5,
+          "textures": 0,
+          "animations": [],
+          "boundingBox": {
+            "min": [
+              -0.2300218185623357,
+              -5.191171055050209e-07,
+              -0.44999998807907104
+            ],
+            "max": [
+              0.2300218185623357,
+              0.7497586199755282,
+              0.5920000076293945
+            ]
+          },
+          "sizeMeters": [
+            0.46,
+            0.75,
+            1.042
+          ],
+          "hasDraco": false,
+          "hasMeshopt": false,
+          "hasKTX2": false,
+          "extensionsUsed": [
+            "KHR_mesh_quantization"
+          ]
+        },
+        "aiGenerated": true,
+        "aiModel": "Claude Opus 5",
+        "downloads": 19,
+        "publishedAt": "2026-09-11T02:54:47.801Z",
+        "updatedAt": "2026-11-03T22:10:19.161Z",
+        "usage": {
+          "threejs": "import { GLTFLoader } from 'three/addons/loaders/GLTFLoader.js'\n\nconst loader = new GLTFLoader()\nloader.load('https://cdn.3dassets.dev/assets/33577/v1/model.glb', (gltf) => {\n  scene.add(gltf.scene)\n})",
+          "r3f": "import { useGLTF } from '@react-three/drei'\n\nexport function AdjustableBenchInclinedGymAndFitnessStudio(props) {\n  const { scene } = useGLTF('https://cdn.3dassets.dev/assets/33577/v1/model.glb')\n  return <primitive object={scene} {...props} />\n}\nuseGLTF.preload('https://cdn.3dassets.dev/assets/33577/v1/model.glb')",
+          "modelViewer": "<model-viewer src=\"https://cdn.3dassets.dev/assets/33577/v1/model.glb\" alt=\"Adjustable Bench, Inclined (Gym and Fitness Studio)\" camera-controls auto-rotate></model-viewer>",
+          "blender": "# Blender 4.x: File > Import > glTF 2.0, or from the Python console after downloading the file.\nimport bpy\nbpy.ops.import_scene.gltf(filepath='model.glb')  # from https://cdn.3dassets.dev/assets/33577/v1/model.glb\n# Metres and +Y up are converted to Blender's Z-up scene automatically.",
+          "godot": "# Godot 4: copy model.glb into res://models/ and the editor imports it as a scene.\nvar packed := load(\"res://models/model.glb\") as PackedScene\nvar model := packed.instantiate()\nadd_child(model)",
+          "unity": "// Unity: import model.glb with glTFast (Package Manager: com.unity.cloud.gltfast) and drag the prefab in,\n// or load it at runtime straight from the CDN:\nusing GLTFast;\nvar gltf = new GltfImport();\nif (await gltf.Load(\"https://cdn.3dassets.dev/assets/33577/v1/model.glb\")) await gltf.InstantiateMainSceneAsync(transform);"
+        }
+      }
+    }
+  },
+  {
+    "sourceId": "33568",
+    "id": "treadmill",
+    "nameKo": "러닝머신",
+    "category": "machines",
+    "zones": [
+      "cardio"
+    ],
+    "maxTriangles": 8000,
+    "localSource": "C:\\Users\\dohwa\\AppData\\Local\\MIND_GYM\\downloads\\3dassets\\20261104-T15\\treadmill.glb",
+    "source": {
+      "retrievedAt": "2026-11-04T09:59:45.863729+00:00",
+      "metadataUrl": "https://3dassets.dev/api/v1/packs/gym-and-fitness-studio",
+      "pageUrl": "https://3dassets.dev/assets/gym-and-fitness-studio-treadmill-b07460be",
+      "downloadUrl": "https://cdn.3dassets.dev/assets/33568/v1/model.glb",
+      "downloadedFilename": "treadmill.glb",
+      "sha256": "44aec8bdbd2c025f5b471c169872066a6d955382bf50fa40c8e6e12318acb593",
+      "bytes": 60636,
+      "asset": {
+        "id": "33568",
+        "slug": "gym-and-fitness-studio-treadmill-b07460be",
+        "title": "Commercial Treadmill (Gym and Fitness Studio)",
+        "summary": "A 2.05 m commercial treadmill: a cushioned running deck between side rails, a motor cowl, tubular uprights with rubber-gripped handrails and a tilting console head on its mount. The belt itself is fixed geometry, because a running belt is a loop no rigid node transform can drive.",
+        "description": "A 2.05 m commercial treadmill: a cushioned running deck between side rails, a motor cowl, tubular uprights with rubber-gripped handrails and a tilting console head on its mount. The belt itself is fixed geometry, because a running belt is a loop no rigid node transform can drive. Metre units, +Y up, the user side toward +Z, resting on y=0. Named pivoted nodes: console. Rigid node-transform clips: tilt. No skinning. No collision or navigation data.",
+        "status": "published",
+        "url": "https://3dassets.dev/assets/gym-and-fitness-studio-treadmill-b07460be",
+        "cdnUrl": "https://cdn.3dassets.dev/assets/33568/v1/model.glb",
+        "downloadUrl": "https://3dassets.dev/download/gym-and-fitness-studio-treadmill-b07460be",
+        "thumbnailUrl": "https://cdn.3dassets.dev/assets/33568/v1/thumb.webp",
+        "posterUrl": "https://cdn.3dassets.dev/assets/33568/v1/poster.webp",
+        "blurhash": "U99tM.D%4T?b9FD%t7%N00-;%MIU~qogITj=",
+        "category": {
+          "slug": "props",
+          "title": "Props & Furniture"
+        },
+        "tags": [
+          {
+            "slug": "modern",
+            "title": "Modern"
+          },
+          {
+            "slug": "realistic",
+            "title": "Realistic"
+          },
+          {
+            "slug": "interior",
+            "title": "Interior"
+          }
+        ],
+        "license": {
+          "slug": "cc0-1.0",
+          "name": "CC0 1.0 Universal",
+          "url": "https://creativecommons.org/publicdomain/zero/1.0/",
+          "attributionRequired": false
+        },
+        "contributor": {
+          "username": "3dassets",
+          "name": "3D Assets",
+          "url": "https://3dassets.dev/u/3dassets"
+        },
+        "stats": {
+          "fileSize": 60636,
+          "triangles": 1296,
+          "vertices": 2878,
+          "meshes": 8,
+          "materials": 7,
+          "textures": 0,
+          "animations": [
+            "tilt"
+          ],
+          "boundingBox": {
+            "min": [
+              -0.45373774389397414,
+              -1.7916064428691314e-06,
+              -1.0450101998155232
+            ],
+            "max": [
+              0.45373774389397414,
+              1.4235250086217113,
+              1.024999976158142
+            ]
+          },
+          "sizeMeters": [
+            0.907,
+            1.424,
+            2.07
+          ],
+          "hasDraco": false,
+          "hasMeshopt": false,
+          "hasKTX2": false,
+          "extensionsUsed": [
+            "KHR_mesh_quantization"
+          ]
+        },
+        "aiGenerated": true,
+        "aiModel": "Claude Opus 5",
+        "downloads": 19,
+        "publishedAt": "2026-09-11T02:54:43.019Z",
+        "updatedAt": "2026-11-03T00:54:51.961Z",
+        "usage": {
+          "threejs": "import { GLTFLoader } from 'three/addons/loaders/GLTFLoader.js'\nimport { AnimationMixer } from 'three'\n\nlet mixer\n\nconst loader = new GLTFLoader()\nloader.load('https://cdn.3dassets.dev/assets/33568/v1/model.glb', (gltf) => {\n  scene.add(gltf.scene)\n  mixer = new AnimationMixer(gltf.scene)\n  mixer.clipAction(gltf.animations[0]).play()\n})\n\n// Call from your render loop; deltaSeconds is time since the previous frame.\nfunction updateAssetAnimation(deltaSeconds) {\n  mixer?.update(deltaSeconds)\n}",
+          "r3f": "import { useGLTF, useAnimations } from '@react-three/drei'\nimport { useEffect } from 'react'\n\nexport function CommercialTreadmillGymAndFitnessStudio(props) {\n  const { scene, animations } = useGLTF('https://cdn.3dassets.dev/assets/33568/v1/model.glb')\n  const { actions, names } = useAnimations(animations, scene)\n  useEffect(() => {\n    const action = actions[names[0]]\n    action?.reset().play()\n    return () => { action?.stop() }\n  }, [actions, names])\n  return <primitive object={scene} {...props} />\n}\nuseGLTF.preload('https://cdn.3dassets.dev/assets/33568/v1/model.glb')",
+          "modelViewer": "<model-viewer src=\"https://cdn.3dassets.dev/assets/33568/v1/model.glb\" alt=\"Commercial Treadmill (Gym and Fitness Studio)\" camera-controls auto-rotate autoplay></model-viewer>",
+          "blender": "# Blender 4.x: File > Import > glTF 2.0, or from the Python console after downloading the file.\nimport bpy\nbpy.ops.import_scene.gltf(filepath='model.glb')  # from https://cdn.3dassets.dev/assets/33568/v1/model.glb\n# Metres and +Y up are converted to Blender's Z-up scene automatically.\n# Clips arrive as actions; play them from the Dope Sheet > Action Editor.",
+          "godot": "# Godot 4: copy model.glb into res://models/ and the editor imports it as a scene.\nvar packed := load(\"res://models/model.glb\") as PackedScene\nvar model := packed.instantiate()\nadd_child(model)\nvar player := model.find_child(\"AnimationPlayer\", true, false) as AnimationPlayer\nplayer.play(player.get_animation_list()[0])",
+          "unity": "// Unity: import model.glb with glTFast (Package Manager: com.unity.cloud.gltfast) and drag the prefab in,\n// or load it at runtime straight from the CDN:\nusing GLTFast;\nvar gltf = new GltfImport();\nif (await gltf.Load(\"https://cdn.3dassets.dev/assets/33568/v1/model.glb\")) await gltf.InstantiateMainSceneAsync(transform);\n// Clips import as legacy AnimationClips on the root; GetComponent<Animation>().Play() starts the first."
+        }
+      }
+    }
+  },
+  {
+    "sourceId": "33569",
+    "id": "rowing-machine",
+    "nameKo": "로잉머신",
+    "category": "machines",
+    "zones": [
+      "cardio"
+    ],
+    "maxTriangles": 8000,
+    "localSource": "C:\\Users\\dohwa\\AppData\\Local\\MIND_GYM\\downloads\\3dassets\\20261104-T15\\rowing-machine.glb",
+    "source": {
+      "retrievedAt": "2026-11-04T09:59:46.911887+00:00",
+      "metadataUrl": "https://3dassets.dev/api/v1/packs/gym-and-fitness-studio",
+      "pageUrl": "https://3dassets.dev/assets/gym-and-fitness-studio-rowing-machine-3d9e95df",
+      "downloadUrl": "https://cdn.3dassets.dev/assets/33569/v1/model.glb",
+      "downloadedFilename": "rowing-machine.glb",
+      "sha256": "ee97d80cfe1b4c31b318923d7a5254f12a95d51a79580ef70faedf7c2b57d5ac",
+      "bytes": 107976,
+      "asset": {
+        "id": "33569",
+        "slug": "gym-and-fitness-studio-rowing-machine-3d9e95df",
+        "title": "Air Rowing Machine (Gym and Fitness Studio)",
+        "summary": "A 2.4 m air rower: a caged flywheel on a front tower, an aluminium monorail, a padded seat on rollers and pivoting footplates. The seat slides and the flywheel spins; the chain and handle strap are fixed geometry.",
+        "description": "A 2.4 m air rower: a caged flywheel on a front tower, an aluminium monorail, a padded seat on rollers and pivoting footplates. The seat slides and the flywheel spins; the chain and handle strap are fixed geometry. A flexible run is not reachable with a rigid node transform, so the chain is modelled where it lies. Metre units, +Y up, the user side toward +Z, resting on y=0. Named pivoted nodes: flywheel, row-seat. Rigid node-transform clips: open, close and spin. No skinning. No collision or navigation data.",
+        "status": "published",
+        "url": "https://3dassets.dev/assets/gym-and-fitness-studio-rowing-machine-3d9e95df",
+        "cdnUrl": "https://cdn.3dassets.dev/assets/33569/v1/model.glb",
+        "downloadUrl": "https://3dassets.dev/download/gym-and-fitness-studio-rowing-machine-3d9e95df",
+        "thumbnailUrl": "https://cdn.3dassets.dev/assets/33569/v1/thumb.webp",
+        "posterUrl": "https://cdn.3dassets.dev/assets/33569/v1/poster.webp",
+        "blurhash": "U37UJ0WX4-?b_24n9Y%M00M{?cWB00~q~qE2",
+        "category": {
+          "slug": "props",
+          "title": "Props & Furniture"
+        },
+        "tags": [
+          {
+            "slug": "modern",
+            "title": "Modern"
+          },
+          {
+            "slug": "realistic",
+            "title": "Realistic"
+          },
+          {
+            "slug": "interior",
+            "title": "Interior"
+          }
+        ],
+        "license": {
+          "slug": "cc0-1.0",
+          "name": "CC0 1.0 Universal",
+          "url": "https://creativecommons.org/publicdomain/zero/1.0/",
+          "attributionRequired": false
+        },
+        "contributor": {
+          "username": "3dassets",
+          "name": "3D Assets",
+          "url": "https://3dassets.dev/u/3dassets"
+        },
+        "stats": {
+          "fileSize": 107976,
+          "triangles": 2448,
+          "vertices": 5250,
+          "meshes": 10,
+          "materials": 6,
+          "textures": 0,
+          "animations": [
+            "open",
+            "close",
+            "spin"
+          ],
+          "boundingBox": {
+            "min": [
+              -0.24993439085530775,
+              -2.4528796575273848e-05,
+              -1.2100000381469727
+            ],
+            "max": [
+              0.24993439085530775,
+              0.6600051985707228,
+              1.1200000047683716
+            ]
+          },
+          "sizeMeters": [
+            0.5,
+            0.66,
+            2.33
+          ],
+          "hasDraco": false,
+          "hasMeshopt": false,
+          "hasKTX2": false,
+          "extensionsUsed": [
+            "KHR_mesh_quantization"
+          ]
+        },
+        "aiGenerated": true,
+        "aiModel": "Claude Opus 5",
+        "downloads": 15,
+        "publishedAt": "2026-09-11T02:54:43.568Z",
+        "updatedAt": "2026-11-03T01:01:19.589Z",
+        "usage": {
+          "threejs": "import { GLTFLoader } from 'three/addons/loaders/GLTFLoader.js'\nimport { AnimationMixer } from 'three'\n\nlet mixer\n\nconst loader = new GLTFLoader()\nloader.load('https://cdn.3dassets.dev/assets/33569/v1/model.glb', (gltf) => {\n  scene.add(gltf.scene)\n  mixer = new AnimationMixer(gltf.scene)\n  mixer.clipAction(gltf.animations[0]).play()\n})\n\n// Call from your render loop; deltaSeconds is time since the previous frame.\nfunction updateAssetAnimation(deltaSeconds) {\n  mixer?.update(deltaSeconds)\n}",
+          "r3f": "import { useGLTF, useAnimations } from '@react-three/drei'\nimport { useEffect } from 'react'\n\nexport function AirRowingMachineGymAndFitnessStudio(props) {\n  const { scene, animations } = useGLTF('https://cdn.3dassets.dev/assets/33569/v1/model.glb')\n  const { actions, names } = useAnimations(animations, scene)\n  useEffect(() => {\n    const action = actions[names[0]]\n    action?.reset().play()\n    return () => { action?.stop() }\n  }, [actions, names])\n  return <primitive object={scene} {...props} />\n}\nuseGLTF.preload('https://cdn.3dassets.dev/assets/33569/v1/model.glb')",
+          "modelViewer": "<model-viewer src=\"https://cdn.3dassets.dev/assets/33569/v1/model.glb\" alt=\"Air Rowing Machine (Gym and Fitness Studio)\" camera-controls auto-rotate autoplay></model-viewer>",
+          "blender": "# Blender 4.x: File > Import > glTF 2.0, or from the Python console after downloading the file.\nimport bpy\nbpy.ops.import_scene.gltf(filepath='model.glb')  # from https://cdn.3dassets.dev/assets/33569/v1/model.glb\n# Metres and +Y up are converted to Blender's Z-up scene automatically.\n# Clips arrive as actions; play them from the Dope Sheet > Action Editor.",
+          "godot": "# Godot 4: copy model.glb into res://models/ and the editor imports it as a scene.\nvar packed := load(\"res://models/model.glb\") as PackedScene\nvar model := packed.instantiate()\nadd_child(model)\nvar player := model.find_child(\"AnimationPlayer\", true, false) as AnimationPlayer\nplayer.play(player.get_animation_list()[0])",
+          "unity": "// Unity: import model.glb with glTFast (Package Manager: com.unity.cloud.gltfast) and drag the prefab in,\n// or load it at runtime straight from the CDN:\nusing GLTFast;\nvar gltf = new GltfImport();\nif (await gltf.Load(\"https://cdn.3dassets.dev/assets/33569/v1/model.glb\")) await gltf.InstantiateMainSceneAsync(transform);\n// Clips import as legacy AnimationClips on the root; GetComponent<Animation>().Play() starts the first."
+        }
+      }
+    }
+  },
+  {
+    "sourceId": "33570",
+    "id": "exercise-bike",
+    "nameKo": "실내 자전거",
+    "category": "machines",
+    "zones": [
+      "cardio"
+    ],
+    "maxTriangles": 8000,
+    "localSource": "C:\\Users\\dohwa\\AppData\\Local\\MIND_GYM\\downloads\\3dassets\\20261104-T15\\exercise-bike.glb",
+    "source": {
+      "retrievedAt": "2026-11-04T09:59:48.545597+00:00",
+      "metadataUrl": "https://3dassets.dev/api/v1/packs/gym-and-fitness-studio",
+      "pageUrl": "https://3dassets.dev/assets/gym-and-fitness-studio-exercise-bike-upright-7f281ff6",
+      "downloadUrl": "https://cdn.3dassets.dev/assets/33570/v1/model.glb",
+      "downloadedFilename": "exercise-bike.glb",
+      "sha256": "92c0c19ece5f1dc1b942a9e97b3469fcf27f948ccade3b23df7126a1184e86ac",
+      "bytes": 93008,
+      "asset": {
+        "id": "33570",
+        "slug": "gym-and-fitness-studio-exercise-bike-upright-7f281ff6",
+        "title": "Upright Exercise Bike (Gym and Fitness Studio)",
+        "summary": "An upright exercise bike on stabiliser feet: a shrouded flywheel, a padded saddle on an adjustable post, swept handlebars with rubber grips, a crank set with pedals and a tilting console. The flywheel spins and the console tips; the drive belt inside the shroud is fixed geometry.",
+        "description": "An upright exercise bike on stabiliser feet: a shrouded flywheel, a padded saddle on an adjustable post, swept handlebars with rubber grips, a crank set with pedals and a tilting console. The flywheel spins and the console tips; the drive belt inside the shroud is fixed geometry. Metre units, +Y up, the user side toward +Z, resting on y=0. Named pivoted nodes: flywheel, console. Rigid node-transform clips: spin and tilt. No skinning. No collision or navigation data.",
+        "status": "published",
+        "url": "https://3dassets.dev/assets/gym-and-fitness-studio-exercise-bike-upright-7f281ff6",
+        "cdnUrl": "https://cdn.3dassets.dev/assets/33570/v1/model.glb",
+        "downloadUrl": "https://3dassets.dev/download/gym-and-fitness-studio-exercise-bike-upright-7f281ff6",
+        "thumbnailUrl": "https://cdn.3dassets.dev/assets/33570/v1/thumb.webp",
+        "posterUrl": "https://cdn.3dassets.dev/assets/33570/v1/poster.webp",
+        "blurhash": "U37w~T-;00M_NMD%D$?b00xZ_4M|jDoHbbo#",
+        "category": {
+          "slug": "props",
+          "title": "Props & Furniture"
+        },
+        "tags": [
+          {
+            "slug": "modern",
+            "title": "Modern"
+          },
+          {
+            "slug": "realistic",
+            "title": "Realistic"
+          },
+          {
+            "slug": "interior",
+            "title": "Interior"
+          }
+        ],
+        "license": {
+          "slug": "cc0-1.0",
+          "name": "CC0 1.0 Universal",
+          "url": "https://creativecommons.org/publicdomain/zero/1.0/",
+          "attributionRequired": false
+        },
+        "contributor": {
+          "username": "3dassets",
+          "name": "3D Assets",
+          "url": "https://3dassets.dev/u/3dassets"
+        },
+        "stats": {
+          "fileSize": 93008,
+          "triangles": 2100,
+          "vertices": 4480,
+          "meshes": 10,
+          "materials": 7,
+          "textures": 0,
+          "animations": [
+            "spin",
+            "tilt"
+          ],
+          "boundingBox": {
+            "min": [
+              -0.26998718253849563,
+              0,
+              -0.6399999856948853
+            ],
+            "max": [
+              0.26998718253849563,
+              1.2579129596769405,
+              0.4750198586944382
+            ]
+          },
+          "sizeMeters": [
+            0.54,
+            1.258,
+            1.115
+          ],
+          "hasDraco": false,
+          "hasMeshopt": false,
+          "hasKTX2": false,
+          "extensionsUsed": [
+            "KHR_mesh_quantization"
+          ]
+        },
+        "aiGenerated": true,
+        "aiModel": "Claude Opus 5",
+        "downloads": 18,
+        "publishedAt": "2026-09-11T02:54:43.839Z",
+        "updatedAt": "2026-11-03T01:01:19.602Z",
+        "usage": {
+          "threejs": "import { GLTFLoader } from 'three/addons/loaders/GLTFLoader.js'\nimport { AnimationMixer } from 'three'\n\nlet mixer\n\nconst loader = new GLTFLoader()\nloader.load('https://cdn.3dassets.dev/assets/33570/v1/model.glb', (gltf) => {\n  scene.add(gltf.scene)\n  mixer = new AnimationMixer(gltf.scene)\n  mixer.clipAction(gltf.animations[0]).play()\n})\n\n// Call from your render loop; deltaSeconds is time since the previous frame.\nfunction updateAssetAnimation(deltaSeconds) {\n  mixer?.update(deltaSeconds)\n}",
+          "r3f": "import { useGLTF, useAnimations } from '@react-three/drei'\nimport { useEffect } from 'react'\n\nexport function UprightExerciseBikeGymAndFitnessStudio(props) {\n  const { scene, animations } = useGLTF('https://cdn.3dassets.dev/assets/33570/v1/model.glb')\n  const { actions, names } = useAnimations(animations, scene)\n  useEffect(() => {\n    const action = actions[names[0]]\n    action?.reset().play()\n    return () => { action?.stop() }\n  }, [actions, names])\n  return <primitive object={scene} {...props} />\n}\nuseGLTF.preload('https://cdn.3dassets.dev/assets/33570/v1/model.glb')",
+          "modelViewer": "<model-viewer src=\"https://cdn.3dassets.dev/assets/33570/v1/model.glb\" alt=\"Upright Exercise Bike (Gym and Fitness Studio)\" camera-controls auto-rotate autoplay></model-viewer>",
+          "blender": "# Blender 4.x: File > Import > glTF 2.0, or from the Python console after downloading the file.\nimport bpy\nbpy.ops.import_scene.gltf(filepath='model.glb')  # from https://cdn.3dassets.dev/assets/33570/v1/model.glb\n# Metres and +Y up are converted to Blender's Z-up scene automatically.\n# Clips arrive as actions; play them from the Dope Sheet > Action Editor.",
+          "godot": "# Godot 4: copy model.glb into res://models/ and the editor imports it as a scene.\nvar packed := load(\"res://models/model.glb\") as PackedScene\nvar model := packed.instantiate()\nadd_child(model)\nvar player := model.find_child(\"AnimationPlayer\", true, false) as AnimationPlayer\nplayer.play(player.get_animation_list()[0])",
+          "unity": "// Unity: import model.glb with glTFast (Package Manager: com.unity.cloud.gltfast) and drag the prefab in,\n// or load it at runtime straight from the CDN:\nusing GLTFast;\nvar gltf = new GltfImport();\nif (await gltf.Load(\"https://cdn.3dassets.dev/assets/33570/v1/model.glb\")) await gltf.InstantiateMainSceneAsync(transform);\n// Clips import as legacy AnimationClips on the root; GetComponent<Animation>().Play() starts the first."
+        }
+      }
+    }
+  },
+  {
+    "sourceId": "33571",
+    "id": "spin-bike",
+    "nameKo": "스핀 바이크",
+    "category": "machines",
+    "zones": [
+      "cardio"
+    ],
+    "maxTriangles": 8000,
+    "localSource": "C:\\Users\\dohwa\\AppData\\Local\\MIND_GYM\\downloads\\3dassets\\20261104-T15\\spin-bike.glb",
+    "source": {
+      "retrievedAt": "2026-11-04T09:59:49.747091+00:00",
+      "metadataUrl": "https://3dassets.dev/api/v1/packs/gym-and-fitness-studio",
+      "pageUrl": "https://3dassets.dev/assets/gym-and-fitness-studio-spin-bike-b1cd4b8d",
+      "downloadUrl": "https://cdn.3dassets.dev/assets/33571/v1/model.glb",
+      "downloadedFilename": "spin-bike.glb",
+      "sha256": "abc7a17e11b4ea9242446bd771e729c28ce9a7bdcef5dde04c211707c695a911",
+      "bytes": 91552,
+      "asset": {
+        "id": "33571",
+        "slug": "gym-and-fitness-studio-spin-bike-b1cd4b8d",
+        "title": "Studio Spin Bike (Gym and Fitness Studio)",
+        "summary": "A studio spin bike with an exposed weighted flywheel, a heavy tubular frame, a saddle and bar on quick-release posts, a resistance lever and a compact console. The flywheel spins and the console tips; the belt drive is fixed geometry.",
+        "description": "A studio spin bike with an exposed weighted flywheel, a heavy tubular frame, a saddle and bar on quick-release posts, a resistance lever and a compact console. The flywheel spins and the console tips; the belt drive is fixed geometry. Metre units, +Y up, the user side toward +Z, resting on y=0. Named pivoted nodes: flywheel, console. Rigid node-transform clips: spin and tilt. No skinning. No collision or navigation data.",
+        "status": "published",
+        "url": "https://3dassets.dev/assets/gym-and-fitness-studio-spin-bike-b1cd4b8d",
+        "cdnUrl": "https://cdn.3dassets.dev/assets/33571/v1/model.glb",
+        "downloadUrl": "https://3dassets.dev/download/gym-and-fitness-studio-spin-bike-b1cd4b8d",
+        "thumbnailUrl": "https://cdn.3dassets.dev/assets/33571/v1/thumb.webp",
+        "posterUrl": "https://cdn.3dassets.dev/assets/33571/v1/poster.webp",
+        "blurhash": "U58:|.lA00:kvgD%9t-p0y,?}tAtAD$i-UK5",
+        "category": {
+          "slug": "props",
+          "title": "Props & Furniture"
+        },
+        "tags": [
+          {
+            "slug": "modern",
+            "title": "Modern"
+          },
+          {
+            "slug": "realistic",
+            "title": "Realistic"
+          },
+          {
+            "slug": "interior",
+            "title": "Interior"
+          }
+        ],
+        "license": {
+          "slug": "cc0-1.0",
+          "name": "CC0 1.0 Universal",
+          "url": "https://creativecommons.org/publicdomain/zero/1.0/",
+          "attributionRequired": false
+        },
+        "contributor": {
+          "username": "3dassets",
+          "name": "3D Assets",
+          "url": "https://3dassets.dev/u/3dassets"
+        },
+        "stats": {
+          "fileSize": 91552,
+          "triangles": 2036,
+          "vertices": 4378,
+          "meshes": 11,
+          "materials": 7,
+          "textures": 0,
+          "animations": [
+            "spin",
+            "tilt"
+          ],
+          "boundingBox": {
+            "min": [
+              -0.26998718253849563,
+              0,
+              -0.7059129717774062
+            ],
+            "max": [
+              0.26998718253849563,
+              1.2579129596769405,
+              0.4750198586944382
+            ]
+          },
+          "sizeMeters": [
+            0.54,
+            1.258,
+            1.181
+          ],
+          "hasDraco": false,
+          "hasMeshopt": false,
+          "hasKTX2": false,
+          "extensionsUsed": [
+            "KHR_mesh_quantization"
+          ]
+        },
+        "aiGenerated": true,
+        "aiModel": "Claude Opus 5",
+        "downloads": 16,
+        "publishedAt": "2026-09-11T02:54:44.351Z",
+        "updatedAt": "2026-11-03T01:01:19.588Z",
+        "usage": {
+          "threejs": "import { GLTFLoader } from 'three/addons/loaders/GLTFLoader.js'\nimport { AnimationMixer } from 'three'\n\nlet mixer\n\nconst loader = new GLTFLoader()\nloader.load('https://cdn.3dassets.dev/assets/33571/v1/model.glb', (gltf) => {\n  scene.add(gltf.scene)\n  mixer = new AnimationMixer(gltf.scene)\n  mixer.clipAction(gltf.animations[0]).play()\n})\n\n// Call from your render loop; deltaSeconds is time since the previous frame.\nfunction updateAssetAnimation(deltaSeconds) {\n  mixer?.update(deltaSeconds)\n}",
+          "r3f": "import { useGLTF, useAnimations } from '@react-three/drei'\nimport { useEffect } from 'react'\n\nexport function StudioSpinBikeGymAndFitnessStudio(props) {\n  const { scene, animations } = useGLTF('https://cdn.3dassets.dev/assets/33571/v1/model.glb')\n  const { actions, names } = useAnimations(animations, scene)\n  useEffect(() => {\n    const action = actions[names[0]]\n    action?.reset().play()\n    return () => { action?.stop() }\n  }, [actions, names])\n  return <primitive object={scene} {...props} />\n}\nuseGLTF.preload('https://cdn.3dassets.dev/assets/33571/v1/model.glb')",
+          "modelViewer": "<model-viewer src=\"https://cdn.3dassets.dev/assets/33571/v1/model.glb\" alt=\"Studio Spin Bike (Gym and Fitness Studio)\" camera-controls auto-rotate autoplay></model-viewer>",
+          "blender": "# Blender 4.x: File > Import > glTF 2.0, or from the Python console after downloading the file.\nimport bpy\nbpy.ops.import_scene.gltf(filepath='model.glb')  # from https://cdn.3dassets.dev/assets/33571/v1/model.glb\n# Metres and +Y up are converted to Blender's Z-up scene automatically.\n# Clips arrive as actions; play them from the Dope Sheet > Action Editor.",
+          "godot": "# Godot 4: copy model.glb into res://models/ and the editor imports it as a scene.\nvar packed := load(\"res://models/model.glb\") as PackedScene\nvar model := packed.instantiate()\nadd_child(model)\nvar player := model.find_child(\"AnimationPlayer\", true, false) as AnimationPlayer\nplayer.play(player.get_animation_list()[0])",
+          "unity": "// Unity: import model.glb with glTFast (Package Manager: com.unity.cloud.gltfast) and drag the prefab in,\n// or load it at runtime straight from the CDN:\nusing GLTFast;\nvar gltf = new GltfImport();\nif (await gltf.Load(\"https://cdn.3dassets.dev/assets/33571/v1/model.glb\")) await gltf.InstantiateMainSceneAsync(transform);\n// Clips import as legacy AnimationClips on the root; GetComponent<Animation>().Play() starts the first."
+        }
+      }
+    }
+  },
+  {
+    "sourceId": "33572",
+    "id": "lat-pulldown",
+    "nameKo": "랫풀다운",
+    "category": "machines",
+    "zones": [
+      "upper-body"
+    ],
+    "maxTriangles": 8000,
+    "localSource": "C:\\Users\\dohwa\\AppData\\Local\\MIND_GYM\\downloads\\3dassets\\20261104-T15\\lat-pulldown.glb",
+    "source": {
+      "retrievedAt": "2026-11-04T09:59:50.871638+00:00",
+      "metadataUrl": "https://3dassets.dev/api/v1/packs/gym-and-fitness-studio",
+      "pageUrl": "https://3dassets.dev/assets/gym-and-fitness-studio-lat-pulldown-station-89339d36",
+      "downloadUrl": "https://cdn.3dassets.dev/assets/33572/v1/model.glb",
+      "downloadedFilename": "lat-pulldown.glb",
+      "sha256": "05290c960b973803c129b081a142749a87cc5c50e8bce3e4d12d15b00506cd19",
+      "bytes": 139952,
+      "asset": {
+        "id": "33572",
+        "slug": "gym-and-fitness-studio-lat-pulldown-station-89339d36",
+        "title": "Lat Pulldown Station (Gym and Fitness Studio)",
+        "summary": "A 2.2 m lat pulldown with a twelve-plate selectorised stack on guide rods, a cantilevered top pulley, an angled lat bar, a padded seat and adjustable thigh pads. The stack lifts and returns on its rods; the cable is fixed geometry, because a cable that bends is not a rigid node.",
+        "description": "A 2.2 m lat pulldown with a twelve-plate selectorised stack on guide rods, a cantilevered top pulley, an angled lat bar, a padded seat and adjustable thigh pads. The stack lifts and returns on its rods; the cable is fixed geometry, because a cable that bends is not a rigid node. Metre units, +Y up, the user side toward +Z, resting on y=0. Named pivoted nodes: weight-stack. Rigid node-transform clips: open and close. No skinning. No collision or navigation data.",
+        "status": "published",
+        "url": "https://3dassets.dev/assets/gym-and-fitness-studio-lat-pulldown-station-89339d36",
+        "cdnUrl": "https://cdn.3dassets.dev/assets/33572/v1/model.glb",
+        "downloadUrl": "https://3dassets.dev/download/gym-and-fitness-studio-lat-pulldown-station-89339d36",
+        "thumbnailUrl": "https://cdn.3dassets.dev/assets/33572/v1/thumb.webp",
+        "posterUrl": "https://cdn.3dassets.dev/assets/33572/v1/poster.webp",
+        "blurhash": "U26a^+W@00nfr=IAR%?c00IT?c?c?wNIIA-p",
+        "category": {
+          "slug": "props",
+          "title": "Props & Furniture"
+        },
+        "tags": [
+          {
+            "slug": "modern",
+            "title": "Modern"
+          },
+          {
+            "slug": "realistic",
+            "title": "Realistic"
+          },
+          {
+            "slug": "interior",
+            "title": "Interior"
+          }
+        ],
+        "license": {
+          "slug": "cc0-1.0",
+          "name": "CC0 1.0 Universal",
+          "url": "https://creativecommons.org/publicdomain/zero/1.0/",
+          "attributionRequired": false
+        },
+        "contributor": {
+          "username": "3dassets",
+          "name": "3D Assets",
+          "url": "https://3dassets.dev/u/3dassets"
+        },
+        "stats": {
+          "fileSize": 139952,
+          "triangles": 3256,
+          "vertices": 7092,
+          "meshes": 7,
+          "materials": 6,
+          "textures": 0,
+          "animations": [
+            "open",
+            "close"
+          ],
+          "boundingBox": {
+            "min": [
+              -0.5681139968842005,
+              0,
+              -0.9950368200323422
+            ],
+            "max": [
+              0.5681139968842005,
+              2.25,
+              0.5500069701061334
+            ]
+          },
+          "sizeMeters": [
+            1.136,
+            2.25,
+            1.545
+          ],
+          "hasDraco": false,
+          "hasMeshopt": false,
+          "hasKTX2": false,
+          "extensionsUsed": [
+            "KHR_mesh_quantization"
+          ]
+        },
+        "aiGenerated": true,
+        "aiModel": "Claude Opus 5",
+        "downloads": 18,
+        "publishedAt": "2026-09-11T02:54:45.749Z",
+        "updatedAt": "2026-11-03T01:01:19.606Z",
+        "usage": {
+          "threejs": "import { GLTFLoader } from 'three/addons/loaders/GLTFLoader.js'\nimport { AnimationMixer } from 'three'\n\nlet mixer\n\nconst loader = new GLTFLoader()\nloader.load('https://cdn.3dassets.dev/assets/33572/v1/model.glb', (gltf) => {\n  scene.add(gltf.scene)\n  mixer = new AnimationMixer(gltf.scene)\n  mixer.clipAction(gltf.animations[0]).play()\n})\n\n// Call from your render loop; deltaSeconds is time since the previous frame.\nfunction updateAssetAnimation(deltaSeconds) {\n  mixer?.update(deltaSeconds)\n}",
+          "r3f": "import { useGLTF, useAnimations } from '@react-three/drei'\nimport { useEffect } from 'react'\n\nexport function LatPulldownStationGymAndFitnessStudio(props) {\n  const { scene, animations } = useGLTF('https://cdn.3dassets.dev/assets/33572/v1/model.glb')\n  const { actions, names } = useAnimations(animations, scene)\n  useEffect(() => {\n    const action = actions[names[0]]\n    action?.reset().play()\n    return () => { action?.stop() }\n  }, [actions, names])\n  return <primitive object={scene} {...props} />\n}\nuseGLTF.preload('https://cdn.3dassets.dev/assets/33572/v1/model.glb')",
+          "modelViewer": "<model-viewer src=\"https://cdn.3dassets.dev/assets/33572/v1/model.glb\" alt=\"Lat Pulldown Station (Gym and Fitness Studio)\" camera-controls auto-rotate autoplay></model-viewer>",
+          "blender": "# Blender 4.x: File > Import > glTF 2.0, or from the Python console after downloading the file.\nimport bpy\nbpy.ops.import_scene.gltf(filepath='model.glb')  # from https://cdn.3dassets.dev/assets/33572/v1/model.glb\n# Metres and +Y up are converted to Blender's Z-up scene automatically.\n# Clips arrive as actions; play them from the Dope Sheet > Action Editor.",
+          "godot": "# Godot 4: copy model.glb into res://models/ and the editor imports it as a scene.\nvar packed := load(\"res://models/model.glb\") as PackedScene\nvar model := packed.instantiate()\nadd_child(model)\nvar player := model.find_child(\"AnimationPlayer\", true, false) as AnimationPlayer\nplayer.play(player.get_animation_list()[0])",
+          "unity": "// Unity: import model.glb with glTFast (Package Manager: com.unity.cloud.gltfast) and drag the prefab in,\n// or load it at runtime straight from the CDN:\nusing GLTFast;\nvar gltf = new GltfImport();\nif (await gltf.Load(\"https://cdn.3dassets.dev/assets/33572/v1/model.glb\")) await gltf.InstantiateMainSceneAsync(transform);\n// Clips import as legacy AnimationClips on the root; GetComponent<Animation>().Play() starts the first."
+        }
+      }
+    }
+  },
+  {
+    "sourceId": "33573",
+    "id": "leg-press",
+    "nameKo": "레그프레스",
+    "category": "machines",
+    "zones": [
+      "lower-body"
+    ],
+    "maxTriangles": 8000,
+    "localSource": "C:\\Users\\dohwa\\AppData\\Local\\MIND_GYM\\downloads\\3dassets\\20261104-T15\\leg-press.glb",
+    "source": {
+      "retrievedAt": "2026-11-04T09:59:51.974767+00:00",
+      "metadataUrl": "https://3dassets.dev/api/v1/packs/gym-and-fitness-studio",
+      "pageUrl": "https://3dassets.dev/assets/gym-and-fitness-studio-leg-press-machine-a8871369",
+      "downloadUrl": "https://cdn.3dassets.dev/assets/33573/v1/model.glb",
+      "downloadedFilename": "leg-press.glb",
+      "sha256": "b90ba0d3340db2dbab71e31f884e9c0350bb2e702283f7c4838f9cd4e7e8b84a",
+      "bytes": 160224,
+      "asset": {
+        "id": "33573",
+        "slug": "gym-and-fitness-studio-leg-press-machine-a8871369",
+        "title": "Forty-Five Degree Leg Press (Gym and Fitness Studio)",
+        "summary": "A plate-loaded 45 degree leg press: a raked twin-rail carriage with a ribbed footplate, a reclined back pad and seat, shoulder rests and two loading horns carrying 20 kg bumper plates.",
+        "description": "A plate-loaded 45 degree leg press: a raked twin-rail carriage with a ribbed footplate, a reclined back pad and seat, shoulder rests and two loading horns carrying 20 kg bumper plates. The sled is parked at the bottom of its travel and is static, because its stroke runs on a raked axis this rig does not follow. Metre units, +Y up, the user side toward +Z, resting on y=0. Static geometry; no rig, collision or navigation data.",
+        "status": "published",
+        "url": "https://3dassets.dev/assets/gym-and-fitness-studio-leg-press-machine-a8871369",
+        "cdnUrl": "https://cdn.3dassets.dev/assets/33573/v1/model.glb",
+        "downloadUrl": "https://3dassets.dev/download/gym-and-fitness-studio-leg-press-machine-a8871369",
+        "thumbnailUrl": "https://cdn.3dassets.dev/assets/33573/v1/thumb.webp",
+        "posterUrl": "https://cdn.3dassets.dev/assets/33573/v1/poster.webp",
+        "blurhash": "U47-c:_3004nMxM_NFoz00IU_4%MR:o#-;xZ",
+        "category": {
+          "slug": "props",
+          "title": "Props & Furniture"
+        },
+        "tags": [
+          {
+            "slug": "modern",
+            "title": "Modern"
+          },
+          {
+            "slug": "realistic",
+            "title": "Realistic"
+          },
+          {
+            "slug": "interior",
+            "title": "Interior"
+          }
+        ],
+        "license": {
+          "slug": "cc0-1.0",
+          "name": "CC0 1.0 Universal",
+          "url": "https://creativecommons.org/publicdomain/zero/1.0/",
+          "attributionRequired": false
+        },
+        "contributor": {
+          "username": "3dassets",
+          "name": "3D Assets",
+          "url": "https://3dassets.dev/u/3dassets"
+        },
+        "stats": {
+          "fileSize": 160224,
+          "triangles": 3944,
+          "vertices": 8205,
+          "meshes": 6,
+          "materials": 6,
+          "textures": 0,
+          "animations": [],
+          "boundingBox": {
+            "min": [
+              -0.6299999952316284,
+              -8.890936742611544e-06,
+              -1
+            ],
+            "max": [
+              0.6299999952316284,
+              1.1412612894276484,
+              1
+            ]
+          },
+          "sizeMeters": [
+            1.26,
+            1.141,
+            2
+          ],
+          "hasDraco": false,
+          "hasMeshopt": false,
+          "hasKTX2": false,
+          "extensionsUsed": [
+            "KHR_mesh_quantization"
+          ]
+        },
+        "aiGenerated": true,
+        "aiModel": "Claude Opus 5",
+        "downloads": 19,
+        "publishedAt": "2026-09-11T02:54:46.355Z",
+        "updatedAt": "2026-11-03T01:01:19.595Z",
+        "usage": {
+          "threejs": "import { GLTFLoader } from 'three/addons/loaders/GLTFLoader.js'\n\nconst loader = new GLTFLoader()\nloader.load('https://cdn.3dassets.dev/assets/33573/v1/model.glb', (gltf) => {\n  scene.add(gltf.scene)\n})",
+          "r3f": "import { useGLTF } from '@react-three/drei'\n\nexport function FortyFiveDegreeLegPressGymAndFitnessStudio(props) {\n  const { scene } = useGLTF('https://cdn.3dassets.dev/assets/33573/v1/model.glb')\n  return <primitive object={scene} {...props} />\n}\nuseGLTF.preload('https://cdn.3dassets.dev/assets/33573/v1/model.glb')",
+          "modelViewer": "<model-viewer src=\"https://cdn.3dassets.dev/assets/33573/v1/model.glb\" alt=\"Forty-Five Degree Leg Press (Gym and Fitness Studio)\" camera-controls auto-rotate></model-viewer>",
+          "blender": "# Blender 4.x: File > Import > glTF 2.0, or from the Python console after downloading the file.\nimport bpy\nbpy.ops.import_scene.gltf(filepath='model.glb')  # from https://cdn.3dassets.dev/assets/33573/v1/model.glb\n# Metres and +Y up are converted to Blender's Z-up scene automatically.",
+          "godot": "# Godot 4: copy model.glb into res://models/ and the editor imports it as a scene.\nvar packed := load(\"res://models/model.glb\") as PackedScene\nvar model := packed.instantiate()\nadd_child(model)",
+          "unity": "// Unity: import model.glb with glTFast (Package Manager: com.unity.cloud.gltfast) and drag the prefab in,\n// or load it at runtime straight from the CDN:\nusing GLTFast;\nvar gltf = new GltfImport();\nif (await gltf.Load(\"https://cdn.3dassets.dev/assets/33573/v1/model.glb\")) await gltf.InstantiateMainSceneAsync(transform);"
+        }
+      }
+    }
+  },
+  {
+    "sourceId": "33578",
+    "id": "cable-crossover",
+    "nameKo": "케이블 크로스오버",
+    "category": "machines",
+    "zones": [
+      "upper-body",
+      "free-weights"
+    ],
+    "maxTriangles": 8000,
+    "localSource": "C:\\Users\\dohwa\\AppData\\Local\\MIND_GYM\\downloads\\3dassets\\20261104-T15\\cable-crossover.glb",
+    "source": {
+      "retrievedAt": "2026-11-04T09:59:53.645903+00:00",
+      "metadataUrl": "https://3dassets.dev/api/v1/packs/gym-and-fitness-studio",
+      "pageUrl": "https://3dassets.dev/assets/gym-and-fitness-studio-cable-crossover-frame-1fb97f17",
+      "downloadUrl": "https://cdn.3dassets.dev/assets/33578/v1/model.glb",
+      "downloadedFilename": "cable-crossover.glb",
+      "sha256": "a11f8f4ade5d38392030513bca13a28c87d9701a57d63ba79a201a241eb35309",
+      "bytes": 130960,
+      "asset": {
+        "id": "33578",
+        "slug": "gym-and-fitness-studio-cable-crossover-frame-1fb97f17",
+        "title": "Cable Crossover Frame (Gym and Fitness Studio)",
+        "summary": "A 3.4 m cable crossover frame: two floor-mounted towers on a spanning beam, four carriage pulleys on their tracks with parked handles, and a knurled chin-up bar slung under the beam.",
+        "description": "A 3.4 m cable crossover frame: two floor-mounted towers on a spanning beam, four carriage pulleys on their tracks with parked handles, and a knurled chin-up bar slung under the beam. The frame is static: a cable bending round a pulley cannot be driven by a rigid node transform. Metre units, +Y up, the user side toward +Z, resting on y=0. Static geometry; no rig, collision or navigation data.",
+        "status": "published",
+        "url": "https://3dassets.dev/assets/gym-and-fitness-studio-cable-crossover-frame-1fb97f17",
+        "cdnUrl": "https://cdn.3dassets.dev/assets/33578/v1/model.glb",
+        "downloadUrl": "https://3dassets.dev/download/gym-and-fitness-studio-cable-crossover-frame-1fb97f17",
+        "thumbnailUrl": "https://cdn.3dassets.dev/assets/33578/v1/thumb.webp",
+        "posterUrl": "https://cdn.3dassets.dev/assets/33578/v1/poster.webp",
+        "blurhash": "U36*j#fAD$x[_4?c8_D$D$xaIUInInx]?bMx",
+        "category": {
+          "slug": "props",
+          "title": "Props & Furniture"
+        },
+        "tags": [
+          {
+            "slug": "modern",
+            "title": "Modern"
+          },
+          {
+            "slug": "realistic",
+            "title": "Realistic"
+          },
+          {
+            "slug": "interior",
+            "title": "Interior"
+          }
+        ],
+        "license": {
+          "slug": "cc0-1.0",
+          "name": "CC0 1.0 Universal",
+          "url": "https://creativecommons.org/publicdomain/zero/1.0/",
+          "attributionRequired": false
+        },
+        "contributor": {
+          "username": "3dassets",
+          "name": "3D Assets",
+          "url": "https://3dassets.dev/u/3dassets"
+        },
+        "stats": {
+          "fileSize": 130960,
+          "triangles": 3192,
+          "vertices": 6703,
+          "meshes": 5,
+          "materials": 5,
+          "textures": 0,
+          "animations": [],
+          "boundingBox": {
+            "min": [
+              -1.878499984741211,
+              -5.428539363139251e-06,
+              -0.5501087704208927
+            ],
+            "max": [
+              1.7699999809265137,
+              2.4200055048333082,
+              0.5501087704208927
+            ]
+          },
+          "sizeMeters": [
+            3.648,
+            2.42,
+            1.1
+          ],
+          "hasDraco": false,
+          "hasMeshopt": false,
+          "hasKTX2": false,
+          "extensionsUsed": [
+            "KHR_mesh_quantization"
+          ]
+        },
+        "aiGenerated": true,
+        "aiModel": "Claude Opus 5",
+        "downloads": 15,
+        "publishedAt": "2026-09-11T02:54:48.047Z",
+        "updatedAt": "2026-11-03T01:01:28.212Z",
+        "usage": {
+          "threejs": "import { GLTFLoader } from 'three/addons/loaders/GLTFLoader.js'\n\nconst loader = new GLTFLoader()\nloader.load('https://cdn.3dassets.dev/assets/33578/v1/model.glb', (gltf) => {\n  scene.add(gltf.scene)\n})",
+          "r3f": "import { useGLTF } from '@react-three/drei'\n\nexport function CableCrossoverFrameGymAndFitnessStudio(props) {\n  const { scene } = useGLTF('https://cdn.3dassets.dev/assets/33578/v1/model.glb')\n  return <primitive object={scene} {...props} />\n}\nuseGLTF.preload('https://cdn.3dassets.dev/assets/33578/v1/model.glb')",
+          "modelViewer": "<model-viewer src=\"https://cdn.3dassets.dev/assets/33578/v1/model.glb\" alt=\"Cable Crossover Frame (Gym and Fitness Studio)\" camera-controls auto-rotate></model-viewer>",
+          "blender": "# Blender 4.x: File > Import > glTF 2.0, or from the Python console after downloading the file.\nimport bpy\nbpy.ops.import_scene.gltf(filepath='model.glb')  # from https://cdn.3dassets.dev/assets/33578/v1/model.glb\n# Metres and +Y up are converted to Blender's Z-up scene automatically.",
+          "godot": "# Godot 4: copy model.glb into res://models/ and the editor imports it as a scene.\nvar packed := load(\"res://models/model.glb\") as PackedScene\nvar model := packed.instantiate()\nadd_child(model)",
+          "unity": "// Unity: import model.glb with glTFast (Package Manager: com.unity.cloud.gltfast) and drag the prefab in,\n// or load it at runtime straight from the CDN:\nusing GLTFast;\nvar gltf = new GltfImport();\nif (await gltf.Load(\"https://cdn.3dassets.dev/assets/33578/v1/model.glb\")) await gltf.InstantiateMainSceneAsync(transform);"
+        }
+      }
+    }
+  },
+  {
+    "sourceId": "33582",
+    "id": "yoga-mat-rolled",
+    "nameKo": "말아 둔 요가 매트",
+    "category": "props",
+    "zones": [
+      "yoga",
+      "recovery"
+    ],
+    "maxTriangles": 3000,
+    "localSource": "C:\\Users\\dohwa\\AppData\\Local\\MIND_GYM\\downloads\\3dassets\\20261104-T15\\yoga-mat-rolled.glb",
+    "source": {
+      "retrievedAt": "2026-11-04T09:59:54.684807+00:00",
+      "metadataUrl": "https://3dassets.dev/api/v1/packs/gym-and-fitness-studio",
+      "pageUrl": "https://3dassets.dev/assets/gym-and-fitness-studio-yoga-mat-rolled-2550c2f5",
+      "downloadUrl": "https://cdn.3dassets.dev/assets/33582/v1/model.glb",
+      "downloadedFilename": "yoga-mat-rolled.glb",
+      "sha256": "e8230029bc15c3195e5ec9864435666bda410d3deabebd84a4aad9c094b57aaa",
+      "bytes": 16328,
+      "asset": {
+        "id": "33582",
+        "slug": "gym-and-fitness-studio-yoga-mat-rolled-2550c2f5",
+        "title": "Yoga Mat, Rolled (Gym and Fitness Studio)",
+        "summary": "A 620 mm rolled exercise mat with a loose outer wrap and two carry straps, lying on its side ready to be picked off a rack.",
+        "description": "A 620 mm rolled exercise mat with a loose outer wrap and two carry straps, lying on its side ready to be picked off a rack. Metre units, +Y up, the user side toward +Z, resting on y=0. Static geometry; no rig, collision or navigation data.",
+        "status": "published",
+        "url": "https://3dassets.dev/assets/gym-and-fitness-studio-yoga-mat-rolled-2550c2f5",
+        "cdnUrl": "https://cdn.3dassets.dev/assets/33582/v1/model.glb",
+        "downloadUrl": "https://3dassets.dev/download/gym-and-fitness-studio-yoga-mat-rolled-2550c2f5",
+        "thumbnailUrl": "https://cdn.3dassets.dev/assets/33582/v1/thumb.webp",
+        "posterUrl": "https://cdn.3dassets.dev/assets/33582/v1/poster.webp",
+        "blurhash": "UAAUT{%MDOxG-p?^s:RP00j[?vRkD%4TWVyD",
+        "category": {
+          "slug": "props",
+          "title": "Props & Furniture"
+        },
+        "tags": [
+          {
+            "slug": "modern",
+            "title": "Modern"
+          },
+          {
+            "slug": "realistic",
+            "title": "Realistic"
+          },
+          {
+            "slug": "interior",
+            "title": "Interior"
+          }
+        ],
+        "license": {
+          "slug": "cc0-1.0",
+          "name": "CC0 1.0 Universal",
+          "url": "https://creativecommons.org/publicdomain/zero/1.0/",
+          "attributionRequired": false
+        },
+        "contributor": {
+          "username": "3dassets",
+          "name": "3D Assets",
+          "url": "https://3dassets.dev/u/3dassets"
+        },
+        "stats": {
+          "fileSize": 16328,
+          "triangles": 368,
+          "vertices": 754,
+          "meshes": 2,
+          "materials": 2,
+          "textures": 0,
+          "animations": [],
+          "boundingBox": {
+            "min": [
+              -0.32499998807907104,
+              -1.1825922512906373e-05,
+              -0.07385153568528244
+            ],
+            "max": [
+              0.3100000023841858,
+              0.15501182711460582,
+              0.07994222141049454
+            ]
+          },
+          "sizeMeters": [
+            0.635,
+            0.155,
+            0.154
+          ],
+          "hasDraco": false,
+          "hasMeshopt": false,
+          "hasKTX2": false,
+          "extensionsUsed": [
+            "KHR_mesh_quantization"
+          ]
+        },
+        "aiGenerated": true,
+        "aiModel": "Claude Opus 5",
+        "downloads": 17,
+        "publishedAt": "2026-09-11T02:54:49.824Z",
+        "updatedAt": "2026-11-03T01:01:28.203Z",
+        "usage": {
+          "threejs": "import { GLTFLoader } from 'three/addons/loaders/GLTFLoader.js'\n\nconst loader = new GLTFLoader()\nloader.load('https://cdn.3dassets.dev/assets/33582/v1/model.glb', (gltf) => {\n  scene.add(gltf.scene)\n})",
+          "r3f": "import { useGLTF } from '@react-three/drei'\n\nexport function YogaMatRolledGymAndFitnessStudio(props) {\n  const { scene } = useGLTF('https://cdn.3dassets.dev/assets/33582/v1/model.glb')\n  return <primitive object={scene} {...props} />\n}\nuseGLTF.preload('https://cdn.3dassets.dev/assets/33582/v1/model.glb')",
+          "modelViewer": "<model-viewer src=\"https://cdn.3dassets.dev/assets/33582/v1/model.glb\" alt=\"Yoga Mat, Rolled (Gym and Fitness Studio)\" camera-controls auto-rotate></model-viewer>",
+          "blender": "# Blender 4.x: File > Import > glTF 2.0, or from the Python console after downloading the file.\nimport bpy\nbpy.ops.import_scene.gltf(filepath='model.glb')  # from https://cdn.3dassets.dev/assets/33582/v1/model.glb\n# Metres and +Y up are converted to Blender's Z-up scene automatically.",
+          "godot": "# Godot 4: copy model.glb into res://models/ and the editor imports it as a scene.\nvar packed := load(\"res://models/model.glb\") as PackedScene\nvar model := packed.instantiate()\nadd_child(model)",
+          "unity": "// Unity: import model.glb with glTFast (Package Manager: com.unity.cloud.gltfast) and drag the prefab in,\n// or load it at runtime straight from the CDN:\nusing GLTFast;\nvar gltf = new GltfImport();\nif (await gltf.Load(\"https://cdn.3dassets.dev/assets/33582/v1/model.glb\")) await gltf.InstantiateMainSceneAsync(transform);"
+        }
+      }
+    }
+  },
+  {
+    "sourceId": "33583",
+    "id": "yoga-mat",
+    "nameKo": "요가 매트",
+    "category": "props",
+    "zones": [
+      "yoga",
+      "recovery"
+    ],
+    "maxTriangles": 3000,
+    "localSource": "C:\\Users\\dohwa\\AppData\\Local\\MIND_GYM\\downloads\\3dassets\\20261104-T15\\yoga-mat.glb",
+    "source": {
+      "retrievedAt": "2026-11-04T09:59:55.809809+00:00",
+      "metadataUrl": "https://3dassets.dev/api/v1/packs/gym-and-fitness-studio",
+      "pageUrl": "https://3dassets.dev/assets/gym-and-fitness-studio-yoga-mat-flat-ea182435",
+      "downloadUrl": "https://cdn.3dassets.dev/assets/33583/v1/model.glb",
+      "downloadedFilename": "yoga-mat.glb",
+      "sha256": "13edc9d5f54e2e3178d52b619d1b2056cf1aef5fa94c0f6dff9fb91736495f47",
+      "bytes": 9572,
+      "asset": {
+        "id": "33583",
+        "slug": "gym-and-fitness-studio-yoga-mat-flat-ea182435",
+        "title": "Yoga Mat, Unrolled (Gym and Fitness Studio)",
+        "summary": "The same exercise mat unrolled on the floor, 1.78 m by 620 mm and 7 mm thick, with the last turn of the roll left standing at the far end.",
+        "description": "The same exercise mat unrolled on the floor, 1.78 m by 620 mm and 7 mm thick, with the last turn of the roll left standing at the far end. Metre units, +Y up, the user side toward +Z, resting on y=0. Static geometry; no rig, collision or navigation data.",
+        "status": "published",
+        "url": "https://3dassets.dev/assets/gym-and-fitness-studio-yoga-mat-flat-ea182435",
+        "cdnUrl": "https://cdn.3dassets.dev/assets/33583/v1/model.glb",
+        "downloadUrl": "https://3dassets.dev/download/gym-and-fitness-studio-yoga-mat-flat-ea182435",
+        "thumbnailUrl": "https://cdn.3dassets.dev/assets/33583/v1/thumb.webp",
+        "posterUrl": "https://cdn.3dassets.dev/assets/33583/v1/poster.webp",
+        "blurhash": "UC9*V{ofDOs:ozIAV[x]00Rj%#W=RP?^o|IA",
+        "category": {
+          "slug": "props",
+          "title": "Props & Furniture"
+        },
+        "tags": [
+          {
+            "slug": "modern",
+            "title": "Modern"
+          },
+          {
+            "slug": "realistic",
+            "title": "Realistic"
+          },
+          {
+            "slug": "interior",
+            "title": "Interior"
+          }
+        ],
+        "license": {
+          "slug": "cc0-1.0",
+          "name": "CC0 1.0 Universal",
+          "url": "https://creativecommons.org/publicdomain/zero/1.0/",
+          "attributionRequired": false
+        },
+        "contributor": {
+          "username": "3dassets",
+          "name": "3D Assets",
+          "url": "https://3dassets.dev/u/3dassets"
+        },
+        "stats": {
+          "fileSize": 9572,
+          "triangles": 208,
+          "vertices": 443,
+          "meshes": 1,
+          "materials": 1,
+          "textures": 0,
+          "animations": [],
+          "boundingBox": {
+            "min": [
+              -0.3099449105033484,
+              -3.8806852346078e-05,
+              -0.9253481030464172
+            ],
+            "max": [
+              0.3099449105033484,
+              0.05203880792522966,
+              0.8899999856948853
+            ]
+          },
+          "sizeMeters": [
+            0.62,
+            0.052,
+            1.815
+          ],
+          "hasDraco": false,
+          "hasMeshopt": false,
+          "hasKTX2": false,
+          "extensionsUsed": [
+            "KHR_mesh_quantization"
+          ]
+        },
+        "aiGenerated": true,
+        "aiModel": "Claude Opus 5",
+        "downloads": 13,
+        "publishedAt": "2026-09-11T02:54:49.983Z",
+        "updatedAt": "2026-11-03T01:01:28.223Z",
+        "usage": {
+          "threejs": "import { GLTFLoader } from 'three/addons/loaders/GLTFLoader.js'\n\nconst loader = new GLTFLoader()\nloader.load('https://cdn.3dassets.dev/assets/33583/v1/model.glb', (gltf) => {\n  scene.add(gltf.scene)\n})",
+          "r3f": "import { useGLTF } from '@react-three/drei'\n\nexport function YogaMatUnrolledGymAndFitnessStudio(props) {\n  const { scene } = useGLTF('https://cdn.3dassets.dev/assets/33583/v1/model.glb')\n  return <primitive object={scene} {...props} />\n}\nuseGLTF.preload('https://cdn.3dassets.dev/assets/33583/v1/model.glb')",
+          "modelViewer": "<model-viewer src=\"https://cdn.3dassets.dev/assets/33583/v1/model.glb\" alt=\"Yoga Mat, Unrolled (Gym and Fitness Studio)\" camera-controls auto-rotate></model-viewer>",
+          "blender": "# Blender 4.x: File > Import > glTF 2.0, or from the Python console after downloading the file.\nimport bpy\nbpy.ops.import_scene.gltf(filepath='model.glb')  # from https://cdn.3dassets.dev/assets/33583/v1/model.glb\n# Metres and +Y up are converted to Blender's Z-up scene automatically.",
+          "godot": "# Godot 4: copy model.glb into res://models/ and the editor imports it as a scene.\nvar packed := load(\"res://models/model.glb\") as PackedScene\nvar model := packed.instantiate()\nadd_child(model)",
+          "unity": "// Unity: import model.glb with glTFast (Package Manager: com.unity.cloud.gltfast) and drag the prefab in,\n// or load it at runtime straight from the CDN:\nusing GLTFast;\nvar gltf = new GltfImport();\nif (await gltf.Load(\"https://cdn.3dassets.dev/assets/33583/v1/model.glb\")) await gltf.InstantiateMainSceneAsync(transform);"
+        }
+      }
+    }
+  },
+  {
+    "sourceId": "33584",
+    "id": "foam-roller",
+    "nameKo": "폼롤러",
+    "category": "props",
+    "zones": [
+      "recovery"
+    ],
+    "maxTriangles": 3000,
+    "localSource": "C:\\Users\\dohwa\\AppData\\Local\\MIND_GYM\\downloads\\3dassets\\20261104-T15\\foam-roller.glb",
+    "source": {
+      "retrievedAt": "2026-11-04T09:59:57.044847+00:00",
+      "metadataUrl": "https://3dassets.dev/api/v1/packs/gym-and-fitness-studio",
+      "pageUrl": "https://3dassets.dev/assets/gym-and-fitness-studio-foam-roller-3dcea971",
+      "downloadUrl": "https://cdn.3dassets.dev/assets/33584/v1/model.glb",
+      "downloadedFilename": "foam-roller.glb",
+      "sha256": "9254acf460a77d010ebd372c103683ae6b98f036de57cd48e711c53940104ff7",
+      "bytes": 71220,
+      "asset": {
+        "id": "33584",
+        "slug": "gym-and-fitness-studio-foam-roller-3dcea971",
+        "title": "Grid Foam Roller (Gym and Fitness Studio)",
+        "summary": "A 450 mm hollow-core foam roller with a moulded grid of raised blocks around a rigid inner tube, lying along X on the floor.",
+        "description": "A 450 mm hollow-core foam roller with a moulded grid of raised blocks around a rigid inner tube, lying along X on the floor. Metre units, +Y up, the user side toward +Z, resting on y=0. Static geometry; no rig, collision or navigation data.",
+        "status": "published",
+        "url": "https://3dassets.dev/assets/gym-and-fitness-studio-foam-roller-3dcea971",
+        "cdnUrl": "https://cdn.3dassets.dev/assets/33584/v1/model.glb",
+        "downloadUrl": "https://3dassets.dev/download/gym-and-fitness-studio-foam-roller-3dcea971",
+        "thumbnailUrl": "https://cdn.3dassets.dev/assets/33584/v1/thumb.webp",
+        "posterUrl": "https://cdn.3dassets.dev/assets/33584/v1/poster.webp",
+        "blurhash": "U48g${-=00V=~X?bNFD%00t7-=IT4nM{s:Ri",
+        "category": {
+          "slug": "props",
+          "title": "Props & Furniture"
+        },
+        "tags": [
+          {
+            "slug": "modern",
+            "title": "Modern"
+          },
+          {
+            "slug": "realistic",
+            "title": "Realistic"
+          },
+          {
+            "slug": "interior",
+            "title": "Interior"
+          }
+        ],
+        "license": {
+          "slug": "cc0-1.0",
+          "name": "CC0 1.0 Universal",
+          "url": "https://creativecommons.org/publicdomain/zero/1.0/",
+          "attributionRequired": false
+        },
+        "contributor": {
+          "username": "3dassets",
+          "name": "3D Assets",
+          "url": "https://3dassets.dev/u/3dassets"
+        },
+        "stats": {
+          "fileSize": 71220,
+          "triangles": 1736,
+          "vertices": 3674,
+          "meshes": 2,
+          "materials": 2,
+          "textures": 0,
+          "animations": [],
+          "boundingBox": {
+            "min": [
+              -0.22499999403953552,
+              3.1902493874552684e-06,
+              -0.07440800085960754
+            ],
+            "max": [
+              0.22499999403953552,
+              0.1644319728909095,
+              0.07440800085960754
+            ]
+          },
+          "sizeMeters": [
+            0.45,
+            0.164,
+            0.149
+          ],
+          "hasDraco": false,
+          "hasMeshopt": false,
+          "hasKTX2": false,
+          "extensionsUsed": [
+            "KHR_mesh_quantization"
+          ]
+        },
+        "aiGenerated": true,
+        "aiModel": "Claude Opus 5",
+        "downloads": 16,
+        "publishedAt": "2026-09-11T02:54:50.927Z",
+        "updatedAt": "2026-11-03T01:01:28.206Z",
+        "usage": {
+          "threejs": "import { GLTFLoader } from 'three/addons/loaders/GLTFLoader.js'\n\nconst loader = new GLTFLoader()\nloader.load('https://cdn.3dassets.dev/assets/33584/v1/model.glb', (gltf) => {\n  scene.add(gltf.scene)\n})",
+          "r3f": "import { useGLTF } from '@react-three/drei'\n\nexport function GridFoamRollerGymAndFitnessStudio(props) {\n  const { scene } = useGLTF('https://cdn.3dassets.dev/assets/33584/v1/model.glb')\n  return <primitive object={scene} {...props} />\n}\nuseGLTF.preload('https://cdn.3dassets.dev/assets/33584/v1/model.glb')",
+          "modelViewer": "<model-viewer src=\"https://cdn.3dassets.dev/assets/33584/v1/model.glb\" alt=\"Grid Foam Roller (Gym and Fitness Studio)\" camera-controls auto-rotate></model-viewer>",
+          "blender": "# Blender 4.x: File > Import > glTF 2.0, or from the Python console after downloading the file.\nimport bpy\nbpy.ops.import_scene.gltf(filepath='model.glb')  # from https://cdn.3dassets.dev/assets/33584/v1/model.glb\n# Metres and +Y up are converted to Blender's Z-up scene automatically.",
+          "godot": "# Godot 4: copy model.glb into res://models/ and the editor imports it as a scene.\nvar packed := load(\"res://models/model.glb\") as PackedScene\nvar model := packed.instantiate()\nadd_child(model)",
+          "unity": "// Unity: import model.glb with glTFast (Package Manager: com.unity.cloud.gltfast) and drag the prefab in,\n// or load it at runtime straight from the CDN:\nusing GLTFast;\nvar gltf = new GltfImport();\nif (await gltf.Load(\"https://cdn.3dassets.dev/assets/33584/v1/model.glb\")) await gltf.InstantiateMainSceneAsync(transform);"
+        }
+      }
+    }
+  },
+  {
+    "sourceId": "33589",
+    "id": "rubber-tile",
+    "nameKo": "고무 바닥 타일",
+    "category": "props",
+    "zones": [
+      "free-weights"
+    ],
+    "maxTriangles": 3000,
+    "localSource": "C:\\Users\\dohwa\\AppData\\Local\\MIND_GYM\\downloads\\3dassets\\20261104-T15\\rubber-tile.glb",
+    "source": {
+      "retrievedAt": "2026-11-04T09:59:58.189517+00:00",
+      "metadataUrl": "https://3dassets.dev/api/v1/packs/gym-and-fitness-studio",
+      "pageUrl": "https://3dassets.dev/assets/gym-and-fitness-studio-rubber-floor-tile-08784819",
+      "downloadUrl": "https://cdn.3dassets.dev/assets/33589/v1/model.glb",
+      "downloadedFilename": "rubber-tile.glb",
+      "sha256": "70370b201b7117e3feb87573afc673cee53ad0e131ecf332e8184f4bc99e6266",
+      "bytes": 71308,
+      "asset": {
+        "id": "33589",
+        "slug": "gym-and-fitness-studio-rubber-floor-tile-08784819",
+        "title": "Interlocking Rubber Floor Tile (Gym and Fitness Studio)",
+        "summary": "A 1 m interlocking mid charcoal rubber gym tile, 22 mm thick, with three teeth on each of its +X and +Z edges and the matching channel on the other two, so a run of them tiles on a 1 m grid. The wearing face carries a moulded stud pattern.",
+        "description": "A 1 m interlocking mid charcoal rubber gym tile, 22 mm thick, with three teeth on each of its +X and +Z edges and the matching channel on the other two, so a run of them tiles on a 1 m grid. The wearing face carries a moulded stud pattern. Ports tile-left, tile-right, tile-front and tile-back sit at the tile edge midpoints at half thickness. Metre units, +Y up, the user side toward +Z, resting on y=0. Static geometry; no rig, collision or navigation data.",
+        "status": "published",
+        "url": "https://3dassets.dev/assets/gym-and-fitness-studio-rubber-floor-tile-08784819",
+        "cdnUrl": "https://cdn.3dassets.dev/assets/33589/v1/model.glb",
+        "downloadUrl": "https://3dassets.dev/download/gym-and-fitness-studio-rubber-floor-tile-08784819",
+        "thumbnailUrl": "https://cdn.3dassets.dev/assets/33589/v1/thumb.webp",
+        "posterUrl": "https://cdn.3dassets.dev/assets/33589/v1/poster.webp",
+        "blurhash": "U5A^RT%N00ax-;a#Rjoe00IU~qWB4noKogRk",
+        "category": {
+          "slug": "props",
+          "title": "Props & Furniture"
+        },
+        "tags": [
+          {
+            "slug": "modern",
+            "title": "Modern"
+          },
+          {
+            "slug": "realistic",
+            "title": "Realistic"
+          },
+          {
+            "slug": "interior",
+            "title": "Interior"
+          }
+        ],
+        "license": {
+          "slug": "cc0-1.0",
+          "name": "CC0 1.0 Universal",
+          "url": "https://creativecommons.org/publicdomain/zero/1.0/",
+          "attributionRequired": false
+        },
+        "contributor": {
+          "username": "3dassets",
+          "name": "3D Assets",
+          "url": "https://3dassets.dev/u/3dassets"
+        },
+        "stats": {
+          "fileSize": 71308,
+          "triangles": 1680,
+          "vertices": 3749,
+          "meshes": 1,
+          "materials": 1,
+          "textures": 0,
+          "animations": [],
+          "boundingBox": {
+            "min": [
+              -0.48500001430511475,
+              -1.844112972583696e-05,
+              -0.48500001430511475
+            ],
+            "max": [
+              0.5149999856948853,
+              0.024518440488975904,
+              0.5149999856948853
+            ]
+          },
+          "sizeMeters": [
+            1,
+            0.025,
+            1
+          ],
+          "hasDraco": false,
+          "hasMeshopt": false,
+          "hasKTX2": false,
+          "extensionsUsed": [
+            "KHR_mesh_quantization"
+          ]
+        },
+        "aiGenerated": true,
+        "aiModel": "Claude Opus 5",
+        "downloads": 16,
+        "publishedAt": "2026-09-11T02:54:52.801Z",
+        "updatedAt": "2026-11-03T01:01:33.772Z",
+        "usage": {
+          "threejs": "import { GLTFLoader } from 'three/addons/loaders/GLTFLoader.js'\n\nconst loader = new GLTFLoader()\nloader.load('https://cdn.3dassets.dev/assets/33589/v1/model.glb', (gltf) => {\n  scene.add(gltf.scene)\n})",
+          "r3f": "import { useGLTF } from '@react-three/drei'\n\nexport function InterlockingRubberFloorTileGymAndFitnessStudio(props) {\n  const { scene } = useGLTF('https://cdn.3dassets.dev/assets/33589/v1/model.glb')\n  return <primitive object={scene} {...props} />\n}\nuseGLTF.preload('https://cdn.3dassets.dev/assets/33589/v1/model.glb')",
+          "modelViewer": "<model-viewer src=\"https://cdn.3dassets.dev/assets/33589/v1/model.glb\" alt=\"Interlocking Rubber Floor Tile (Gym and Fitness Studio)\" camera-controls auto-rotate></model-viewer>",
+          "blender": "# Blender 4.x: File > Import > glTF 2.0, or from the Python console after downloading the file.\nimport bpy\nbpy.ops.import_scene.gltf(filepath='model.glb')  # from https://cdn.3dassets.dev/assets/33589/v1/model.glb\n# Metres and +Y up are converted to Blender's Z-up scene automatically.",
+          "godot": "# Godot 4: copy model.glb into res://models/ and the editor imports it as a scene.\nvar packed := load(\"res://models/model.glb\") as PackedScene\nvar model := packed.instantiate()\nadd_child(model)",
+          "unity": "// Unity: import model.glb with glTFast (Package Manager: com.unity.cloud.gltfast) and drag the prefab in,\n// or load it at runtime straight from the CDN:\nusing GLTFast;\nvar gltf = new GltfImport();\nif (await gltf.Load(\"https://cdn.3dassets.dev/assets/33589/v1/model.glb\")) await gltf.InstantiateMainSceneAsync(transform);"
+        }
+      }
+    }
+  },
+  {
+    "sourceId": "33593",
+    "id": "locker-bank",
+    "nameKo": "6칸 락커",
+    "category": "props",
+    "zones": [
+      "locker"
+    ],
+    "maxTriangles": 3000,
+    "localSource": "C:\\Users\\dohwa\\AppData\\Local\\MIND_GYM\\downloads\\3dassets\\20261104-T15\\locker-bank.glb",
+    "source": {
+      "retrievedAt": "2026-11-04T09:59:59.341958+00:00",
+      "metadataUrl": "https://3dassets.dev/api/v1/packs/gym-and-fitness-studio",
+      "pageUrl": "https://3dassets.dev/assets/gym-and-fitness-studio-locker-bank-44c1032e",
+      "downloadUrl": "https://cdn.3dassets.dev/assets/33593/v1/model.glb",
+      "downloadedFilename": "locker-bank.glb",
+      "sha256": "4f2b5f1df23a6bffa184130bc2d3d4af6a975ae68ccbbb89002e4d34d36aa477",
+      "bytes": 53108,
+      "asset": {
+        "id": "33593",
+        "slug": "gym-and-fitness-studio-locker-bank-44c1032e",
+        "title": "Six-Door Locker Bank (Gym and Fitness Studio)",
+        "summary": "A 1.2 m six-door locker bank, two rows of three, with a sloped top, a recessed plinth, vented leaves, number plates and cam latches. Every leaf is a named node on its own hinge line.",
+        "description": "A 1.2 m six-door locker bank, two rows of three, with a sloped top, a recessed plinth, vented leaves, number plates and cam latches. Every leaf is a named node on its own hinge line. Metre units, +Y up, the user side toward +Z, resting on y=0. Named pivoted nodes: locker-door-1, locker-door-2, locker-door-3, locker-door-4, locker-door-5, locker-door-6. Rigid node-transform clips: open and close. No skinning. No collision or navigation data.",
+        "status": "published",
+        "url": "https://3dassets.dev/assets/gym-and-fitness-studio-locker-bank-44c1032e",
+        "cdnUrl": "https://cdn.3dassets.dev/assets/33593/v1/model.glb",
+        "downloadUrl": "https://3dassets.dev/download/gym-and-fitness-studio-locker-bank-44c1032e",
+        "thumbnailUrl": "https://cdn.3dassets.dev/assets/33593/v1/thumb.webp",
+        "posterUrl": "https://cdn.3dassets.dev/assets/33593/v1/poster.webp",
+        "blurhash": "UAE_w4;N00GF.8%2VYE101Or}sn4xuW;NGjF",
+        "category": {
+          "slug": "props",
+          "title": "Props & Furniture"
+        },
+        "tags": [
+          {
+            "slug": "modern",
+            "title": "Modern"
+          },
+          {
+            "slug": "realistic",
+            "title": "Realistic"
+          },
+          {
+            "slug": "interior",
+            "title": "Interior"
+          }
+        ],
+        "license": {
+          "slug": "cc0-1.0",
+          "name": "CC0 1.0 Universal",
+          "url": "https://creativecommons.org/publicdomain/zero/1.0/",
+          "attributionRequired": false
+        },
+        "contributor": {
+          "username": "3dassets",
+          "name": "3D Assets",
+          "url": "https://3dassets.dev/u/3dassets"
+        },
+        "stats": {
+          "fileSize": 53108,
+          "triangles": 2876,
+          "vertices": 6456,
+          "meshes": 26,
+          "materials": 4,
+          "textures": 0,
+          "animations": [
+            "open",
+            "close"
+          ],
+          "boundingBox": {
+            "min": [
+              -0.6999489304223874,
+              0,
+              -0.31501514546496534
+            ],
+            "max": [
+              0.6999489304223874,
+              1.9220000505447388,
+              0.31501514546496534
+            ]
+          },
+          "sizeMeters": [
+            1.4,
+            1.922,
+            0.63
+          ],
+          "hasDraco": false,
+          "hasMeshopt": false,
+          "hasKTX2": false,
+          "extensionsUsed": [
+            "KHR_mesh_quantization"
+          ]
+        },
+        "aiGenerated": true,
+        "aiModel": "Claude Opus 5",
+        "downloads": 27,
+        "publishedAt": "2026-09-11T02:54:54.546Z",
+        "updatedAt": "2026-11-03T01:01:33.780Z",
+        "usage": {
+          "threejs": "import { GLTFLoader } from 'three/addons/loaders/GLTFLoader.js'\nimport { AnimationMixer } from 'three'\n\nlet mixer\n\nconst loader = new GLTFLoader()\nloader.load('https://cdn.3dassets.dev/assets/33593/v1/model.glb', (gltf) => {\n  scene.add(gltf.scene)\n  mixer = new AnimationMixer(gltf.scene)\n  mixer.clipAction(gltf.animations[0]).play()\n})\n\n// Call from your render loop; deltaSeconds is time since the previous frame.\nfunction updateAssetAnimation(deltaSeconds) {\n  mixer?.update(deltaSeconds)\n}",
+          "r3f": "import { useGLTF, useAnimations } from '@react-three/drei'\nimport { useEffect } from 'react'\n\nexport function SixDoorLockerBankGymAndFitnessStudio(props) {\n  const { scene, animations } = useGLTF('https://cdn.3dassets.dev/assets/33593/v1/model.glb')\n  const { actions, names } = useAnimations(animations, scene)\n  useEffect(() => {\n    const action = actions[names[0]]\n    action?.reset().play()\n    return () => { action?.stop() }\n  }, [actions, names])\n  return <primitive object={scene} {...props} />\n}\nuseGLTF.preload('https://cdn.3dassets.dev/assets/33593/v1/model.glb')",
+          "modelViewer": "<model-viewer src=\"https://cdn.3dassets.dev/assets/33593/v1/model.glb\" alt=\"Six-Door Locker Bank (Gym and Fitness Studio)\" camera-controls auto-rotate autoplay></model-viewer>",
+          "blender": "# Blender 4.x: File > Import > glTF 2.0, or from the Python console after downloading the file.\nimport bpy\nbpy.ops.import_scene.gltf(filepath='model.glb')  # from https://cdn.3dassets.dev/assets/33593/v1/model.glb\n# Metres and +Y up are converted to Blender's Z-up scene automatically.\n# Clips arrive as actions; play them from the Dope Sheet > Action Editor.",
+          "godot": "# Godot 4: copy model.glb into res://models/ and the editor imports it as a scene.\nvar packed := load(\"res://models/model.glb\") as PackedScene\nvar model := packed.instantiate()\nadd_child(model)\nvar player := model.find_child(\"AnimationPlayer\", true, false) as AnimationPlayer\nplayer.play(player.get_animation_list()[0])",
+          "unity": "// Unity: import model.glb with glTFast (Package Manager: com.unity.cloud.gltfast) and drag the prefab in,\n// or load it at runtime straight from the CDN:\nusing GLTFast;\nvar gltf = new GltfImport();\nif (await gltf.Load(\"https://cdn.3dassets.dev/assets/33593/v1/model.glb\")) await gltf.InstantiateMainSceneAsync(transform);\n// Clips import as legacy AnimationClips on the root; GetComponent<Animation>().Play() starts the first."
+        }
+      }
+    }
+  },
+  {
+    "sourceId": "33595",
+    "id": "changing-bench",
+    "nameKo": "탈의실 벤치",
+    "category": "props",
+    "zones": [
+      "locker"
+    ],
+    "maxTriangles": 3000,
+    "localSource": "C:\\Users\\dohwa\\AppData\\Local\\MIND_GYM\\downloads\\3dassets\\20261104-T15\\changing-bench.glb",
+    "source": {
+      "retrievedAt": "2026-11-04T10:00:00.354505+00:00",
+      "metadataUrl": "https://3dassets.dev/api/v1/packs/gym-and-fitness-studio",
+      "pageUrl": "https://3dassets.dev/assets/gym-and-fitness-studio-changing-bench-b451f89f",
+      "downloadUrl": "https://cdn.3dassets.dev/assets/33595/v1/model.glb",
+      "downloadedFilename": "changing-bench.glb",
+      "sha256": "c78fa2045426b58ca40c7d4af71f0825d43e55a57864a57d4776fd24af8adc0d",
+      "bytes": 55000,
+      "asset": {
+        "id": "33595",
+        "slug": "gym-and-fitness-studio-changing-bench-b451f89f",
+        "title": "Slatted Changing Bench (Gym and Fitness Studio)",
+        "summary": "A 1.5 m slatted changing bench: five timber slats on a welded steel frame at 440 mm, with a three-rail shoe rack underneath and rubber feet.",
+        "description": "A 1.5 m slatted changing bench: five timber slats on a welded steel frame at 440 mm, with a three-rail shoe rack underneath and rubber feet. Metre units, +Y up, the user side toward +Z, resting on y=0. Static geometry; no rig, collision or navigation data.",
+        "status": "published",
+        "url": "https://3dassets.dev/assets/gym-and-fitness-studio-changing-bench-b451f89f",
+        "cdnUrl": "https://cdn.3dassets.dev/assets/33595/v1/model.glb",
+        "downloadUrl": "https://3dassets.dev/download/gym-and-fitness-studio-changing-bench-b451f89f",
+        "thumbnailUrl": "https://cdn.3dassets.dev/assets/33595/v1/thumb.webp",
+        "posterUrl": "https://cdn.3dassets.dev/assets/33595/v1/poster.webp",
+        "blurhash": "UEB3sVxa9axu~W-:M|NG01-p%LIV01M{?Gj@",
+        "category": {
+          "slug": "props",
+          "title": "Props & Furniture"
+        },
+        "tags": [
+          {
+            "slug": "modern",
+            "title": "Modern"
+          },
+          {
+            "slug": "realistic",
+            "title": "Realistic"
+          },
+          {
+            "slug": "interior",
+            "title": "Interior"
+          }
+        ],
+        "license": {
+          "slug": "cc0-1.0",
+          "name": "CC0 1.0 Universal",
+          "url": "https://creativecommons.org/publicdomain/zero/1.0/",
+          "attributionRequired": false
+        },
+        "contributor": {
+          "username": "3dassets",
+          "name": "3D Assets",
+          "url": "https://3dassets.dev/u/3dassets"
+        },
+        "stats": {
+          "fileSize": 55000,
+          "triangles": 1216,
+          "vertices": 2757,
+          "meshes": 4,
+          "materials": 4,
+          "textures": 0,
+          "animations": [],
+          "boundingBox": {
+            "min": [
+              -0.7300000190734863,
+              1.840211516311932e-05,
+              -0.19996475757385307
+            ],
+            "max": [
+              0.7300000190734863,
+              0.44996795686366636,
+              0.19996475757385307
+            ]
+          },
+          "sizeMeters": [
+            1.46,
+            0.45,
+            0.4
+          ],
+          "hasDraco": false,
+          "hasMeshopt": false,
+          "hasKTX2": false,
+          "extensionsUsed": [
+            "KHR_mesh_quantization"
+          ]
+        },
+        "aiGenerated": true,
+        "aiModel": "Claude Opus 5",
+        "downloads": 25,
+        "publishedAt": "2026-09-11T02:54:56.321Z",
+        "updatedAt": "2026-11-03T01:01:33.801Z",
+        "usage": {
+          "threejs": "import { GLTFLoader } from 'three/addons/loaders/GLTFLoader.js'\n\nconst loader = new GLTFLoader()\nloader.load('https://cdn.3dassets.dev/assets/33595/v1/model.glb', (gltf) => {\n  scene.add(gltf.scene)\n})",
+          "r3f": "import { useGLTF } from '@react-three/drei'\n\nexport function SlattedChangingBenchGymAndFitnessStudio(props) {\n  const { scene } = useGLTF('https://cdn.3dassets.dev/assets/33595/v1/model.glb')\n  return <primitive object={scene} {...props} />\n}\nuseGLTF.preload('https://cdn.3dassets.dev/assets/33595/v1/model.glb')",
+          "modelViewer": "<model-viewer src=\"https://cdn.3dassets.dev/assets/33595/v1/model.glb\" alt=\"Slatted Changing Bench (Gym and Fitness Studio)\" camera-controls auto-rotate></model-viewer>",
+          "blender": "# Blender 4.x: File > Import > glTF 2.0, or from the Python console after downloading the file.\nimport bpy\nbpy.ops.import_scene.gltf(filepath='model.glb')  # from https://cdn.3dassets.dev/assets/33595/v1/model.glb\n# Metres and +Y up are converted to Blender's Z-up scene automatically.",
+          "godot": "# Godot 4: copy model.glb into res://models/ and the editor imports it as a scene.\nvar packed := load(\"res://models/model.glb\") as PackedScene\nvar model := packed.instantiate()\nadd_child(model)",
+          "unity": "// Unity: import model.glb with glTFast (Package Manager: com.unity.cloud.gltfast) and drag the prefab in,\n// or load it at runtime straight from the CDN:\nusing GLTFast;\nvar gltf = new GltfImport();\nif (await gltf.Load(\"https://cdn.3dassets.dev/assets/33595/v1/model.glb\")) await gltf.InstantiateMainSceneAsync(transform);"
+        }
+      }
+    }
+  },
+  {
+    "sourceId": "33596",
+    "id": "water-cooler",
+    "nameKo": "정수기",
+    "category": "props",
+    "zones": [
+      "lounge",
+      "recovery"
+    ],
+    "maxTriangles": 3000,
+    "localSource": "C:\\Users\\dohwa\\AppData\\Local\\MIND_GYM\\downloads\\3dassets\\20261104-T15\\water-cooler.glb",
+    "source": {
+      "retrievedAt": "2026-11-04T10:00:01.511048+00:00",
+      "metadataUrl": "https://3dassets.dev/api/v1/packs/gym-and-fitness-studio",
+      "pageUrl": "https://3dassets.dev/assets/gym-and-fitness-studio-water-cooler-ec5c67da",
+      "downloadUrl": "https://cdn.3dassets.dev/assets/33596/v1/model.glb",
+      "downloadedFilename": "water-cooler.glb",
+      "sha256": "33d058c02fe668068ff928c1582720efd83c9a36eb75d368accb375e297e4e04",
+      "bytes": 37696,
+      "asset": {
+        "id": "33596",
+        "slug": "gym-and-fitness-studio-water-cooler-ec5c67da",
+        "title": "Bottled Water Cooler (Gym and Fitness Studio)",
+        "summary": "A 1.5 m bottled water cooler: a laminate cabinet with a recessed dispensing bay, chilled and ambient taps over a drip grille, and a 19 litre bottle inverted on the crown.",
+        "description": "A 1.5 m bottled water cooler: a laminate cabinet with a recessed dispensing bay, chilled and ambient taps over a drip grille, and a 19 litre bottle inverted on the crown. Metre units, +Y up, the user side toward +Z, resting on y=0. Static geometry; no rig, collision or navigation data.",
+        "status": "published",
+        "url": "https://3dassets.dev/assets/gym-and-fitness-studio-water-cooler-ec5c67da",
+        "cdnUrl": "https://cdn.3dassets.dev/assets/33596/v1/model.glb",
+        "downloadUrl": "https://3dassets.dev/download/gym-and-fitness-studio-water-cooler-ec5c67da",
+        "thumbnailUrl": "https://cdn.3dassets.dev/assets/33596/v1/thumb.webp",
+        "posterUrl": "https://cdn.3dassets.dev/assets/33596/v1/poster.webp",
+        "blurhash": "U6Dl+s.8004TMxVsbvtS00Mx~q%#-AtROER5",
+        "category": {
+          "slug": "props",
+          "title": "Props & Furniture"
+        },
+        "tags": [
+          {
+            "slug": "modern",
+            "title": "Modern"
+          },
+          {
+            "slug": "realistic",
+            "title": "Realistic"
+          },
+          {
+            "slug": "interior",
+            "title": "Interior"
+          }
+        ],
+        "license": {
+          "slug": "cc0-1.0",
+          "name": "CC0 1.0 Universal",
+          "url": "https://creativecommons.org/publicdomain/zero/1.0/",
+          "attributionRequired": false
+        },
+        "contributor": {
+          "username": "3dassets",
+          "name": "3D Assets",
+          "url": "https://3dassets.dev/u/3dassets"
+        },
+        "stats": {
+          "fileSize": 37696,
+          "triangles": 824,
+          "vertices": 1771,
+          "meshes": 5,
+          "materials": 5,
+          "textures": 0,
+          "animations": [],
+          "boundingBox": {
+            "min": [
+              -0.17000335703604236,
+              0,
+              -0.18001342814416943
+            ],
+            "max": [
+              0.17000335703604236,
+              1.5,
+              0.22141619621880837
+            ]
+          },
+          "sizeMeters": [
+            0.34,
+            1.5,
+            0.401
+          ],
+          "hasDraco": false,
+          "hasMeshopt": false,
+          "hasKTX2": false,
+          "extensionsUsed": [
+            "KHR_mesh_quantization"
+          ]
+        },
+        "aiGenerated": true,
+        "aiModel": "Claude Opus 5",
+        "downloads": 16,
+        "publishedAt": "2026-09-11T02:54:55.752Z",
+        "updatedAt": "2026-11-03T01:01:33.783Z",
+        "usage": {
+          "threejs": "import { GLTFLoader } from 'three/addons/loaders/GLTFLoader.js'\n\nconst loader = new GLTFLoader()\nloader.load('https://cdn.3dassets.dev/assets/33596/v1/model.glb', (gltf) => {\n  scene.add(gltf.scene)\n})",
+          "r3f": "import { useGLTF } from '@react-three/drei'\n\nexport function BottledWaterCoolerGymAndFitnessStudio(props) {\n  const { scene } = useGLTF('https://cdn.3dassets.dev/assets/33596/v1/model.glb')\n  return <primitive object={scene} {...props} />\n}\nuseGLTF.preload('https://cdn.3dassets.dev/assets/33596/v1/model.glb')",
+          "modelViewer": "<model-viewer src=\"https://cdn.3dassets.dev/assets/33596/v1/model.glb\" alt=\"Bottled Water Cooler (Gym and Fitness Studio)\" camera-controls auto-rotate></model-viewer>",
+          "blender": "# Blender 4.x: File > Import > glTF 2.0, or from the Python console after downloading the file.\nimport bpy\nbpy.ops.import_scene.gltf(filepath='model.glb')  # from https://cdn.3dassets.dev/assets/33596/v1/model.glb\n# Metres and +Y up are converted to Blender's Z-up scene automatically.",
+          "godot": "# Godot 4: copy model.glb into res://models/ and the editor imports it as a scene.\nvar packed := load(\"res://models/model.glb\") as PackedScene\nvar model := packed.instantiate()\nadd_child(model)",
+          "unity": "// Unity: import model.glb with glTFast (Package Manager: com.unity.cloud.gltfast) and drag the prefab in,\n// or load it at runtime straight from the CDN:\nusing GLTFast;\nvar gltf = new GltfImport();\nif (await gltf.Load(\"https://cdn.3dassets.dev/assets/33596/v1/model.glb\")) await gltf.InstantiateMainSceneAsync(transform);"
+        }
+      }
+    }
+  },
+  {
+    "sourceId": "33598",
+    "id": "towel-rack",
+    "nameKo": "수건 랙",
+    "category": "props",
+    "zones": [
+      "locker",
+      "recovery"
+    ],
+    "maxTriangles": 3000,
+    "localSource": "C:\\Users\\dohwa\\AppData\\Local\\MIND_GYM\\downloads\\3dassets\\20261104-T15\\towel-rack.glb",
+    "source": {
+      "retrievedAt": "2026-11-04T10:00:02.712963+00:00",
+      "metadataUrl": "https://3dassets.dev/api/v1/packs/gym-and-fitness-studio",
+      "pageUrl": "https://3dassets.dev/assets/gym-and-fitness-studio-towel-shelf-19b657a9",
+      "downloadUrl": "https://cdn.3dassets.dev/assets/33598/v1/model.glb",
+      "downloadedFilename": "towel-rack.glb",
+      "sha256": "9c9926750454fb86fe427df9849c42e4d3e84e17661a6dfd1afcefe17713adf7",
+      "bytes": 105868,
+      "asset": {
+        "id": "33598",
+        "slug": "gym-and-fitness-studio-towel-shelf-19b657a9",
+        "title": "Towel Shelf, Loaded (Gym and Fitness Studio)",
+        "summary": "A 1.35 m open towel shelf in three tiers, loaded with eighteen rolled towels in two rows a shelf, with an accent front rail under the top.",
+        "description": "A 1.35 m open towel shelf in three tiers, loaded with eighteen rolled towels in two rows a shelf, with an accent front rail under the top. Metre units, +Y up, the user side toward +Z, resting on y=0. Static geometry; no rig, collision or navigation data.",
+        "status": "published",
+        "url": "https://3dassets.dev/assets/gym-and-fitness-studio-towel-shelf-19b657a9",
+        "cdnUrl": "https://cdn.3dassets.dev/assets/33598/v1/model.glb",
+        "downloadUrl": "https://3dassets.dev/download/gym-and-fitness-studio-towel-shelf-19b657a9",
+        "thumbnailUrl": "https://cdn.3dassets.dev/assets/33598/v1/thumb.webp",
+        "posterUrl": "https://cdn.3dassets.dev/assets/33598/v1/poster.webp",
+        "blurhash": "U6Frq,?H0056~q-;D%4n0}tR+]Md-p%MNa9F",
+        "category": {
+          "slug": "props",
+          "title": "Props & Furniture"
+        },
+        "tags": [
+          {
+            "slug": "modern",
+            "title": "Modern"
+          },
+          {
+            "slug": "realistic",
+            "title": "Realistic"
+          },
+          {
+            "slug": "interior",
+            "title": "Interior"
+          }
+        ],
+        "license": {
+          "slug": "cc0-1.0",
+          "name": "CC0 1.0 Universal",
+          "url": "https://creativecommons.org/publicdomain/zero/1.0/",
+          "attributionRequired": false
+        },
+        "contributor": {
+          "username": "3dassets",
+          "name": "3D Assets",
+          "url": "https://3dassets.dev/u/3dassets"
+        },
+        "stats": {
+          "fileSize": 105868,
+          "triangles": 2880,
+          "vertices": 5361,
+          "meshes": 3,
+          "materials": 3,
+          "textures": 0,
+          "animations": [],
+          "boundingBox": {
+            "min": [
+              -0.46000000834465027,
+              0,
+              -0.23502533451356175
+            ],
+            "max": [
+              0.46000000834465027,
+              1.350000023841858,
+              0.23502533451356175
+            ]
+          },
+          "sizeMeters": [
+            0.92,
+            1.35,
+            0.47
+          ],
+          "hasDraco": false,
+          "hasMeshopt": false,
+          "hasKTX2": false,
+          "extensionsUsed": [
+            "KHR_mesh_quantization"
+          ]
+        },
+        "aiGenerated": true,
+        "aiModel": "Claude Opus 5",
+        "downloads": 19,
+        "publishedAt": "2026-09-11T02:54:56.801Z",
+        "updatedAt": "2026-11-03T01:01:33.788Z",
+        "usage": {
+          "threejs": "import { GLTFLoader } from 'three/addons/loaders/GLTFLoader.js'\n\nconst loader = new GLTFLoader()\nloader.load('https://cdn.3dassets.dev/assets/33598/v1/model.glb', (gltf) => {\n  scene.add(gltf.scene)\n})",
+          "r3f": "import { useGLTF } from '@react-three/drei'\n\nexport function TowelShelfLoadedGymAndFitnessStudio(props) {\n  const { scene } = useGLTF('https://cdn.3dassets.dev/assets/33598/v1/model.glb')\n  return <primitive object={scene} {...props} />\n}\nuseGLTF.preload('https://cdn.3dassets.dev/assets/33598/v1/model.glb')",
+          "modelViewer": "<model-viewer src=\"https://cdn.3dassets.dev/assets/33598/v1/model.glb\" alt=\"Towel Shelf, Loaded (Gym and Fitness Studio)\" camera-controls auto-rotate></model-viewer>",
+          "blender": "# Blender 4.x: File > Import > glTF 2.0, or from the Python console after downloading the file.\nimport bpy\nbpy.ops.import_scene.gltf(filepath='model.glb')  # from https://cdn.3dassets.dev/assets/33598/v1/model.glb\n# Metres and +Y up are converted to Blender's Z-up scene automatically.",
+          "godot": "# Godot 4: copy model.glb into res://models/ and the editor imports it as a scene.\nvar packed := load(\"res://models/model.glb\") as PackedScene\nvar model := packed.instantiate()\nadd_child(model)",
+          "unity": "// Unity: import model.glb with glTFast (Package Manager: com.unity.cloud.gltfast) and drag the prefab in,\n// or load it at runtime straight from the CDN:\nusing GLTFast;\nvar gltf = new GltfImport();\nif (await gltf.Load(\"https://cdn.3dassets.dev/assets/33598/v1/model.glb\")) await gltf.InstantiateMainSceneAsync(transform);"
+        }
+      }
+    }
+  },
+  {
+    "sourceId": "33586",
+    "id": "folded-towel",
+    "nameKo": "접은 수건",
+    "category": "props",
+    "zones": [
+      "locker"
+    ],
+    "maxTriangles": 3000,
+    "localSource": "C:\\Users\\dohwa\\AppData\\Local\\MIND_GYM\\downloads\\3dassets\\20261104-T15\\folded-towel.glb",
+    "source": {
+      "retrievedAt": "2026-11-04T10:00:04.340862+00:00",
+      "metadataUrl": "https://3dassets.dev/api/v1/packs/gym-and-fitness-studio",
+      "pageUrl": "https://3dassets.dev/assets/gym-and-fitness-studio-towel-folded-337516d0",
+      "downloadUrl": "https://cdn.3dassets.dev/assets/33586/v1/model.glb",
+      "downloadedFilename": "folded-towel.glb",
+      "sha256": "c30841f4108d3b14b49c6f27b753c9a1869a0c1041608fd806ba43beb00fbf6b",
+      "bytes": 14196,
+      "asset": {
+        "id": "33586",
+        "slug": "gym-and-fitness-studio-towel-folded-337516d0",
+        "title": "Folded Gym Towel (Gym and Fitness Studio)",
+        "summary": "A folded gym towel, 340 by 240 mm and three layers deep, with the layers offset a few millimetres so the stack reads as cloth rather than a block.",
+        "description": "A folded gym towel, 340 by 240 mm and three layers deep, with the layers offset a few millimetres so the stack reads as cloth rather than a block. Metre units, +Y up, the user side toward +Z, resting on y=0. Static geometry; no rig, collision or navigation data.",
+        "status": "published",
+        "url": "https://3dassets.dev/assets/gym-and-fitness-studio-towel-folded-337516d0",
+        "cdnUrl": "https://cdn.3dassets.dev/assets/33586/v1/model.glb",
+        "downloadUrl": "https://3dassets.dev/download/gym-and-fitness-studio-towel-folded-337516d0",
+        "thumbnailUrl": "https://cdn.3dassets.dev/assets/33586/v1/thumb.webp",
+        "posterUrl": "https://cdn.3dassets.dev/assets/33586/v1/poster.webp",
+        "blurhash": "U6Bg*p.900WVyDyDn$R500IA?^RiMcHrNGt7",
+        "category": {
+          "slug": "props",
+          "title": "Props & Furniture"
+        },
+        "tags": [
+          {
+            "slug": "modern",
+            "title": "Modern"
+          },
+          {
+            "slug": "realistic",
+            "title": "Realistic"
+          },
+          {
+            "slug": "interior",
+            "title": "Interior"
+          }
+        ],
+        "license": {
+          "slug": "cc0-1.0",
+          "name": "CC0 1.0 Universal",
+          "url": "https://creativecommons.org/publicdomain/zero/1.0/",
+          "attributionRequired": false
+        },
+        "contributor": {
+          "username": "3dassets",
+          "name": "3D Assets",
+          "url": "https://3dassets.dev/u/3dassets"
+        },
+        "stats": {
+          "fileSize": 14196,
+          "triangles": 288,
+          "vertices": 651,
+          "meshes": 2,
+          "materials": 2,
+          "textures": 0,
+          "animations": [],
+          "boundingBox": {
+            "min": [
+              -0.17299999296665192,
+              -4.363620786370509e-06,
+              -0.12000182711349022
+            ],
+            "max": [
+              0.1679999977350235,
+              0.06200436260750741,
+              0.12000182711349022
+            ]
+          },
+          "sizeMeters": [
+            0.341,
+            0.062,
+            0.24
+          ],
+          "hasDraco": false,
+          "hasMeshopt": false,
+          "hasKTX2": false,
+          "extensionsUsed": [
+            "KHR_mesh_quantization"
+          ]
+        },
+        "aiGenerated": true,
+        "aiModel": "Claude Opus 5",
+        "downloads": 21,
+        "publishedAt": "2026-09-11T02:54:51.572Z",
+        "updatedAt": "2026-11-03T01:01:28.202Z",
+        "usage": {
+          "threejs": "import { GLTFLoader } from 'three/addons/loaders/GLTFLoader.js'\n\nconst loader = new GLTFLoader()\nloader.load('https://cdn.3dassets.dev/assets/33586/v1/model.glb', (gltf) => {\n  scene.add(gltf.scene)\n})",
+          "r3f": "import { useGLTF } from '@react-three/drei'\n\nexport function FoldedGymTowelGymAndFitnessStudio(props) {\n  const { scene } = useGLTF('https://cdn.3dassets.dev/assets/33586/v1/model.glb')\n  return <primitive object={scene} {...props} />\n}\nuseGLTF.preload('https://cdn.3dassets.dev/assets/33586/v1/model.glb')",
+          "modelViewer": "<model-viewer src=\"https://cdn.3dassets.dev/assets/33586/v1/model.glb\" alt=\"Folded Gym Towel (Gym and Fitness Studio)\" camera-controls auto-rotate></model-viewer>",
+          "blender": "# Blender 4.x: File > Import > glTF 2.0, or from the Python console after downloading the file.\nimport bpy\nbpy.ops.import_scene.gltf(filepath='model.glb')  # from https://cdn.3dassets.dev/assets/33586/v1/model.glb\n# Metres and +Y up are converted to Blender's Z-up scene automatically.",
+          "godot": "# Godot 4: copy model.glb into res://models/ and the editor imports it as a scene.\nvar packed := load(\"res://models/model.glb\") as PackedScene\nvar model := packed.instantiate()\nadd_child(model)",
+          "unity": "// Unity: import model.glb with glTFast (Package Manager: com.unity.cloud.gltfast) and drag the prefab in,\n// or load it at runtime straight from the CDN:\nusing GLTFast;\nvar gltf = new GltfImport();\nif (await gltf.Load(\"https://cdn.3dassets.dev/assets/33586/v1/model.glb\")) await gltf.InstantiateMainSceneAsync(transform);"
+        }
+      }
+    }
+  },
+  {
+    "sourceId": "33580",
+    "id": "medicine-ball-rack",
+    "nameKo": "메디신볼 랙",
+    "category": "props",
+    "zones": [
+      "conditioning"
+    ],
+    "maxTriangles": 3000,
+    "localSource": "C:\\Users\\dohwa\\AppData\\Local\\MIND_GYM\\downloads\\3dassets\\20261104-T15\\medicine-ball-rack.glb",
+    "source": {
+      "retrievedAt": "2026-11-04T10:00:05.709392+00:00",
+      "metadataUrl": "https://3dassets.dev/api/v1/packs/gym-and-fitness-studio",
+      "pageUrl": "https://3dassets.dev/assets/gym-and-fitness-studio-medicine-ball-rack-3aa9f5af",
+      "downloadUrl": "https://cdn.3dassets.dev/assets/33580/v1/model.glb",
+      "downloadedFilename": "medicine-ball-rack.glb",
+      "sha256": "b4dbcd2e00deba9ac8b75ee2120e725e4a14b4824da2f8b1ae56f095a6429d11",
+      "bytes": 144380,
+      "asset": {
+        "id": "33580",
+        "slug": "gym-and-fitness-studio-medicine-ball-rack-3aa9f5af",
+        "title": "Medicine Ball Rack, Loaded (Gym and Fitness Studio)",
+        "summary": "A 1 m three-tier medicine ball rack on a raked tubular frame, loaded with nine rubber wall balls from 4 to 10 kg nested between cradle rails.",
+        "description": "A 1 m three-tier medicine ball rack on a raked tubular frame, loaded with nine rubber wall balls from 4 to 10 kg nested between cradle rails. Metre units, +Y up, the user side toward +Z, resting on y=0. Static geometry; no rig, collision or navigation data.",
+        "status": "published",
+        "url": "https://3dassets.dev/assets/gym-and-fitness-studio-medicine-ball-rack-3aa9f5af",
+        "cdnUrl": "https://cdn.3dassets.dev/assets/33580/v1/model.glb",
+        "downloadUrl": "https://3dassets.dev/download/gym-and-fitness-studio-medicine-ball-rack-3aa9f5af",
+        "thumbnailUrl": "https://cdn.3dassets.dev/assets/33580/v1/thumb.webp",
+        "posterUrl": "https://cdn.3dassets.dev/assets/33580/v1/poster.webp",
+        "blurhash": "U38;7B-=00Sx-U%f9u8_00D%^P$%E0%1?HE2",
+        "category": {
+          "slug": "props",
+          "title": "Props & Furniture"
+        },
+        "tags": [
+          {
+            "slug": "modern",
+            "title": "Modern"
+          },
+          {
+            "slug": "realistic",
+            "title": "Realistic"
+          },
+          {
+            "slug": "interior",
+            "title": "Interior"
+          }
+        ],
+        "license": {
+          "slug": "cc0-1.0",
+          "name": "CC0 1.0 Universal",
+          "url": "https://creativecommons.org/publicdomain/zero/1.0/",
+          "attributionRequired": false
+        },
+        "contributor": {
+          "username": "3dassets",
+          "name": "3D Assets",
+          "url": "https://3dassets.dev/u/3dassets"
+        },
+        "stats": {
+          "fileSize": 144380,
+          "triangles": 3048,
+          "vertices": 7646,
+          "meshes": 4,
+          "materials": 4,
+          "textures": 0,
+          "animations": [],
+          "boundingBox": {
+            "min": [
+              -0.5100162974551239,
+              0,
+              -0.34000142392962385
+            ],
+            "max": [
+              0.5100162974551239,
+              1.0502020746926988,
+              0.46000142869799543
+            ]
+          },
+          "sizeMeters": [
+            1.02,
+            1.05,
+            0.8
+          ],
+          "hasDraco": false,
+          "hasMeshopt": false,
+          "hasKTX2": false,
+          "extensionsUsed": [
+            "KHR_mesh_quantization"
+          ]
+        },
+        "aiGenerated": true,
+        "aiModel": "Claude Opus 5",
+        "downloads": 21,
+        "publishedAt": "2026-09-11T02:54:49.131Z",
+        "updatedAt": "2026-11-03T01:01:28.213Z",
+        "usage": {
+          "threejs": "import { GLTFLoader } from 'three/addons/loaders/GLTFLoader.js'\n\nconst loader = new GLTFLoader()\nloader.load('https://cdn.3dassets.dev/assets/33580/v1/model.glb', (gltf) => {\n  scene.add(gltf.scene)\n})",
+          "r3f": "import { useGLTF } from '@react-three/drei'\n\nexport function MedicineBallRackLoadedGymAndFitnessStudio(props) {\n  const { scene } = useGLTF('https://cdn.3dassets.dev/assets/33580/v1/model.glb')\n  return <primitive object={scene} {...props} />\n}\nuseGLTF.preload('https://cdn.3dassets.dev/assets/33580/v1/model.glb')",
+          "modelViewer": "<model-viewer src=\"https://cdn.3dassets.dev/assets/33580/v1/model.glb\" alt=\"Medicine Ball Rack, Loaded (Gym and Fitness Studio)\" camera-controls auto-rotate></model-viewer>",
+          "blender": "# Blender 4.x: File > Import > glTF 2.0, or from the Python console after downloading the file.\nimport bpy\nbpy.ops.import_scene.gltf(filepath='model.glb')  # from https://cdn.3dassets.dev/assets/33580/v1/model.glb\n# Metres and +Y up are converted to Blender's Z-up scene automatically.",
+          "godot": "# Godot 4: copy model.glb into res://models/ and the editor imports it as a scene.\nvar packed := load(\"res://models/model.glb\") as PackedScene\nvar model := packed.instantiate()\nadd_child(model)",
+          "unity": "// Unity: import model.glb with glTFast (Package Manager: com.unity.cloud.gltfast) and drag the prefab in,\n// or load it at runtime straight from the CDN:\nusing GLTFast;\nvar gltf = new GltfImport();\nif (await gltf.Load(\"https://cdn.3dassets.dev/assets/33580/v1/model.glb\")) await gltf.InstantiateMainSceneAsync(transform);"
+        }
+      }
+    }
+  },
+  {
+    "sourceId": "33581",
+    "id": "plyo-box",
+    "nameKo": "플라이오 박스",
+    "category": "props",
+    "zones": [
+      "conditioning"
+    ],
+    "maxTriangles": 3000,
+    "localSource": "C:\\Users\\dohwa\\AppData\\Local\\MIND_GYM\\downloads\\3dassets\\20261104-T15\\plyo-box.glb",
+    "source": {
+      "retrievedAt": "2026-11-04T10:00:06.850518+00:00",
+      "metadataUrl": "https://3dassets.dev/api/v1/packs/gym-and-fitness-studio",
+      "pageUrl": "https://3dassets.dev/assets/gym-and-fitness-studio-plyo-box-b65bb5f6",
+      "downloadUrl": "https://cdn.3dassets.dev/assets/33581/v1/model.glb",
+      "downloadedFilename": "plyo-box.glb",
+      "sha256": "b6035712262f8694381f3c6cdfe99a88db7f89a62e9145207e78fc4f486f1c1e",
+      "bytes": 37480,
+      "asset": {
+        "id": "33581",
+        "slug": "gym-and-fitness-studio-plyo-box-b65bb5f6",
+        "title": "Three-in-One Plyo Box (Gym and Fitness Studio)",
+        "summary": "A plywood plyo box, 750 by 500 by 600 mm, with chamfered corner battens, a grip strip on the top face and hand holds on both long sides, so it can be turned onto any of its three faces for a different step height.",
+        "description": "A plywood plyo box, 750 by 500 by 600 mm, with chamfered corner battens, a grip strip on the top face and hand holds on both long sides, so it can be turned onto any of its three faces for a different step height. Metre units, +Y up, the user side toward +Z, resting on y=0. Static geometry; no rig, collision or navigation data.",
+        "status": "published",
+        "url": "https://3dassets.dev/assets/gym-and-fitness-studio-plyo-box-b65bb5f6",
+        "cdnUrl": "https://cdn.3dassets.dev/assets/33581/v1/model.glb",
+        "downloadUrl": "https://3dassets.dev/download/gym-and-fitness-studio-plyo-box-b65bb5f6",
+        "thumbnailUrl": "https://cdn.3dassets.dev/assets/33581/v1/thumb.webp",
+        "posterUrl": "https://cdn.3dassets.dev/assets/33581/v1/poster.webp",
+        "blurhash": "UDIEX,_K9ETCSi-o-nof00IC9bnT-ot7E2IV",
+        "category": {
+          "slug": "props",
+          "title": "Props & Furniture"
+        },
+        "tags": [
+          {
+            "slug": "modern",
+            "title": "Modern"
+          },
+          {
+            "slug": "realistic",
+            "title": "Realistic"
+          },
+          {
+            "slug": "interior",
+            "title": "Interior"
+          }
+        ],
+        "license": {
+          "slug": "cc0-1.0",
+          "name": "CC0 1.0 Universal",
+          "url": "https://creativecommons.org/publicdomain/zero/1.0/",
+          "attributionRequired": false
+        },
+        "contributor": {
+          "username": "3dassets",
+          "name": "3D Assets",
+          "url": "https://3dassets.dev/u/3dassets"
+        },
+        "stats": {
+          "fileSize": 37480,
+          "triangles": 832,
+          "vertices": 1859,
+          "meshes": 3,
+          "materials": 3,
+          "textures": 0,
+          "animations": [],
+          "boundingBox": {
+            "min": [
+              -0.375,
+              -1.6010296545965197e-05,
+              -0.2639999985694885
+            ],
+            "max": [
+              0.375,
+              0.6070158413229098,
+              0.2639999985694885
+            ]
+          },
+          "sizeMeters": [
+            0.75,
+            0.607,
+            0.528
+          ],
+          "hasDraco": false,
+          "hasMeshopt": false,
+          "hasKTX2": false,
+          "extensionsUsed": [
+            "KHR_mesh_quantization"
+          ]
+        },
+        "aiGenerated": true,
+        "aiModel": "Claude Opus 5",
+        "downloads": 22,
+        "publishedAt": "2026-09-11T02:54:49.481Z",
+        "updatedAt": "2026-11-03T01:01:28.215Z",
+        "usage": {
+          "threejs": "import { GLTFLoader } from 'three/addons/loaders/GLTFLoader.js'\n\nconst loader = new GLTFLoader()\nloader.load('https://cdn.3dassets.dev/assets/33581/v1/model.glb', (gltf) => {\n  scene.add(gltf.scene)\n})",
+          "r3f": "import { useGLTF } from '@react-three/drei'\n\nexport function ThreeInOnePlyoBoxGymAndFitnessStudio(props) {\n  const { scene } = useGLTF('https://cdn.3dassets.dev/assets/33581/v1/model.glb')\n  return <primitive object={scene} {...props} />\n}\nuseGLTF.preload('https://cdn.3dassets.dev/assets/33581/v1/model.glb')",
+          "modelViewer": "<model-viewer src=\"https://cdn.3dassets.dev/assets/33581/v1/model.glb\" alt=\"Three-in-One Plyo Box (Gym and Fitness Studio)\" camera-controls auto-rotate></model-viewer>",
+          "blender": "# Blender 4.x: File > Import > glTF 2.0, or from the Python console after downloading the file.\nimport bpy\nbpy.ops.import_scene.gltf(filepath='model.glb')  # from https://cdn.3dassets.dev/assets/33581/v1/model.glb\n# Metres and +Y up are converted to Blender's Z-up scene automatically.",
+          "godot": "# Godot 4: copy model.glb into res://models/ and the editor imports it as a scene.\nvar packed := load(\"res://models/model.glb\") as PackedScene\nvar model := packed.instantiate()\nadd_child(model)",
+          "unity": "// Unity: import model.glb with glTFast (Package Manager: com.unity.cloud.gltfast) and drag the prefab in,\n// or load it at runtime straight from the CDN:\nusing GLTFast;\nvar gltf = new GltfImport();\nif (await gltf.Load(\"https://cdn.3dassets.dev/assets/33581/v1/model.glb\")) await gltf.InstantiateMainSceneAsync(transform);"
+        }
+      }
+    }
+  },
+  {
+    "sourceId": "pottedPlant",
+    "id": "potted-plant",
+    "nameKo": "실내 화분",
+    "category": "props",
+    "zones": [
+      "lounge",
+      "yoga"
+    ],
+    "maxTriangles": 3000,
+    "localSource": "C:\\Users\\dohwa\\AppData\\Local\\MIND_GYM\\downloads\\kenney\\20261104-T15\\pottedPlant.glb",
+    "source": {
+      "retrievedAt": "2026-11-04T10:03:22.997345+00:00",
+      "pageUrl": "https://kenney.nl/assets/furniture-kit",
+      "downloadUrl": "https://kenney.nl/assets/furniture-kit",
+      "downloadedFilename": "Models/GLTF format/pottedPlant.glb",
+      "sha256": "5b760eda2766f75fda36b2c5df652a1662f82981ef64cd8fa7fe7bcd386b3a15",
+      "archiveSha256": "e67652d0932cee41683f74711c03d3e192a2af9979ef8e6b237711f5482d46b0",
+      "bytes": 7576,
+      "asset": {
+        "title": "pottedPlant",
+        "id": "pottedPlant",
+        "license": {
+          "slug": "cc0-1.0",
+          "name": "CC0 1.0 Universal",
+          "url": "https://creativecommons.org/publicdomain/zero/1.0/"
+        },
+        "contributor": {
+          "name": "Kenney",
+          "url": "https://kenney.nl"
+        },
+        "aiGenerated": false,
+        "aiGenerationEvidence": "2018년 공개 팩. 공식 페이지에 AI 생성 표기 없음."
+      }
+    },
+    "targetHeight": 1.25
+  },
+  {
+    "sourceId": "loungeSofa",
+    "id": "lounge-sofa",
+    "nameKo": "라운지 소파",
+    "category": "props",
+    "zones": [
+      "lounge"
+    ],
+    "maxTriangles": 3000,
+    "localSource": "C:\\Users\\dohwa\\AppData\\Local\\MIND_GYM\\downloads\\kenney\\20261104-T15\\loungeSofa.glb",
+    "source": {
+      "retrievedAt": "2026-11-04T10:03:23.006202+00:00",
+      "pageUrl": "https://kenney.nl/assets/furniture-kit",
+      "downloadUrl": "https://kenney.nl/assets/furniture-kit",
+      "downloadedFilename": "Models/GLTF format/loungeSofa.glb",
+      "sha256": "1886b811c0d3ad0d8525a4fd43adf4112c497c8e0ed906f06877ca3517f4c7dd",
+      "archiveSha256": "e67652d0932cee41683f74711c03d3e192a2af9979ef8e6b237711f5482d46b0",
+      "bytes": 9644,
+      "asset": {
+        "title": "loungeSofa",
+        "id": "loungeSofa",
+        "license": {
+          "slug": "cc0-1.0",
+          "name": "CC0 1.0 Universal",
+          "url": "https://creativecommons.org/publicdomain/zero/1.0/"
+        },
+        "contributor": {
+          "name": "Kenney",
+          "url": "https://kenney.nl"
+        },
+        "aiGenerated": false,
+        "aiGenerationEvidence": "2018년 공개 팩. 공식 페이지에 AI 생성 표기 없음."
+      }
+    },
+    "targetWidth": 2.0
+  },
+  {
+    "sourceId": "lampSquareCeiling",
+    "id": "ceiling-light",
+    "nameKo": "천장 조명",
+    "category": "props",
+    "zones": [
+      "lounge",
+      "locker"
+    ],
+    "maxTriangles": 3000,
+    "localSource": "C:\\Users\\dohwa\\AppData\\Local\\MIND_GYM\\downloads\\kenney\\20261104-T15\\lampSquareCeiling.glb",
+    "source": {
+      "retrievedAt": "2026-11-04T10:03:23.012964+00:00",
+      "pageUrl": "https://kenney.nl/assets/furniture-kit",
+      "downloadUrl": "https://kenney.nl/assets/furniture-kit",
+      "downloadedFilename": "Models/GLTF format/lampSquareCeiling.glb",
+      "sha256": "57066be51583d83ae60071e8179af275189cb2911ecb9fc24953bb930c8bf118",
+      "archiveSha256": "e67652d0932cee41683f74711c03d3e192a2af9979ef8e6b237711f5482d46b0",
+      "bytes": 5628,
+      "asset": {
+        "title": "lampSquareCeiling",
+        "id": "lampSquareCeiling",
+        "license": {
+          "slug": "cc0-1.0",
+          "name": "CC0 1.0 Universal",
+          "url": "https://creativecommons.org/publicdomain/zero/1.0/"
+        },
+        "contributor": {
+          "name": "Kenney",
+          "url": "https://kenney.nl"
+        },
+        "aiGenerated": false,
+        "aiGenerationEvidence": "2018년 공개 팩. 공식 페이지에 AI 생성 표기 없음."
+      }
+    },
+    "targetWidth": 0.6,
+    "mount": "ceiling"
+  }
+]

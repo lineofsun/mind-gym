@@ -1,0 +1,97 @@
+{
+  "retrievedAt": "2026-11-04T09:59:55.809809+00:00",
+  "metadataUrl": "https://3dassets.dev/api/v1/packs/gym-and-fitness-studio",
+  "pageUrl": "https://3dassets.dev/assets/gym-and-fitness-studio-yoga-mat-flat-ea182435",
+  "downloadUrl": "https://cdn.3dassets.dev/assets/33583/v1/model.glb",
+  "downloadedFilename": "yoga-mat.glb",
+  "sha256": "13edc9d5f54e2e3178d52b619d1b2056cf1aef5fa94c0f6dff9fb91736495f47",
+  "bytes": 9572,
+  "asset": {
+    "id": "33583",
+    "slug": "gym-and-fitness-studio-yoga-mat-flat-ea182435",
+    "title": "Yoga Mat, Unrolled (Gym and Fitness Studio)",
+    "summary": "The same exercise mat unrolled on the floor, 1.78 m by 620 mm and 7 mm thick, with the last turn of the roll left standing at the far end.",
+    "description": "The same exercise mat unrolled on the floor, 1.78 m by 620 mm and 7 mm thick, with the last turn of the roll left standing at the far end. Metre units, +Y up, the user side toward +Z, resting on y=0. Static geometry; no rig, collision or navigation data.",
+    "status": "published",
+    "url": "https://3dassets.dev/assets/gym-and-fitness-studio-yoga-mat-flat-ea182435",
+    "cdnUrl": "https://cdn.3dassets.dev/assets/33583/v1/model.glb",
+    "downloadUrl": "https://3dassets.dev/download/gym-and-fitness-studio-yoga-mat-flat-ea182435",
+    "thumbnailUrl": "https://cdn.3dassets.dev/assets/33583/v1/thumb.webp",
+    "posterUrl": "https://cdn.3dassets.dev/assets/33583/v1/poster.webp",
+    "blurhash": "UC9*V{ofDOs:ozIAV[x]00Rj%#W=RP?^o|IA",
+    "category": {
+      "slug": "props",
+      "title": "Props & Furniture"
+    },
+    "tags": [
+      {
+        "slug": "modern",
+        "title": "Modern"
+      },
+      {
+        "slug": "realistic",
+        "title": "Realistic"
+      },
+      {
+        "slug": "interior",
+        "title": "Interior"
+      }
+    ],
+    "license": {
+      "slug": "cc0-1.0",
+      "name": "CC0 1.0 Universal",
+      "url": "https://creativecommons.org/publicdomain/zero/1.0/",
+      "attributionRequired": false
+    },
+    "contributor": {
+      "username": "3dassets",
+      "name": "3D Assets",
+      "url": "https://3dassets.dev/u/3dassets"
+    },
+    "stats": {
+      "fileSize": 9572,
+      "triangles": 208,
+      "vertices": 443,
+      "meshes": 1,
+      "materials": 1,
+      "textures": 0,
+      "animations": [],
+      "boundingBox": {
+        "min": [
+          -0.3099449105033484,
+          -3.8806852346078e-05,
+          -0.9253481030464172
+        ],
+        "max": [
+          0.3099449105033484,
+          0.05203880792522966,
+          0.8899999856948853
+        ]
+      },
+      "sizeMeters": [
+        0.62,
+        0.052,
+        1.815
+      ],
+      "hasDraco": false,
+      "hasMeshopt": false,
+      "hasKTX2": false,
+      "extensionsUsed": [
+        "KHR_mesh_quantization"
+      ]
+    },
+    "aiGenerated": true,
+    "aiModel": "Claude Opus 5",
+    "downloads": 13,
+    "publishedAt": "2026-09-11T02:54:49.983Z",
+    "updatedAt": "2026-11-03T01:01:28.223Z",
+    "usage": {
+      "threejs": "import { GLTFLoader } from 'three/addons/loaders/GLTFLoader.js'\n\nconst loader = new GLTFLoader()\nloader.load('https://cdn.3dassets.dev/assets/33583/v1/model.glb', (gltf) => {\n  scene.add(gltf.scene)\n})",
+      "r3f": "import { useGLTF } from '@react-three/drei'\n\nexport function YogaMatUnrolledGymAndFitnessStudio(props) {\n  const { scene } = useGLTF('https://cdn.3dassets.dev/assets/33583/v1/model.glb')\n  return <primitive object={scene} {...props} />\n}\nuseGLTF.preload('https://cdn.3dassets.dev/assets/33583/v1/model.glb')",
+      "modelViewer": "<model-viewer src=\"https://cdn.3dassets.dev/assets/33583/v1/model.glb\" alt=\"Yoga Mat, Unrolled (Gym and Fitness Studio)\" camera-controls auto-rotate></model-viewer>",
+      "blender": "# Blender 4.x: File > Import > glTF 2.0, or from the Python console after downloading the file.\nimport bpy\nbpy.ops.import_scene.gltf(filepath='model.glb')  # from https://cdn.3dassets.dev/assets/33583/v1/model.glb\n# Metres and +Y up are converted to Blender's Z-up scene automatically.",
+      "godot": "# Godot 4: copy model.glb into res://models/ and the editor imports it as a scene.\nvar packed := load(\"res://models/model.glb\") as PackedScene\nvar model := packed.instantiate()\nadd_child(model)",
+      "unity": "// Unity: import model.glb with glTFast (Package Manager: com.unity.cloud.gltfast) and drag the prefab in,\n// or load it at runtime straight from the CDN:\nusing GLTFast;\nvar gltf = new GltfImport();\nif (await gltf.Load(\"https://cdn.3dassets.dev/assets/33583/v1/model.glb\")) await gltf.InstantiateMainSceneAsync(transform);"
+    }
+  }
+}

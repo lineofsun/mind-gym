@@ -1,0 +1,97 @@
+{
+  "retrievedAt": "2026-11-04T09:59:37.819195+00:00",
+  "metadataUrl": "https://3dassets.dev/api/v1/packs/gym-and-fitness-studio",
+  "pageUrl": "https://3dassets.dev/assets/gym-and-fitness-studio-kettlebell-set-dc97b187",
+  "downloadUrl": "https://cdn.3dassets.dev/assets/33565/v1/model.glb",
+  "downloadedFilename": "kettlebell-rack.glb",
+  "sha256": "2a4618ce0f17377747360e7bf4b925e64c44c2f1d1f05a4388cf7626f6b620f2",
+  "bytes": 129152,
+  "asset": {
+    "id": "33565",
+    "slug": "gym-and-fitness-studio-kettlebell-set-dc97b187",
+    "title": "Kettlebell Rack, Six Bells (Gym and Fitness Studio)",
+    "summary": "A 1.1 m two-tier kettlebell rack carrying six cast bells from 12 to 32 kg on rubber-lined shelves, on a raked tubular frame with levelling feet.",
+    "description": "A 1.1 m two-tier kettlebell rack carrying six cast bells from 12 to 32 kg on rubber-lined shelves, on a raked tubular frame with levelling feet. Metre units, +Y up, the user side toward +Z, resting on y=0. Static geometry; no rig, collision or navigation data.",
+    "status": "published",
+    "url": "https://3dassets.dev/assets/gym-and-fitness-studio-kettlebell-set-dc97b187",
+    "cdnUrl": "https://cdn.3dassets.dev/assets/33565/v1/model.glb",
+    "downloadUrl": "https://3dassets.dev/download/gym-and-fitness-studio-kettlebell-set-dc97b187",
+    "thumbnailUrl": "https://cdn.3dassets.dev/assets/33565/v1/thumb.webp",
+    "posterUrl": "https://cdn.3dassets.dev/assets/33565/v1/poster.webp",
+    "blurhash": "U184rY_400~q-;_N4T000000WYD$00r;~qMx",
+    "category": {
+      "slug": "props",
+      "title": "Props & Furniture"
+    },
+    "tags": [
+      {
+        "slug": "modern",
+        "title": "Modern"
+      },
+      {
+        "slug": "realistic",
+        "title": "Realistic"
+      },
+      {
+        "slug": "interior",
+        "title": "Interior"
+      }
+    ],
+    "license": {
+      "slug": "cc0-1.0",
+      "name": "CC0 1.0 Universal",
+      "url": "https://creativecommons.org/publicdomain/zero/1.0/",
+      "attributionRequired": false
+    },
+    "contributor": {
+      "username": "3dassets",
+      "name": "3D Assets",
+      "url": "https://3dassets.dev/u/3dassets"
+    },
+    "stats": {
+      "fileSize": 129152,
+      "triangles": 3056,
+      "vertices": 6796,
+      "meshes": 2,
+      "materials": 2,
+      "textures": 0,
+      "animations": [],
+      "boundingBox": {
+        "min": [
+          -0.5600000023841858,
+          3.140493006370537e-05,
+          -0.3199710138093222
+        ],
+        "max": [
+          0.5600000023841858,
+          0.9319956401250546,
+          0.379971016193508
+        ]
+      },
+      "sizeMeters": [
+        1.12,
+        0.932,
+        0.7
+      ],
+      "hasDraco": false,
+      "hasMeshopt": false,
+      "hasKTX2": false,
+      "extensionsUsed": [
+        "KHR_mesh_quantization"
+      ]
+    },
+    "aiGenerated": true,
+    "aiModel": "Claude Opus 5",
+    "downloads": 25,
+    "publishedAt": "2026-09-11T02:54:41.213Z",
+    "updatedAt": "2026-11-03T01:01:19.619Z",
+    "usage": {
+      "threejs": "import { GLTFLoader } from 'three/addons/loaders/GLTFLoader.js'\n\nconst loader = new GLTFLoader()\nloader.load('https://cdn.3dassets.dev/assets/33565/v1/model.glb', (gltf) => {\n  scene.add(gltf.scene)\n})",
+      "r3f": "import { useGLTF } from '@react-three/drei'\n\nexport function KettlebellRackSixBellsGymAndFitnessStudio(props) {\n  const { scene } = useGLTF('https://cdn.3dassets.dev/assets/33565/v1/model.glb')\n  return <primitive object={scene} {...props} />\n}\nuseGLTF.preload('https://cdn.3dassets.dev/assets/33565/v1/model.glb')",
+      "modelViewer": "<model-viewer src=\"https://cdn.3dassets.dev/assets/33565/v1/model.glb\" alt=\"Kettlebell Rack, Six Bells (Gym and Fitness Studio)\" camera-controls auto-rotate></model-viewer>",
+      "blender": "# Blender 4.x: File > Import > glTF 2.0, or from the Python console after downloading the file.\nimport bpy\nbpy.ops.import_scene.gltf(filepath='model.glb')  # from https://cdn.3dassets.dev/assets/33565/v1/model.glb\n# Metres and +Y up are converted to Blender's Z-up scene automatically.",
+      "godot": "# Godot 4: copy model.glb into res://models/ and the editor imports it as a scene.\nvar packed := load(\"res://models/model.glb\") as PackedScene\nvar model := packed.instantiate()\nadd_child(model)",
+      "unity": "// Unity: import model.glb with glTFast (Package Manager: com.unity.cloud.gltfast) and drag the prefab in,\n// or load it at runtime straight from the CDN:\nusing GLTFast;\nvar gltf = new GltfImport();\nif (await gltf.Load(\"https://cdn.3dassets.dev/assets/33565/v1/model.glb\")) await gltf.InstantiateMainSceneAsync(transform);"
+    }
+  }
+}

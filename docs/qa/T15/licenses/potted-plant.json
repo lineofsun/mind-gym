@@ -1,0 +1,24 @@
+{
+  "retrievedAt": "2026-11-04T10:03:22.997345+00:00",
+  "pageUrl": "https://kenney.nl/assets/furniture-kit",
+  "downloadUrl": "https://kenney.nl/assets/furniture-kit",
+  "downloadedFilename": "Models/GLTF format/pottedPlant.glb",
+  "sha256": "5b760eda2766f75fda36b2c5df652a1662f82981ef64cd8fa7fe7bcd386b3a15",
+  "archiveSha256": "e67652d0932cee41683f74711c03d3e192a2af9979ef8e6b237711f5482d46b0",
+  "bytes": 7576,
+  "asset": {
+    "title": "pottedPlant",
+    "id": "pottedPlant",
+    "license": {
+      "slug": "cc0-1.0",
+      "name": "CC0 1.0 Universal",
+      "url": "https://creativecommons.org/publicdomain/zero/1.0/"
+    },
+    "contributor": {
+      "name": "Kenney",
+      "url": "https://kenney.nl"
+    },
+    "aiGenerated": false,
+    "aiGenerationEvidence": "2018년 공개 팩. 공식 페이지에 AI 생성 표기 없음."
+  }
+}

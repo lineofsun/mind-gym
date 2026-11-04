@@ -1,0 +1,53 @@
+<!doctype html>
+<html lang="ko">
+<meta charset="utf-8">
+<title>T15 GLB 검증</title>
+<style>body{margin:0;background:#dce2e4}canvas{display:block}</style>
+<script type="importmap">{"imports":{"three":"/web/node_modules/three/build/three.module.js","three/addons/":"/web/node_modules/three/examples/jsm/"}}</script>
+<script type="module">
+import * as THREE from 'three';
+import { GLTFLoader } from 'three/addons/loaders/GLTFLoader.js';
+import { MeshoptDecoder } from 'three/addons/libs/meshopt_decoder.module.js';
+const renderer=new THREE.WebGLRenderer({antialias:true,preserveDrawingBuffer:true});
+renderer.setSize(420,340);
+renderer.setPixelRatio(1);
+renderer.outputColorSpace=THREE.SRGBColorSpace;
+renderer.toneMapping=THREE.ACESFilmicToneMapping;
+renderer.toneMappingExposure=1.2;
+document.body.appendChild(renderer.domElement);
+const loader=new GLTFLoader().setMeshoptDecoder(MeshoptDecoder);
+const scene=new THREE.Scene();
+scene.background=new THREE.Color('#dce2e4');
+scene.add(new THREE.HemisphereLight('#ffffff','#626a78',2.8));
+for(const [x,y,z,intensity] of [[4,6,5,4],[-4,3,-3,2]]){
+ const light=new THREE.DirectionalLight('#ffffff',intensity);light.position.set(x,y,z);scene.add(light);
+}
+const ground=new THREE.Mesh(new THREE.PlaneGeometry(200,200),new THREE.MeshStandardMaterial({color:'#c1c9cc',roughness:1}));
+ground.rotation.x=-Math.PI/2;ground.position.y=-.015;scene.add(ground);
+const camera=new THREE.OrthographicCamera(-2,2,2,-2,.01,200);
+let current;
+window.renderAsset=async(asset,view='front')=>{
+ if(current){scene.remove(current);current.traverse(o=>{if(o.isMesh){o.geometry.dispose();for(const m of [].concat(o.material)){m.map?.dispose();m.roughnessMap?.dispose();m.metalnessMap?.dispose();m.dispose()}}});}
+ const gltf=await loader.loadAsync('/web/public'+asset.url);
+ current=gltf.scene;scene.add(current);current.updateMatrixWorld(true);
+ const box=new THREE.Box3().setFromObject(current),size=box.getSize(new THREE.Vector3()),center=box.getCenter(new THREE.Vector3());
+ const span=Math.max(size.x,size.y,size.z,.2)*1.55,aspect=420/340;
+ camera.left=-span/2*aspect;camera.right=span/2*aspect;camera.top=span/2;camera.bottom=-span/2;
+ const direction=view==='front'?new THREE.Vector3(1.3,.85,1.8):new THREE.Vector3(-1.3,.85,-1.8);
+ camera.position.copy(center).addScaledVector(direction.normalize(),Math.max(5,span*2));camera.lookAt(center);camera.updateProjectionMatrix();
+ renderer.render(scene,camera);
+ await new Promise(resolve=>requestAnimationFrame(resolve));
+ renderer.render(scene,camera);
+ let triangles=0,meshes=0,nonfinite=0,materialCount=0;const materials=new Set(),textures=new Set();
+ const matrices=[];
+ current.traverse(o=>{if(!o.isMesh)return;meshes++;const p=o.geometry.attributes.position;
+  triangles+=(o.geometry.index?.count??p.count)/3;
+  for(let i=0;i<p.count;i++){if(!Number.isFinite(p.getX(i))||!Number.isFinite(p.getY(i))||!Number.isFinite(p.getZ(i)))nonfinite++;}
+  for(const m of [].concat(o.material)){materials.add(m.uuid);for(const t of [m.map,m.roughnessMap,m.metalnessMap])if(t)textures.add(t);}
+  matrices.push(o.matrixWorld.toArray());
+ });
+ return {id:asset.id,triangles,meshes,materials:materials.size,nonfinite,animations:gltf.animations.length,min:box.min.toArray(),max:box.max.toArray(),size:size.toArray(),center:center.toArray(),textureSizes:[...textures].map(t=>({width:t.image.width,height:t.image.height})),matrices,renderCalls:renderer.info.render.calls};
+};
+window.ready=true;
+</script>
+</html>

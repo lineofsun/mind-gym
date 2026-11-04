@@ -1,0 +1,97 @@
+{
+  "retrievedAt": "2026-11-04T10:00:04.340862+00:00",
+  "metadataUrl": "https://3dassets.dev/api/v1/packs/gym-and-fitness-studio",
+  "pageUrl": "https://3dassets.dev/assets/gym-and-fitness-studio-towel-folded-337516d0",
+  "downloadUrl": "https://cdn.3dassets.dev/assets/33586/v1/model.glb",
+  "downloadedFilename": "folded-towel.glb",
+  "sha256": "c30841f4108d3b14b49c6f27b753c9a1869a0c1041608fd806ba43beb00fbf6b",
+  "bytes": 14196,
+  "asset": {
+    "id": "33586",
+    "slug": "gym-and-fitness-studio-towel-folded-337516d0",
+    "title": "Folded Gym Towel (Gym and Fitness Studio)",
+    "summary": "A folded gym towel, 340 by 240 mm and three layers deep, with the layers offset a few millimetres so the stack reads as cloth rather than a block.",
+    "description": "A folded gym towel, 340 by 240 mm and three layers deep, with the layers offset a few millimetres so the stack reads as cloth rather than a block. Metre units, +Y up, the user side toward +Z, resting on y=0. Static geometry; no rig, collision or navigation data.",
+    "status": "published",
+    "url": "https://3dassets.dev/assets/gym-and-fitness-studio-towel-folded-337516d0",
+    "cdnUrl": "https://cdn.3dassets.dev/assets/33586/v1/model.glb",
+    "downloadUrl": "https://3dassets.dev/download/gym-and-fitness-studio-towel-folded-337516d0",
+    "thumbnailUrl": "https://cdn.3dassets.dev/assets/33586/v1/thumb.webp",
+    "posterUrl": "https://cdn.3dassets.dev/assets/33586/v1/poster.webp",
+    "blurhash": "U6Bg*p.900WVyDyDn$R500IA?^RiMcHrNGt7",
+    "category": {
+      "slug": "props",
+      "title": "Props & Furniture"
+    },
+    "tags": [
+      {
+        "slug": "modern",
+        "title": "Modern"
+      },
+      {
+        "slug": "realistic",
+        "title": "Realistic"
+      },
+      {
+        "slug": "interior",
+        "title": "Interior"
+      }
+    ],
+    "license": {
+      "slug": "cc0-1.0",
+      "name": "CC0 1.0 Universal",
+      "url": "https://creativecommons.org/publicdomain/zero/1.0/",
+      "attributionRequired": false
+    },
+    "contributor": {
+      "username": "3dassets",
+      "name": "3D Assets",
+      "url": "https://3dassets.dev/u/3dassets"
+    },
+    "stats": {
+      "fileSize": 14196,
+      "triangles": 288,
+      "vertices": 651,
+      "meshes": 2,
+      "materials": 2,
+      "textures": 0,
+      "animations": [],
+      "boundingBox": {
+        "min": [
+          -0.17299999296665192,
+          -4.363620786370509e-06,
+          -0.12000182711349022
+        ],
+        "max": [
+          0.1679999977350235,
+          0.06200436260750741,
+          0.12000182711349022
+        ]
+      },
+      "sizeMeters": [
+        0.341,
+        0.062,
+        0.24
+      ],
+      "hasDraco": false,
+      "hasMeshopt": false,
+      "hasKTX2": false,
+      "extensionsUsed": [
+        "KHR_mesh_quantization"
+      ]
+    },
+    "aiGenerated": true,
+    "aiModel": "Claude Opus 5",
+    "downloads": 21,
+    "publishedAt": "2026-09-11T02:54:51.572Z",
+    "updatedAt": "2026-11-03T01:01:28.202Z",
+    "usage": {
+      "threejs": "import { GLTFLoader } from 'three/addons/loaders/GLTFLoader.js'\n\nconst loader = new GLTFLoader()\nloader.load('https://cdn.3dassets.dev/assets/33586/v1/model.glb', (gltf) => {\n  scene.add(gltf.scene)\n})",
+      "r3f": "import { useGLTF } from '@react-three/drei'\n\nexport function FoldedGymTowelGymAndFitnessStudio(props) {\n  const { scene } = useGLTF('https://cdn.3dassets.dev/assets/33586/v1/model.glb')\n  return <primitive object={scene} {...props} />\n}\nuseGLTF.preload('https://cdn.3dassets.dev/assets/33586/v1/model.glb')",
+      "modelViewer": "<model-viewer src=\"https://cdn.3dassets.dev/assets/33586/v1/model.glb\" alt=\"Folded Gym Towel (Gym and Fitness Studio)\" camera-controls auto-rotate></model-viewer>",
+      "blender": "# Blender 4.x: File > Import > glTF 2.0, or from the Python console after downloading the file.\nimport bpy\nbpy.ops.import_scene.gltf(filepath='model.glb')  # from https://cdn.3dassets.dev/assets/33586/v1/model.glb\n# Metres and +Y up are converted to Blender's Z-up scene automatically.",
+      "godot": "# Godot 4: copy model.glb into res://models/ and the editor imports it as a scene.\nvar packed := load(\"res://models/model.glb\") as PackedScene\nvar model := packed.instantiate()\nadd_child(model)",
+      "unity": "// Unity: import model.glb with glTFast (Package Manager: com.unity.cloud.gltfast) and drag the prefab in,\n// or load it at runtime straight from the CDN:\nusing GLTFast;\nvar gltf = new GltfImport();\nif (await gltf.Load(\"https://cdn.3dassets.dev/assets/33586/v1/model.glb\")) await gltf.InstantiateMainSceneAsync(transform);"
+    }
+  }
+}

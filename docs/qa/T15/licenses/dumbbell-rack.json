@@ -1,0 +1,97 @@
+{
+  "retrievedAt": "2026-11-04T09:59:32.555704+00:00",
+  "metadataUrl": "https://3dassets.dev/api/v1/packs/gym-and-fitness-studio",
+  "pageUrl": "https://3dassets.dev/assets/gym-and-fitness-studio-dumbbell-rack-loaded-89afa5b2",
+  "downloadUrl": "https://cdn.3dassets.dev/assets/33561/v1/model.glb",
+  "downloadedFilename": "dumbbell-rack.glb",
+  "sha256": "07879b31dccfdc5e22fbf244257f431e2ad1fe0fe3fa610bcb2e7c629469555d",
+  "bytes": 227056,
+  "asset": {
+    "id": "33561",
+    "slug": "gym-and-fitness-studio-dumbbell-rack-loaded-89afa5b2",
+    "title": "Three-Tier Dumbbell Rack, Loaded (Gym and Fitness Studio)",
+    "summary": "A 1.9 m three-tier A-frame dumbbell rack loaded with twelve rubber hex dumbbells on saddled trays, with rubber cradle strips, splayed end frames on levelling feet and weight labels along the front rail.",
+    "description": "A 1.9 m three-tier A-frame dumbbell rack loaded with twelve rubber hex dumbbells on saddled trays, with rubber cradle strips, splayed end frames on levelling feet and weight labels along the front rail. Metre units, +Y up, the user side toward +Z, resting on y=0. Static geometry; no rig, collision or navigation data.",
+    "status": "published",
+    "url": "https://3dassets.dev/assets/gym-and-fitness-studio-dumbbell-rack-loaded-89afa5b2",
+    "cdnUrl": "https://cdn.3dassets.dev/assets/33561/v1/model.glb",
+    "downloadUrl": "https://3dassets.dev/download/gym-and-fitness-studio-dumbbell-rack-loaded-89afa5b2",
+    "thumbnailUrl": "https://cdn.3dassets.dev/assets/33561/v1/thumb.webp",
+    "posterUrl": "https://cdn.3dassets.dev/assets/33561/v1/poster.webp",
+    "blurhash": "U47w.|~WH=%3xY?HjcIA009Yx]IoIVE1o#t8",
+    "category": {
+      "slug": "props",
+      "title": "Props & Furniture"
+    },
+    "tags": [
+      {
+        "slug": "modern",
+        "title": "Modern"
+      },
+      {
+        "slug": "realistic",
+        "title": "Realistic"
+      },
+      {
+        "slug": "interior",
+        "title": "Interior"
+      }
+    ],
+    "license": {
+      "slug": "cc0-1.0",
+      "name": "CC0 1.0 Universal",
+      "url": "https://creativecommons.org/publicdomain/zero/1.0/",
+      "attributionRequired": false
+    },
+    "contributor": {
+      "username": "3dassets",
+      "name": "3D Assets",
+      "url": "https://3dassets.dev/u/3dassets"
+    },
+    "stats": {
+      "fileSize": 227056,
+      "triangles": 5728,
+      "vertices": 11807,
+      "meshes": 4,
+      "materials": 4,
+      "textures": 0,
+      "animations": [],
+      "boundingBox": {
+        "min": [
+          -0.9789999723434448,
+          7.018753886089968e-06,
+          -0.5512445157188431
+        ],
+        "max": [
+          0.9789999723434448,
+          1.145993008902669,
+          0.6020133450109354
+        ]
+      },
+      "sizeMeters": [
+        1.958,
+        1.146,
+        1.153
+      ],
+      "hasDraco": false,
+      "hasMeshopt": false,
+      "hasKTX2": false,
+      "extensionsUsed": [
+        "KHR_mesh_quantization"
+      ]
+    },
+    "aiGenerated": true,
+    "aiModel": "Claude Opus 5",
+    "downloads": 27,
+    "publishedAt": "2026-09-11T02:54:39.344Z",
+    "updatedAt": "2026-11-03T01:01:19.596Z",
+    "usage": {
+      "threejs": "import { GLTFLoader } from 'three/addons/loaders/GLTFLoader.js'\n\nconst loader = new GLTFLoader()\nloader.load('https://cdn.3dassets.dev/assets/33561/v1/model.glb', (gltf) => {\n  scene.add(gltf.scene)\n})",
+      "r3f": "import { useGLTF } from '@react-three/drei'\n\nexport function ThreeTierDumbbellRackLoadedGymAndFitnessStudio(props) {\n  const { scene } = useGLTF('https://cdn.3dassets.dev/assets/33561/v1/model.glb')\n  return <primitive object={scene} {...props} />\n}\nuseGLTF.preload('https://cdn.3dassets.dev/assets/33561/v1/model.glb')",
+      "modelViewer": "<model-viewer src=\"https://cdn.3dassets.dev/assets/33561/v1/model.glb\" alt=\"Three-Tier Dumbbell Rack, Loaded (Gym and Fitness Studio)\" camera-controls auto-rotate></model-viewer>",
+      "blender": "# Blender 4.x: File > Import > glTF 2.0, or from the Python console after downloading the file.\nimport bpy\nbpy.ops.import_scene.gltf(filepath='model.glb')  # from https://cdn.3dassets.dev/assets/33561/v1/model.glb\n# Metres and +Y up are converted to Blender's Z-up scene automatically.",
+      "godot": "# Godot 4: copy model.glb into res://models/ and the editor imports it as a scene.\nvar packed := load(\"res://models/model.glb\") as PackedScene\nvar model := packed.instantiate()\nadd_child(model)",
+      "unity": "// Unity: import model.glb with glTFast (Package Manager: com.unity.cloud.gltfast) and drag the prefab in,\n// or load it at runtime straight from the CDN:\nusing GLTFast;\nvar gltf = new GltfImport();\nif (await gltf.Load(\"https://cdn.3dassets.dev/assets/33561/v1/model.glb\")) await gltf.InstantiateMainSceneAsync(transform);"
+    }
+  }
+}

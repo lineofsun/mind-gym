@@ -1,0 +1,2401 @@
+{
+  "version": 1,
+  "generatedAt": "2026-11-04T10:17:28.813Z",
+  "units": "meter",
+  "upAxis": "+Y",
+  "frontAxis": "+Z",
+  "origin": "bottom-center",
+  "materialKey": "interior-palette-ee89e18377fd",
+  "texturePolicy": {
+    "maxDimension": 1024,
+    "actualDimension": 256,
+    "format": "image/webp",
+    "embedded": true,
+    "maps": [
+      "baseColor",
+      "metallicRoughness"
+    ]
+  },
+  "usage": "정적 인테리어용. GLTFLoader.setMeshoptDecoder 필요. 같은 materialKey는 재질 공유 가능. 충돌·운동 시연 리그 없음.",
+  "scaleBasis": "파일 좌표 경계에서 산출한 미터 치수. 제조사 실측값이 아님. 일부 소품은 일반 크기로 보정하며 축별 보정값을 processing.scaleCorrectionXYZ에 기록.",
+  "models": [
+    {
+      "id": "dumbbell-light",
+      "name": "경량 육각 덤벨",
+      "nameKo": "경량 육각 덤벨",
+      "url": "/models/interior/freeweights/dumbbell-light.glb",
+      "kind": "dumbbell-light",
+      "category": "freeweights",
+      "bounds": {
+        "width": 0.36,
+        "depth": 0.11084,
+        "height": 0.12801
+      },
+      "sizeMeters": [
+        0.36,
+        0.12801,
+        0.11084
+      ],
+      "triangles": 360,
+      "maxTriangles": 3000,
+      "materials": 1,
+      "meshes": 1,
+      "bytes": 6516,
+      "sha256": "55d43389630a79c5f0d9c45da97a2be91a7a5eff3a16a467a52c351764afbb43",
+      "license": {
+        "name": "CC0 1.0 Universal",
+        "spdx": "CC0-1.0",
+        "author": "3D Assets",
+        "url": "https://creativecommons.org/publicdomain/zero/1.0/",
+        "sourceUrl": "https://3dassets.dev/assets/gym-and-fitness-studio-dumbbell-single-light-18066779",
+        "attribution": "Rubber Hex Dumbbell, Light (Gym and Fitness Studio) by 3D Assets, CC0 1.0; modified for MIND GYM."
+      },
+      "aiGenerated": true,
+      "aiModel": "Claude Opus 5",
+      "recommendedZones": [
+        "free"
+      ],
+      "mount": "floor",
+      "frontAxis": "+Z",
+      "origin": "bottom-center",
+      "materialKey": "interior-palette-ee89e18377fd",
+      "source": {
+        "id": "33558",
+        "title": "Rubber Hex Dumbbell, Light (Gym and Fitness Studio)",
+        "url": "https://3dassets.dev/assets/gym-and-fitness-studio-dumbbell-single-light-18066779",
+        "original": "dumbbell-light.glb",
+        "sha256": "dac9c26231d88d75d93bc0dd343052f7b8d473f6aeb07cfc42678984951891b3"
+      },
+      "processing": {
+        "sourceTriangles": 360,
+        "sourceMaterials": [
+          "metal",
+          "rubber"
+        ],
+        "scaleCorrectionXYZ": [
+          0.72,
+          1,
+          1
+        ],
+        "animation": "static-rest-pose",
+        "materialsMerged": true,
+        "alpha": "opaque",
+        "palette": "256px-lossless-webp",
+        "colorAdjustment": "MIND GYM graphite / warm yellow / muted teal",
+        "geometryRepairs": [],
+        "compression": "EXT_meshopt_compression"
+      },
+      "orientationReview": "contact-sheet.png 및 contact-sheet-back.png의 실제 출력 GLB로 확인"
+    },
+    {
+      "id": "dumbbell-medium",
+      "name": "중량 육각 덤벨",
+      "nameKo": "중량 육각 덤벨",
+      "url": "/models/interior/freeweights/dumbbell-medium.glb",
+      "kind": "dumbbell-medium",
+      "category": "freeweights",
+      "bounds": {
+        "width": 0.42,
+        "depth": 0.15244,
+        "height": 0.17602
+      },
+      "sizeMeters": [
+        0.42,
+        0.17602,
+        0.15244
+      ],
+      "triangles": 360,
+      "maxTriangles": 3000,
+      "materials": 1,
+      "meshes": 1,
+      "bytes": 6512,
+      "sha256": "e7093c987bc2c06ac2cbe6e7bb6857b9261b20ee6165b232151d81b990775feb",
+      "license": {
+        "name": "CC0 1.0 Universal",
+        "spdx": "CC0-1.0",
+        "author": "3D Assets",
+        "url": "https://creativecommons.org/publicdomain/zero/1.0/",
+        "sourceUrl": "https://3dassets.dev/assets/gym-and-fitness-studio-dumbbell-single-ad7c4a83",
+        "attribution": "Rubber Hex Dumbbell (Gym and Fitness Studio) by 3D Assets, CC0 1.0; modified for MIND GYM."
+      },
+      "aiGenerated": true,
+      "aiModel": "Claude Opus 5",
+      "recommendedZones": [
+        "free"
+      ],
+      "mount": "floor",
+      "frontAxis": "+Z",
+      "origin": "bottom-center",
+      "materialKey": "interior-palette-ee89e18377fd",
+      "source": {
+        "id": "33560",
+        "title": "Rubber Hex Dumbbell (Gym and Fitness Studio)",
+        "url": "https://3dassets.dev/assets/gym-and-fitness-studio-dumbbell-single-ad7c4a83",
+        "original": "dumbbell-medium.glb",
+        "sha256": "705147503b075e11850bdae12d24b8249dd2be17bb8fc8801cff9a1cb8b9b926"
+      },
+      "processing": {
+        "sourceTriangles": 360,
+        "sourceMaterials": [
+          "metal",
+          "rubber"
+        ],
+        "scaleCorrectionXYZ": [
+          0.6999999721845002,
+          1,
+          1
+        ],
+        "animation": "static-rest-pose",
+        "materialsMerged": true,
+        "alpha": "opaque",
+        "palette": "256px-lossless-webp",
+        "colorAdjustment": "MIND GYM graphite / warm yellow / muted teal",
+        "geometryRepairs": [],
+        "compression": "EXT_meshopt_compression"
+      },
+      "orientationReview": "contact-sheet.png 및 contact-sheet-back.png의 실제 출력 GLB로 확인"
+    },
+    {
+      "id": "dumbbell-heavy",
+      "name": "대형 육각 덤벨",
+      "nameKo": "대형 육각 덤벨",
+      "url": "/models/interior/freeweights/dumbbell-heavy.glb",
+      "kind": "dumbbell-heavy",
+      "category": "freeweights",
+      "bounds": {
+        "width": 0.48,
+        "depth": 0.18708,
+        "height": 0.21604
+      },
+      "sizeMeters": [
+        0.48,
+        0.21604,
+        0.18708
+      ],
+      "triangles": 360,
+      "maxTriangles": 3000,
+      "materials": 1,
+      "meshes": 1,
+      "bytes": 6492,
+      "sha256": "959a66f8a732f05aa4cd5dad20fb1798f483147a81336315b5580c75c7a28efb",
+      "license": {
+        "name": "CC0 1.0 Universal",
+        "spdx": "CC0-1.0",
+        "author": "3D Assets",
+        "url": "https://creativecommons.org/publicdomain/zero/1.0/",
+        "sourceUrl": "https://3dassets.dev/assets/gym-and-fitness-studio-dumbbell-single-heavy-aea129fc",
+        "attribution": "Rubber Hex Dumbbell, Heavy (Gym and Fitness Studio) by 3D Assets, CC0 1.0; modified for MIND GYM."
+      },
+      "aiGenerated": true,
+      "aiModel": "Claude Opus 5",
+      "recommendedZones": [
+        "free"
+      ],
+      "mount": "floor",
+      "frontAxis": "+Z",
+      "origin": "bottom-center",
+      "materialKey": "interior-palette-ee89e18377fd",
+      "source": {
+        "id": "33559",
+        "title": "Rubber Hex Dumbbell, Heavy (Gym and Fitness Studio)",
+        "url": "https://3dassets.dev/assets/gym-and-fitness-studio-dumbbell-single-heavy-aea129fc",
+        "original": "dumbbell-heavy.glb",
+        "sha256": "5aff194b6f7d64544b174c3c95414e82b4f460c0171264c70245737b945757e3"
+      },
+      "processing": {
+        "sourceTriangles": 360,
+        "sourceMaterials": [
+          "metal",
+          "rubber"
+        ],
+        "scaleCorrectionXYZ": [
+          0.6857142973919306,
+          1,
+          1
+        ],
+        "animation": "static-rest-pose",
+        "materialsMerged": true,
+        "alpha": "opaque",
+        "palette": "256px-lossless-webp",
+        "colorAdjustment": "MIND GYM graphite / warm yellow / muted teal",
+        "geometryRepairs": [],
+        "compression": "EXT_meshopt_compression"
+      },
+      "orientationReview": "contact-sheet.png 및 contact-sheet-back.png의 실제 출력 GLB로 확인"
+    },
+    {
+      "id": "dumbbell-rack",
+      "name": "3단 덤벨 랙",
+      "nameKo": "3단 덤벨 랙",
+      "url": "/models/interior/freeweights/dumbbell-rack.glb",
+      "kind": "dumbbell-rack",
+      "category": "freeweights",
+      "bounds": {
+        "width": 1.94605,
+        "depth": 1.15326,
+        "height": 1.14204
+      },
+      "sizeMeters": [
+        1.94605,
+        1.14204,
+        1.15326
+      ],
+      "triangles": 2880,
+      "maxTriangles": 3000,
+      "materials": 1,
+      "meshes": 1,
+      "bytes": 34756,
+      "sha256": "66037036d3f8bfd8d185d2fdb58cf61a3d4eb62e0e0db8078d675b62b9e87b91",
+      "license": {
+        "name": "CC0 1.0 Universal",
+        "spdx": "CC0-1.0",
+        "author": "3D Assets",
+        "url": "https://creativecommons.org/publicdomain/zero/1.0/",
+        "sourceUrl": "https://3dassets.dev/assets/gym-and-fitness-studio-dumbbell-rack-loaded-89afa5b2",
+        "attribution": "Three-Tier Dumbbell Rack, Loaded (Gym and Fitness Studio) by 3D Assets, CC0 1.0; modified for MIND GYM."
+      },
+      "aiGenerated": true,
+      "aiModel": "Claude Opus 5",
+      "recommendedZones": [
+        "free"
+      ],
+      "mount": "floor",
+      "frontAxis": "+Z",
+      "origin": "bottom-center",
+      "materialKey": "interior-palette-ee89e18377fd",
+      "source": {
+        "id": "33561",
+        "title": "Three-Tier Dumbbell Rack, Loaded (Gym and Fitness Studio)",
+        "url": "https://3dassets.dev/assets/gym-and-fitness-studio-dumbbell-rack-loaded-89afa5b2",
+        "original": "dumbbell-rack.glb",
+        "sha256": "07879b31dccfdc5e22fbf244257f431e2ad1fe0fe3fa610bcb2e7c629469555d"
+      },
+      "processing": {
+        "sourceTriangles": 5728,
+        "sourceMaterials": [
+          "frame",
+          "rubber",
+          "metal",
+          "accent"
+        ],
+        "scaleCorrectionXYZ": [
+          1,
+          1,
+          1
+        ],
+        "animation": "static-rest-pose",
+        "materialsMerged": true,
+        "alpha": "opaque",
+        "palette": "256px-lossless-webp",
+        "colorAdjustment": "MIND GYM graphite / warm yellow / muted teal",
+        "geometryRepairs": [],
+        "compression": "EXT_meshopt_compression"
+      },
+      "orientationReview": "contact-sheet.png 및 contact-sheet-back.png의 실제 출력 GLB로 확인"
+    },
+    {
+      "id": "barbell-loaded",
+      "name": "원판 장착 바벨",
+      "nameKo": "원판 장착 바벨",
+      "url": "/models/interior/freeweights/barbell-loaded.glb",
+      "kind": "barbell-loaded",
+      "category": "freeweights",
+      "bounds": {
+        "width": 2.2,
+        "depth": 0.44985,
+        "height": 0.44985
+      },
+      "sizeMeters": [
+        2.2,
+        0.44985,
+        0.44985
+      ],
+      "triangles": 2976,
+      "maxTriangles": 3000,
+      "materials": 1,
+      "meshes": 1,
+      "bytes": 20512,
+      "sha256": "e7e8690d6a1ac22f970f52dc51b2133f7a2b8131333ad0747ef78ac0c53dcdf4",
+      "license": {
+        "name": "CC0 1.0 Universal",
+        "spdx": "CC0-1.0",
+        "author": "3D Assets",
+        "url": "https://creativecommons.org/publicdomain/zero/1.0/",
+        "sourceUrl": "https://3dassets.dev/assets/gym-and-fitness-studio-barbell-loaded-33928ba8",
+        "attribution": "Olympic Barbell with Bumper Plates (Gym and Fitness Studio) by 3D Assets, CC0 1.0; modified for MIND GYM."
+      },
+      "aiGenerated": true,
+      "aiModel": "Claude Opus 5",
+      "recommendedZones": [
+        "free"
+      ],
+      "mount": "floor",
+      "frontAxis": "+Z",
+      "origin": "bottom-center",
+      "materialKey": "interior-palette-ee89e18377fd",
+      "source": {
+        "id": "33563",
+        "title": "Olympic Barbell with Bumper Plates (Gym and Fitness Studio)",
+        "url": "https://3dassets.dev/assets/gym-and-fitness-studio-barbell-loaded-33928ba8",
+        "original": "barbell-loaded.glb",
+        "sha256": "a102535ce2af643dfc1754f016affe1136abc36e4cd1018a2bbe5207d54c08a6"
+      },
+      "processing": {
+        "sourceTriangles": 2976,
+        "sourceMaterials": [
+          "metal",
+          "rubber",
+          "accent"
+        ],
+        "scaleCorrectionXYZ": [
+          0.7382550288318467,
+          1,
+          1
+        ],
+        "animation": "static-rest-pose",
+        "materialsMerged": true,
+        "alpha": "opaque",
+        "palette": "256px-lossless-webp",
+        "colorAdjustment": "MIND GYM graphite / warm yellow / muted teal",
+        "geometryRepairs": [],
+        "compression": "EXT_meshopt_compression"
+      },
+      "orientationReview": "contact-sheet.png 및 contact-sheet-back.png의 실제 출력 GLB로 확인"
+    },
+    {
+      "id": "olympic-bar",
+      "name": "올림픽 바",
+      "nameKo": "올림픽 바",
+      "url": "/models/interior/freeweights/olympic-bar.glb",
+      "kind": "olympic-bar",
+      "category": "freeweights",
+      "bounds": {
+        "width": 2.2,
+        "depth": 0.04875,
+        "height": 0.04984
+      },
+      "sizeMeters": [
+        2.2,
+        0.04984,
+        0.04875
+      ],
+      "triangles": 384,
+      "maxTriangles": 3000,
+      "materials": 1,
+      "meshes": 1,
+      "bytes": 5204,
+      "sha256": "ec66e47031cb1c14c0428c140e81d0c25fc553c1e06d2f96627ea95ec4e90d3c",
+      "license": {
+        "name": "CC0 1.0 Universal",
+        "spdx": "CC0-1.0",
+        "author": "3D Assets",
+        "url": "https://creativecommons.org/publicdomain/zero/1.0/",
+        "sourceUrl": "https://3dassets.dev/assets/gym-and-fitness-studio-barbell-empty-49e6d762",
+        "attribution": "Olympic Barbell, Bare (Gym and Fitness Studio) by 3D Assets, CC0 1.0; modified for MIND GYM."
+      },
+      "aiGenerated": true,
+      "aiModel": "Claude Opus 5",
+      "recommendedZones": [
+        "free"
+      ],
+      "mount": "floor",
+      "frontAxis": "+Z",
+      "origin": "bottom-center",
+      "materialKey": "interior-palette-ee89e18377fd",
+      "source": {
+        "id": "33562",
+        "title": "Olympic Barbell, Bare (Gym and Fitness Studio)",
+        "url": "https://3dassets.dev/assets/gym-and-fitness-studio-barbell-empty-49e6d762",
+        "original": "olympic-bar.glb",
+        "sha256": "528d0607a9cbc06272d1a1f7946fedd01bdfa98d1a7a9e41f7773fa5c8be30d9"
+      },
+      "processing": {
+        "sourceTriangles": 384,
+        "sourceMaterials": [
+          "metal"
+        ],
+        "scaleCorrectionXYZ": [
+          0.7382550288318467,
+          1,
+          1
+        ],
+        "animation": "static-rest-pose",
+        "materialsMerged": true,
+        "alpha": "opaque",
+        "palette": "256px-lossless-webp",
+        "colorAdjustment": "MIND GYM graphite / warm yellow / muted teal",
+        "geometryRepairs": [],
+        "compression": "EXT_meshopt_compression"
+      },
+      "orientationReview": "contact-sheet.png 및 contact-sheet-back.png의 실제 출력 GLB로 확인"
+    },
+    {
+      "id": "kettlebell",
+      "name": "케틀벨",
+      "nameKo": "케틀벨",
+      "url": "/models/interior/freeweights/kettlebell.glb",
+      "kind": "kettlebell",
+      "category": "freeweights",
+      "bounds": {
+        "width": 0.2,
+        "depth": 0.2,
+        "height": 0.249
+      },
+      "sizeMeters": [
+        0.2,
+        0.249,
+        0.2
+      ],
+      "triangles": 376,
+      "maxTriangles": 3000,
+      "materials": 1,
+      "meshes": 1,
+      "bytes": 7316,
+      "sha256": "1b4deea41305211869a3392322b3f5b2cbe1d9f8d4e8fcbe3674ae09eac1a2d1",
+      "license": {
+        "name": "CC0 1.0 Universal",
+        "spdx": "CC0-1.0",
+        "author": "3D Assets",
+        "url": "https://creativecommons.org/publicdomain/zero/1.0/",
+        "sourceUrl": "https://3dassets.dev/assets/gym-and-fitness-studio-kettlebell-single-cf7fa12b",
+        "attribution": "Cast Kettlebell (Gym and Fitness Studio) by 3D Assets, CC0 1.0; modified for MIND GYM."
+      },
+      "aiGenerated": true,
+      "aiModel": "Claude Opus 5",
+      "recommendedZones": [
+        "free",
+        "conditioning"
+      ],
+      "mount": "floor",
+      "frontAxis": "+Z",
+      "origin": "bottom-center",
+      "materialKey": "interior-palette-ee89e18377fd",
+      "source": {
+        "id": "33564",
+        "title": "Cast Kettlebell (Gym and Fitness Studio)",
+        "url": "https://3dassets.dev/assets/gym-and-fitness-studio-kettlebell-single-cf7fa12b",
+        "original": "kettlebell.glb",
+        "sha256": "e7732d9a2ca6a481fa9422f07a3e6140bc1d3666ed30edc5a01e3ceed8839a0e"
+      },
+      "processing": {
+        "sourceTriangles": 376,
+        "sourceMaterials": [
+          "frame",
+          "rubber"
+        ],
+        "scaleCorrectionXYZ": [
+          1,
+          1,
+          1
+        ],
+        "animation": "static-rest-pose",
+        "materialsMerged": true,
+        "alpha": "opaque",
+        "palette": "256px-lossless-webp",
+        "colorAdjustment": "MIND GYM graphite / warm yellow / muted teal",
+        "geometryRepairs": [],
+        "compression": "EXT_meshopt_compression"
+      },
+      "orientationReview": "contact-sheet.png 및 contact-sheet-back.png의 실제 출력 GLB로 확인"
+    },
+    {
+      "id": "kettlebell-rack",
+      "name": "케틀벨 랙",
+      "nameKo": "케틀벨 랙",
+      "url": "/models/interior/freeweights/kettlebell-rack.glb",
+      "kind": "kettlebell-rack",
+      "category": "freeweights",
+      "bounds": {
+        "width": 1.12,
+        "depth": 0.69994,
+        "height": 0.93196
+      },
+      "sizeMeters": [
+        1.12,
+        0.93196,
+        0.69994
+      ],
+      "triangles": 2880,
+      "maxTriangles": 3000,
+      "materials": 1,
+      "meshes": 1,
+      "bytes": 32888,
+      "sha256": "e2988d3ca6459d8e8a6ef109d8f2721915d3b5a6d0588f451a84b6babefc25cb",
+      "license": {
+        "name": "CC0 1.0 Universal",
+        "spdx": "CC0-1.0",
+        "author": "3D Assets",
+        "url": "https://creativecommons.org/publicdomain/zero/1.0/",
+        "sourceUrl": "https://3dassets.dev/assets/gym-and-fitness-studio-kettlebell-set-dc97b187",
+        "attribution": "Kettlebell Rack, Six Bells (Gym and Fitness Studio) by 3D Assets, CC0 1.0; modified for MIND GYM."
+      },
+      "aiGenerated": true,
+      "aiModel": "Claude Opus 5",
+      "recommendedZones": [
+        "conditioning"
+      ],
+      "mount": "floor",
+      "frontAxis": "+Z",
+      "origin": "bottom-center",
+      "materialKey": "interior-palette-ee89e18377fd",
+      "source": {
+        "id": "33565",
+        "title": "Kettlebell Rack, Six Bells (Gym and Fitness Studio)",
+        "url": "https://3dassets.dev/assets/gym-and-fitness-studio-kettlebell-set-dc97b187",
+        "original": "kettlebell-rack.glb",
+        "sha256": "2a4618ce0f17377747360e7bf4b925e64c44c2f1d1f05a4388cf7626f6b620f2"
+      },
+      "processing": {
+        "sourceTriangles": 3056,
+        "sourceMaterials": [
+          "frame",
+          "rubber"
+        ],
+        "scaleCorrectionXYZ": [
+          1,
+          1,
+          1
+        ],
+        "animation": "static-rest-pose",
+        "materialsMerged": true,
+        "alpha": "opaque",
+        "palette": "256px-lossless-webp",
+        "colorAdjustment": "MIND GYM graphite / warm yellow / muted teal",
+        "geometryRepairs": [],
+        "compression": "EXT_meshopt_compression"
+      },
+      "orientationReview": "contact-sheet.png 및 contact-sheet-back.png의 실제 출력 GLB로 확인"
+    },
+    {
+      "id": "plate-tree",
+      "name": "원판 트리",
+      "nameKo": "원판 트리",
+      "url": "/models/interior/freeweights/plate-tree.glb",
+      "kind": "plate-tree",
+      "category": "freeweights",
+      "bounds": {
+        "width": 0.7967,
+        "depth": 0.87214,
+        "height": 1.4557
+      },
+      "sizeMeters": [
+        0.7967,
+        1.4557,
+        0.87214
+      ],
+      "triangles": 2880,
+      "maxTriangles": 3000,
+      "materials": 1,
+      "meshes": 1,
+      "bytes": 26896,
+      "sha256": "848eed0367919f235ed9545fa73293c53ba7285a1bd9420e25f9619f0e3fc27b",
+      "license": {
+        "name": "CC0 1.0 Universal",
+        "spdx": "CC0-1.0",
+        "author": "3D Assets",
+        "url": "https://creativecommons.org/publicdomain/zero/1.0/",
+        "sourceUrl": "https://3dassets.dev/assets/gym-and-fitness-studio-weight-plate-tree-e1ac8322",
+        "attribution": "Weight Plate Tree, Loaded (Gym and Fitness Studio) by 3D Assets, CC0 1.0; modified for MIND GYM."
+      },
+      "aiGenerated": true,
+      "aiModel": "Claude Opus 5",
+      "recommendedZones": [
+        "free"
+      ],
+      "mount": "floor",
+      "frontAxis": "+Z",
+      "origin": "bottom-center",
+      "materialKey": "interior-palette-ee89e18377fd",
+      "source": {
+        "id": "33566",
+        "title": "Weight Plate Tree, Loaded (Gym and Fitness Studio)",
+        "url": "https://3dassets.dev/assets/gym-and-fitness-studio-weight-plate-tree-e1ac8322",
+        "original": "plate-tree.glb",
+        "sha256": "3f95d7c44037a9aef523ec3237af024d3a09ce9a8a2e40a7655ea3c5c156ad11"
+      },
+      "processing": {
+        "sourceTriangles": 5352,
+        "sourceMaterials": [
+          "frame",
+          "rubber",
+          "accent"
+        ],
+        "scaleCorrectionXYZ": [
+          1,
+          1,
+          1
+        ],
+        "animation": "static-rest-pose",
+        "materialsMerged": true,
+        "alpha": "opaque",
+        "palette": "256px-lossless-webp",
+        "colorAdjustment": "MIND GYM graphite / warm yellow / muted teal",
+        "geometryRepairs": [],
+        "compression": "EXT_meshopt_compression"
+      },
+      "orientationReview": "contact-sheet.png 및 contact-sheet-back.png의 실제 출력 GLB로 확인"
+    },
+    {
+      "id": "plate-stack",
+      "name": "원판 스택",
+      "nameKo": "원판 스택",
+      "url": "/models/interior/freeweights/plate-stack.glb",
+      "kind": "plate-stack",
+      "category": "freeweights",
+      "bounds": {
+        "width": 0.45,
+        "depth": 0.45,
+        "height": 0.36248
+      },
+      "sizeMeters": [
+        0.45,
+        0.36248,
+        0.45
+      ],
+      "triangles": 2400,
+      "maxTriangles": 3000,
+      "materials": 1,
+      "meshes": 1,
+      "bytes": 20048,
+      "sha256": "7df3f36902bfa8ebafd056131b76fa9329cdcf70099e1913437ed14bcbb0a4d7",
+      "license": {
+        "name": "CC0 1.0 Universal",
+        "spdx": "CC0-1.0",
+        "author": "3D Assets",
+        "url": "https://creativecommons.org/publicdomain/zero/1.0/",
+        "sourceUrl": "https://3dassets.dev/assets/gym-and-fitness-studio-bumper-plate-stack-4cbca27c",
+        "attribution": "Bumper Plate Stack (Gym and Fitness Studio) by 3D Assets, CC0 1.0; modified for MIND GYM."
+      },
+      "aiGenerated": true,
+      "aiModel": "Claude Opus 5",
+      "recommendedZones": [
+        "free"
+      ],
+      "mount": "floor",
+      "frontAxis": "+Z",
+      "origin": "bottom-center",
+      "materialKey": "interior-palette-ee89e18377fd",
+      "source": {
+        "id": "33567",
+        "title": "Bumper Plate Stack (Gym and Fitness Studio)",
+        "url": "https://3dassets.dev/assets/gym-and-fitness-studio-bumper-plate-stack-4cbca27c",
+        "original": "plate-stack.glb",
+        "sha256": "08e8da1e517c1c872ba22a43998b714cf1efed7b10638e211bdbba4c777b1c3a"
+      },
+      "processing": {
+        "sourceTriangles": 2400,
+        "sourceMaterials": [
+          "rubber",
+          "accent",
+          "metal"
+        ],
+        "scaleCorrectionXYZ": [
+          1,
+          1,
+          1
+        ],
+        "animation": "static-rest-pose",
+        "materialsMerged": true,
+        "alpha": "opaque",
+        "palette": "256px-lossless-webp",
+        "colorAdjustment": "MIND GYM graphite / warm yellow / muted teal",
+        "geometryRepairs": [],
+        "compression": "EXT_meshopt_compression"
+      },
+      "orientationReview": "contact-sheet.png 및 contact-sheet-back.png의 실제 출력 GLB로 확인"
+    },
+    {
+      "id": "power-rack",
+      "name": "파워랙",
+      "nameKo": "파워랙",
+      "url": "/models/interior/freeweights/power-rack.glb",
+      "kind": "power-rack",
+      "category": "freeweights",
+      "bounds": {
+        "width": 2.04,
+        "depth": 1.495,
+        "height": 2.32
+      },
+      "sizeMeters": [
+        2.04,
+        2.32,
+        1.495
+      ],
+      "triangles": 4760,
+      "maxTriangles": 5000,
+      "materials": 1,
+      "meshes": 1,
+      "bytes": 40916,
+      "sha256": "d9b455c373b9e7215debeaed4bd39dbd45c524192d862dad56018a54963c41e4",
+      "license": {
+        "name": "CC0 1.0 Universal",
+        "spdx": "CC0-1.0",
+        "author": "3D Assets",
+        "url": "https://creativecommons.org/publicdomain/zero/1.0/",
+        "sourceUrl": "https://3dassets.dev/assets/gym-and-fitness-studio-power-rack-f687de8e",
+        "attribution": "Power Rack (Gym and Fitness Studio) by 3D Assets, CC0 1.0; modified for MIND GYM."
+      },
+      "aiGenerated": true,
+      "aiModel": "Claude Opus 5",
+      "recommendedZones": [
+        "free"
+      ],
+      "mount": "floor",
+      "frontAxis": "+Z",
+      "origin": "bottom-center",
+      "materialKey": "interior-palette-ee89e18377fd",
+      "source": {
+        "id": "33574",
+        "title": "Power Rack (Gym and Fitness Studio)",
+        "url": "https://3dassets.dev/assets/gym-and-fitness-studio-power-rack-f687de8e",
+        "original": "power-rack.glb",
+        "sha256": "dcff3240193303f7a95bd22464e82b6eb854efaccd94d7bf2ea48ef201cc4677"
+      },
+      "processing": {
+        "sourceTriangles": 4760,
+        "sourceMaterials": [
+          "frame",
+          "rubber",
+          "dark",
+          "metal",
+          "accent"
+        ],
+        "scaleCorrectionXYZ": [
+          1,
+          1,
+          1
+        ],
+        "animation": "static-rest-pose",
+        "materialsMerged": true,
+        "alpha": "opaque",
+        "palette": "256px-lossless-webp",
+        "colorAdjustment": "MIND GYM graphite / warm yellow / muted teal",
+        "geometryRepairs": [],
+        "compression": "EXT_meshopt_compression"
+      },
+      "orientationReview": "contact-sheet.png 및 contact-sheet-back.png의 실제 출력 GLB로 확인"
+    },
+    {
+      "id": "flat-bench",
+      "name": "플랫 벤치",
+      "nameKo": "플랫 벤치",
+      "url": "/models/interior/freeweights/flat-bench.glb",
+      "kind": "flat-bench",
+      "category": "freeweights",
+      "bounds": {
+        "width": 0.45994,
+        "depth": 1.244,
+        "height": 0.45797
+      },
+      "sizeMeters": [
+        0.45994,
+        0.45797,
+        1.244
+      ],
+      "triangles": 1100,
+      "maxTriangles": 5000,
+      "materials": 1,
+      "meshes": 1,
+      "bytes": 13748,
+      "sha256": "5dcb7114d8bc2ca6b2c2e497f4496fc5b58c8709d750dfb330c6987e5f0f15d4",
+      "license": {
+        "name": "CC0 1.0 Universal",
+        "spdx": "CC0-1.0",
+        "author": "3D Assets",
+        "url": "https://creativecommons.org/publicdomain/zero/1.0/",
+        "sourceUrl": "https://3dassets.dev/assets/gym-and-fitness-studio-flat-bench-7fd01050",
+        "attribution": "Flat Utility Bench (Gym and Fitness Studio) by 3D Assets, CC0 1.0; modified for MIND GYM."
+      },
+      "aiGenerated": true,
+      "aiModel": "Claude Opus 5",
+      "recommendedZones": [
+        "free"
+      ],
+      "mount": "floor",
+      "frontAxis": "+Z",
+      "origin": "bottom-center",
+      "materialKey": "interior-palette-ee89e18377fd",
+      "source": {
+        "id": "33575",
+        "title": "Flat Utility Bench (Gym and Fitness Studio)",
+        "url": "https://3dassets.dev/assets/gym-and-fitness-studio-flat-bench-7fd01050",
+        "original": "flat-bench.glb",
+        "sha256": "62a99afef09e99df388edd85c045f5e3c7aa054d6e201a5111d3e6f7e56bbb37"
+      },
+      "processing": {
+        "sourceTriangles": 1100,
+        "sourceMaterials": [
+          "frame",
+          "rubber",
+          "dark",
+          "pad"
+        ],
+        "scaleCorrectionXYZ": [
+          1,
+          1,
+          1
+        ],
+        "animation": "static-rest-pose",
+        "materialsMerged": true,
+        "alpha": "opaque",
+        "palette": "256px-lossless-webp",
+        "colorAdjustment": "MIND GYM graphite / warm yellow / muted teal",
+        "geometryRepairs": [],
+        "compression": "EXT_meshopt_compression"
+      },
+      "orientationReview": "contact-sheet.png 및 contact-sheet-back.png의 실제 출력 GLB로 확인"
+    },
+    {
+      "id": "incline-bench",
+      "name": "인클라인 벤치",
+      "nameKo": "인클라인 벤치",
+      "url": "/models/interior/freeweights/incline-bench.glb",
+      "kind": "incline-bench",
+      "category": "freeweights",
+      "bounds": {
+        "width": 0.46004,
+        "depth": 1.042,
+        "height": 0.74976
+      },
+      "sizeMeters": [
+        0.46004,
+        0.74976,
+        1.042
+      ],
+      "triangles": 1840,
+      "maxTriangles": 5000,
+      "materials": 1,
+      "meshes": 1,
+      "bytes": 20760,
+      "sha256": "48a85dd784136f902a319a0e0ad2a3ec79327daab9a83aa0c97de9ea4d82401b",
+      "license": {
+        "name": "CC0 1.0 Universal",
+        "spdx": "CC0-1.0",
+        "author": "3D Assets",
+        "url": "https://creativecommons.org/publicdomain/zero/1.0/",
+        "sourceUrl": "https://3dassets.dev/assets/gym-and-fitness-studio-adjustable-bench-incline-af9360f6",
+        "attribution": "Adjustable Bench, Inclined (Gym and Fitness Studio) by 3D Assets, CC0 1.0; modified for MIND GYM."
+      },
+      "aiGenerated": true,
+      "aiModel": "Claude Opus 5",
+      "recommendedZones": [
+        "free"
+      ],
+      "mount": "floor",
+      "frontAxis": "+Z",
+      "origin": "bottom-center",
+      "materialKey": "interior-palette-ee89e18377fd",
+      "source": {
+        "id": "33577",
+        "title": "Adjustable Bench, Inclined (Gym and Fitness Studio)",
+        "url": "https://3dassets.dev/assets/gym-and-fitness-studio-adjustable-bench-incline-af9360f6",
+        "original": "incline-bench.glb",
+        "sha256": "d13803227d437920888eda1665fcd1ada4c9b70eb391088a3bea16e77288ba91"
+      },
+      "processing": {
+        "sourceTriangles": 1840,
+        "sourceMaterials": [
+          "frame",
+          "rubber",
+          "dark",
+          "pad",
+          "metal"
+        ],
+        "scaleCorrectionXYZ": [
+          1,
+          1,
+          1
+        ],
+        "animation": "static-rest-pose",
+        "materialsMerged": true,
+        "alpha": "opaque",
+        "palette": "256px-lossless-webp",
+        "colorAdjustment": "MIND GYM graphite / warm yellow / muted teal",
+        "geometryRepairs": [
+          "패드 정면이 +Z를 향하도록 Y축 180도 회전"
+        ],
+        "compression": "EXT_meshopt_compression"
+      },
+      "orientationReview": "contact-sheet.png 및 contact-sheet-back.png의 실제 출력 GLB로 확인"
+    },
+    {
+      "id": "treadmill",
+      "name": "러닝머신",
+      "nameKo": "러닝머신",
+      "url": "/models/interior/machines/treadmill.glb",
+      "kind": "treadmill",
+      "category": "machines",
+      "bounds": {
+        "width": 0.90748,
+        "depth": 2.07001,
+        "height": 1.42353
+      },
+      "sizeMeters": [
+        0.90748,
+        1.42353,
+        2.07001
+      ],
+      "triangles": 1296,
+      "maxTriangles": 8000,
+      "materials": 1,
+      "meshes": 1,
+      "bytes": 15960,
+      "sha256": "ad95fe357bd61c16f2aa291212c8d669b4af6ed621c1ff85236eafefa07668d5",
+      "license": {
+        "name": "CC0 1.0 Universal",
+        "spdx": "CC0-1.0",
+        "author": "3D Assets",
+        "url": "https://creativecommons.org/publicdomain/zero/1.0/",
+        "sourceUrl": "https://3dassets.dev/assets/gym-and-fitness-studio-treadmill-b07460be",
+        "attribution": "Commercial Treadmill (Gym and Fitness Studio) by 3D Assets, CC0 1.0; modified for MIND GYM."
+      },
+      "aiGenerated": true,
+      "aiModel": "Claude Opus 5",
+      "recommendedZones": [
+        "cardio"
+      ],
+      "mount": "floor",
+      "frontAxis": "+Z",
+      "origin": "bottom-center",
+      "materialKey": "interior-palette-ee89e18377fd",
+      "source": {
+        "id": "33568",
+        "title": "Commercial Treadmill (Gym and Fitness Studio)",
+        "url": "https://3dassets.dev/assets/gym-and-fitness-studio-treadmill-b07460be",
+        "original": "treadmill.glb",
+        "sha256": "44aec8bdbd2c025f5b471c169872066a6d955382bf50fa40c8e6e12318acb593"
+      },
+      "processing": {
+        "sourceTriangles": 1296,
+        "sourceMaterials": [
+          "frame",
+          "rubber",
+          "dark",
+          "carcass",
+          "metal",
+          "screen",
+          "accent"
+        ],
+        "scaleCorrectionXYZ": [
+          1,
+          1,
+          1
+        ],
+        "animation": "static-rest-pose",
+        "materialsMerged": true,
+        "alpha": "opaque",
+        "palette": "256px-lossless-webp",
+        "colorAdjustment": "MIND GYM graphite / warm yellow / muted teal",
+        "geometryRepairs": [],
+        "compression": "EXT_meshopt_compression"
+      },
+      "orientationReview": "contact-sheet.png 및 contact-sheet-back.png의 실제 출력 GLB로 확인"
+    },
+    {
+      "id": "rowing-machine",
+      "name": "로잉머신",
+      "nameKo": "로잉머신",
+      "url": "/models/interior/machines/rowing-machine.glb",
+      "kind": "rowing-machine",
+      "category": "machines",
+      "bounds": {
+        "width": 0.49987,
+        "depth": 2.33,
+        "height": 0.66003
+      },
+      "sizeMeters": [
+        0.49987,
+        0.66003,
+        2.33
+      ],
+      "triangles": 2460,
+      "maxTriangles": 8000,
+      "materials": 1,
+      "meshes": 1,
+      "bytes": 23900,
+      "sha256": "9b1ddef9cbf471f4c15ad867b3ba15f1d7f2095df3eefd9474cb837776890bbc",
+      "license": {
+        "name": "CC0 1.0 Universal",
+        "spdx": "CC0-1.0",
+        "author": "3D Assets",
+        "url": "https://creativecommons.org/publicdomain/zero/1.0/",
+        "sourceUrl": "https://3dassets.dev/assets/gym-and-fitness-studio-rowing-machine-3d9e95df",
+        "attribution": "Air Rowing Machine (Gym and Fitness Studio) by 3D Assets, CC0 1.0; modified for MIND GYM."
+      },
+      "aiGenerated": true,
+      "aiModel": "Claude Opus 5",
+      "recommendedZones": [
+        "cardio"
+      ],
+      "mount": "floor",
+      "frontAxis": "+Z",
+      "origin": "bottom-center",
+      "materialKey": "interior-palette-ee89e18377fd",
+      "source": {
+        "id": "33569",
+        "title": "Air Rowing Machine (Gym and Fitness Studio)",
+        "url": "https://3dassets.dev/assets/gym-and-fitness-studio-rowing-machine-3d9e95df",
+        "original": "rowing-machine.glb",
+        "sha256": "ee97d80cfe1b4c31b318923d7a5254f12a95d51a79580ef70faedf7c2b57d5ac"
+      },
+      "processing": {
+        "sourceTriangles": 2448,
+        "sourceMaterials": [
+          "metal",
+          "frame",
+          "rubber",
+          "dark",
+          "accent",
+          "pad"
+        ],
+        "scaleCorrectionXYZ": [
+          1,
+          1,
+          1
+        ],
+        "animation": "static-rest-pose",
+        "materialsMerged": true,
+        "alpha": "opaque",
+        "palette": "256px-lossless-webp",
+        "colorAdjustment": "MIND GYM graphite / warm yellow / muted teal",
+        "geometryRepairs": [
+          "후단 레일과 바닥 받침 사이 지지대 추가 12 triangles"
+        ],
+        "compression": "EXT_meshopt_compression"
+      },
+      "orientationReview": "contact-sheet.png 및 contact-sheet-back.png의 실제 출력 GLB로 확인"
+    },
+    {
+      "id": "exercise-bike",
+      "name": "실내 자전거",
+      "nameKo": "실내 자전거",
+      "url": "/models/interior/machines/exercise-bike.glb",
+      "kind": "exercise-bike",
+      "category": "machines",
+      "bounds": {
+        "width": 0.53997,
+        "depth": 1.11502,
+        "height": 1.25791
+      },
+      "sizeMeters": [
+        0.53997,
+        1.25791,
+        1.11502
+      ],
+      "triangles": 2100,
+      "maxTriangles": 8000,
+      "materials": 1,
+      "meshes": 1,
+      "bytes": 22216,
+      "sha256": "de6de04f9764d88a9dd7af55fd4dbcd04f2dc725452e8f8c74906f5cb054fee9",
+      "license": {
+        "name": "CC0 1.0 Universal",
+        "spdx": "CC0-1.0",
+        "author": "3D Assets",
+        "url": "https://creativecommons.org/publicdomain/zero/1.0/",
+        "sourceUrl": "https://3dassets.dev/assets/gym-and-fitness-studio-exercise-bike-upright-7f281ff6",
+        "attribution": "Upright Exercise Bike (Gym and Fitness Studio) by 3D Assets, CC0 1.0; modified for MIND GYM."
+      },
+      "aiGenerated": true,
+      "aiModel": "Claude Opus 5",
+      "recommendedZones": [
+        "cardio"
+      ],
+      "mount": "floor",
+      "frontAxis": "+Z",
+      "origin": "bottom-center",
+      "materialKey": "interior-palette-ee89e18377fd",
+      "source": {
+        "id": "33570",
+        "title": "Upright Exercise Bike (Gym and Fitness Studio)",
+        "url": "https://3dassets.dev/assets/gym-and-fitness-studio-exercise-bike-upright-7f281ff6",
+        "original": "exercise-bike.glb",
+        "sha256": "92c0c19ece5f1dc1b942a9e97b3469fcf27f948ccade3b23df7126a1184e86ac"
+      },
+      "processing": {
+        "sourceTriangles": 2100,
+        "sourceMaterials": [
+          "frame",
+          "rubber",
+          "metal",
+          "pad",
+          "dark",
+          "screen",
+          "accent"
+        ],
+        "scaleCorrectionXYZ": [
+          1,
+          1,
+          1
+        ],
+        "animation": "static-rest-pose",
+        "materialsMerged": true,
+        "alpha": "opaque",
+        "palette": "256px-lossless-webp",
+        "colorAdjustment": "MIND GYM graphite / warm yellow / muted teal",
+        "geometryRepairs": [],
+        "compression": "EXT_meshopt_compression"
+      },
+      "orientationReview": "contact-sheet.png 및 contact-sheet-back.png의 실제 출력 GLB로 확인"
+    },
+    {
+      "id": "spin-bike",
+      "name": "스핀 바이크",
+      "nameKo": "스핀 바이크",
+      "url": "/models/interior/machines/spin-bike.glb",
+      "kind": "spin-bike",
+      "category": "machines",
+      "bounds": {
+        "width": 0.53997,
+        "depth": 1.18093,
+        "height": 1.25791
+      },
+      "sizeMeters": [
+        0.53997,
+        1.25791,
+        1.18093
+      ],
+      "triangles": 2036,
+      "maxTriangles": 8000,
+      "materials": 1,
+      "meshes": 1,
+      "bytes": 22024,
+      "sha256": "8e27fce05a377ea708b572afbe88e65ce5e025637ae47e034c00292bb1b7b2e7",
+      "license": {
+        "name": "CC0 1.0 Universal",
+        "spdx": "CC0-1.0",
+        "author": "3D Assets",
+        "url": "https://creativecommons.org/publicdomain/zero/1.0/",
+        "sourceUrl": "https://3dassets.dev/assets/gym-and-fitness-studio-spin-bike-b1cd4b8d",
+        "attribution": "Studio Spin Bike (Gym and Fitness Studio) by 3D Assets, CC0 1.0; modified for MIND GYM."
+      },
+      "aiGenerated": true,
+      "aiModel": "Claude Opus 5",
+      "recommendedZones": [
+        "cardio"
+      ],
+      "mount": "floor",
+      "frontAxis": "+Z",
+      "origin": "bottom-center",
+      "materialKey": "interior-palette-ee89e18377fd",
+      "source": {
+        "id": "33571",
+        "title": "Studio Spin Bike (Gym and Fitness Studio)",
+        "url": "https://3dassets.dev/assets/gym-and-fitness-studio-spin-bike-b1cd4b8d",
+        "original": "spin-bike.glb",
+        "sha256": "abc7a17e11b4ea9242446bd771e729c28ce9a7bdcef5dde04c211707c695a911"
+      },
+      "processing": {
+        "sourceTriangles": 2036,
+        "sourceMaterials": [
+          "frame",
+          "rubber",
+          "metal",
+          "pad",
+          "dark",
+          "accent",
+          "screen"
+        ],
+        "scaleCorrectionXYZ": [
+          1,
+          1,
+          1
+        ],
+        "animation": "static-rest-pose",
+        "materialsMerged": true,
+        "alpha": "opaque",
+        "palette": "256px-lossless-webp",
+        "colorAdjustment": "MIND GYM graphite / warm yellow / muted teal",
+        "geometryRepairs": [],
+        "compression": "EXT_meshopt_compression"
+      },
+      "orientationReview": "contact-sheet.png 및 contact-sheet-back.png의 실제 출력 GLB로 확인"
+    },
+    {
+      "id": "lat-pulldown",
+      "name": "랫풀다운",
+      "nameKo": "랫풀다운",
+      "url": "/models/interior/machines/lat-pulldown.glb",
+      "kind": "lat-pulldown",
+      "category": "machines",
+      "bounds": {
+        "width": 1.13623,
+        "depth": 1.54504,
+        "height": 2.25
+      },
+      "sizeMeters": [
+        1.13623,
+        2.25,
+        1.54504
+      ],
+      "triangles": 3256,
+      "maxTriangles": 8000,
+      "materials": 1,
+      "meshes": 1,
+      "bytes": 31844,
+      "sha256": "adacf341db5d1b7c70e1e33e7330359b31bd1cc7b8be6cfa4c7c1982ace1fac1",
+      "license": {
+        "name": "CC0 1.0 Universal",
+        "spdx": "CC0-1.0",
+        "author": "3D Assets",
+        "url": "https://creativecommons.org/publicdomain/zero/1.0/",
+        "sourceUrl": "https://3dassets.dev/assets/gym-and-fitness-studio-lat-pulldown-station-89339d36",
+        "attribution": "Lat Pulldown Station (Gym and Fitness Studio) by 3D Assets, CC0 1.0; modified for MIND GYM."
+      },
+      "aiGenerated": true,
+      "aiModel": "Claude Opus 5",
+      "recommendedZones": [
+        "upper"
+      ],
+      "mount": "floor",
+      "frontAxis": "+Z",
+      "origin": "bottom-center",
+      "materialKey": "interior-palette-ee89e18377fd",
+      "source": {
+        "id": "33572",
+        "title": "Lat Pulldown Station (Gym and Fitness Studio)",
+        "url": "https://3dassets.dev/assets/gym-and-fitness-studio-lat-pulldown-station-89339d36",
+        "original": "lat-pulldown.glb",
+        "sha256": "05290c960b973803c129b081a142749a87cc5c50e8bce3e4d12d15b00506cd19"
+      },
+      "processing": {
+        "sourceTriangles": 3256,
+        "sourceMaterials": [
+          "frame",
+          "rubber",
+          "accent",
+          "metal",
+          "dark",
+          "pad"
+        ],
+        "scaleCorrectionXYZ": [
+          1,
+          1,
+          1
+        ],
+        "animation": "static-rest-pose",
+        "materialsMerged": true,
+        "alpha": "opaque",
+        "palette": "256px-lossless-webp",
+        "colorAdjustment": "MIND GYM graphite / warm yellow / muted teal",
+        "geometryRepairs": [],
+        "compression": "EXT_meshopt_compression"
+      },
+      "orientationReview": "contact-sheet.png 및 contact-sheet-back.png의 실제 출력 GLB로 확인"
+    },
+    {
+      "id": "leg-press",
+      "name": "레그프레스",
+      "nameKo": "레그프레스",
+      "url": "/models/interior/machines/leg-press.glb",
+      "kind": "leg-press",
+      "category": "machines",
+      "bounds": {
+        "width": 1.26,
+        "depth": 2,
+        "height": 1.14127
+      },
+      "sizeMeters": [
+        1.26,
+        1.14127,
+        2
+      ],
+      "triangles": 3944,
+      "maxTriangles": 8000,
+      "materials": 1,
+      "meshes": 1,
+      "bytes": 34632,
+      "sha256": "547ba591fcebe62bb3de5dcd9014c2ac003292e5b7dfcb59123940ec00f69c6d",
+      "license": {
+        "name": "CC0 1.0 Universal",
+        "spdx": "CC0-1.0",
+        "author": "3D Assets",
+        "url": "https://creativecommons.org/publicdomain/zero/1.0/",
+        "sourceUrl": "https://3dassets.dev/assets/gym-and-fitness-studio-leg-press-machine-a8871369",
+        "attribution": "Forty-Five Degree Leg Press (Gym and Fitness Studio) by 3D Assets, CC0 1.0; modified for MIND GYM."
+      },
+      "aiGenerated": true,
+      "aiModel": "Claude Opus 5",
+      "recommendedZones": [
+        "lower"
+      ],
+      "mount": "floor",
+      "frontAxis": "+Z",
+      "origin": "bottom-center",
+      "materialKey": "interior-palette-ee89e18377fd",
+      "source": {
+        "id": "33573",
+        "title": "Forty-Five Degree Leg Press (Gym and Fitness Studio)",
+        "url": "https://3dassets.dev/assets/gym-and-fitness-studio-leg-press-machine-a8871369",
+        "original": "leg-press.glb",
+        "sha256": "b90ba0d3340db2dbab71e31f884e9c0350bb2e702283f7c4838f9cd4e7e8b84a"
+      },
+      "processing": {
+        "sourceTriangles": 3944,
+        "sourceMaterials": [
+          "frame",
+          "rubber",
+          "pad",
+          "dark",
+          "metal",
+          "accent"
+        ],
+        "scaleCorrectionXYZ": [
+          1,
+          1,
+          1
+        ],
+        "animation": "static-rest-pose",
+        "materialsMerged": true,
+        "alpha": "opaque",
+        "palette": "256px-lossless-webp",
+        "colorAdjustment": "MIND GYM graphite / warm yellow / muted teal",
+        "geometryRepairs": [],
+        "compression": "EXT_meshopt_compression"
+      },
+      "orientationReview": "contact-sheet.png 및 contact-sheet-back.png의 실제 출력 GLB로 확인"
+    },
+    {
+      "id": "cable-crossover",
+      "name": "케이블 크로스오버",
+      "nameKo": "케이블 크로스오버",
+      "url": "/models/interior/machines/cable-crossover.glb",
+      "kind": "cable-crossover",
+      "category": "machines",
+      "bounds": {
+        "width": 3.6485,
+        "depth": 1.10022,
+        "height": 2.42001
+      },
+      "sizeMeters": [
+        3.6485,
+        2.42001,
+        1.10022
+      ],
+      "triangles": 3192,
+      "maxTriangles": 8000,
+      "materials": 1,
+      "meshes": 1,
+      "bytes": 28976,
+      "sha256": "163e43079ef0093001b8b1b3c9ff68241b10bc0c37d1ba7d70abb7e84ec437f5",
+      "license": {
+        "name": "CC0 1.0 Universal",
+        "spdx": "CC0-1.0",
+        "author": "3D Assets",
+        "url": "https://creativecommons.org/publicdomain/zero/1.0/",
+        "sourceUrl": "https://3dassets.dev/assets/gym-and-fitness-studio-cable-crossover-frame-1fb97f17",
+        "attribution": "Cable Crossover Frame (Gym and Fitness Studio) by 3D Assets, CC0 1.0; modified for MIND GYM."
+      },
+      "aiGenerated": true,
+      "aiModel": "Claude Opus 5",
+      "recommendedZones": [
+        "upper",
+        "free"
+      ],
+      "mount": "floor",
+      "frontAxis": "+Z",
+      "origin": "bottom-center",
+      "materialKey": "interior-palette-ee89e18377fd",
+      "source": {
+        "id": "33578",
+        "title": "Cable Crossover Frame (Gym and Fitness Studio)",
+        "url": "https://3dassets.dev/assets/gym-and-fitness-studio-cable-crossover-frame-1fb97f17",
+        "original": "cable-crossover.glb",
+        "sha256": "a11f8f4ade5d38392030513bca13a28c87d9701a57d63ba79a201a241eb35309"
+      },
+      "processing": {
+        "sourceTriangles": 3192,
+        "sourceMaterials": [
+          "frame",
+          "rubber",
+          "dark",
+          "metal",
+          "accent"
+        ],
+        "scaleCorrectionXYZ": [
+          1,
+          1,
+          1
+        ],
+        "animation": "static-rest-pose",
+        "materialsMerged": true,
+        "alpha": "opaque",
+        "palette": "256px-lossless-webp",
+        "colorAdjustment": "MIND GYM graphite / warm yellow / muted teal",
+        "geometryRepairs": [],
+        "compression": "EXT_meshopt_compression"
+      },
+      "orientationReview": "contact-sheet.png 및 contact-sheet-back.png의 실제 출력 GLB로 확인"
+    },
+    {
+      "id": "yoga-mat-rolled",
+      "name": "말아 둔 요가 매트",
+      "nameKo": "말아 둔 요가 매트",
+      "url": "/models/interior/props/yoga-mat-rolled.glb",
+      "kind": "yoga-mat-rolled",
+      "category": "props",
+      "bounds": {
+        "width": 0.635,
+        "depth": 0.15379,
+        "height": 0.15502
+      },
+      "sizeMeters": [
+        0.635,
+        0.15502,
+        0.15379
+      ],
+      "triangles": 368,
+      "maxTriangles": 3000,
+      "materials": 1,
+      "meshes": 1,
+      "bytes": 6112,
+      "sha256": "3e4e5c54b32a2e85224d0427ac16e98313d5551ca64e6fa07c3db36dfa7cbaa1",
+      "license": {
+        "name": "CC0 1.0 Universal",
+        "spdx": "CC0-1.0",
+        "author": "3D Assets",
+        "url": "https://creativecommons.org/publicdomain/zero/1.0/",
+        "sourceUrl": "https://3dassets.dev/assets/gym-and-fitness-studio-yoga-mat-rolled-2550c2f5",
+        "attribution": "Yoga Mat, Rolled (Gym and Fitness Studio) by 3D Assets, CC0 1.0; modified for MIND GYM."
+      },
+      "aiGenerated": true,
+      "aiModel": "Claude Opus 5",
+      "recommendedZones": [
+        "yoga",
+        "recovery"
+      ],
+      "mount": "floor",
+      "frontAxis": "+Z",
+      "origin": "bottom-center",
+      "materialKey": "interior-palette-ee89e18377fd",
+      "source": {
+        "id": "33582",
+        "title": "Yoga Mat, Rolled (Gym and Fitness Studio)",
+        "url": "https://3dassets.dev/assets/gym-and-fitness-studio-yoga-mat-rolled-2550c2f5",
+        "original": "yoga-mat-rolled.glb",
+        "sha256": "e8230029bc15c3195e5ec9864435666bda410d3deabebd84a4aad9c094b57aaa"
+      },
+      "processing": {
+        "sourceTriangles": 368,
+        "sourceMaterials": [
+          "soft",
+          "dark"
+        ],
+        "scaleCorrectionXYZ": [
+          1,
+          1,
+          1
+        ],
+        "animation": "static-rest-pose",
+        "materialsMerged": true,
+        "alpha": "opaque",
+        "palette": "256px-lossless-webp",
+        "colorAdjustment": "MIND GYM graphite / warm yellow / muted teal",
+        "geometryRepairs": [],
+        "compression": "EXT_meshopt_compression"
+      },
+      "orientationReview": "contact-sheet.png 및 contact-sheet-back.png의 실제 출력 GLB로 확인"
+    },
+    {
+      "id": "yoga-mat",
+      "name": "요가 매트",
+      "nameKo": "요가 매트",
+      "url": "/models/interior/props/yoga-mat.glb",
+      "kind": "yoga-mat",
+      "category": "props",
+      "bounds": {
+        "width": 0.61989,
+        "depth": 1.81535,
+        "height": 0.012
+      },
+      "sizeMeters": [
+        0.61989,
+        0.012,
+        1.81535
+      ],
+      "triangles": 208,
+      "maxTriangles": 3000,
+      "materials": 1,
+      "meshes": 1,
+      "bytes": 4736,
+      "sha256": "3e9a387e395b7d4a60c1539c7b6e0bdb4ab42721a893dac715a52a6189973f15",
+      "license": {
+        "name": "CC0 1.0 Universal",
+        "spdx": "CC0-1.0",
+        "author": "3D Assets",
+        "url": "https://creativecommons.org/publicdomain/zero/1.0/",
+        "sourceUrl": "https://3dassets.dev/assets/gym-and-fitness-studio-yoga-mat-flat-ea182435",
+        "attribution": "Yoga Mat, Unrolled (Gym and Fitness Studio) by 3D Assets, CC0 1.0; modified for MIND GYM."
+      },
+      "aiGenerated": true,
+      "aiModel": "Claude Opus 5",
+      "recommendedZones": [
+        "yoga",
+        "recovery"
+      ],
+      "mount": "floor",
+      "frontAxis": "+Z",
+      "origin": "bottom-center",
+      "materialKey": "interior-palette-ee89e18377fd",
+      "source": {
+        "id": "33583",
+        "title": "Yoga Mat, Unrolled (Gym and Fitness Studio)",
+        "url": "https://3dassets.dev/assets/gym-and-fitness-studio-yoga-mat-flat-ea182435",
+        "original": "yoga-mat.glb",
+        "sha256": "13edc9d5f54e2e3178d52b619d1b2056cf1aef5fa94c0f6dff9fb91736495f47"
+      },
+      "processing": {
+        "sourceTriangles": 208,
+        "sourceMaterials": [
+          "soft"
+        ],
+        "scaleCorrectionXYZ": [
+          1,
+          0.23042530005316195,
+          1
+        ],
+        "animation": "static-rest-pose",
+        "materialsMerged": true,
+        "alpha": "opaque",
+        "palette": "256px-lossless-webp",
+        "colorAdjustment": "MIND GYM graphite / warm yellow / muted teal",
+        "geometryRepairs": [],
+        "compression": "EXT_meshopt_compression"
+      },
+      "orientationReview": "contact-sheet.png 및 contact-sheet-back.png의 실제 출력 GLB로 확인"
+    },
+    {
+      "id": "foam-roller",
+      "name": "폼롤러",
+      "nameKo": "폼롤러",
+      "url": "/models/interior/props/foam-roller.glb",
+      "kind": "foam-roller",
+      "category": "props",
+      "bounds": {
+        "width": 0.45,
+        "depth": 0.14882,
+        "height": 0.16443
+      },
+      "sizeMeters": [
+        0.45,
+        0.16443,
+        0.14882
+      ],
+      "triangles": 1736,
+      "maxTriangles": 3000,
+      "materials": 1,
+      "meshes": 1,
+      "bytes": 21692,
+      "sha256": "f113914a1328cd3aa267ef5c053c5b34c7f49979e73c179c1ca1414436ce1d69",
+      "license": {
+        "name": "CC0 1.0 Universal",
+        "spdx": "CC0-1.0",
+        "author": "3D Assets",
+        "url": "https://creativecommons.org/publicdomain/zero/1.0/",
+        "sourceUrl": "https://3dassets.dev/assets/gym-and-fitness-studio-foam-roller-3dcea971",
+        "attribution": "Grid Foam Roller (Gym and Fitness Studio) by 3D Assets, CC0 1.0; modified for MIND GYM."
+      },
+      "aiGenerated": true,
+      "aiModel": "Claude Opus 5",
+      "recommendedZones": [
+        "recovery"
+      ],
+      "mount": "floor",
+      "frontAxis": "+Z",
+      "origin": "bottom-center",
+      "materialKey": "interior-palette-ee89e18377fd",
+      "source": {
+        "id": "33584",
+        "title": "Grid Foam Roller (Gym and Fitness Studio)",
+        "url": "https://3dassets.dev/assets/gym-and-fitness-studio-foam-roller-3dcea971",
+        "original": "foam-roller.glb",
+        "sha256": "9254acf460a77d010ebd372c103683ae6b98f036de57cd48e711c53940104ff7"
+      },
+      "processing": {
+        "sourceTriangles": 1736,
+        "sourceMaterials": [
+          "rubber",
+          "dark"
+        ],
+        "scaleCorrectionXYZ": [
+          1,
+          1,
+          1
+        ],
+        "animation": "static-rest-pose",
+        "materialsMerged": true,
+        "alpha": "opaque",
+        "palette": "256px-lossless-webp",
+        "colorAdjustment": "MIND GYM graphite / warm yellow / muted teal",
+        "geometryRepairs": [],
+        "compression": "EXT_meshopt_compression"
+      },
+      "orientationReview": "contact-sheet.png 및 contact-sheet-back.png의 실제 출력 GLB로 확인"
+    },
+    {
+      "id": "rubber-tile",
+      "name": "고무 바닥 타일",
+      "nameKo": "고무 바닥 타일",
+      "url": "/models/interior/props/rubber-tile.glb",
+      "kind": "rubber-tile",
+      "category": "props",
+      "bounds": {
+        "width": 1,
+        "depth": 1,
+        "height": 0.02454
+      },
+      "sizeMeters": [
+        1,
+        0.02454,
+        1
+      ],
+      "triangles": 1680,
+      "maxTriangles": 3000,
+      "materials": 1,
+      "meshes": 1,
+      "bytes": 19476,
+      "sha256": "063159582f69a5a94081293a284b5d1bea8a9377af581381ebfa01b211700381",
+      "license": {
+        "name": "CC0 1.0 Universal",
+        "spdx": "CC0-1.0",
+        "author": "3D Assets",
+        "url": "https://creativecommons.org/publicdomain/zero/1.0/",
+        "sourceUrl": "https://3dassets.dev/assets/gym-and-fitness-studio-rubber-floor-tile-08784819",
+        "attribution": "Interlocking Rubber Floor Tile (Gym and Fitness Studio) by 3D Assets, CC0 1.0; modified for MIND GYM."
+      },
+      "aiGenerated": true,
+      "aiModel": "Claude Opus 5",
+      "recommendedZones": [
+        "free"
+      ],
+      "mount": "floor",
+      "frontAxis": "+Z",
+      "origin": "bottom-center",
+      "materialKey": "interior-palette-ee89e18377fd",
+      "source": {
+        "id": "33589",
+        "title": "Interlocking Rubber Floor Tile (Gym and Fitness Studio)",
+        "url": "https://3dassets.dev/assets/gym-and-fitness-studio-rubber-floor-tile-08784819",
+        "original": "rubber-tile.glb",
+        "sha256": "70370b201b7117e3feb87573afc673cee53ad0e131ecf332e8184f4bc99e6266"
+      },
+      "processing": {
+        "sourceTriangles": 1680,
+        "sourceMaterials": [
+          "floor"
+        ],
+        "scaleCorrectionXYZ": [
+          1,
+          1,
+          1
+        ],
+        "animation": "static-rest-pose",
+        "materialsMerged": true,
+        "alpha": "opaque",
+        "palette": "256px-lossless-webp",
+        "colorAdjustment": "MIND GYM graphite / warm yellow / muted teal",
+        "geometryRepairs": [],
+        "compression": "EXT_meshopt_compression"
+      },
+      "orientationReview": "contact-sheet.png 및 contact-sheet-back.png의 실제 출력 GLB로 확인"
+    },
+    {
+      "id": "locker-bank",
+      "name": "6칸 락커",
+      "nameKo": "6칸 락커",
+      "url": "/models/interior/props/locker-bank.glb",
+      "kind": "locker-bank",
+      "category": "props",
+      "bounds": {
+        "width": 1.3999,
+        "depth": 0.63003,
+        "height": 1.922
+      },
+      "sizeMeters": [
+        1.3999,
+        1.922,
+        0.63003
+      ],
+      "triangles": 2876,
+      "maxTriangles": 3000,
+      "materials": 1,
+      "meshes": 1,
+      "bytes": 30468,
+      "sha256": "9b9afeb40ea29dbb5400425fdf05e2ef98ee89fc9f68d597e8d65347ae16a5c4",
+      "license": {
+        "name": "CC0 1.0 Universal",
+        "spdx": "CC0-1.0",
+        "author": "3D Assets",
+        "url": "https://creativecommons.org/publicdomain/zero/1.0/",
+        "sourceUrl": "https://3dassets.dev/assets/gym-and-fitness-studio-locker-bank-44c1032e",
+        "attribution": "Six-Door Locker Bank (Gym and Fitness Studio) by 3D Assets, CC0 1.0; modified for MIND GYM."
+      },
+      "aiGenerated": true,
+      "aiModel": "Claude Opus 5",
+      "recommendedZones": [
+        "locker"
+      ],
+      "mount": "floor",
+      "frontAxis": "+Z",
+      "origin": "bottom-center",
+      "materialKey": "interior-palette-ee89e18377fd",
+      "source": {
+        "id": "33593",
+        "title": "Six-Door Locker Bank (Gym and Fitness Studio)",
+        "url": "https://3dassets.dev/assets/gym-and-fitness-studio-locker-bank-44c1032e",
+        "original": "locker-bank.glb",
+        "sha256": "4f2b5f1df23a6bffa184130bc2d3d4af6a975ae68ccbbb89002e4d34d36aa477"
+      },
+      "processing": {
+        "sourceTriangles": 2876,
+        "sourceMaterials": [
+          "carcass",
+          "dark",
+          "accent",
+          "metal"
+        ],
+        "scaleCorrectionXYZ": [
+          1,
+          1,
+          1
+        ],
+        "animation": "static-rest-pose",
+        "materialsMerged": true,
+        "alpha": "opaque",
+        "palette": "256px-lossless-webp",
+        "colorAdjustment": "MIND GYM graphite / warm yellow / muted teal",
+        "geometryRepairs": [],
+        "compression": "EXT_meshopt_compression"
+      },
+      "orientationReview": "contact-sheet.png 및 contact-sheet-back.png의 실제 출력 GLB로 확인"
+    },
+    {
+      "id": "changing-bench",
+      "name": "탈의실 벤치",
+      "nameKo": "탈의실 벤치",
+      "url": "/models/interior/props/changing-bench.glb",
+      "kind": "changing-bench",
+      "category": "props",
+      "bounds": {
+        "width": 1.46,
+        "depth": 0.39993,
+        "height": 0.44995
+      },
+      "sizeMeters": [
+        1.46,
+        0.44995,
+        0.39993
+      ],
+      "triangles": 1216,
+      "maxTriangles": 3000,
+      "materials": 1,
+      "meshes": 1,
+      "bytes": 15164,
+      "sha256": "f5e22e83848e0d09fa12c2e7aedcb9c96a08baed0ef469defadf47f2a21d0879",
+      "license": {
+        "name": "CC0 1.0 Universal",
+        "spdx": "CC0-1.0",
+        "author": "3D Assets",
+        "url": "https://creativecommons.org/publicdomain/zero/1.0/",
+        "sourceUrl": "https://3dassets.dev/assets/gym-and-fitness-studio-changing-bench-b451f89f",
+        "attribution": "Slatted Changing Bench (Gym and Fitness Studio) by 3D Assets, CC0 1.0; modified for MIND GYM."
+      },
+      "aiGenerated": true,
+      "aiModel": "Claude Opus 5",
+      "recommendedZones": [
+        "locker"
+      ],
+      "mount": "floor",
+      "frontAxis": "+Z",
+      "origin": "bottom-center",
+      "materialKey": "interior-palette-ee89e18377fd",
+      "source": {
+        "id": "33595",
+        "title": "Slatted Changing Bench (Gym and Fitness Studio)",
+        "url": "https://3dassets.dev/assets/gym-and-fitness-studio-changing-bench-b451f89f",
+        "original": "changing-bench.glb",
+        "sha256": "c78fa2045426b58ca40c7d4af71f0825d43e55a57864a57d4776fd24af8adc0d"
+      },
+      "processing": {
+        "sourceTriangles": 1216,
+        "sourceMaterials": [
+          "timber",
+          "frame",
+          "rubber",
+          "metal"
+        ],
+        "scaleCorrectionXYZ": [
+          1,
+          1,
+          1
+        ],
+        "animation": "static-rest-pose",
+        "materialsMerged": true,
+        "alpha": "opaque",
+        "palette": "256px-lossless-webp",
+        "colorAdjustment": "MIND GYM graphite / warm yellow / muted teal",
+        "geometryRepairs": [],
+        "compression": "EXT_meshopt_compression"
+      },
+      "orientationReview": "contact-sheet.png 및 contact-sheet-back.png의 실제 출력 GLB로 확인"
+    },
+    {
+      "id": "water-cooler",
+      "name": "정수기",
+      "nameKo": "정수기",
+      "url": "/models/interior/props/water-cooler.glb",
+      "kind": "water-cooler",
+      "category": "props",
+      "bounds": {
+        "width": 0.34001,
+        "depth": 0.40143,
+        "height": 1.5
+      },
+      "sizeMeters": [
+        0.34001,
+        1.5,
+        0.40143
+      ],
+      "triangles": 824,
+      "maxTriangles": 3000,
+      "materials": 1,
+      "meshes": 1,
+      "bytes": 10428,
+      "sha256": "79c0ee1aa6be3f36736b0c66c84b29a05886129925d63c427ac1177bb4d01a8e",
+      "license": {
+        "name": "CC0 1.0 Universal",
+        "spdx": "CC0-1.0",
+        "author": "3D Assets",
+        "url": "https://creativecommons.org/publicdomain/zero/1.0/",
+        "sourceUrl": "https://3dassets.dev/assets/gym-and-fitness-studio-water-cooler-ec5c67da",
+        "attribution": "Bottled Water Cooler (Gym and Fitness Studio) by 3D Assets, CC0 1.0; modified for MIND GYM."
+      },
+      "aiGenerated": true,
+      "aiModel": "Claude Opus 5",
+      "recommendedZones": [
+        "reception",
+        "recovery"
+      ],
+      "mount": "floor",
+      "frontAxis": "+Z",
+      "origin": "bottom-center",
+      "materialKey": "interior-palette-ee89e18377fd",
+      "source": {
+        "id": "33596",
+        "title": "Bottled Water Cooler (Gym and Fitness Studio)",
+        "url": "https://3dassets.dev/assets/gym-and-fitness-studio-water-cooler-ec5c67da",
+        "original": "water-cooler.glb",
+        "sha256": "33d058c02fe668068ff928c1582720efd83c9a36eb75d368accb375e297e4e04"
+      },
+      "processing": {
+        "sourceTriangles": 824,
+        "sourceMaterials": [
+          "carcass",
+          "dark",
+          "glass",
+          "metal",
+          "accent"
+        ],
+        "scaleCorrectionXYZ": [
+          1,
+          1,
+          1
+        ],
+        "animation": "static-rest-pose",
+        "materialsMerged": true,
+        "alpha": "opaque",
+        "palette": "256px-lossless-webp",
+        "colorAdjustment": "MIND GYM graphite / warm yellow / muted teal",
+        "geometryRepairs": [],
+        "compression": "EXT_meshopt_compression"
+      },
+      "orientationReview": "contact-sheet.png 및 contact-sheet-back.png의 실제 출력 GLB로 확인"
+    },
+    {
+      "id": "towel-rack",
+      "name": "수건 랙",
+      "nameKo": "수건 랙",
+      "url": "/models/interior/props/towel-rack.glb",
+      "kind": "towel-rack",
+      "category": "props",
+      "bounds": {
+        "width": 0.92,
+        "depth": 0.47005,
+        "height": 1.35
+      },
+      "sizeMeters": [
+        0.92,
+        1.35,
+        0.47005
+      ],
+      "triangles": 2880,
+      "maxTriangles": 3000,
+      "materials": 1,
+      "meshes": 1,
+      "bytes": 24656,
+      "sha256": "c41fb716123410d59fbda2aeee405c46d3db24149d673a1581f598afb734453f",
+      "license": {
+        "name": "CC0 1.0 Universal",
+        "spdx": "CC0-1.0",
+        "author": "3D Assets",
+        "url": "https://creativecommons.org/publicdomain/zero/1.0/",
+        "sourceUrl": "https://3dassets.dev/assets/gym-and-fitness-studio-towel-shelf-19b657a9",
+        "attribution": "Towel Shelf, Loaded (Gym and Fitness Studio) by 3D Assets, CC0 1.0; modified for MIND GYM."
+      },
+      "aiGenerated": true,
+      "aiModel": "Claude Opus 5",
+      "recommendedZones": [
+        "locker",
+        "recovery"
+      ],
+      "mount": "floor",
+      "frontAxis": "+Z",
+      "origin": "bottom-center",
+      "materialKey": "interior-palette-ee89e18377fd",
+      "source": {
+        "id": "33598",
+        "title": "Towel Shelf, Loaded (Gym and Fitness Studio)",
+        "url": "https://3dassets.dev/assets/gym-and-fitness-studio-towel-shelf-19b657a9",
+        "original": "towel-rack.glb",
+        "sha256": "9c9926750454fb86fe427df9849c42e4d3e84e17661a6dfd1afcefe17713adf7"
+      },
+      "processing": {
+        "sourceTriangles": 2880,
+        "sourceMaterials": [
+          "carcass",
+          "rubber",
+          "accent"
+        ],
+        "scaleCorrectionXYZ": [
+          1,
+          1,
+          1
+        ],
+        "animation": "static-rest-pose",
+        "materialsMerged": true,
+        "alpha": "opaque",
+        "palette": "256px-lossless-webp",
+        "colorAdjustment": "MIND GYM graphite / warm yellow / muted teal",
+        "geometryRepairs": [],
+        "compression": "EXT_meshopt_compression"
+      },
+      "orientationReview": "contact-sheet.png 및 contact-sheet-back.png의 실제 출력 GLB로 확인"
+    },
+    {
+      "id": "folded-towel",
+      "name": "접은 수건",
+      "nameKo": "접은 수건",
+      "url": "/models/interior/props/folded-towel.glb",
+      "kind": "folded-towel",
+      "category": "props",
+      "bounds": {
+        "width": 0.341,
+        "depth": 0.24,
+        "height": 0.06201
+      },
+      "sizeMeters": [
+        0.341,
+        0.06201,
+        0.24
+      ],
+      "triangles": 288,
+      "maxTriangles": 3000,
+      "materials": 1,
+      "meshes": 1,
+      "bytes": 6144,
+      "sha256": "6b4d051b531f56df40a0c12f4a0dcc71b784be9854b02791c5d64c79a1334362",
+      "license": {
+        "name": "CC0 1.0 Universal",
+        "spdx": "CC0-1.0",
+        "author": "3D Assets",
+        "url": "https://creativecommons.org/publicdomain/zero/1.0/",
+        "sourceUrl": "https://3dassets.dev/assets/gym-and-fitness-studio-towel-folded-337516d0",
+        "attribution": "Folded Gym Towel (Gym and Fitness Studio) by 3D Assets, CC0 1.0; modified for MIND GYM."
+      },
+      "aiGenerated": true,
+      "aiModel": "Claude Opus 5",
+      "recommendedZones": [
+        "locker"
+      ],
+      "mount": "floor",
+      "frontAxis": "+Z",
+      "origin": "bottom-center",
+      "materialKey": "interior-palette-ee89e18377fd",
+      "source": {
+        "id": "33586",
+        "title": "Folded Gym Towel (Gym and Fitness Studio)",
+        "url": "https://3dassets.dev/assets/gym-and-fitness-studio-towel-folded-337516d0",
+        "original": "folded-towel.glb",
+        "sha256": "c30841f4108d3b14b49c6f27b753c9a1869a0c1041608fd806ba43beb00fbf6b"
+      },
+      "processing": {
+        "sourceTriangles": 288,
+        "sourceMaterials": [
+          "soft",
+          "carcass"
+        ],
+        "scaleCorrectionXYZ": [
+          1,
+          1,
+          1
+        ],
+        "animation": "static-rest-pose",
+        "materialsMerged": true,
+        "alpha": "opaque",
+        "palette": "256px-lossless-webp",
+        "colorAdjustment": "MIND GYM graphite / warm yellow / muted teal",
+        "geometryRepairs": [],
+        "compression": "EXT_meshopt_compression"
+      },
+      "orientationReview": "contact-sheet.png 및 contact-sheet-back.png의 실제 출력 GLB로 확인"
+    },
+    {
+      "id": "medicine-ball-rack",
+      "name": "메디신볼 랙",
+      "nameKo": "메디신볼 랙",
+      "url": "/models/interior/props/medicine-ball-rack.glb",
+      "kind": "medicine-ball-rack",
+      "category": "props",
+      "bounds": {
+        "width": 1.02003,
+        "depth": 0.8,
+        "height": 1.0502
+      },
+      "sizeMeters": [
+        1.02003,
+        1.0502,
+        0.8
+      ],
+      "triangles": 2956,
+      "maxTriangles": 3000,
+      "materials": 1,
+      "meshes": 1,
+      "bytes": 40536,
+      "sha256": "0040692515140331f22a6d89e9d320d5ad4c0bdb80a6e96c780b2d38b7458a75",
+      "license": {
+        "name": "CC0 1.0 Universal",
+        "spdx": "CC0-1.0",
+        "author": "3D Assets",
+        "url": "https://creativecommons.org/publicdomain/zero/1.0/",
+        "sourceUrl": "https://3dassets.dev/assets/gym-and-fitness-studio-medicine-ball-rack-3aa9f5af",
+        "attribution": "Medicine Ball Rack, Loaded (Gym and Fitness Studio) by 3D Assets, CC0 1.0; modified for MIND GYM."
+      },
+      "aiGenerated": true,
+      "aiModel": "Claude Opus 5",
+      "recommendedZones": [
+        "conditioning"
+      ],
+      "mount": "floor",
+      "frontAxis": "+Z",
+      "origin": "bottom-center",
+      "materialKey": "interior-palette-ee89e18377fd",
+      "source": {
+        "id": "33580",
+        "title": "Medicine Ball Rack, Loaded (Gym and Fitness Studio)",
+        "url": "https://3dassets.dev/assets/gym-and-fitness-studio-medicine-ball-rack-3aa9f5af",
+        "original": "medicine-ball-rack.glb",
+        "sha256": "b4dbcd2e00deba9ac8b75ee2120e725e4a14b4824da2f8b1ae56f095a6429d11"
+      },
+      "processing": {
+        "sourceTriangles": 3048,
+        "sourceMaterials": [
+          "frame",
+          "rubber",
+          "dark",
+          "accent"
+        ],
+        "scaleCorrectionXYZ": [
+          1,
+          1,
+          1
+        ],
+        "animation": "static-rest-pose",
+        "materialsMerged": true,
+        "alpha": "opaque",
+        "palette": "256px-lossless-webp",
+        "colorAdjustment": "MIND GYM graphite / warm yellow / muted teal",
+        "geometryRepairs": [],
+        "compression": "EXT_meshopt_compression"
+      },
+      "orientationReview": "contact-sheet.png 및 contact-sheet-back.png의 실제 출력 GLB로 확인"
+    },
+    {
+      "id": "plyo-box",
+      "name": "플라이오 박스",
+      "nameKo": "플라이오 박스",
+      "url": "/models/interior/props/plyo-box.glb",
+      "kind": "plyo-box",
+      "category": "props",
+      "bounds": {
+        "width": 0.75,
+        "depth": 0.528,
+        "height": 0.60703
+      },
+      "sizeMeters": [
+        0.75,
+        0.60703,
+        0.528
+      ],
+      "triangles": 832,
+      "maxTriangles": 3000,
+      "materials": 1,
+      "meshes": 1,
+      "bytes": 11920,
+      "sha256": "77d0e14c89ce5effa00b61413ab4d94c9bc9336195f85fa3e635dce78f2f9ad2",
+      "license": {
+        "name": "CC0 1.0 Universal",
+        "spdx": "CC0-1.0",
+        "author": "3D Assets",
+        "url": "https://creativecommons.org/publicdomain/zero/1.0/",
+        "sourceUrl": "https://3dassets.dev/assets/gym-and-fitness-studio-plyo-box-b65bb5f6",
+        "attribution": "Three-in-One Plyo Box (Gym and Fitness Studio) by 3D Assets, CC0 1.0; modified for MIND GYM."
+      },
+      "aiGenerated": true,
+      "aiModel": "Claude Opus 5",
+      "recommendedZones": [
+        "conditioning"
+      ],
+      "mount": "floor",
+      "frontAxis": "+Z",
+      "origin": "bottom-center",
+      "materialKey": "interior-palette-ee89e18377fd",
+      "source": {
+        "id": "33581",
+        "title": "Three-in-One Plyo Box (Gym and Fitness Studio)",
+        "url": "https://3dassets.dev/assets/gym-and-fitness-studio-plyo-box-b65bb5f6",
+        "original": "plyo-box.glb",
+        "sha256": "b6035712262f8694381f3c6cdfe99a88db7f89a62e9145207e78fc4f486f1c1e"
+      },
+      "processing": {
+        "sourceTriangles": 832,
+        "sourceMaterials": [
+          "timber",
+          "rubber",
+          "dark"
+        ],
+        "scaleCorrectionXYZ": [
+          1,
+          1,
+          1
+        ],
+        "animation": "static-rest-pose",
+        "materialsMerged": true,
+        "alpha": "opaque",
+        "palette": "256px-lossless-webp",
+        "colorAdjustment": "MIND GYM graphite / warm yellow / muted teal",
+        "geometryRepairs": [],
+        "compression": "EXT_meshopt_compression"
+      },
+      "orientationReview": "contact-sheet.png 및 contact-sheet-back.png의 실제 출력 GLB로 확인"
+    },
+    {
+      "id": "potted-plant",
+      "name": "실내 화분",
+      "nameKo": "실내 화분",
+      "url": "/models/interior/props/potted-plant.glb",
+      "kind": "potted-plant",
+      "category": "props",
+      "bounds": {
+        "width": 0.4053,
+        "depth": 0.4615,
+        "height": 1.25
+      },
+      "sizeMeters": [
+        0.4053,
+        1.25,
+        0.4615
+      ],
+      "triangles": 60,
+      "maxTriangles": 3000,
+      "materials": 1,
+      "meshes": 1,
+      "bytes": 4008,
+      "sha256": "f97bcffea5c98ff0eee951ac7181d055f562469e8a7121375708edf7833d977e",
+      "license": {
+        "name": "CC0 1.0 Universal",
+        "spdx": "CC0-1.0",
+        "author": "Kenney",
+        "url": "https://creativecommons.org/publicdomain/zero/1.0/",
+        "sourceUrl": "https://kenney.nl/assets/furniture-kit",
+        "attribution": "pottedPlant by Kenney, CC0 1.0; modified for MIND GYM."
+      },
+      "aiGenerated": false,
+      "aiModel": null,
+      "recommendedZones": [
+        "reception",
+        "yoga"
+      ],
+      "mount": "floor",
+      "frontAxis": "+Z",
+      "origin": "bottom-center",
+      "materialKey": "interior-palette-ee89e18377fd",
+      "source": {
+        "id": "pottedPlant",
+        "title": "pottedPlant",
+        "url": "https://kenney.nl/assets/furniture-kit",
+        "original": "Models/GLTF format/pottedPlant.glb",
+        "sha256": "5b760eda2766f75fda36b2c5df652a1662f82981ef64cd8fa7fe7bcd386b3a15"
+      },
+      "processing": {
+        "sourceTriangles": 60,
+        "sourceMaterials": [
+          "wood",
+          "woodDark",
+          "plant"
+        ],
+        "scaleCorrectionXYZ": [
+          1.911265905631545,
+          1.911265905631545,
+          1.911265905631545
+        ],
+        "animation": "static-rest-pose",
+        "materialsMerged": true,
+        "alpha": "opaque",
+        "palette": "256px-lossless-webp",
+        "colorAdjustment": "MIND GYM graphite / warm yellow / muted teal",
+        "geometryRepairs": [],
+        "compression": "EXT_meshopt_compression"
+      },
+      "orientationReview": "contact-sheet.png 및 contact-sheet-back.png의 실제 출력 GLB로 확인"
+    },
+    {
+      "id": "lounge-sofa",
+      "name": "라운지 소파",
+      "nameKo": "라운지 소파",
+      "url": "/models/interior/props/lounge-sofa.glb",
+      "kind": "lounge-sofa",
+      "category": "props",
+      "bounds": {
+        "width": 2,
+        "depth": 0.83673,
+        "height": 0.93878
+      },
+      "sizeMeters": [
+        2,
+        0.93878,
+        0.83673
+      ],
+      "triangles": 128,
+      "maxTriangles": 3000,
+      "materials": 1,
+      "meshes": 1,
+      "bytes": 4484,
+      "sha256": "f0d13d90d171ae7fe62c41ee26b17fe1062cd355320ca656b6d5db48c49bd559",
+      "license": {
+        "name": "CC0 1.0 Universal",
+        "spdx": "CC0-1.0",
+        "author": "Kenney",
+        "url": "https://creativecommons.org/publicdomain/zero/1.0/",
+        "sourceUrl": "https://kenney.nl/assets/furniture-kit",
+        "attribution": "loungeSofa by Kenney, CC0 1.0; modified for MIND GYM."
+      },
+      "aiGenerated": false,
+      "aiModel": null,
+      "recommendedZones": [
+        "reception"
+      ],
+      "mount": "floor",
+      "frontAxis": "+Z",
+      "origin": "bottom-center",
+      "materialKey": "interior-palette-ee89e18377fd",
+      "source": {
+        "id": "loungeSofa",
+        "title": "loungeSofa",
+        "url": "https://kenney.nl/assets/furniture-kit",
+        "original": "Models/GLTF format/loungeSofa.glb",
+        "sha256": "1886b811c0d3ad0d8525a4fd43adf4112c497c8e0ed906f06877ca3517f4c7dd"
+      },
+      "processing": {
+        "sourceTriangles": 128,
+        "sourceMaterials": [
+          "carpet",
+          "wood"
+        ],
+        "scaleCorrectionXYZ": [
+          2.0408164109353604,
+          2.0408164109353604,
+          2.0408164109353604
+        ],
+        "animation": "static-rest-pose",
+        "materialsMerged": true,
+        "alpha": "opaque",
+        "palette": "256px-lossless-webp",
+        "colorAdjustment": "MIND GYM graphite / warm yellow / muted teal",
+        "geometryRepairs": [],
+        "compression": "EXT_meshopt_compression"
+      },
+      "orientationReview": "contact-sheet.png 및 contact-sheet-back.png의 실제 출력 GLB로 확인"
+    },
+    {
+      "id": "ceiling-light",
+      "name": "천장 조명",
+      "nameKo": "천장 조명",
+      "url": "/models/interior/props/ceiling-light.glb",
+      "kind": "ceiling-light",
+      "category": "props",
+      "bounds": {
+        "width": 0.6,
+        "depth": 0.6,
+        "height": 1.15
+      },
+      "sizeMeters": [
+        0.6,
+        1.15,
+        0.6
+      ],
+      "triangles": 60,
+      "maxTriangles": 3000,
+      "materials": 1,
+      "meshes": 1,
+      "bytes": 3800,
+      "sha256": "e9d409da51191014a3bf664069ecbe10bb7c0c4fd15d08f52c296ea3a4d945ed",
+      "license": {
+        "name": "CC0 1.0 Universal",
+        "spdx": "CC0-1.0",
+        "author": "Kenney",
+        "url": "https://creativecommons.org/publicdomain/zero/1.0/",
+        "sourceUrl": "https://kenney.nl/assets/furniture-kit",
+        "attribution": "lampSquareCeiling by Kenney, CC0 1.0; modified for MIND GYM."
+      },
+      "aiGenerated": false,
+      "aiModel": null,
+      "recommendedZones": [
+        "reception",
+        "locker"
+      ],
+      "mount": "ceiling",
+      "frontAxis": "+Z",
+      "origin": "bottom-center",
+      "materialKey": "interior-palette-ee89e18377fd",
+      "source": {
+        "id": "lampSquareCeiling",
+        "title": "lampSquareCeiling",
+        "url": "https://kenney.nl/assets/furniture-kit",
+        "original": "Models/GLTF format/lampSquareCeiling.glb",
+        "sha256": "57066be51583d83ae60071e8179af275189cb2911ecb9fc24953bb930c8bf118"
+      },
+      "processing": {
+        "sourceTriangles": 60,
+        "sourceMaterials": [
+          "lamp",
+          "metal"
+        ],
+        "scaleCorrectionXYZ": [
+          4.999999801317858,
+          4.999999801317858,
+          4.999999801317858
+        ],
+        "animation": "static-rest-pose",
+        "materialsMerged": true,
+        "alpha": "opaque",
+        "palette": "256px-lossless-webp",
+        "colorAdjustment": "MIND GYM graphite / warm yellow / muted teal",
+        "geometryRepairs": [],
+        "compression": "EXT_meshopt_compression"
+      },
+      "orientationReview": "contact-sheet.png 및 contact-sheet-back.png의 실제 출력 GLB로 확인"
+    }
+  ],
+  "totalBytes": 625740,
+  "totalTriangles": 57952
+}

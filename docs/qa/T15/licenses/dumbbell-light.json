@@ -1,0 +1,97 @@
+{
+  "retrievedAt": "2026-11-04T09:59:27.709560+00:00",
+  "metadataUrl": "https://3dassets.dev/api/v1/packs/gym-and-fitness-studio",
+  "pageUrl": "https://3dassets.dev/assets/gym-and-fitness-studio-dumbbell-single-light-18066779",
+  "downloadUrl": "https://cdn.3dassets.dev/assets/33558/v1/model.glb",
+  "downloadedFilename": "dumbbell-light.glb",
+  "sha256": "dac9c26231d88d75d93bc0dd343052f7b8d473f6aeb07cfc42678984951891b3",
+  "bytes": 15584,
+  "asset": {
+    "id": "33558",
+    "slug": "gym-and-fitness-studio-dumbbell-single-light-18066779",
+    "title": "Rubber Hex Dumbbell, Light (Gym and Fitness Studio)",
+    "summary": "A light rubber hex dumbbell, 360 mm long, built to the same pattern as the 20 kg unit with smaller heads and a shorter handle.",
+    "description": "A light rubber hex dumbbell, 360 mm long, built to the same pattern as the 20 kg unit with smaller heads and a shorter handle. Metre units, +Y up, the user side toward +Z, resting on y=0. Static geometry; no rig, collision or navigation data.",
+    "status": "published",
+    "url": "https://3dassets.dev/assets/gym-and-fitness-studio-dumbbell-single-light-18066779",
+    "cdnUrl": "https://cdn.3dassets.dev/assets/33558/v1/model.glb",
+    "downloadUrl": "https://3dassets.dev/download/gym-and-fitness-studio-dumbbell-single-light-18066779",
+    "thumbnailUrl": "https://cdn.3dassets.dev/assets/33558/v1/thumb.webp",
+    "posterUrl": "https://cdn.3dassets.dev/assets/33558/v1/poster.webp",
+    "blurhash": "U26Hy8Rl00-=-;?cM|M{00xu~qD%0000?b%N",
+    "category": {
+      "slug": "props",
+      "title": "Props & Furniture"
+    },
+    "tags": [
+      {
+        "slug": "modern",
+        "title": "Modern"
+      },
+      {
+        "slug": "realistic",
+        "title": "Realistic"
+      },
+      {
+        "slug": "interior",
+        "title": "Interior"
+      }
+    ],
+    "license": {
+      "slug": "cc0-1.0",
+      "name": "CC0 1.0 Universal",
+      "url": "https://creativecommons.org/publicdomain/zero/1.0/",
+      "attributionRequired": false
+    },
+    "contributor": {
+      "username": "3dassets",
+      "name": "3D Assets",
+      "url": "https://3dassets.dev/u/3dassets"
+    },
+    "stats": {
+      "fileSize": 15584,
+      "triangles": 360,
+      "vertices": 714,
+      "meshes": 2,
+      "materials": 2,
+      "textures": 0,
+      "animations": [],
+      "boundingBox": {
+        "min": [
+          -0.25,
+          -4.9409586982268605e-06,
+          -0.0554216132084109
+        ],
+        "max": [
+          0.25,
+          0.128004947038372,
+          0.0554216132084109
+        ]
+      },
+      "sizeMeters": [
+        0.5,
+        0.128,
+        0.111
+      ],
+      "hasDraco": false,
+      "hasMeshopt": false,
+      "hasKTX2": false,
+      "extensionsUsed": [
+        "KHR_mesh_quantization"
+      ]
+    },
+    "aiGenerated": true,
+    "aiModel": "Claude Opus 5",
+    "downloads": 18,
+    "publishedAt": "2026-09-11T02:54:39.167Z",
+    "updatedAt": "2026-11-03T01:01:19.581Z",
+    "usage": {
+      "threejs": "import { GLTFLoader } from 'three/addons/loaders/GLTFLoader.js'\n\nconst loader = new GLTFLoader()\nloader.load('https://cdn.3dassets.dev/assets/33558/v1/model.glb', (gltf) => {\n  scene.add(gltf.scene)\n})",
+      "r3f": "import { useGLTF } from '@react-three/drei'\n\nexport function RubberHexDumbbellLightGymAndFitnessStudio(props) {\n  const { scene } = useGLTF('https://cdn.3dassets.dev/assets/33558/v1/model.glb')\n  return <primitive object={scene} {...props} />\n}\nuseGLTF.preload('https://cdn.3dassets.dev/assets/33558/v1/model.glb')",
+      "modelViewer": "<model-viewer src=\"https://cdn.3dassets.dev/assets/33558/v1/model.glb\" alt=\"Rubber Hex Dumbbell, Light (Gym and Fitness Studio)\" camera-controls auto-rotate></model-viewer>",
+      "blender": "# Blender 4.x: File > Import > glTF 2.0, or from the Python console after downloading the file.\nimport bpy\nbpy.ops.import_scene.gltf(filepath='model.glb')  # from https://cdn.3dassets.dev/assets/33558/v1/model.glb\n# Metres and +Y up are converted to Blender's Z-up scene automatically.",
+      "godot": "# Godot 4: copy model.glb into res://models/ and the editor imports it as a scene.\nvar packed := load(\"res://models/model.glb\") as PackedScene\nvar model := packed.instantiate()\nadd_child(model)",
+      "unity": "// Unity: import model.glb with glTFast (Package Manager: com.unity.cloud.gltfast) and drag the prefab in,\n// or load it at runtime straight from the CDN:\nusing GLTFast;\nvar gltf = new GltfImport();\nif (await gltf.Load(\"https://cdn.3dassets.dev/assets/33558/v1/model.glb\")) await gltf.InstantiateMainSceneAsync(transform);"
+    }
+  }
+}

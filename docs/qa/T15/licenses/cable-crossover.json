@@ -1,0 +1,97 @@
+{
+  "retrievedAt": "2026-11-04T09:59:53.645903+00:00",
+  "metadataUrl": "https://3dassets.dev/api/v1/packs/gym-and-fitness-studio",
+  "pageUrl": "https://3dassets.dev/assets/gym-and-fitness-studio-cable-crossover-frame-1fb97f17",
+  "downloadUrl": "https://cdn.3dassets.dev/assets/33578/v1/model.glb",
+  "downloadedFilename": "cable-crossover.glb",
+  "sha256": "a11f8f4ade5d38392030513bca13a28c87d9701a57d63ba79a201a241eb35309",
+  "bytes": 130960,
+  "asset": {
+    "id": "33578",
+    "slug": "gym-and-fitness-studio-cable-crossover-frame-1fb97f17",
+    "title": "Cable Crossover Frame (Gym and Fitness Studio)",
+    "summary": "A 3.4 m cable crossover frame: two floor-mounted towers on a spanning beam, four carriage pulleys on their tracks with parked handles, and a knurled chin-up bar slung under the beam.",
+    "description": "A 3.4 m cable crossover frame: two floor-mounted towers on a spanning beam, four carriage pulleys on their tracks with parked handles, and a knurled chin-up bar slung under the beam. The frame is static: a cable bending round a pulley cannot be driven by a rigid node transform. Metre units, +Y up, the user side toward +Z, resting on y=0. Static geometry; no rig, collision or navigation data.",
+    "status": "published",
+    "url": "https://3dassets.dev/assets/gym-and-fitness-studio-cable-crossover-frame-1fb97f17",
+    "cdnUrl": "https://cdn.3dassets.dev/assets/33578/v1/model.glb",
+    "downloadUrl": "https://3dassets.dev/download/gym-and-fitness-studio-cable-crossover-frame-1fb97f17",
+    "thumbnailUrl": "https://cdn.3dassets.dev/assets/33578/v1/thumb.webp",
+    "posterUrl": "https://cdn.3dassets.dev/assets/33578/v1/poster.webp",
+    "blurhash": "U36*j#fAD$x[_4?c8_D$D$xaIUInInx]?bMx",
+    "category": {
+      "slug": "props",
+      "title": "Props & Furniture"
+    },
+    "tags": [
+      {
+        "slug": "modern",
+        "title": "Modern"
+      },
+      {
+        "slug": "realistic",
+        "title": "Realistic"
+      },
+      {
+        "slug": "interior",
+        "title": "Interior"
+      }
+    ],
+    "license": {
+      "slug": "cc0-1.0",
+      "name": "CC0 1.0 Universal",
+      "url": "https://creativecommons.org/publicdomain/zero/1.0/",
+      "attributionRequired": false
+    },
+    "contributor": {
+      "username": "3dassets",
+      "name": "3D Assets",
+      "url": "https://3dassets.dev/u/3dassets"
+    },
+    "stats": {
+      "fileSize": 130960,
+      "triangles": 3192,
+      "vertices": 6703,
+      "meshes": 5,
+      "materials": 5,
+      "textures": 0,
+      "animations": [],
+      "boundingBox": {
+        "min": [
+          -1.878499984741211,
+          -5.428539363139251e-06,
+          -0.5501087704208927
+        ],
+        "max": [
+          1.7699999809265137,
+          2.4200055048333082,
+          0.5501087704208927
+        ]
+      },
+      "sizeMeters": [
+        3.648,
+        2.42,
+        1.1
+      ],
+      "hasDraco": false,
+      "hasMeshopt": false,
+      "hasKTX2": false,
+      "extensionsUsed": [
+        "KHR_mesh_quantization"
+      ]
+    },
+    "aiGenerated": true,
+    "aiModel": "Claude Opus 5",
+    "downloads": 15,
+    "publishedAt": "2026-09-11T02:54:48.047Z",
+    "updatedAt": "2026-11-03T01:01:28.212Z",
+    "usage": {
+      "threejs": "import { GLTFLoader } from 'three/addons/loaders/GLTFLoader.js'\n\nconst loader = new GLTFLoader()\nloader.load('https://cdn.3dassets.dev/assets/33578/v1/model.glb', (gltf) => {\n  scene.add(gltf.scene)\n})",
+      "r3f": "import { useGLTF } from '@react-three/drei'\n\nexport function CableCrossoverFrameGymAndFitnessStudio(props) {\n  const { scene } = useGLTF('https://cdn.3dassets.dev/assets/33578/v1/model.glb')\n  return <primitive object={scene} {...props} />\n}\nuseGLTF.preload('https://cdn.3dassets.dev/assets/33578/v1/model.glb')",
+      "modelViewer": "<model-viewer src=\"https://cdn.3dassets.dev/assets/33578/v1/model.glb\" alt=\"Cable Crossover Frame (Gym and Fitness Studio)\" camera-controls auto-rotate></model-viewer>",
+      "blender": "# Blender 4.x: File > Import > glTF 2.0, or from the Python console after downloading the file.\nimport bpy\nbpy.ops.import_scene.gltf(filepath='model.glb')  # from https://cdn.3dassets.dev/assets/33578/v1/model.glb\n# Metres and +Y up are converted to Blender's Z-up scene automatically.",
+      "godot": "# Godot 4: copy model.glb into res://models/ and the editor imports it as a scene.\nvar packed := load(\"res://models/model.glb\") as PackedScene\nvar model := packed.instantiate()\nadd_child(model)",
+      "unity": "// Unity: import model.glb with glTFast (Package Manager: com.unity.cloud.gltfast) and drag the prefab in,\n// or load it at runtime straight from the CDN:\nusing GLTFast;\nvar gltf = new GltfImport();\nif (await gltf.Load(\"https://cdn.3dassets.dev/assets/33578/v1/model.glb\")) await gltf.InstantiateMainSceneAsync(transform);"
+    }
+  }
+}

@@ -1,0 +1,97 @@
+{
+  "retrievedAt": "2026-11-04T09:59:44.943467+00:00",
+  "metadataUrl": "https://3dassets.dev/api/v1/packs/gym-and-fitness-studio",
+  "pageUrl": "https://3dassets.dev/assets/gym-and-fitness-studio-adjustable-bench-incline-af9360f6",
+  "downloadUrl": "https://cdn.3dassets.dev/assets/33577/v1/model.glb",
+  "downloadedFilename": "incline-bench.glb",
+  "sha256": "d13803227d437920888eda1665fcd1ada4c9b70eb391088a3bea16e77288ba91",
+  "bytes": 81308,
+  "asset": {
+    "id": "33577",
+    "slug": "gym-and-fitness-studio-adjustable-bench-incline-af9360f6",
+    "title": "Adjustable Bench, Inclined (Gym and Fitness Studio)",
+    "summary": "The same adjustable bench with its back section set to a 45 degree incline on the ladder bracket. The incline is baked into the geometry, so the model needs no rig to read as adjusted.",
+    "description": "The same adjustable bench with its back section set to a 45 degree incline on the ladder bracket. The incline is baked into the geometry, so the model needs no rig to read as adjusted. Metre units, +Y up, the user side toward +Z, resting on y=0. Static geometry; no rig, collision or navigation data.",
+    "status": "published",
+    "url": "https://3dassets.dev/assets/gym-and-fitness-studio-adjustable-bench-incline-af9360f6",
+    "cdnUrl": "https://cdn.3dassets.dev/assets/33577/v1/model.glb",
+    "downloadUrl": "https://3dassets.dev/download/gym-and-fitness-studio-adjustable-bench-incline-af9360f6",
+    "thumbnailUrl": "https://cdn.3dassets.dev/assets/33577/v1/thumb.webp",
+    "posterUrl": "https://cdn.3dassets.dev/assets/33577/v1/poster.webp",
+    "blurhash": "U57K;-?d9EDiNZInMxs.00V?%NR-IAt6-=og",
+    "category": {
+      "slug": "props",
+      "title": "Props & Furniture"
+    },
+    "tags": [
+      {
+        "slug": "modern",
+        "title": "Modern"
+      },
+      {
+        "slug": "realistic",
+        "title": "Realistic"
+      },
+      {
+        "slug": "interior",
+        "title": "Interior"
+      }
+    ],
+    "license": {
+      "slug": "cc0-1.0",
+      "name": "CC0 1.0 Universal",
+      "url": "https://creativecommons.org/publicdomain/zero/1.0/",
+      "attributionRequired": false
+    },
+    "contributor": {
+      "username": "3dassets",
+      "name": "3D Assets",
+      "url": "https://3dassets.dev/u/3dassets"
+    },
+    "stats": {
+      "fileSize": 81308,
+      "triangles": 1840,
+      "vertices": 4103,
+      "meshes": 5,
+      "materials": 5,
+      "textures": 0,
+      "animations": [],
+      "boundingBox": {
+        "min": [
+          -0.2300218185623357,
+          -5.191171055050209e-07,
+          -0.44999998807907104
+        ],
+        "max": [
+          0.2300218185623357,
+          0.7497586199755282,
+          0.5920000076293945
+        ]
+      },
+      "sizeMeters": [
+        0.46,
+        0.75,
+        1.042
+      ],
+      "hasDraco": false,
+      "hasMeshopt": false,
+      "hasKTX2": false,
+      "extensionsUsed": [
+        "KHR_mesh_quantization"
+      ]
+    },
+    "aiGenerated": true,
+    "aiModel": "Claude Opus 5",
+    "downloads": 19,
+    "publishedAt": "2026-09-11T02:54:47.801Z",
+    "updatedAt": "2026-11-03T22:10:19.161Z",
+    "usage": {
+      "threejs": "import { GLTFLoader } from 'three/addons/loaders/GLTFLoader.js'\n\nconst loader = new GLTFLoader()\nloader.load('https://cdn.3dassets.dev/assets/33577/v1/model.glb', (gltf) => {\n  scene.add(gltf.scene)\n})",
+      "r3f": "import { useGLTF } from '@react-three/drei'\n\nexport function AdjustableBenchInclinedGymAndFitnessStudio(props) {\n  const { scene } = useGLTF('https://cdn.3dassets.dev/assets/33577/v1/model.glb')\n  return <primitive object={scene} {...props} />\n}\nuseGLTF.preload('https://cdn.3dassets.dev/assets/33577/v1/model.glb')",
+      "modelViewer": "<model-viewer src=\"https://cdn.3dassets.dev/assets/33577/v1/model.glb\" alt=\"Adjustable Bench, Inclined (Gym and Fitness Studio)\" camera-controls auto-rotate></model-viewer>",
+      "blender": "# Blender 4.x: File > Import > glTF 2.0, or from the Python console after downloading the file.\nimport bpy\nbpy.ops.import_scene.gltf(filepath='model.glb')  # from https://cdn.3dassets.dev/assets/33577/v1/model.glb\n# Metres and +Y up are converted to Blender's Z-up scene automatically.",
+      "godot": "# Godot 4: copy model.glb into res://models/ and the editor imports it as a scene.\nvar packed := load(\"res://models/model.glb\") as PackedScene\nvar model := packed.instantiate()\nadd_child(model)",
+      "unity": "// Unity: import model.glb with glTFast (Package Manager: com.unity.cloud.gltfast) and drag the prefab in,\n// or load it at runtime straight from the CDN:\nusing GLTFast;\nvar gltf = new GltfImport();\nif (await gltf.Load(\"https://cdn.3dassets.dev/assets/33577/v1/model.glb\")) await gltf.InstantiateMainSceneAsync(transform);"
+    }
+  }
+}

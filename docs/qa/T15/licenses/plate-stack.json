@@ -1,0 +1,97 @@
+{
+  "retrievedAt": "2026-11-04T09:59:40.434113+00:00",
+  "metadataUrl": "https://3dassets.dev/api/v1/packs/gym-and-fitness-studio",
+  "pageUrl": "https://3dassets.dev/assets/gym-and-fitness-studio-bumper-plate-stack-4cbca27c",
+  "downloadUrl": "https://cdn.3dassets.dev/assets/33567/v1/model.glb",
+  "downloadedFilename": "plate-stack.glb",
+  "sha256": "08e8da1e517c1c872ba22a43998b714cf1efed7b10638e211bdbba4c777b1c3a",
+  "bytes": 90404,
+  "asset": {
+    "id": "33567",
+    "slug": "gym-and-fitness-studio-bumper-plate-stack-4cbca27c",
+    "title": "Bumper Plate Stack (Gym and Fitness Studio)",
+    "summary": "Six bumper plates stacked flat on the floor, three 20 kg, two 10 kg and one 5 kg, each turned a little against the one below so the stack reads as loose rather than machined.",
+    "description": "Six bumper plates stacked flat on the floor, three 20 kg, two 10 kg and one 5 kg, each turned a little against the one below so the stack reads as loose rather than machined. Metre units, +Y up, the user side toward +Z, resting on y=0. Static geometry; no rig, collision or navigation data.",
+    "status": "published",
+    "url": "https://3dassets.dev/assets/gym-and-fitness-studio-bumper-plate-stack-4cbca27c",
+    "cdnUrl": "https://cdn.3dassets.dev/assets/33567/v1/model.glb",
+    "downloadUrl": "https://3dassets.dev/download/gym-and-fitness-studio-bumper-plate-stack-4cbca27c",
+    "thumbnailUrl": "https://cdn.3dassets.dev/assets/33567/v1/thumb.webp",
+    "posterUrl": "https://cdn.3dassets.dev/assets/33567/v1/poster.webp",
+    "blurhash": "U69P[[Xm00#+=HR*Egxa00nN}[Or0zs.^PNH",
+    "category": {
+      "slug": "props",
+      "title": "Props & Furniture"
+    },
+    "tags": [
+      {
+        "slug": "modern",
+        "title": "Modern"
+      },
+      {
+        "slug": "realistic",
+        "title": "Realistic"
+      },
+      {
+        "slug": "interior",
+        "title": "Interior"
+      }
+    ],
+    "license": {
+      "slug": "cc0-1.0",
+      "name": "CC0 1.0 Universal",
+      "url": "https://creativecommons.org/publicdomain/zero/1.0/",
+      "attributionRequired": false
+    },
+    "contributor": {
+      "username": "3dassets",
+      "name": "3D Assets",
+      "url": "https://3dassets.dev/u/3dassets"
+    },
+    "stats": {
+      "fileSize": 90404,
+      "triangles": 2400,
+      "vertices": 4572,
+      "meshes": 3,
+      "materials": 3,
+      "textures": 0,
+      "animations": [],
+      "boundingBox": {
+        "min": [
+          -0.22499999403953552,
+          2.083821001586106e-06,
+          -0.22499999403953552
+        ],
+        "max": [
+          0.22499999403953552,
+          0.3624850311567379,
+          0.22499999403953552
+        ]
+      },
+      "sizeMeters": [
+        0.45,
+        0.362,
+        0.45
+      ],
+      "hasDraco": false,
+      "hasMeshopt": false,
+      "hasKTX2": false,
+      "extensionsUsed": [
+        "KHR_mesh_quantization"
+      ]
+    },
+    "aiGenerated": true,
+    "aiModel": "Claude Opus 5",
+    "downloads": 22,
+    "publishedAt": "2026-09-11T02:54:41.799Z",
+    "updatedAt": "2026-11-03T01:01:19.576Z",
+    "usage": {
+      "threejs": "import { GLTFLoader } from 'three/addons/loaders/GLTFLoader.js'\n\nconst loader = new GLTFLoader()\nloader.load('https://cdn.3dassets.dev/assets/33567/v1/model.glb', (gltf) => {\n  scene.add(gltf.scene)\n})",
+      "r3f": "import { useGLTF } from '@react-three/drei'\n\nexport function BumperPlateStackGymAndFitnessStudio(props) {\n  const { scene } = useGLTF('https://cdn.3dassets.dev/assets/33567/v1/model.glb')\n  return <primitive object={scene} {...props} />\n}\nuseGLTF.preload('https://cdn.3dassets.dev/assets/33567/v1/model.glb')",
+      "modelViewer": "<model-viewer src=\"https://cdn.3dassets.dev/assets/33567/v1/model.glb\" alt=\"Bumper Plate Stack (Gym and Fitness Studio)\" camera-controls auto-rotate></model-viewer>",
+      "blender": "# Blender 4.x: File > Import > glTF 2.0, or from the Python console after downloading the file.\nimport bpy\nbpy.ops.import_scene.gltf(filepath='model.glb')  # from https://cdn.3dassets.dev/assets/33567/v1/model.glb\n# Metres and +Y up are converted to Blender's Z-up scene automatically.",
+      "godot": "# Godot 4: copy model.glb into res://models/ and the editor imports it as a scene.\nvar packed := load(\"res://models/model.glb\") as PackedScene\nvar model := packed.instantiate()\nadd_child(model)",
+      "unity": "// Unity: import model.glb with glTFast (Package Manager: com.unity.cloud.gltfast) and drag the prefab in,\n// or load it at runtime straight from the CDN:\nusing GLTFast;\nvar gltf = new GltfImport();\nif (await gltf.Load(\"https://cdn.3dassets.dev/assets/33567/v1/model.glb\")) await gltf.InstantiateMainSceneAsync(transform);"
+    }
+  }
+}

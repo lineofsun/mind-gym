@@ -1,0 +1,97 @@
+{
+  "retrievedAt": "2026-11-04T09:59:39.282699+00:00",
+  "metadataUrl": "https://3dassets.dev/api/v1/packs/gym-and-fitness-studio",
+  "pageUrl": "https://3dassets.dev/assets/gym-and-fitness-studio-weight-plate-tree-e1ac8322",
+  "downloadUrl": "https://cdn.3dassets.dev/assets/33566/v1/model.glb",
+  "downloadedFilename": "plate-tree.glb",
+  "sha256": "3f95d7c44037a9aef523ec3237af024d3a09ce9a8a2e40a7655ea3c5c156ad11",
+  "bytes": 200328,
+  "asset": {
+    "id": "33566",
+    "slug": "gym-and-fitness-studio-weight-plate-tree-e1ac8322",
+    "title": "Weight Plate Tree, Loaded (Gym and Fitness Studio)",
+    "summary": "A 1.4 m vertical plate tree on a three-legged base with six horns, loaded with four 20 kg bumper plates and eight smaller plates, the horns staggered up the column so plates clear each other.",
+    "description": "A 1.4 m vertical plate tree on a three-legged base with six horns, loaded with four 20 kg bumper plates and eight smaller plates, the horns staggered up the column so plates clear each other. Metre units, +Y up, the user side toward +Z, resting on y=0. Static geometry; no rig, collision or navigation data.",
+    "status": "published",
+    "url": "https://3dassets.dev/assets/gym-and-fitness-studio-weight-plate-tree-e1ac8322",
+    "cdnUrl": "https://cdn.3dassets.dev/assets/33566/v1/model.glb",
+    "downloadUrl": "https://3dassets.dev/download/gym-and-fitness-studio-weight-plate-tree-e1ac8322",
+    "thumbnailUrl": "https://cdn.3dassets.dev/assets/33566/v1/thumb.webp",
+    "posterUrl": "https://cdn.3dassets.dev/assets/33566/v1/poster.webp",
+    "blurhash": "U57ArTX800i^+vR*Fwxa5PjY=|bI0|ni}sX8",
+    "category": {
+      "slug": "props",
+      "title": "Props & Furniture"
+    },
+    "tags": [
+      {
+        "slug": "modern",
+        "title": "Modern"
+      },
+      {
+        "slug": "realistic",
+        "title": "Realistic"
+      },
+      {
+        "slug": "interior",
+        "title": "Interior"
+      }
+    ],
+    "license": {
+      "slug": "cc0-1.0",
+      "name": "CC0 1.0 Universal",
+      "url": "https://creativecommons.org/publicdomain/zero/1.0/",
+      "attributionRequired": false
+    },
+    "contributor": {
+      "username": "3dassets",
+      "name": "3D Assets",
+      "url": "https://3dassets.dev/u/3dassets"
+    },
+    "stats": {
+      "fileSize": 200328,
+      "triangles": 5352,
+      "vertices": 10332,
+      "meshes": 3,
+      "materials": 3,
+      "textures": 0,
+      "animations": [],
+      "boundingBox": {
+        "min": [
+          -0.49499132163925624,
+          0,
+          -0.43607151977755026
+        ],
+        "max": [
+          0.30170850643304487,
+          1.4556976556777954,
+          0.43607151977755026
+        ]
+      },
+      "sizeMeters": [
+        0.797,
+        1.456,
+        0.872
+      ],
+      "hasDraco": false,
+      "hasMeshopt": false,
+      "hasKTX2": false,
+      "extensionsUsed": [
+        "KHR_mesh_quantization"
+      ]
+    },
+    "aiGenerated": true,
+    "aiModel": "Claude Opus 5",
+    "downloads": 38,
+    "publishedAt": "2026-09-11T02:54:42.655Z",
+    "updatedAt": "2026-11-03T01:01:19.602Z",
+    "usage": {
+      "threejs": "import { GLTFLoader } from 'three/addons/loaders/GLTFLoader.js'\n\nconst loader = new GLTFLoader()\nloader.load('https://cdn.3dassets.dev/assets/33566/v1/model.glb', (gltf) => {\n  scene.add(gltf.scene)\n})",
+      "r3f": "import { useGLTF } from '@react-three/drei'\n\nexport function WeightPlateTreeLoadedGymAndFitnessStudio(props) {\n  const { scene } = useGLTF('https://cdn.3dassets.dev/assets/33566/v1/model.glb')\n  return <primitive object={scene} {...props} />\n}\nuseGLTF.preload('https://cdn.3dassets.dev/assets/33566/v1/model.glb')",
+      "modelViewer": "<model-viewer src=\"https://cdn.3dassets.dev/assets/33566/v1/model.glb\" alt=\"Weight Plate Tree, Loaded (Gym and Fitness Studio)\" camera-controls auto-rotate></model-viewer>",
+      "blender": "# Blender 4.x: File > Import > glTF 2.0, or from the Python console after downloading the file.\nimport bpy\nbpy.ops.import_scene.gltf(filepath='model.glb')  # from https://cdn.3dassets.dev/assets/33566/v1/model.glb\n# Metres and +Y up are converted to Blender's Z-up scene automatically.",
+      "godot": "# Godot 4: copy model.glb into res://models/ and the editor imports it as a scene.\nvar packed := load(\"res://models/model.glb\") as PackedScene\nvar model := packed.instantiate()\nadd_child(model)",
+      "unity": "// Unity: import model.glb with glTFast (Package Manager: com.unity.cloud.gltfast) and drag the prefab in,\n// or load it at runtime straight from the CDN:\nusing GLTFast;\nvar gltf = new GltfImport();\nif (await gltf.Load(\"https://cdn.3dassets.dev/assets/33566/v1/model.glb\")) await gltf.InstantiateMainSceneAsync(transform);"
+    }
+  }
+}

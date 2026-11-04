@@ -1,0 +1,100 @@
+{
+  "retrievedAt": "2026-11-04T09:59:59.341958+00:00",
+  "metadataUrl": "https://3dassets.dev/api/v1/packs/gym-and-fitness-studio",
+  "pageUrl": "https://3dassets.dev/assets/gym-and-fitness-studio-locker-bank-44c1032e",
+  "downloadUrl": "https://cdn.3dassets.dev/assets/33593/v1/model.glb",
+  "downloadedFilename": "locker-bank.glb",
+  "sha256": "4f2b5f1df23a6bffa184130bc2d3d4af6a975ae68ccbbb89002e4d34d36aa477",
+  "bytes": 53108,
+  "asset": {
+    "id": "33593",
+    "slug": "gym-and-fitness-studio-locker-bank-44c1032e",
+    "title": "Six-Door Locker Bank (Gym and Fitness Studio)",
+    "summary": "A 1.2 m six-door locker bank, two rows of three, with a sloped top, a recessed plinth, vented leaves, number plates and cam latches. Every leaf is a named node on its own hinge line.",
+    "description": "A 1.2 m six-door locker bank, two rows of three, with a sloped top, a recessed plinth, vented leaves, number plates and cam latches. Every leaf is a named node on its own hinge line. Metre units, +Y up, the user side toward +Z, resting on y=0. Named pivoted nodes: locker-door-1, locker-door-2, locker-door-3, locker-door-4, locker-door-5, locker-door-6. Rigid node-transform clips: open and close. No skinning. No collision or navigation data.",
+    "status": "published",
+    "url": "https://3dassets.dev/assets/gym-and-fitness-studio-locker-bank-44c1032e",
+    "cdnUrl": "https://cdn.3dassets.dev/assets/33593/v1/model.glb",
+    "downloadUrl": "https://3dassets.dev/download/gym-and-fitness-studio-locker-bank-44c1032e",
+    "thumbnailUrl": "https://cdn.3dassets.dev/assets/33593/v1/thumb.webp",
+    "posterUrl": "https://cdn.3dassets.dev/assets/33593/v1/poster.webp",
+    "blurhash": "UAE_w4;N00GF.8%2VYE101Or}sn4xuW;NGjF",
+    "category": {
+      "slug": "props",
+      "title": "Props & Furniture"
+    },
+    "tags": [
+      {
+        "slug": "modern",
+        "title": "Modern"
+      },
+      {
+        "slug": "realistic",
+        "title": "Realistic"
+      },
+      {
+        "slug": "interior",
+        "title": "Interior"
+      }
+    ],
+    "license": {
+      "slug": "cc0-1.0",
+      "name": "CC0 1.0 Universal",
+      "url": "https://creativecommons.org/publicdomain/zero/1.0/",
+      "attributionRequired": false
+    },
+    "contributor": {
+      "username": "3dassets",
+      "name": "3D Assets",
+      "url": "https://3dassets.dev/u/3dassets"
+    },
+    "stats": {
+      "fileSize": 53108,
+      "triangles": 2876,
+      "vertices": 6456,
+      "meshes": 26,
+      "materials": 4,
+      "textures": 0,
+      "animations": [
+        "open",
+        "close"
+      ],
+      "boundingBox": {
+        "min": [
+          -0.6999489304223874,
+          0,
+          -0.31501514546496534
+        ],
+        "max": [
+          0.6999489304223874,
+          1.9220000505447388,
+          0.31501514546496534
+        ]
+      },
+      "sizeMeters": [
+        1.4,
+        1.922,
+        0.63
+      ],
+      "hasDraco": false,
+      "hasMeshopt": false,
+      "hasKTX2": false,
+      "extensionsUsed": [
+        "KHR_mesh_quantization"
+      ]
+    },
+    "aiGenerated": true,
+    "aiModel": "Claude Opus 5",
+    "downloads": 27,
+    "publishedAt": "2026-09-11T02:54:54.546Z",
+    "updatedAt": "2026-11-03T01:01:33.780Z",
+    "usage": {
+      "threejs": "import { GLTFLoader } from 'three/addons/loaders/GLTFLoader.js'\nimport { AnimationMixer } from 'three'\n\nlet mixer\n\nconst loader = new GLTFLoader()\nloader.load('https://cdn.3dassets.dev/assets/33593/v1/model.glb', (gltf) => {\n  scene.add(gltf.scene)\n  mixer = new AnimationMixer(gltf.scene)\n  mixer.clipAction(gltf.animations[0]).play()\n})\n\n// Call from your render loop; deltaSeconds is time since the previous frame.\nfunction updateAssetAnimation(deltaSeconds) {\n  mixer?.update(deltaSeconds)\n}",
+      "r3f": "import { useGLTF, useAnimations } from '@react-three/drei'\nimport { useEffect } from 'react'\n\nexport function SixDoorLockerBankGymAndFitnessStudio(props) {\n  const { scene, animations } = useGLTF('https://cdn.3dassets.dev/assets/33593/v1/model.glb')\n  const { actions, names } = useAnimations(animations, scene)\n  useEffect(() => {\n    const action = actions[names[0]]\n    action?.reset().play()\n    return () => { action?.stop() }\n  }, [actions, names])\n  return <primitive object={scene} {...props} />\n}\nuseGLTF.preload('https://cdn.3dassets.dev/assets/33593/v1/model.glb')",
+      "modelViewer": "<model-viewer src=\"https://cdn.3dassets.dev/assets/33593/v1/model.glb\" alt=\"Six-Door Locker Bank (Gym and Fitness Studio)\" camera-controls auto-rotate autoplay></model-viewer>",
+      "blender": "# Blender 4.x: File > Import > glTF 2.0, or from the Python console after downloading the file.\nimport bpy\nbpy.ops.import_scene.gltf(filepath='model.glb')  # from https://cdn.3dassets.dev/assets/33593/v1/model.glb\n# Metres and +Y up are converted to Blender's Z-up scene automatically.\n# Clips arrive as actions; play them from the Dope Sheet > Action Editor.",
+      "godot": "# Godot 4: copy model.glb into res://models/ and the editor imports it as a scene.\nvar packed := load(\"res://models/model.glb\") as PackedScene\nvar model := packed.instantiate()\nadd_child(model)\nvar player := model.find_child(\"AnimationPlayer\", true, false) as AnimationPlayer\nplayer.play(player.get_animation_list()[0])",
+      "unity": "// Unity: import model.glb with glTFast (Package Manager: com.unity.cloud.gltfast) and drag the prefab in,\n// or load it at runtime straight from the CDN:\nusing GLTFast;\nvar gltf = new GltfImport();\nif (await gltf.Load(\"https://cdn.3dassets.dev/assets/33593/v1/model.glb\")) await gltf.InstantiateMainSceneAsync(transform);\n// Clips import as legacy AnimationClips on the root; GetComponent<Animation>().Play() starts the first."
+    }
+  }
+}

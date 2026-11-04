@@ -1,0 +1,97 @@
+{
+  "retrievedAt": "2026-11-04T09:59:43.737244+00:00",
+  "metadataUrl": "https://3dassets.dev/api/v1/packs/gym-and-fitness-studio",
+  "pageUrl": "https://3dassets.dev/assets/gym-and-fitness-studio-flat-bench-7fd01050",
+  "downloadUrl": "https://cdn.3dassets.dev/assets/33575/v1/model.glb",
+  "downloadedFilename": "flat-bench.glb",
+  "sha256": "62a99afef09e99df388edd85c045f5e3c7aa054d6e201a5111d3e6f7e56bbb37",
+  "bytes": 49772,
+  "asset": {
+    "id": "33575",
+    "slug": "gym-and-fitness-studio-flat-bench-7fd01050",
+    "title": "Flat Utility Bench (Gym and Fitness Studio)",
+    "summary": "A 1.24 m flat utility bench: a crowned vinyl pad on a welded tubular tripod frame with rubber feet, at the 450 mm seat height a dumbbell or barbell press is worked from.",
+    "description": "A 1.24 m flat utility bench: a crowned vinyl pad on a welded tubular tripod frame with rubber feet, at the 450 mm seat height a dumbbell or barbell press is worked from. Metre units, +Y up, the user side toward +Z, resting on y=0. Static geometry; no rig, collision or navigation data.",
+    "status": "published",
+    "url": "https://3dassets.dev/assets/gym-and-fitness-studio-flat-bench-7fd01050",
+    "cdnUrl": "https://cdn.3dassets.dev/assets/33575/v1/model.glb",
+    "downloadUrl": "https://3dassets.dev/download/gym-and-fitness-studio-flat-bench-7fd01050",
+    "thumbnailUrl": "https://cdn.3dassets.dev/assets/33575/v1/thumb.webp",
+    "posterUrl": "https://cdn.3dassets.dev/assets/33575/v1/poster.webp",
+    "blurhash": "U67d|HozD$ae?wD%Mx%M00D$s;t88^xt%hV[",
+    "category": {
+      "slug": "props",
+      "title": "Props & Furniture"
+    },
+    "tags": [
+      {
+        "slug": "modern",
+        "title": "Modern"
+      },
+      {
+        "slug": "realistic",
+        "title": "Realistic"
+      },
+      {
+        "slug": "interior",
+        "title": "Interior"
+      }
+    ],
+    "license": {
+      "slug": "cc0-1.0",
+      "name": "CC0 1.0 Universal",
+      "url": "https://creativecommons.org/publicdomain/zero/1.0/",
+      "attributionRequired": false
+    },
+    "contributor": {
+      "username": "3dassets",
+      "name": "3D Assets",
+      "url": "https://3dassets.dev/u/3dassets"
+    },
+    "stats": {
+      "fileSize": 49772,
+      "triangles": 1100,
+      "vertices": 2475,
+      "meshes": 4,
+      "materials": 4,
+      "textures": 0,
+      "animations": [],
+      "boundingBox": {
+        "min": [
+          -0.2299705564213559,
+          7.012728527218404e-07,
+          -0.621999979019165
+        ],
+        "max": [
+          0.2299705564213559,
+          0.45796919691135907,
+          0.621999979019165
+        ]
+      },
+      "sizeMeters": [
+        0.46,
+        0.458,
+        1.244
+      ],
+      "hasDraco": false,
+      "hasMeshopt": false,
+      "hasKTX2": false,
+      "extensionsUsed": [
+        "KHR_mesh_quantization"
+      ]
+    },
+    "aiGenerated": true,
+    "aiModel": "Claude Opus 5",
+    "downloads": 21,
+    "publishedAt": "2026-09-11T02:54:46.151Z",
+    "updatedAt": "2026-11-03T01:01:28.205Z",
+    "usage": {
+      "threejs": "import { GLTFLoader } from 'three/addons/loaders/GLTFLoader.js'\n\nconst loader = new GLTFLoader()\nloader.load('https://cdn.3dassets.dev/assets/33575/v1/model.glb', (gltf) => {\n  scene.add(gltf.scene)\n})",
+      "r3f": "import { useGLTF } from '@react-three/drei'\n\nexport function FlatUtilityBenchGymAndFitnessStudio(props) {\n  const { scene } = useGLTF('https://cdn.3dassets.dev/assets/33575/v1/model.glb')\n  return <primitive object={scene} {...props} />\n}\nuseGLTF.preload('https://cdn.3dassets.dev/assets/33575/v1/model.glb')",
+      "modelViewer": "<model-viewer src=\"https://cdn.3dassets.dev/assets/33575/v1/model.glb\" alt=\"Flat Utility Bench (Gym and Fitness Studio)\" camera-controls auto-rotate></model-viewer>",
+      "blender": "# Blender 4.x: File > Import > glTF 2.0, or from the Python console after downloading the file.\nimport bpy\nbpy.ops.import_scene.gltf(filepath='model.glb')  # from https://cdn.3dassets.dev/assets/33575/v1/model.glb\n# Metres and +Y up are converted to Blender's Z-up scene automatically.",
+      "godot": "# Godot 4: copy model.glb into res://models/ and the editor imports it as a scene.\nvar packed := load(\"res://models/model.glb\") as PackedScene\nvar model := packed.instantiate()\nadd_child(model)",
+      "unity": "// Unity: import model.glb with glTFast (Package Manager: com.unity.cloud.gltfast) and drag the prefab in,\n// or load it at runtime straight from the CDN:\nusing GLTFast;\nvar gltf = new GltfImport();\nif (await gltf.Load(\"https://cdn.3dassets.dev/assets/33575/v1/model.glb\")) await gltf.InstantiateMainSceneAsync(transform);"
+    }
+  }
+}

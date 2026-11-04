@@ -47,3 +47,16 @@ ZIP SHA256: `811f43accbb31a88266d932f8f5563b2d13586fca0ba2693aad1f5fe582b3515` (
 | 구역 사인·아이콘·포인트 월·정적 안내 화면·창밖 풍경 | `web/components/world/interior/` | 프로젝트에서 직접 작성한 1K CanvasTexture 아틀라스·그래픽 | MIND GYM 전용 한글 표기와 직접 그린 기하 아이콘. 외부 레퍼런스 이미지·상표·로고 복사 없음 |
 
 다운로드 원본은 `%LOCALAPPDATA%/MIND_GYM/downloads/polyhaven-T14-20261104-1850/`와 `polyhaven-T14-wall-20261104-1858/`에 격리 보관하며 커밋하지 않는다. 다운로드한 스크립트·실행파일·`.blend`는 사용하지 않았다. 처리 스크립트는 `docs/qa/T14/process-public-textures.py`, 원본·출력 SHA256/크기는 `docs/qa/T14/public-textures.json`에 기록했다. 최종 외부 재질은 1024×1024 WebP 8장, 합계 1,066,304바이트다. Low에서는 색상만 GPU에 적용하고 Medium부터 노멀·거칠기 맵을 쓴다.
+
+## T15 공개 인테리어 모델 (2026-11-04)
+
+| 항목 | 출처·저작자 | 라이선스·생성 방식 | 적용 |
+|---|---|---|---|
+| Gym and Fitness Studio 선택 31종 | [3DAssets 공식 팩](https://3dassets.dev/packs/gym-and-fitness-studio), 3D Assets | [CC0 1.0](https://creativecommons.org/publicdomain/zero/1.0/). 공급자가 **AI 생성(Claude Opus 5)**이라고 명시. 코디네이터의 출처 채택 승인 후 사용 | 프리웨이트 13종, 머신 7종, 소품 11종. 일반형 무상표 모델을 단일 메시·재질로 합치고 흑연색·웜옐로·청록 팔레트, meshopt, 내장 WebP 적용 |
+| Furniture Kit 선택 3종 | [Kenney 공식](https://kenney.nl/assets/furniture-kit), Kenney | CC0 1.0. 2018년 공개 팩으로 공식 페이지·ZIP License.txt 대조, AI 생성 표기 없음 | 화분·소파·천장 조명. 일반 실내 크기와 위 팔레트로 수정 |
+
+최종 목록은 `web/public/models/interior/manifest.json`의 `models[]`다. 각 모델에 원본 URL·저작자·라이선스·권장 크레딧·AI 생성 여부·SHA256·치수·삼각형 수·수정 내역을 기록했다. 개별 공식 페이지 HTML과 API 메타데이터 JSON, 받은 시각·URL·원본 해시는 `docs/qa/T15/licenses/`에 보존한다. 상세 출처와 변환 규격은 `docs/qa/T15/SOURCES.md`를 참조한다.
+
+원본은 `%LOCALAPPDATA%/MIND_GYM/downloads/3dassets/20261104-T15/`와 `kenney/20261104-T15/`에 격리하며 커밋하지 않았다. 외부에서 받은 실행 파일·스크립트·Blender 파일은 실행하지 않았다. Kenney ZIP SHA256: `e67652d0932cee41683f74711c03d3e192a2af9979ef8e6b237711f5482d46b0`. ND·NC·에디토리얼 에셋은 포함하지 않았다.
+
+모델은 정적 인테리어용이다. 일부 길이·두께를 일반적인 치수로 보정하고 로잉머신의 레일 받침 간극에 12삼각형 지지대를 추가했다. 실제 제조사 실측 치수·운동 동작·충돌체는 제공하지 않는다. 최종 앞뒤 GLB 렌더에서 실존 브랜드 로고·상표 문자는 발견되지 않았다. 원본은 단색 재질이므로 1K 상한보다 작은 256×256 무손실 WebP 팔레트 두 장으로 색·금속·거칠기를 표현하며, 필수 저작자 표기 의무가 없는 CC0에도 출처 문구를 남긴다.

@@ -1,0 +1,97 @@
+{
+  "retrievedAt": "2026-11-04T10:00:01.511048+00:00",
+  "metadataUrl": "https://3dassets.dev/api/v1/packs/gym-and-fitness-studio",
+  "pageUrl": "https://3dassets.dev/assets/gym-and-fitness-studio-water-cooler-ec5c67da",
+  "downloadUrl": "https://cdn.3dassets.dev/assets/33596/v1/model.glb",
+  "downloadedFilename": "water-cooler.glb",
+  "sha256": "33d058c02fe668068ff928c1582720efd83c9a36eb75d368accb375e297e4e04",
+  "bytes": 37696,
+  "asset": {
+    "id": "33596",
+    "slug": "gym-and-fitness-studio-water-cooler-ec5c67da",
+    "title": "Bottled Water Cooler (Gym and Fitness Studio)",
+    "summary": "A 1.5 m bottled water cooler: a laminate cabinet with a recessed dispensing bay, chilled and ambient taps over a drip grille, and a 19 litre bottle inverted on the crown.",
+    "description": "A 1.5 m bottled water cooler: a laminate cabinet with a recessed dispensing bay, chilled and ambient taps over a drip grille, and a 19 litre bottle inverted on the crown. Metre units, +Y up, the user side toward +Z, resting on y=0. Static geometry; no rig, collision or navigation data.",
+    "status": "published",
+    "url": "https://3dassets.dev/assets/gym-and-fitness-studio-water-cooler-ec5c67da",
+    "cdnUrl": "https://cdn.3dassets.dev/assets/33596/v1/model.glb",
+    "downloadUrl": "https://3dassets.dev/download/gym-and-fitness-studio-water-cooler-ec5c67da",
+    "thumbnailUrl": "https://cdn.3dassets.dev/assets/33596/v1/thumb.webp",
+    "posterUrl": "https://cdn.3dassets.dev/assets/33596/v1/poster.webp",
+    "blurhash": "U6Dl+s.8004TMxVsbvtS00Mx~q%#-AtROER5",
+    "category": {
+      "slug": "props",
+      "title": "Props & Furniture"
+    },
+    "tags": [
+      {
+        "slug": "modern",
+        "title": "Modern"
+      },
+      {
+        "slug": "realistic",
+        "title": "Realistic"
+      },
+      {
+        "slug": "interior",
+        "title": "Interior"
+      }
+    ],
+    "license": {
+      "slug": "cc0-1.0",
+      "name": "CC0 1.0 Universal",
+      "url": "https://creativecommons.org/publicdomain/zero/1.0/",
+      "attributionRequired": false
+    },
+    "contributor": {
+      "username": "3dassets",
+      "name": "3D Assets",
+      "url": "https://3dassets.dev/u/3dassets"
+    },
+    "stats": {
+      "fileSize": 37696,
+      "triangles": 824,
+      "vertices": 1771,
+      "meshes": 5,
+      "materials": 5,
+      "textures": 0,
+      "animations": [],
+      "boundingBox": {
+        "min": [
+          -0.17000335703604236,
+          0,
+          -0.18001342814416943
+        ],
+        "max": [
+          0.17000335703604236,
+          1.5,
+          0.22141619621880837
+        ]
+      },
+      "sizeMeters": [
+        0.34,
+        1.5,
+        0.401
+      ],
+      "hasDraco": false,
+      "hasMeshopt": false,
+      "hasKTX2": false,
+      "extensionsUsed": [
+        "KHR_mesh_quantization"
+      ]
+    },
+    "aiGenerated": true,
+    "aiModel": "Claude Opus 5",
+    "downloads": 16,
+    "publishedAt": "2026-09-11T02:54:55.752Z",
+    "updatedAt": "2026-11-03T01:01:33.783Z",
+    "usage": {
+      "threejs": "import { GLTFLoader } from 'three/addons/loaders/GLTFLoader.js'\n\nconst loader = new GLTFLoader()\nloader.load('https://cdn.3dassets.dev/assets/33596/v1/model.glb', (gltf) => {\n  scene.add(gltf.scene)\n})",
+      "r3f": "import { useGLTF } from '@react-three/drei'\n\nexport function BottledWaterCoolerGymAndFitnessStudio(props) {\n  const { scene } = useGLTF('https://cdn.3dassets.dev/assets/33596/v1/model.glb')\n  return <primitive object={scene} {...props} />\n}\nuseGLTF.preload('https://cdn.3dassets.dev/assets/33596/v1/model.glb')",
+      "modelViewer": "<model-viewer src=\"https://cdn.3dassets.dev/assets/33596/v1/model.glb\" alt=\"Bottled Water Cooler (Gym and Fitness Studio)\" camera-controls auto-rotate></model-viewer>",
+      "blender": "# Blender 4.x: File > Import > glTF 2.0, or from the Python console after downloading the file.\nimport bpy\nbpy.ops.import_scene.gltf(filepath='model.glb')  # from https://cdn.3dassets.dev/assets/33596/v1/model.glb\n# Metres and +Y up are converted to Blender's Z-up scene automatically.",
+      "godot": "# Godot 4: copy model.glb into res://models/ and the editor imports it as a scene.\nvar packed := load(\"res://models/model.glb\") as PackedScene\nvar model := packed.instantiate()\nadd_child(model)",
+      "unity": "// Unity: import model.glb with glTFast (Package Manager: com.unity.cloud.gltfast) and drag the prefab in,\n// or load it at runtime straight from the CDN:\nusing GLTFast;\nvar gltf = new GltfImport();\nif (await gltf.Load(\"https://cdn.3dassets.dev/assets/33596/v1/model.glb\")) await gltf.InstantiateMainSceneAsync(transform);"
+    }
+  }
+}

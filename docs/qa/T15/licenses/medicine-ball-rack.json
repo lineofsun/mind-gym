@@ -1,0 +1,97 @@
+{
+  "retrievedAt": "2026-11-04T10:00:05.709392+00:00",
+  "metadataUrl": "https://3dassets.dev/api/v1/packs/gym-and-fitness-studio",
+  "pageUrl": "https://3dassets.dev/assets/gym-and-fitness-studio-medicine-ball-rack-3aa9f5af",
+  "downloadUrl": "https://cdn.3dassets.dev/assets/33580/v1/model.glb",
+  "downloadedFilename": "medicine-ball-rack.glb",
+  "sha256": "b4dbcd2e00deba9ac8b75ee2120e725e4a14b4824da2f8b1ae56f095a6429d11",
+  "bytes": 144380,
+  "asset": {
+    "id": "33580",
+    "slug": "gym-and-fitness-studio-medicine-ball-rack-3aa9f5af",
+    "title": "Medicine Ball Rack, Loaded (Gym and Fitness Studio)",
+    "summary": "A 1 m three-tier medicine ball rack on a raked tubular frame, loaded with nine rubber wall balls from 4 to 10 kg nested between cradle rails.",
+    "description": "A 1 m three-tier medicine ball rack on a raked tubular frame, loaded with nine rubber wall balls from 4 to 10 kg nested between cradle rails. Metre units, +Y up, the user side toward +Z, resting on y=0. Static geometry; no rig, collision or navigation data.",
+    "status": "published",
+    "url": "https://3dassets.dev/assets/gym-and-fitness-studio-medicine-ball-rack-3aa9f5af",
+    "cdnUrl": "https://cdn.3dassets.dev/assets/33580/v1/model.glb",
+    "downloadUrl": "https://3dassets.dev/download/gym-and-fitness-studio-medicine-ball-rack-3aa9f5af",
+    "thumbnailUrl": "https://cdn.3dassets.dev/assets/33580/v1/thumb.webp",
+    "posterUrl": "https://cdn.3dassets.dev/assets/33580/v1/poster.webp",
+    "blurhash": "U38;7B-=00Sx-U%f9u8_00D%^P$%E0%1?HE2",
+    "category": {
+      "slug": "props",
+      "title": "Props & Furniture"
+    },
+    "tags": [
+      {
+        "slug": "modern",
+        "title": "Modern"
+      },
+      {
+        "slug": "realistic",
+        "title": "Realistic"
+      },
+      {
+        "slug": "interior",
+        "title": "Interior"
+      }
+    ],
+    "license": {
+      "slug": "cc0-1.0",
+      "name": "CC0 1.0 Universal",
+      "url": "https://creativecommons.org/publicdomain/zero/1.0/",
+      "attributionRequired": false
+    },
+    "contributor": {
+      "username": "3dassets",
+      "name": "3D Assets",
+      "url": "https://3dassets.dev/u/3dassets"
+    },
+    "stats": {
+      "fileSize": 144380,
+      "triangles": 3048,
+      "vertices": 7646,
+      "meshes": 4,
+      "materials": 4,
+      "textures": 0,
+      "animations": [],
+      "boundingBox": {
+        "min": [
+          -0.5100162974551239,
+          0,
+          -0.34000142392962385
+        ],
+        "max": [
+          0.5100162974551239,
+          1.0502020746926988,
+          0.46000142869799543
+        ]
+      },
+      "sizeMeters": [
+        1.02,
+        1.05,
+        0.8
+      ],
+      "hasDraco": false,
+      "hasMeshopt": false,
+      "hasKTX2": false,
+      "extensionsUsed": [
+        "KHR_mesh_quantization"
+      ]
+    },
+    "aiGenerated": true,
+    "aiModel": "Claude Opus 5",
+    "downloads": 21,
+    "publishedAt": "2026-09-11T02:54:49.131Z",
+    "updatedAt": "2026-11-03T01:01:28.213Z",
+    "usage": {
+      "threejs": "import { GLTFLoader } from 'three/addons/loaders/GLTFLoader.js'\n\nconst loader = new GLTFLoader()\nloader.load('https://cdn.3dassets.dev/assets/33580/v1/model.glb', (gltf) => {\n  scene.add(gltf.scene)\n})",
+      "r3f": "import { useGLTF } from '@react-three/drei'\n\nexport function MedicineBallRackLoadedGymAndFitnessStudio(props) {\n  const { scene } = useGLTF('https://cdn.3dassets.dev/assets/33580/v1/model.glb')\n  return <primitive object={scene} {...props} />\n}\nuseGLTF.preload('https://cdn.3dassets.dev/assets/33580/v1/model.glb')",
+      "modelViewer": "<model-viewer src=\"https://cdn.3dassets.dev/assets/33580/v1/model.glb\" alt=\"Medicine Ball Rack, Loaded (Gym and Fitness Studio)\" camera-controls auto-rotate></model-viewer>",
+      "blender": "# Blender 4.x: File > Import > glTF 2.0, or from the Python console after downloading the file.\nimport bpy\nbpy.ops.import_scene.gltf(filepath='model.glb')  # from https://cdn.3dassets.dev/assets/33580/v1/model.glb\n# Metres and +Y up are converted to Blender's Z-up scene automatically.",
+      "godot": "# Godot 4: copy model.glb into res://models/ and the editor imports it as a scene.\nvar packed := load(\"res://models/model.glb\") as PackedScene\nvar model := packed.instantiate()\nadd_child(model)",
+      "unity": "// Unity: import model.glb with glTFast (Package Manager: com.unity.cloud.gltfast) and drag the prefab in,\n// or load it at runtime straight from the CDN:\nusing GLTFast;\nvar gltf = new GltfImport();\nif (await gltf.Load(\"https://cdn.3dassets.dev/assets/33580/v1/model.glb\")) await gltf.InstantiateMainSceneAsync(transform);"
+    }
+  }
+}
