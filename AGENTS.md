@@ -12,7 +12,7 @@
    - 캐릭터 원본 `C:\Users\dohwa\Desktop\MIND GYM\02.캐릭터 구상\` (.jfif)
    - ASCII 이름 사본(이미지 뷰어 호환) `C:\Users\dohwa\Desktop\MIND GYM\docs\reference\` — 매핑은 `docs/reference/README.md`
 7. 실존 트레이너의 이름·이력·의견을 지어내지 않는다. Ganas·LA·CrossFit·ROGUE 등 로고와 상표를 쓰지 않는다. 레퍼런스 캐릭터를 복제하지 않는다.
-8. **인계 원장**: 체크포인트마다 `docs/handoff/<agent>-progress.md`(완료·진행 중·다음 할 일·파일·이슈)를 갱신한다.
+8. **인계 원장**: 체크포인트마다 Task별 원장 `docs/handoff/progress/<Task ID>.md`(완료·진행 중·다음 할 일·파일·이슈)를 갱신한다. Argon은 `docs/handoff/argon-progress.md`를 쓴다. **자기 원장 파일은 Task 명세의 경로 제한과 관계없이 항상 소유 경로로 간주한다.**
 9. 설계 대안이 필요하면 `.agents/skills/brainstorming/SKILL.md` 절차(없으면 목적 → 제약 → 대안 3개 → 선택 → 검증 기준)를 따른다.
 10. 비용이 들거나 외부에 공개되는 행위(유료 플랜, 배포, 외부 계정 생성, 실사용 알림)는 하지 않는다. 필요하면 코디네이터에게 요청한다.
 11. UI·문서는 한국어, 코드·식별자는 영어.

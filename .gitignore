@@ -1,8 +1,8 @@
 # dependencies & builds
 node_modules/
 .next/
-out/
-dist/
+web/out/
+web/dist/
 .turbo/
 .vercel/
 *.tsbuildinfo
