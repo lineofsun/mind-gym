@@ -82,4 +82,4 @@ React Three Fiber의 [객체 생명주기](https://r3f.docs.pmnd.rs/api/objects)
 - T09L 규약 스텁: `2c96448`, 실스펙 31종: `db93bb0`.
 - T09L 실제 엔진: `a7095c1`, pause 수정: `fcec52f`.
 - T09V 초기 리그·IK·HUD·샌드박스: `004323c`.
-- 최종 통합·QA 변경 커밋은 진행 원장에 기록한다.
+- T09V 최종 통합·QA 변경: `f3d4dd3`. 최신 인계 상태는 `docs/handoff/progress/T09V.md`에 기록했다.
