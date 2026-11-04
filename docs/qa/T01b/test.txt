@@ -1,0 +1,9 @@
+$ vitest run
+
+ RUN  v5.1.0 C:/Users/dohwa/Desktop/MIND GYM/web
+
+
+ Test Files  2 passed (2)
+      Tests  11 passed (11)
+   Start at  11:44:27
+   Duration  10.93s (environment 69%, setup 25%, import 3%, tests 2%, transform 1%)

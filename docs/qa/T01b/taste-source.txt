@@ -1,0 +1,34 @@
+TASTESKILL · LINT   11 file(s)
+
+FAIL
+  [eyebrow] Eyebrow / kicker label above a heading.  (1×)
+      web/app/(marketing)/landing-client.tsx:105  className="mg-entry-kicker
+  [shadow] Shadow. Elements at rest carry none; only real overlays (menu, dialog, sticky bar) may.  (6×)
+      web/styles/design-system.css:69  box-shadow:
+      web/styles/design-system.css:196  box-shadow:
+      web/styles/design-system.css:269  box-shadow:
+      web/styles/design-system.css:471  box-shadow:
+      web/styles/design-system.css:916  box-shadow:
+      web/styles/design-system.css:1349  box-shadow:
+  [hairline] Thin rule / divider line. Separate with space, tone or scale; lines belong to real tables and form fields.  (3×)
+      web/styles/design-system.css:258  border-bottom: 1px
+      web/styles/design-system.css:611  border-top: 1px
+      web/styles/design-system.css:864  border-bottom: 1px
+
+WARN
+  [numbering] Zero-padding in script. Fine for a clock, a date or a price; if it builds 01 / 02 / 03 labels, remove it.  (1×)
+      web/app/(marketing)/auth-client.ts:53  padStart(2, "0")
+  [outlined-box] A 1px outlined box. Prefer a filled surface or no box.  (9×)
+      web/styles/design-system.css:66  border: 1px solid
+      web/styles/design-system.css:81  border: 1px solid
+      web/styles/design-system.css:143  border: 1px solid
+      web/styles/design-system.css:179  border: 1px solid
+      web/styles/design-system.css:231  border: 1px solid
+      web/styles/design-system.css:374  border: 1px solid
+      … 3 more
+  [glass] Backdrop blur. One sticky bar at most; glass cards are a tell.  (2×)
+      web/styles/design-system.css:68  backdrop-filter:
+      web/styles/design-system.css:280  backdrop-filter:
+
+RESULT: 10 FAIL, 12 WARN — fix the FAILs before rendering.
+Interface fragments marked data-ui keep their own borders and shadows. Any other line that must keep a flagged pattern for a real reason can carry the comment taste-skill-ignore.

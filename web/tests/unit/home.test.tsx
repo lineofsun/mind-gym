@@ -1,7 +1,7 @@
 import { fireEvent, render, screen } from "@testing-library/react";
 import { useReducedMotion } from "@/lib/world/use-reduced-motion";
 import { beforeEach, describe, expect, it, vi } from "vitest";
-import Home from "@/app/page";
+import Home from "@/app/dev/smoke/page";
 
 vi.mock("@/lib/world/use-reduced-motion", () => ({
   useReducedMotion: vi.fn(() => false),

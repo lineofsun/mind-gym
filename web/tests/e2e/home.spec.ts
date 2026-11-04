@@ -10,7 +10,7 @@ test("홈에서 WebGL 장면을 표시하고 회전과 동작 줄이기를 지�
     if (message.type() === "error") errors.push(message.text());
   });
 
-  await page.goto("/");
+  await page.goto("/dev/smoke");
   await expect(page.getByRole("heading", { name: "MIND GYM" })).toBeVisible();
 
   const canvas = page.locator("canvas");
