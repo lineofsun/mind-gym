@@ -1,0 +1,22 @@
+{
+  "taskId": "task_f7973c8927ad",
+  "dispatchId": "ctx_9ae90dff4fa8",
+  "verifiedAtKst": "2026-11-04 15:26",
+  "baseUrl": "http://localhost:3407/dev/npc",
+  "checks": {
+    "unit": { "command": "pnpm exec vitest run tests/unit/posing --maxWorkers=1", "passed": 36, "failed": 0, "seconds": 12.20, "exitCode": 0 },
+    "lint": { "scope": ["components/posing", "lib/posing", "tests/unit/posing", "tests/e2e/posing-room.spec.ts"], "warnings": 0, "exitCode": 0 },
+    "typecheck": { "command": "pnpm exec tsc --noEmit --incremental false", "scope": "web 전체", "exitCode": 0 },
+    "e2e": { "command": "pnpm exec playwright test --config ../docs/qa/T07/posing-playwright.config.mjs", "workers": 1, "passed": 2, "failed": 0, "seconds": 47.6, "exitCode": 0, "log": "posing-e2e.log" },
+    "sharedBuild": { "owner": "T07a", "command": "pnpm -C web build", "finishedKst": "2026-11-04T15:24:08+09:00", "exitCode": 0, "evidence": "build-result.json" },
+    "glbStructureAndPoses": { "characters": 3, "posesPerCharacter": 6, "jointsPerCharacter": 6, "passed": true, "evidence": "posing-models.json", "visualRenderIncluded": false }
+  },
+  "pixels": {
+    "desktop": { "shirt": 576, "faceInFirstPerson": 392, "mainHeadVisible": false, "outsideRoomUpdatesStopped": true },
+    "mobile": { "shirt": 576, "faceInFirstPerson": 390, "mainHeadVisible": false, "outsideRoomUpdatesStopped": true }
+  },
+  "screenshotsVisuallyReviewed": ["posing-posing-desktop.png", "posing-posing-desktop-first-person.png", "posing-posing-mobile.png", "posing-posing-mobile-first-person.png"],
+  "runtime": { "createdDevelopmentServer": false, "validationProcessesFinished": true, "lockReturned": true, "sharedServerOwner": "T07a" },
+  "remainingIntegrationChecks": ["main 통합 후 회귀 검사", "실제 GLB를 넣은 브라우저 렌더 검사", "실기기 GPU 성능 검사"],
+  "performanceCaveatKo": "30프레임 SwiftShader 표본으로 실기기 성능을 대표하지 않으며 PC 60 FPS 통과를 주장하지 않음"
+}

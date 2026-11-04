@@ -169,6 +169,9 @@ export function PosingRoomLayer() {
       snapshot: () => ({
         ...usePosingStore.getState(),
         stencil: gl.getContext().getContextAttributes()?.stencil,
+        mainHeadVisible: scene
+          .getObjectByName("posing-visitor")
+          ?.getObjectByName("posing-head")?.visible,
         reflections: ["west", "north", "east"].map((side) => {
           const root = scene.getObjectByName(
             `reflection-actors-posing-${side}`,

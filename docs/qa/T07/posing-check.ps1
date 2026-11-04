@@ -1,12 +1,13 @@
 param(
   [ValidateSet('unit','e2e','typecheck','lint','build','models')][string]$Check = 'unit',
-  [ValidateRange(0,600)][int]$WaitForLockSec = 0
+  [ValidateRange(0,600)][int]$WaitForLockSec = 0,
+  [ValidateSet('heavy.lock','heavy-npc.lock')][string]$LockName = 'heavy.lock'
 )
 $ErrorActionPreference = 'Stop'
 $posingRoot = [IO.Path]::GetFullPath((Join-Path $PSScriptRoot '../../..'))
 $posingLockDir = Join-Path $env:LOCALAPPDATA 'MIND_GYM'
 [IO.Directory]::CreateDirectory($posingLockDir) | Out-Null
-$posingLockPath = Join-Path $posingLockDir 'heavy.lock'
+$posingLockPath = Join-Path $posingLockDir $LockName
 $posingLock = $null
 if ($Check -notin @('unit','lint')) {
   $posingDeadline = [DateTime]::UtcNow.AddSeconds($WaitForLockSec)
@@ -15,7 +16,7 @@ if ($Check -notin @('unit','lint')) {
       $posingLock = [IO.FileStream]::new($posingLockPath, [IO.FileMode]::CreateNew, [IO.FileAccess]::ReadWrite, [IO.FileShare]::None, 4096, [IO.FileOptions]::DeleteOnClose)
     } catch [IO.IOException] {
       if ([DateTime]::UtcNow -ge $posingDeadline) {
-        Write-Output 'heavy.lock 사용 중: 다른 작업자의 잠금은 변경하지 않았습니다.'
+        Write-Output "$LockName 사용 중: 다른 작업자의 잠금은 변경하지 않았습니다."
         exit 75
       }
       Start-Sleep -Seconds 1

@@ -2,6 +2,7 @@
 import { useEffect, useMemo, useRef } from "react";
 import { useFrame, useThree } from "@react-three/fiber";
 import {
+  AlwaysDepth,
   AlwaysStencilFunc,
   DoubleSide,
   EqualStencilFunc,
@@ -85,8 +86,8 @@ function VirtualMirror({
       stencilFail: KeepStencilOp,
       stencilZFail: KeepStencilOp,
       stencilZPass: KeepStencilOp,
-      depthTest: false,
-      depthWrite: false,
+      depthTest: true,
+      depthWrite: true,
       side: DoubleSide,
     }),
     [stencilId],
@@ -156,7 +157,7 @@ function VirtualMirror({
             posingMirrorClone: true,
           };
           node.layers.set(0);
-          node.renderOrder = order + 2;
+          node.renderOrder = order + 3;
           node.castShadow = false;
           node.receiveShadow = false;
           copyNodes.push(node);
@@ -235,20 +236,37 @@ function VirtualMirror({
           stencilZFail={KeepStencilOp}
         />
       </mesh>
+      {/* 거울에 보이는 픽셀만 깊이를 비워 벽 뒤 복제본을 그립니다.
+          복제본끼리는 정상 깊이 검사를 하므로 뒤통수·뒷팔이 얼굴을 덮지 않습니다. */}
+      <mesh
+        position={[cx, mirror.bottom + mirror.height / 2, cz]}
+        rotation={[0, angle, 0]}
+        renderOrder={order + 1}
+      >
+        <planeGeometry args={[width, mirror.height]} />
+        <shaderMaterial
+          {...stencilMaterial}
+          depthFunc={AlwaysDepth}
+          colorWrite={false}
+          toneMapped={false}
+          vertexShader="void main() { gl_Position = projectionMatrix * modelViewMatrix * vec4(position, 1.0); }"
+          fragmentShader="void main() { gl_FragColor = vec4(0.0); gl_FragDepth = 1.0; }"
+        />
+      </mesh>
       <group ref={virtualRoom} matrix={reflection} matrixAutoUpdate={false}>
-        <mesh position={[28.25, 0.025, 18.1]} renderOrder={order + 1}>
+        <mesh position={[28.25, 0.025, 18.1]} renderOrder={order + 2}>
           <boxGeometry args={[7.5, 0.05, 4]} />
           <meshBasicMaterial color="#263b49" {...stencilMaterial} />
         </mesh>
-        <mesh position={[28.25, 1.5, 20.04]} renderOrder={order + 1}>
+        <mesh position={[28.25, 1.5, 20.04]} renderOrder={order + 2}>
           <boxGeometry args={[7.5, 3, 0.06]} />
           <meshBasicMaterial color="#475c69" {...stencilMaterial} />
         </mesh>
-        <mesh position={[29.4, 0.13, 18.65]} renderOrder={order + 1}>
+        <mesh position={[29.4, 0.13, 18.65]} renderOrder={order + 2}>
           <cylinderGeometry args={[1.05, 1.05, 0.24, 24]} />
           <meshBasicMaterial color="#a88b49" {...stencilMaterial} />
         </mesh>
-        <mesh position={[28.25, 2.8, 20]} renderOrder={order + 1}>
+        <mesh position={[28.25, 2.8, 20]} renderOrder={order + 2}>
           <boxGeometry args={[7.1, 0.05, 0.08]} />
           <meshBasicMaterial color="#d6e3df" {...stencilMaterial} />
         </mesh>

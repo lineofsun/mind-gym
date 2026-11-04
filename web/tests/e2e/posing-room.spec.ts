@@ -71,6 +71,7 @@ interface Qa {
     snapshot: () => {
       stencil: boolean;
       gender: string;
+      mainHeadVisible: boolean;
       reflections: {
         side: string;
         visible: boolean;
@@ -248,6 +249,14 @@ test("기본 포즈 선택 → 실제 거울 아바타 픽셀 → 유지 완료 
     "data-world-view",
     "first",
   );
+  await expect
+    .poll(() =>
+      page.evaluate(
+        () =>
+          (window as unknown as Qa).__POSING_QA__.snapshot().mainHeadVisible,
+      ),
+    )
+    .toBe(false);
   const head = await page.evaluate(() => {
     const app = window as unknown as Qa,
       p = app.__MIND_GYM__.snapshot().position;
@@ -273,6 +282,23 @@ test("기본 포즈 선택 → 실제 거울 아바타 픽셀 → 유지 완료 
     skinPixels,
     "1인칭에서도 거울 복제 머리의 피부색 픽셀",
   ).toBeGreaterThan(15);
+  writeFileSync(
+    resolve(
+      evidence,
+      `posing-${testInfo.project.name}-first-person-pixels.json`,
+    ),
+    JSON.stringify(
+      {
+        head,
+        skinPixels,
+        snapshot: await page.evaluate(() =>
+          (window as unknown as Qa).__POSING_QA__.snapshot(),
+        ),
+      },
+      null,
+      2,
+    ),
+  );
   await page.screenshot({
     path: resolve(evidence, `posing-${testInfo.project.name}-first-person.png`),
   });

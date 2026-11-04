@@ -1,0 +1,12 @@
+
+Running 2 tests using 1 worker
+
+(node:60464) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+(Use `node --trace-warnings ...` to show where the warning was created)
+  ok 1 [posing-desktop] › tests\e2e\posing-room.spec.ts:91:5 › 기본 포즈 선택 → 실제 거울 아바타 픽셀 → 유지 완료 → 원래 시점 복귀 (27.5s)
+(node:24876) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+(Use `node --trace-warnings ...` to show where the warning was created)
+  ok 2 [posing-mobile] › tests\e2e\posing-room.spec.ts:91:5 › 기본 포즈 선택 → 실제 거울 아바타 픽셀 → 유지 완료 → 원래 시점 복귀 (13.2s)
+
+  2 passed (47.6s)
+Exit code: 0
