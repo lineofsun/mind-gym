@@ -26,6 +26,7 @@ const { spec, state, input, controls, lesson, summary } = useMachineSimulator({
 - **홀드**: `input.holdStart()` = 수축(concentric) 구간, `input.holdEnd()` = 이완(eccentric). 이완이 먼저인 운동(스쿼트·레그프레스)은 첫 누름이 "준비", 뗌이 시작이다(자막으로 안내).
 - **드래그**: `input.drag(t)` 세로 슬라이더. 수축 방향 이동 = 누름으로 환산된다. `spec.experience.inputs`에 `drag`가 없으면(유산소) 무시.
 - **유산소(cyclic)**: `holdStart()` 한 번 = 한 주기(걸음). 목표 케이던스 `spec.experience.cadencePerMin`.
+- **일시정지**: `controls.pause()` 동안 체험 모드는 시간을 완전히 멈춘다(t·위상 경과·휴식 카운트다운·케이던스·`elapsedSec`). 일시정지 중의 `holdEnd()`는 재개(`play()`) 때 한 번 처리되고, `holdStart()`·`drag()`는 일시정지를 풀고 평소처럼 처리된다. 화면 이탈·touchCancel 처리는 `holdEnd()` → `pause()` 순서를 권장한다.
 
 ## 스펙(`web/content/sim/<id>.json`) 확장 필드
 - `rig.adjustable[]`: t와 무관한 조절 노드(세이프티 핀·시트 높이). 리그에 만들되 애니메이션하지 않는다.

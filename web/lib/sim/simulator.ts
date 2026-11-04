@@ -7,6 +7,10 @@
  * - experience(cyclic): 탭 케이던스로 유산소 스테이지를 진행한다.
  *
  * 시간은 외부에서 `tick(dtSec)`로 공급한다(React 훅은 rAF, 테스트는 고정 dt).
+ *
+ * 일시정지: `pause()` 동안 체험 모드는 시간을 완전히 멈춘다(위상 t·위상 경과·휴식 카운트다운·
+ * 케이던스·elapsedSec). 일시정지 중의 뗌은 재개 때 한 번 처리하고, 누름·드래그는 일시정지를
+ * 풀고 평소처럼 처리한다. 데모 모드는 기존대로 `playing`이 재생 여부를 정한다.
  */
 import type { SimSpec } from "./schema";
 import {
@@ -98,6 +102,10 @@ export class MachineSimulator {
   private dragMode = false;
   private dragT = 0;
   private dragHolding: boolean | null = null;
+  /** pause()로 멈춘 상태(체험 모드의 시간 진행을 막는다) */
+  private paused = false;
+  /** 일시정지 중 들어온 뗌 입력 — 재개 때 한 번 처리한다 */
+  private pendingRelease = false;
 
   // experience(cyclic)
   private stageIdx = -1;
@@ -191,6 +199,8 @@ export class MachineSimulator {
     this.dragMode = false;
     this.dragT = this.cycle.startT;
     this.dragHolding = null;
+    this.paused = false;
+    this.pendingRelease = false;
     this.stageIdx = -1;
     this.stageElapsed = 0;
     this.sinceLastTap = 0;
@@ -203,10 +213,18 @@ export class MachineSimulator {
   // ---------------------------------------------------------------------
   play() {
     if (this.state.completed) return;
+    const wasPaused = this.paused;
+    this.paused = false;
     this.commit({ playing: true });
+    if (wasPaused && this.pendingRelease) {
+      // 일시정지 중에 뗀 입력을 지금 반영한다(시간은 멈춰 있었으므로 판정은 일시정지 시점 기준)
+      this.pendingRelease = false;
+      if (this.mode === "experience" && this.cycle.movement !== "cyclic") this.onInputChange(false);
+    }
   }
 
   pause() {
+    this.paused = true;
     this.commit({ playing: false });
   }
 
@@ -279,6 +297,8 @@ export class MachineSimulator {
       this.commit({ holding: true });
       return;
     }
+    // 누름은 일시정지를 풀고 평소처럼 처리한다
+    if (this.paused) this.play();
     this.dragMode = false;
     this.dragHolding = null;
     if (this.holding) return;
@@ -299,6 +319,12 @@ export class MachineSimulator {
     }
     if (!this.holding) return;
     this.holding = false;
+    if (this.paused) {
+      // 일시정지 중의 뗌은 위상을 움직이지 않고 재개 때 처리한다
+      if (this.cycle.movement !== "cyclic") this.pendingRelease = true;
+      this.commit({ holding: false });
+      return;
+    }
     if (this.cycle.movement !== "cyclic") this.onInputChange(false);
     this.commit({ holding: false });
   }
@@ -311,6 +337,7 @@ export class MachineSimulator {
       return;
     }
     if (!this.spec.experience.inputs.includes("drag")) return;
+    if (this.paused) this.play();
     this.dragMode = true;
     this.dragT = clamped;
   }
@@ -361,6 +388,8 @@ export class MachineSimulator {
   // ---------------------------------------------------------------------
   tick(dtSec: number) {
     if (!Number.isFinite(dtSec) || dtSec <= 0) return;
+    // 체험 모드 일시정지: 위상·휴식·케이던스·경과 시간을 모두 멈춘다(T09V 실터치 QA: 일시정지 중 t 진행 결함)
+    if (this.mode === "experience" && this.paused) return;
     const dt = Math.min(dtSec, 0.25);
     const patch: Partial<SimState> = { elapsedSec: this.state.elapsedSec + dt };
     if (this.state.feedbackKo) {

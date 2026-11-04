@@ -250,6 +250,96 @@ describe("MachineSimulator · 체험(홀드 입력)", () => {
   });
 });
 
+describe("MachineSimulator · 체험 일시정지(T09V 실터치 QA 회귀)", () => {
+  it("touchCancel/blur 경로(뗌 → pause)에서 t·위상·경과 시간이 멈추고, play로 이어서 진행한다", () => {
+    const sim = new MachineSimulator({ spec: getSimSpec("lat_pulldown"), mode: "experience", targetSets: 1, targetReps: 2 });
+    sim.holdStart();
+    advance(sim, 0.75); // 당기기 중간(t≈0.5)
+    sim.holdEnd(); // MachineSim.cancelInput: holdEnd → pause
+    sim.pause();
+    const frozen = sim.getState();
+    expect(frozen.playing).toBe(false);
+    expect(frozen.phaseName).toBe("eccentric");
+    advance(sim, 2);
+    const after = sim.getState();
+    expect(after.t).toBe(frozen.t);
+    expect(after.phaseName).toBe(frozen.phaseName);
+    expect(after.phaseProgress).toBe(frozen.phaseProgress);
+    expect(after.elapsedSec).toBe(frozen.elapsedSec);
+
+    sim.play();
+    expect(sim.getState().playing).toBe(true);
+    advance(sim, 0.15);
+    expect(sim.getState().t).toBeLessThan(frozen.t);
+  });
+
+  it("휴식 카운트다운도 일시정지 동안 멈춘다", () => {
+    const sim = new MachineSimulator({ spec: getSimSpec("leg_press"), mode: "experience", targetSets: 2, targetReps: 1 });
+    perfectLegPressRep(sim, true);
+    expect(sim.getState()).toMatchObject({ phaseName: "rest", restRemainingSec: 60 });
+    sim.pause();
+    advance(sim, 5);
+    expect(sim.getState().restRemainingSec).toBe(60);
+    sim.play();
+    advance(sim, 1);
+    expect(sim.getState().restRemainingSec).toBeCloseTo(59, 0);
+  });
+
+  it("누른 채 일시정지하고 일시정지 중에 떼면, 뗌은 재개 때 한 번 처리된다", () => {
+    const sim = new MachineSimulator({ spec: getSimSpec("lat_pulldown"), mode: "experience", targetSets: 1, targetReps: 2 });
+    sim.holdStart();
+    advance(sim, 0.75);
+    sim.pause();
+    const t0 = sim.getState().t;
+    advance(sim, 1);
+    expect(sim.getState().t).toBe(t0);
+    sim.holdEnd();
+    expect(sim.getState()).toMatchObject({ holding: false, phaseName: "concentric", playing: false });
+    advance(sim, 1);
+    expect(sim.getState().t).toBe(t0);
+
+    sim.play();
+    expect(sim.getState().phaseName).toBe("eccentric");
+    expect(sim.getStats().verdictCounts.partial).toBe(1);
+    advance(sim, 0.3);
+    expect(sim.getState().t).toBeLessThan(t0);
+  });
+
+  it("일시정지 중 누름은 일시정지를 풀고 평소처럼 처리한다", () => {
+    const sim = new MachineSimulator({ spec: getSimSpec("leg_press"), mode: "experience", targetSets: 1, targetReps: 3 });
+    sim.holdStart();
+    sim.holdEnd();
+    advance(sim, 1.5); // 내리기 중간(t≈0.5)
+    sim.pause();
+    advance(sim, 1);
+    const t0 = sim.getState().t;
+    expect(t0).toBeCloseTo(0.5, 2);
+    sim.holdStart();
+    expect(sim.getState()).toMatchObject({ playing: true, phaseName: "concentric" });
+    advance(sim, 0.3);
+    expect(sim.getState().t).not.toBe(t0);
+  });
+
+  it("유산소(탭 케이던스) 체험도 스테이지 경과와 t가 멈춘다", () => {
+    const sim = new MachineSimulator({ spec: getSimSpec("treadmill"), mode: "experience" });
+    sim.holdStart();
+    sim.holdEnd();
+    advance(sim, 0.5);
+    sim.pause();
+    const frozen = sim.getState();
+    advance(sim, 30);
+    expect(sim.getState()).toMatchObject({
+      t: frozen.t,
+      phaseProgress: frozen.phaseProgress,
+      phaseName: frozen.phaseName,
+      completed: false,
+    });
+    sim.play();
+    advance(sim, 0.5);
+    expect(sim.getState().phaseProgress).toBeGreaterThan(frozen.phaseProgress);
+  });
+});
+
 describe("MachineSimulator · 체험(드래그 입력)", () => {
   it("세로 슬라이더로 t를 직접 끌어도 위상·정지·반복을 판정한다", () => {
     const sim = new MachineSimulator({ spec: getSimSpec("leg_press"), mode: "experience", targetSets: 1, targetReps: 2 });
