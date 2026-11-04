@@ -20,6 +20,7 @@ T06(캐릭터 3D 제작)이 만드는 캐릭터를 **객관적으로 판정**하
 | `render_closeup.py` | Posing Room 조명(탑라이트+측면 림라이트) 3 m·6 m 클로즈업 나란히 + 캐비티 패스 | Blender |
 | `check_glb.py` | LOD 삼각형 예산·KTX2 포맷(UASTC/ETC1S)·Mixamo 본·필수 블렌드셰이프 검사 | 순수 Python |
 | `run_blender.ps1` | blender.exe 를 찾아 헤드리스로 실행하는 래퍼 | PowerShell |
+| `with_heavy_lock.ps1` | 공용 잠금(`%LOCALAPPDATA%\MIND_GYM\heavy.lock`)을 잡고 무거운 명령을 하나씩 실행 | PowerShell |
 
 ## 요구사항
 
@@ -85,14 +86,18 @@ blender -b <file.blend> --factory-startup --python-exit-code 1 --python measure_
 | `shoulder_width` | 삼각근 최대폭 = 중앙 성분 최대 X-폭 | 견봉 ±5 cm, 견봉 = `Arm.head.z + 3 cm` | 0.818H ±5 cm |
 | `waist_width` | 최하위 늑골~장골능 최소폭 = 중앙 성분 최소 X-폭 | `Spine.head` ~ `Spine2.head + 3 cm` (0.50H~0.72H 로 클램프) | 0.56H~0.67H |
 | `hip_width` | 대전자 높이 최대폭 | 고관절(`UpLeg.head`) ±2 cm | 0.53H ±2 cm |
-| `thigh_width` | 가랑이 아래 8~15 cm 한쪽 최대폭 (좌·우 중 큰 값, 비대칭 % 기록) | 가랑이 = 중앙 성분이 처음 생기는 높이(기하 탐지) | 동일 (탐지 실패 시 0.47H) |
-| `calf_width` | 한쪽 최대폭 | `Foot.head + 5 cm` ~ `Leg.head − 2 cm` | 0.08H~0.265H |
-| `neck_width` | C7 높이 중앙 성분 X-폭 (+ 참고: C7~+6 cm 최소) | C7 = `Neck.head` | 0.854H |
+| `thigh_width` | 가랑이 아래 8~15 cm 한쪽 최대폭 (좌·우 중 큰 값, 비대칭 % 기록). 좌우가 맞닿아 한 성분이면 **중심선 기준 반폭**(`merged: true`) | 가랑이 = 아래에서 위로 훑어 중앙 성분이 처음 생기고 중심선 두께가 성분 두께의 35 % 이상인 높이(기하) → **고관절 아래 [0.12, 0.30]×대퇴** 안이면 채택, 밖이면 `hip_joint − 0.21×대퇴`(C03b) | 동일(고관절·무릎을 비율로) |
+| `calf_width` | 한쪽 최대폭 (창 위끝에 붙으면 `calf_at_window_top` 경고) | `Foot.head + 5 cm` ~ `Leg.head − 6 cm` | 0.08H~0.225H |
+| `neck_width` | **목·승모 폭** = C7 높이 중앙 성분 X-폭(승모 경사 포함, B4a 규칙이 쓰는 값) | C7 = `Neck.head` | 0.854H |
+| `neck_min_width` | 목 최소폭 = C7~C7+6 cm 창의 중앙 성분 최소 X-폭 (참고 지표) | 동일 | 동일 |
 | `chest_depth` | 측면 가슴 깊이 = 중앙 성분 최대 Y-범위 | `Spine1.head + 2 cm` ~ `Neck.head − 8 cm` | 0.66H~0.78H |
 | `forearm_width` / `forearm_circumference` | ForeArm 본 축에 수직인 단면의 최대 지름 / 최대 둘레 (B4 전완) | 본 필요 | 없음(건너뜀) |
 | `volume_m3` | 바디 메시 부피 — edge 로 연결된 아일랜드별 \|부호 부피\| 합(발산 정리), 용접 후 | — | — |
 
 비율: `shoulder_to_waist`, `shoulder_to_hip`(V자·X자 판별), `thigh_to_waist`, `hip_to_waist`, `calf_to_thigh`, `neck_to_waist`, `*_norm`(키로 나눈 값).
+성분 병합(C03b): 허리·엉덩이·가슴·목·다리 창은 **중심선을 포함하는 윤곽끼리만** 병합(`merge_mode="central"`)하므로 A포즈 12°의 손·전완이 몸통을
+뚫어도 폭에 섞이지 않는다. 어깨 창만 겹치는 모든 윤곽을 병합한다(삼각근+팔). `pose_check.arm_proximity` 에 허리·엉덩이 높이에서 몸통 윤곽과
+ForeArm/Hand 본의 최소 거리를 적고 6 cm 안이면 `arm_merged_into_torso` 경고를 낸다.
 포즈 점검: 허리 높이에서 팔 성분이 분리됐는지, 본으로 잰 팔·다리 벌림 각도. 다리가 15° 넘게 벌어지면 `value_axis_corrected_m`(cos 보정)을 함께 적는다.
 체적은 워터타이트가 아니면(경계 edge > 0) 참고용으로만 표시하고 판정은 info 로 남긴다.
 
@@ -158,10 +163,14 @@ PNG/JPEG 면 FAIL. 본은 skin joints 의 이름을 Mixamo 로 정규화해 핵�
 | A3 | 삼각형마다 정점을 복제한 메시(GLB 상황) → 용접 경로 |
 | A4 | 닫힌 구(r 0.25, 128×64)의 체적 = 4/3·π·r³, 워터타이트·아일랜드 1 |
 | A2 | 키 1.62 바디, 폴백 |
+| E / E2 | **허벅지 맞닿음**(다리 간격 0.087, 플래토 반폭 0.09 → 1 cm 겹침): 가랑이가 무릎 쪽으로 내려가지 않고 기하로 잡히며, 한쪽 폭 = 중심선 반폭 0.177 (본 / 폴백) |
+| E3 | 가랑이 폴백: 중심선 두께 조건을 꺼서 기하 가랑이를 무효(0.721)로 만들면 본 타당 범위 검사가 `hip_joint − 0.21×대퇴` = 0.861 로 대체하고 `crotch_fallback` 경고 |
 | C | Blender 객체 + 아마추어 모디파이어 + 이동·10배 스케일(`--scale 0.1`) |
 | D | GLB 내보내기 → `--file` 임포트(Y-up 변환·본 이름 보존) + 팔 각도 30°→12° 정규화 |
 
 합격 기준 ±2 %. 실행: `python selftest_synthetic.py --numpy-only` 또는 `.\run_blender.ps1 selftest_synthetic.py -- --out <json> [--keep <dir>]`.
+무거운 실행은 `.\with_heavy_lock.ps1 -Owner <id> <blender.exe> -b ... --python <script> -- ...` 로 감싸면 `%LOCALAPPDATA%\MIND_GYM\heavy.lock` 을 잡고
+(있으면 10 초 간격으로 최대 20 분 대기) 끝나면 지운다.
 마지막 줄 `SELFTEST_RESULT PASS (n/n cases)`, 종료 코드 0/1. 결과 증거: `docs/qa/C03/selftest/`.
 
 ## T06 에게

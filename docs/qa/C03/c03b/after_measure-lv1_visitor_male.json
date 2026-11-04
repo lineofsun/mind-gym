@@ -1,0 +1,1884 @@
+{
+  "tool": "measure_body.py",
+  "tool_version": "0.3.0",
+  "mesh": {
+    "n_verts": 13380,
+    "n_tris": 26756,
+    "n_verts_welded": 0,
+    "bbox_min": [
+      -0.33811813592910767,
+      -0.3729313015937805,
+      1.4427777195180624e-08
+    ],
+    "bbox_max": [
+      0.33811813592910767,
+      0.12182649224996567,
+      1.7400000095367432
+    ]
+  },
+  "stature_m": 1.739999995108966,
+  "z_floor": 1.4427777195180624e-08,
+  "u_center": 0.0,
+  "landmark_method": "bones",
+  "bones_found": [
+    "Head",
+    "Hips",
+    "LeftArm",
+    "LeftFoot",
+    "LeftForeArm",
+    "LeftHand",
+    "LeftHandIndex1",
+    "LeftHandIndex2",
+    "LeftHandIndex3",
+    "LeftHandMiddle1",
+    "LeftHandMiddle2",
+    "LeftHandMiddle3",
+    "LeftHandPinky1",
+    "LeftHandPinky2",
+    "LeftHandPinky3",
+    "LeftHandRing1",
+    "LeftHandRing2",
+    "LeftHandRing3",
+    "LeftHandThumb1",
+    "LeftHandThumb2",
+    "LeftHandThumb3",
+    "LeftLeg",
+    "LeftShoulder",
+    "LeftToeBase",
+    "LeftUpLeg",
+    "Neck",
+    "RightArm",
+    "RightFoot",
+    "RightForeArm",
+    "RightHand",
+    "RightHandIndex1",
+    "RightHandIndex2",
+    "RightHandIndex3",
+    "RightHandMiddle1",
+    "RightHandMiddle2",
+    "RightHandMiddle3",
+    "RightHandPinky1",
+    "RightHandPinky2",
+    "RightHandPinky3",
+    "RightHandRing1",
+    "RightHandRing2",
+    "RightHandRing3",
+    "RightHandThumb1",
+    "RightHandThumb2",
+    "RightHandThumb3",
+    "RightLeg",
+    "RightShoulder",
+    "RightToeBase",
+    "RightUpLeg",
+    "Spine",
+    "Spine1",
+    "Spine2"
+  ],
+  "landmarks": {
+    "acromion": {
+      "z": 1.4041601705551148,
+      "source": "bone:LeftArm/RightArm.head+0.03"
+    },
+    "c7": {
+      "z": 1.4802823066711426,
+      "source": "bone:Neck.head"
+    },
+    "hip_joint": {
+      "z": 0.9186595678329468,
+      "source": "bone:LeftUpLeg/RightUpLeg.head"
+    },
+    "knee": {
+      "z": 0.49450042843818665,
+      "source": "bone:LeftLeg/RightLeg.head"
+    },
+    "ankle": {
+      "z": 0.0710497796535492,
+      "source": "bone:LeftFoot/RightFoot.head"
+    },
+    "crotch": {
+      "geometry_z": 0.8328795678329468,
+      "valid_range": [
+        0.7686595678329468,
+        0.8686595678329467
+      ],
+      "estimate_z": 0.8286595678329468,
+      "hip_joint_z": 0.9186595678329468,
+      "fallback_below_hip": 0.09,
+      "chord": {
+        "min_chord_ratio": 0.35,
+        "rejected_merged_levels": 1,
+        "chord_ratio_at_crotch": 0.3842551316527978
+      },
+      "z": 0.8328795678329468,
+      "source": "geometry:lowest z in band hip_joint-[0.15,0.05] with central component (chord>=0.35x depth) [bones hip_joint]"
+    }
+  },
+  "windows": {
+    "waist": {
+      "lo": 1.0116732120513916,
+      "hi": 1.1651858377456665,
+      "source": "bone:Spine.head ~ Spine2.head+0.03"
+    },
+    "chest": {
+      "lo": 1.094463963508606,
+      "hi": 1.4002823066711425,
+      "source": "bone:Spine1.head+0.02 ~ Neck.head-0.08"
+    },
+    "shoulder": {
+      "lo": 1.3541601705551147,
+      "hi": 1.4541601705551148,
+      "source": "acromion ±0.05"
+    },
+    "hip": {
+      "lo": 0.8986595678329468,
+      "hi": 0.9386595678329468,
+      "source": "hip_joint ±0.02"
+    },
+    "calf": {
+      "lo": 0.1210497796535492,
+      "hi": 0.43450042843818665,
+      "source": "ankle+0.05 ~ knee-0.06"
+    },
+    "neck_min": {
+      "lo": 1.4802823066711426,
+      "hi": 1.5402823066711426,
+      "source": "c7 ~ c7+0.06"
+    },
+    "thigh": {
+      "lo": 0.6828795678329468,
+      "hi": 0.7528795678329468,
+      "source": "crotch-0.15 ~ min(crotch-0.08, hip_joint-0.1)"
+    }
+  },
+  "fallback_ratios": {
+    "acromion": 0.818,
+    "c7": 0.854,
+    "chest_lo": 0.66,
+    "chest_hi": 0.78,
+    "waist_lo": 0.56,
+    "waist_hi": 0.67,
+    "trochanter": 0.53,
+    "knee": 0.285,
+    "ankle": 0.04
+  },
+  "constants": {
+    "acromion_above_joint": 0.03,
+    "crotch_band_below_hip": [
+      0.05,
+      0.15
+    ],
+    "crotch_fallback_below_hip": 0.09,
+    "thigh_window_max_below_hip": 0.1,
+    "crotch_min_chord_ratio": 0.35,
+    "calf_below_knee": 0.06,
+    "arm_prox_radius": 0.06
+  },
+  "measurements": {
+    "shoulder_width": {
+      "value_m": 0.5296682430299815,
+      "z": 1.3541601705551147,
+      "window": [
+        1.3541601705551147,
+        1.4541601705551148
+      ],
+      "step": 0.002,
+      "missing_slices": 0,
+      "component": {
+        "umin": -0.26483439844219026,
+        "umax": 0.26483384458779125,
+        "vmin": -0.10969927065959598,
+        "vmax": 0.10063188159868407,
+        "cu": -9.266854744255371e-07,
+        "cv": -0.00599122349410176,
+        "width": 0.5296682430299815,
+        "depth": 0.21033115225828003,
+        "perimeter": 1.256309902126568,
+        "n_points": 152,
+        "merged_from": 1
+      }
+    },
+    "waist_width": {
+      "value_m": 0.2960008513970211,
+      "z": 1.1176732120513917,
+      "window": [
+        1.0116732120513916,
+        1.1651858377456665
+      ],
+      "step": 0.002,
+      "missing_slices": 0,
+      "component": {
+        "umin": -0.14800042569851055,
+        "umax": 0.14800042569851055,
+        "vmin": -0.14696028732947083,
+        "vmax": 0.08014398706536645,
+        "cu": 1.5178830414797062e-18,
+        "cv": -0.03173328605267401,
+        "width": 0.2960008513970211,
+        "depth": 0.22710427439483727,
+        "perimeter": 0.8653085950128685,
+        "n_points": 92,
+        "merged_from": 1
+      }
+    },
+    "hip_width": {
+      "value_m": 0.3490590496422627,
+      "z": 0.8986595678329468,
+      "window": [
+        0.8986595678329468,
+        0.9386595678329468
+      ],
+      "step": 0.002,
+      "missing_slices": 0,
+      "component": {
+        "umin": -0.17452952482113135,
+        "umax": 0.17452952482113135,
+        "vmin": -0.12983475989277568,
+        "vmax": 0.11817538291057235,
+        "cu": 7.489475502449328e-10,
+        "cv": -0.00271033539013685,
+        "width": 0.3490590496422627,
+        "depth": 0.24801014280334804,
+        "perimeter": 1.0189446926999195,
+        "n_points": 92,
+        "merged_from": 1
+      }
+    },
+    "thigh_width": {
+      "value_m": 0.1750949840383981,
+      "side": "left",
+      "z": 0.7528795678329467,
+      "window": [
+        0.6828795678329468,
+        0.7528795678329468
+      ],
+      "left": {
+        "value_m": 0.1750949840383981,
+        "z": 0.7528795678329467,
+        "window": [
+          0.6828795678329468,
+          0.7528795678329468
+        ],
+        "step": 0.002,
+        "missing_slices": 0,
+        "component": {
+          "umin": 0.02588828198850146,
+          "umax": 0.20098326602689956,
+          "vmin": -0.11504416338099253,
+          "vmax": 0.06705374822862464,
+          "cu": 0.11485416784942154,
+          "cv": -0.02381645261532051,
+          "width": 0.1750949840383981,
+          "depth": 0.1820979116096172,
+          "perimeter": 0.5594854162017658,
+          "n_points": 44,
+          "merged_from": 1
+        }
+      },
+      "right": {
+        "value_m": 0.1750949840383981,
+        "z": 0.7528795678329467,
+        "window": [
+          0.6828795678329468,
+          0.7528795678329468
+        ],
+        "step": 0.002,
+        "missing_slices": 0,
+        "component": {
+          "umin": -0.20098326602689956,
+          "umax": -0.02588828198850146,
+          "vmin": -0.11504416338099253,
+          "vmax": 0.06705374822862464,
+          "cu": -0.11485416784713004,
+          "cv": -0.02381645261469705,
+          "width": 0.1750949840383981,
+          "depth": 0.1820979116096172,
+          "perimeter": 0.5594854162093899,
+          "n_points": 44,
+          "merged_from": 1
+        }
+      },
+      "asymmetry": 0.0,
+      "at_window_edge": "top",
+      "leg_splay_deg": 7.16960932068554,
+      "value_axis_corrected_m": 0.17372592348091911
+    },
+    "calf_width": {
+      "value_m": 0.12705097315559927,
+      "side": "left",
+      "z": 0.3490497796535492,
+      "window": [
+        0.1210497796535492,
+        0.43450042843818665
+      ],
+      "left": {
+        "value_m": 0.12705097315559927,
+        "z": 0.3490497796535492,
+        "window": [
+          0.1210497796535492,
+          0.43450042843818665
+        ],
+        "step": 0.002,
+        "missing_slices": 0,
+        "component": {
+          "umin": 0.10857117249291644,
+          "umax": 0.2356221456485157,
+          "vmin": -0.05149719344431944,
+          "vmax": 0.07228414228962773,
+          "cu": 0.1733620315349434,
+          "cv": 0.01079998805979809,
+          "width": 0.12705097315559927,
+          "depth": 0.12378133573394717,
+          "perimeter": 0.3902221837939304,
+          "n_points": 42,
+          "merged_from": 1
+        }
+      },
+      "right": {
+        "value_m": 0.12705097315559927,
+        "z": 0.3490497796535492,
+        "window": [
+          0.1210497796535492,
+          0.43450042843818665
+        ],
+        "step": 0.002,
+        "missing_slices": 0,
+        "component": {
+          "umin": -0.2356221456485157,
+          "umax": -0.10857117249291644,
+          "vmin": -0.05149719344431944,
+          "vmax": 0.07228414228962773,
+          "cu": -0.1733620315349434,
+          "cv": 0.010799988059798088,
+          "width": 0.12705097315559927,
+          "depth": 0.12378133573394717,
+          "perimeter": 0.3902221837939304,
+          "n_points": 42,
+          "merged_from": 1
+        }
+      },
+      "asymmetry": 0.0,
+      "leg_splay_deg": 7.16960932068554,
+      "value_axis_corrected_m": 0.12605756676482277
+    },
+    "neck_width": {
+      "value_m": 0.14737670280599058,
+      "z": 1.4802823066711426,
+      "component": {
+        "umin": -0.07368835140299529,
+        "umax": 0.07368835140299529,
+        "vmin": -0.08670350503921265,
+        "vmax": 0.04337886880371814,
+        "cu": 1.1626484925877272e-07,
+        "cv": -0.0145486985459526,
+        "width": 0.14737670280599058,
+        "depth": 0.13008237384293078,
+        "perimeter": 0.427961500834119,
+        "n_points": 102,
+        "merged_from": 1
+      },
+      "n_components": 1,
+      "note": "C7 높이 폭 = 승모(트랩) 포함. 진짜 목은 neck_min_width",
+      "min_above_c7": {
+        "value_m": 0.11515808950419681,
+        "z": 1.5142823066711426,
+        "window": [
+          1.4802823066711426,
+          1.5402823066711426
+        ]
+      }
+    },
+    "neck_min_width": {
+      "value_m": 0.11515808950419681,
+      "z": 1.5142823066711426,
+      "window": [
+        1.4802823066711426,
+        1.5402823066711426
+      ],
+      "step": 0.002,
+      "missing_slices": 0,
+      "component": {
+        "umin": -0.05757904475209841,
+        "umax": 0.05757904475209841,
+        "vmin": -0.14509174878918088,
+        "vmax": 0.03059979936183427,
+        "cu": 0.0,
+        "cv": -0.05489899331395148,
+        "width": 0.11515808950419681,
+        "depth": 0.17569154815101515,
+        "perimeter": 0.5743771645631421,
+        "n_points": 136,
+        "merged_from": 2
+      }
+    },
+    "chest_depth": {
+      "value_m": 0.2455180324841256,
+      "z": 1.256463963508606,
+      "window": [
+        1.094463963508606,
+        1.4002823066711425
+      ],
+      "step": 0.002,
+      "missing_slices": 0,
+      "component": {
+        "umin": -0.17325561432950828,
+        "umax": 0.17325561432950828,
+        "vmin": -0.1485224451035937,
+        "vmax": 0.0969955873805319,
+        "cu": 1.951861191666626e-06,
+        "cv": -0.021968160686380817,
+        "width": 0.34651122865901657,
+        "depth": 0.2455180324841256,
+        "perimeter": 0.9999512950513978,
+        "n_points": 156,
+        "merged_from": 1
+      }
+    },
+    "forearm_circumference": {
+      "value_m": 0.255602626656448,
+      "side": "left",
+      "left": {
+        "value_m": 0.255602626656448,
+        "t": 0.12,
+        "bone_length": 0.2628015218124811,
+        "max_width": 0.08385770356632571
+      },
+      "right": {
+        "value_m": 0.255602623481957,
+        "t": 0.12,
+        "bone_length": 0.2628015218124811,
+        "max_width": 0.08385770287287417
+      },
+      "method": "bone-axis perpendicular slices (LeftForeArm/RightForeArm)"
+    },
+    "forearm_width": {
+      "value_m": 0.08385770356632571,
+      "side": "left",
+      "left": 0.08385770356632571,
+      "right": 0.08385770287287417,
+      "method": "max diameter (max of width/depth) of bone-axis perpendicular slices"
+    },
+    "volume_m3": {
+      "value_m3": 0.07327524136227212,
+      "watertight": true,
+      "boundary_edges": 0,
+      "nonmanifold_edges": 0,
+      "n_islands": 1,
+      "island_volumes_m3": [
+        0.07327524136227212
+      ],
+      "n_verts_welded": 0,
+      "method": "divergence theorem per edge-connected island (welded mesh)"
+    }
+  },
+  "ratios": {
+    "shoulder_to_waist": 1.7894145929990795,
+    "shoulder_to_hip": 1.517417306821921,
+    "thigh_to_waist": 0.5915354067801178,
+    "hip_to_waist": 1.1792501541628186,
+    "calf_to_thigh": 0.725611723564492,
+    "neck_to_waist": 0.4978928341267391,
+    "shoulder_width_norm": 0.30440703707979694,
+    "calf_width_norm": 0.0730178008693861,
+    "chest_depth_norm": 0.14110231791624245
+  },
+  "pose_check": {
+    "z": 1.1176732120513917,
+    "n_components": 3,
+    "n_non_central": 2,
+    "arm_abduction_deg": {
+      "arm_left": 11.999996071342544,
+      "arm_right": 11.999996071342544,
+      "leg_left": 7.16960932068554,
+      "leg_right": 7.16960932068554
+    },
+    "arm_angle_warn_deg": 30.0,
+    "arm_proximity": {
+      "waist": {
+        "checked": true,
+        "z": 1.1176732120513917,
+        "min_dist_torso_to_arm_bone": 0.11198344371060145,
+        "nearest_bone": "LeftForeArm",
+        "arm_loops_nearby": 2,
+        "merged_into_torso": false
+      },
+      "hip": {
+        "checked": true,
+        "z": 0.8986595678329468,
+        "min_dist_torso_to_arm_bone": 0.18585555137666418,
+        "nearest_bone": "LeftForeArm",
+        "arm_loops_nearby": 2,
+        "merged_into_torso": false
+      }
+    },
+    "note": "A포즈라면 허리 높이에 팔(손) 성분 2개가 몸통과 분리돼 있어야 한다"
+  },
+  "warnings": [],
+  "profile": [
+    {
+      "z": 0.005000014427777195,
+      "central_width": null,
+      "central_depth": null,
+      "central_chord_ratio": null,
+      "n_components": 8
+    },
+    {
+      "z": 0.015000014427777195,
+      "central_width": null,
+      "central_depth": null,
+      "central_chord_ratio": null,
+      "n_components": 2
+    },
+    {
+      "z": 0.025000014427777197,
+      "central_width": null,
+      "central_depth": null,
+      "central_chord_ratio": null,
+      "n_components": 2
+    },
+    {
+      "z": 0.03500001442777719,
+      "central_width": null,
+      "central_depth": null,
+      "central_chord_ratio": null,
+      "n_components": 2
+    },
+    {
+      "z": 0.045000014427777194,
+      "central_width": null,
+      "central_depth": null,
+      "central_chord_ratio": null,
+      "n_components": 2
+    },
+    {
+      "z": 0.055000014427777195,
+      "central_width": null,
+      "central_depth": null,
+      "central_chord_ratio": null,
+      "n_components": 2
+    },
+    {
+      "z": 0.0650000144277772,
+      "central_width": null,
+      "central_depth": null,
+      "central_chord_ratio": null,
+      "n_components": 2
+    },
+    {
+      "z": 0.0750000144277772,
+      "central_width": null,
+      "central_depth": null,
+      "central_chord_ratio": null,
+      "n_components": 2
+    },
+    {
+      "z": 0.0850000144277772,
+      "central_width": null,
+      "central_depth": null,
+      "central_chord_ratio": null,
+      "n_components": 2
+    },
+    {
+      "z": 0.0950000144277772,
+      "central_width": null,
+      "central_depth": null,
+      "central_chord_ratio": null,
+      "n_components": 2
+    },
+    {
+      "z": 0.1050000144277772,
+      "central_width": null,
+      "central_depth": null,
+      "central_chord_ratio": null,
+      "n_components": 2
+    },
+    {
+      "z": 0.1150000144277772,
+      "central_width": null,
+      "central_depth": null,
+      "central_chord_ratio": null,
+      "n_components": 2
+    },
+    {
+      "z": 0.1250000144277772,
+      "central_width": null,
+      "central_depth": null,
+      "central_chord_ratio": null,
+      "n_components": 2
+    },
+    {
+      "z": 0.1350000144277772,
+      "central_width": null,
+      "central_depth": null,
+      "central_chord_ratio": null,
+      "n_components": 2
+    },
+    {
+      "z": 0.1450000144277772,
+      "central_width": null,
+      "central_depth": null,
+      "central_chord_ratio": null,
+      "n_components": 2
+    },
+    {
+      "z": 0.1550000144277772,
+      "central_width": null,
+      "central_depth": null,
+      "central_chord_ratio": null,
+      "n_components": 2
+    },
+    {
+      "z": 0.1650000144277772,
+      "central_width": null,
+      "central_depth": null,
+      "central_chord_ratio": null,
+      "n_components": 2
+    },
+    {
+      "z": 0.1750000144277772,
+      "central_width": null,
+      "central_depth": null,
+      "central_chord_ratio": null,
+      "n_components": 2
+    },
+    {
+      "z": 0.1850000144277772,
+      "central_width": null,
+      "central_depth": null,
+      "central_chord_ratio": null,
+      "n_components": 2
+    },
+    {
+      "z": 0.1950000144277772,
+      "central_width": null,
+      "central_depth": null,
+      "central_chord_ratio": null,
+      "n_components": 2
+    },
+    {
+      "z": 0.2050000144277772,
+      "central_width": null,
+      "central_depth": null,
+      "central_chord_ratio": null,
+      "n_components": 2
+    },
+    {
+      "z": 0.2150000144277772,
+      "central_width": null,
+      "central_depth": null,
+      "central_chord_ratio": null,
+      "n_components": 2
+    },
+    {
+      "z": 0.2250000144277772,
+      "central_width": null,
+      "central_depth": null,
+      "central_chord_ratio": null,
+      "n_components": 2
+    },
+    {
+      "z": 0.2350000144277772,
+      "central_width": null,
+      "central_depth": null,
+      "central_chord_ratio": null,
+      "n_components": 2
+    },
+    {
+      "z": 0.2450000144277772,
+      "central_width": null,
+      "central_depth": null,
+      "central_chord_ratio": null,
+      "n_components": 2
+    },
+    {
+      "z": 0.2550000144277772,
+      "central_width": null,
+      "central_depth": null,
+      "central_chord_ratio": null,
+      "n_components": 2
+    },
+    {
+      "z": 0.2650000144277772,
+      "central_width": null,
+      "central_depth": null,
+      "central_chord_ratio": null,
+      "n_components": 2
+    },
+    {
+      "z": 0.2750000144277772,
+      "central_width": null,
+      "central_depth": null,
+      "central_chord_ratio": null,
+      "n_components": 2
+    },
+    {
+      "z": 0.2850000144277772,
+      "central_width": null,
+      "central_depth": null,
+      "central_chord_ratio": null,
+      "n_components": 2
+    },
+    {
+      "z": 0.2950000144277772,
+      "central_width": null,
+      "central_depth": null,
+      "central_chord_ratio": null,
+      "n_components": 2
+    },
+    {
+      "z": 0.3050000144277772,
+      "central_width": null,
+      "central_depth": null,
+      "central_chord_ratio": null,
+      "n_components": 2
+    },
+    {
+      "z": 0.3150000144277772,
+      "central_width": null,
+      "central_depth": null,
+      "central_chord_ratio": null,
+      "n_components": 2
+    },
+    {
+      "z": 0.3250000144277772,
+      "central_width": null,
+      "central_depth": null,
+      "central_chord_ratio": null,
+      "n_components": 2
+    },
+    {
+      "z": 0.3350000144277772,
+      "central_width": null,
+      "central_depth": null,
+      "central_chord_ratio": null,
+      "n_components": 2
+    },
+    {
+      "z": 0.3450000144277772,
+      "central_width": null,
+      "central_depth": null,
+      "central_chord_ratio": null,
+      "n_components": 2
+    },
+    {
+      "z": 0.35500001442777723,
+      "central_width": null,
+      "central_depth": null,
+      "central_chord_ratio": null,
+      "n_components": 2
+    },
+    {
+      "z": 0.3650000144277772,
+      "central_width": null,
+      "central_depth": null,
+      "central_chord_ratio": null,
+      "n_components": 2
+    },
+    {
+      "z": 0.3750000144277772,
+      "central_width": null,
+      "central_depth": null,
+      "central_chord_ratio": null,
+      "n_components": 2
+    },
+    {
+      "z": 0.3850000144277772,
+      "central_width": null,
+      "central_depth": null,
+      "central_chord_ratio": null,
+      "n_components": 2
+    },
+    {
+      "z": 0.3950000144277772,
+      "central_width": null,
+      "central_depth": null,
+      "central_chord_ratio": null,
+      "n_components": 2
+    },
+    {
+      "z": 0.4050000144277772,
+      "central_width": null,
+      "central_depth": null,
+      "central_chord_ratio": null,
+      "n_components": 2
+    },
+    {
+      "z": 0.41500001442777723,
+      "central_width": null,
+      "central_depth": null,
+      "central_chord_ratio": null,
+      "n_components": 2
+    },
+    {
+      "z": 0.4250000144277772,
+      "central_width": null,
+      "central_depth": null,
+      "central_chord_ratio": null,
+      "n_components": 2
+    },
+    {
+      "z": 0.4350000144277772,
+      "central_width": null,
+      "central_depth": null,
+      "central_chord_ratio": null,
+      "n_components": 2
+    },
+    {
+      "z": 0.4450000144277772,
+      "central_width": null,
+      "central_depth": null,
+      "central_chord_ratio": null,
+      "n_components": 2
+    },
+    {
+      "z": 0.4550000144277772,
+      "central_width": null,
+      "central_depth": null,
+      "central_chord_ratio": null,
+      "n_components": 2
+    },
+    {
+      "z": 0.4650000144277772,
+      "central_width": null,
+      "central_depth": null,
+      "central_chord_ratio": null,
+      "n_components": 2
+    },
+    {
+      "z": 0.47500001442777723,
+      "central_width": null,
+      "central_depth": null,
+      "central_chord_ratio": null,
+      "n_components": 2
+    },
+    {
+      "z": 0.4850000144277772,
+      "central_width": null,
+      "central_depth": null,
+      "central_chord_ratio": null,
+      "n_components": 2
+    },
+    {
+      "z": 0.4950000144277772,
+      "central_width": null,
+      "central_depth": null,
+      "central_chord_ratio": null,
+      "n_components": 2
+    },
+    {
+      "z": 0.5050000144277772,
+      "central_width": null,
+      "central_depth": null,
+      "central_chord_ratio": null,
+      "n_components": 2
+    },
+    {
+      "z": 0.5150000144277772,
+      "central_width": null,
+      "central_depth": null,
+      "central_chord_ratio": null,
+      "n_components": 2
+    },
+    {
+      "z": 0.5250000144277772,
+      "central_width": null,
+      "central_depth": null,
+      "central_chord_ratio": null,
+      "n_components": 2
+    },
+    {
+      "z": 0.5350000144277772,
+      "central_width": null,
+      "central_depth": null,
+      "central_chord_ratio": null,
+      "n_components": 2
+    },
+    {
+      "z": 0.5450000144277772,
+      "central_width": null,
+      "central_depth": null,
+      "central_chord_ratio": null,
+      "n_components": 2
+    },
+    {
+      "z": 0.5550000144277772,
+      "central_width": null,
+      "central_depth": null,
+      "central_chord_ratio": null,
+      "n_components": 2
+    },
+    {
+      "z": 0.5650000144277773,
+      "central_width": null,
+      "central_depth": null,
+      "central_chord_ratio": null,
+      "n_components": 2
+    },
+    {
+      "z": 0.5750000144277773,
+      "central_width": null,
+      "central_depth": null,
+      "central_chord_ratio": null,
+      "n_components": 2
+    },
+    {
+      "z": 0.5850000144277772,
+      "central_width": null,
+      "central_depth": null,
+      "central_chord_ratio": null,
+      "n_components": 2
+    },
+    {
+      "z": 0.5950000144277772,
+      "central_width": null,
+      "central_depth": null,
+      "central_chord_ratio": null,
+      "n_components": 2
+    },
+    {
+      "z": 0.6050000144277772,
+      "central_width": null,
+      "central_depth": null,
+      "central_chord_ratio": null,
+      "n_components": 2
+    },
+    {
+      "z": 0.6150000144277772,
+      "central_width": null,
+      "central_depth": null,
+      "central_chord_ratio": null,
+      "n_components": 2
+    },
+    {
+      "z": 0.6250000144277772,
+      "central_width": null,
+      "central_depth": null,
+      "central_chord_ratio": null,
+      "n_components": 2
+    },
+    {
+      "z": 0.6350000144277772,
+      "central_width": null,
+      "central_depth": null,
+      "central_chord_ratio": null,
+      "n_components": 2
+    },
+    {
+      "z": 0.6450000144277772,
+      "central_width": null,
+      "central_depth": null,
+      "central_chord_ratio": null,
+      "n_components": 2
+    },
+    {
+      "z": 0.6550000144277772,
+      "central_width": null,
+      "central_depth": null,
+      "central_chord_ratio": null,
+      "n_components": 2
+    },
+    {
+      "z": 0.6650000144277772,
+      "central_width": null,
+      "central_depth": null,
+      "central_chord_ratio": null,
+      "n_components": 2
+    },
+    {
+      "z": 0.6750000144277772,
+      "central_width": null,
+      "central_depth": null,
+      "central_chord_ratio": null,
+      "n_components": 2
+    },
+    {
+      "z": 0.6850000144277772,
+      "central_width": null,
+      "central_depth": null,
+      "central_chord_ratio": null,
+      "n_components": 2
+    },
+    {
+      "z": 0.6950000144277773,
+      "central_width": null,
+      "central_depth": null,
+      "central_chord_ratio": null,
+      "n_components": 2
+    },
+    {
+      "z": 0.7050000144277773,
+      "central_width": null,
+      "central_depth": null,
+      "central_chord_ratio": null,
+      "n_components": 2
+    },
+    {
+      "z": 0.7150000144277772,
+      "central_width": null,
+      "central_depth": null,
+      "central_chord_ratio": null,
+      "n_components": 2
+    },
+    {
+      "z": 0.7250000144277772,
+      "central_width": null,
+      "central_depth": null,
+      "central_chord_ratio": null,
+      "n_components": 2
+    },
+    {
+      "z": 0.7350000144277772,
+      "central_width": null,
+      "central_depth": null,
+      "central_chord_ratio": null,
+      "n_components": 2
+    },
+    {
+      "z": 0.7450000144277772,
+      "central_width": null,
+      "central_depth": null,
+      "central_chord_ratio": null,
+      "n_components": 2
+    },
+    {
+      "z": 0.7550000144277772,
+      "central_width": null,
+      "central_depth": null,
+      "central_chord_ratio": null,
+      "n_components": 2
+    },
+    {
+      "z": 0.7650000144277772,
+      "central_width": null,
+      "central_depth": null,
+      "central_chord_ratio": null,
+      "n_components": 2
+    },
+    {
+      "z": 0.7750000144277772,
+      "central_width": null,
+      "central_depth": null,
+      "central_chord_ratio": null,
+      "n_components": 2
+    },
+    {
+      "z": 0.7850000144277772,
+      "central_width": null,
+      "central_depth": null,
+      "central_chord_ratio": null,
+      "n_components": 2
+    },
+    {
+      "z": 0.7950000144277772,
+      "central_width": null,
+      "central_depth": null,
+      "central_chord_ratio": null,
+      "n_components": 2
+    },
+    {
+      "z": 0.8050000144277772,
+      "central_width": null,
+      "central_depth": null,
+      "central_chord_ratio": null,
+      "n_components": 4
+    },
+    {
+      "z": 0.8150000144277773,
+      "central_width": null,
+      "central_depth": null,
+      "central_chord_ratio": null,
+      "n_components": 8
+    },
+    {
+      "z": 0.8250000144277773,
+      "central_width": null,
+      "central_depth": null,
+      "central_chord_ratio": null,
+      "n_components": 8
+    },
+    {
+      "z": 0.8350000144277773,
+      "central_width": 0.37684220638869903,
+      "central_depth": 0.197858304539068,
+      "central_chord_ratio": 0.4277081629035916,
+      "n_components": 7
+    },
+    {
+      "z": 0.8450000144277772,
+      "central_width": 0.3726863955725691,
+      "central_depth": 0.20396505108014573,
+      "central_chord_ratio": 0.6298952150380055,
+      "n_components": 7
+    },
+    {
+      "z": 0.8550000144277772,
+      "central_width": 0.36864008354592775,
+      "central_depth": 0.21169391056800324,
+      "central_chord_ratio": 0.7583193918118583,
+      "n_components": 9
+    },
+    {
+      "z": 0.8650000144277772,
+      "central_width": 0.3649648756925771,
+      "central_depth": 0.2245377867497575,
+      "central_chord_ratio": 0.801253517887253,
+      "n_components": 7
+    },
+    {
+      "z": 0.8750000144277772,
+      "central_width": 0.3609767213300131,
+      "central_depth": 0.2339340230904029,
+      "central_chord_ratio": 0.8212200429964384,
+      "n_components": 5
+    },
+    {
+      "z": 0.8850000144277772,
+      "central_width": 0.35675456672482403,
+      "central_depth": 0.24294229243089377,
+      "central_chord_ratio": 0.8320358489453401,
+      "n_components": 5
+    },
+    {
+      "z": 0.8950000144277772,
+      "central_width": 0.35112076827307603,
+      "central_depth": 0.24676028188655152,
+      "central_chord_ratio": 0.8446229172213852,
+      "n_components": 3
+    },
+    {
+      "z": 0.9050000144277772,
+      "central_width": 0.3456478418574903,
+      "central_depth": 0.25017561916522313,
+      "central_chord_ratio": 0.8496091099721784,
+      "n_components": 3
+    },
+    {
+      "z": 0.9150000144277772,
+      "central_width": 0.34052049821613856,
+      "central_depth": 0.2528046470026068,
+      "central_chord_ratio": 0.8552155600119874,
+      "n_components": 3
+    },
+    {
+      "z": 0.9250000144277772,
+      "central_width": 0.33643469142371146,
+      "central_depth": 0.25206967302514055,
+      "central_chord_ratio": 0.870892044141698,
+      "n_components": 3
+    },
+    {
+      "z": 0.9350000144277772,
+      "central_width": 0.3337192954610002,
+      "central_depth": 0.25155157407465656,
+      "central_chord_ratio": 0.8870470196225332,
+      "n_components": 3
+    },
+    {
+      "z": 0.9450000144277773,
+      "central_width": 0.3300068383111562,
+      "central_depth": 0.2518312327244068,
+      "central_chord_ratio": 0.9037263438153696,
+      "n_components": 3
+    },
+    {
+      "z": 0.9550000144277773,
+      "central_width": 0.3239042218837821,
+      "central_depth": 0.24988842144045637,
+      "central_chord_ratio": 0.9222133888632121,
+      "n_components": 3
+    },
+    {
+      "z": 0.9650000144277772,
+      "central_width": 0.31780160545640807,
+      "central_depth": 0.2479762854861841,
+      "central_chord_ratio": 0.9347217737095925,
+      "n_components": 3
+    },
+    {
+      "z": 0.9750000144277772,
+      "central_width": 0.3142026276467251,
+      "central_depth": 0.24608482678568167,
+      "central_chord_ratio": 0.9474289786178095,
+      "n_components": 3
+    },
+    {
+      "z": 0.9850000144277772,
+      "central_width": 0.31107750731369527,
+      "central_depth": 0.2432120909675164,
+      "central_chord_ratio": 0.9614741662178642,
+      "n_components": 3
+    },
+    {
+      "z": 0.9950000144277772,
+      "central_width": 0.3076612774937002,
+      "central_depth": 0.23993269926585134,
+      "central_chord_ratio": 0.9690530173673698,
+      "n_components": 3
+    },
+    {
+      "z": 1.005000014427777,
+      "central_width": 0.30400681827482856,
+      "central_depth": 0.23665330756418632,
+      "central_chord_ratio": 0.9768419143583952,
+      "n_components": 3
+    },
+    {
+      "z": 1.015000014427777,
+      "central_width": 0.3020969980626819,
+      "central_depth": 0.23266231810466997,
+      "central_chord_ratio": 0.9786267036939491,
+      "n_components": 3
+    },
+    {
+      "z": 1.025000014427777,
+      "central_width": 0.3027261593564002,
+      "central_depth": 0.22863416506986772,
+      "central_chord_ratio": 0.9718305667031871,
+      "n_components": 3
+    },
+    {
+      "z": 1.0350000144277771,
+      "central_width": 0.304081269685059,
+      "central_depth": 0.22445897866067976,
+      "central_chord_ratio": 0.9637011426388062,
+      "n_components": 3
+    },
+    {
+      "z": 1.0450000144277771,
+      "central_width": 0.3059298004311005,
+      "central_depth": 0.22130559546316642,
+      "central_chord_ratio": 0.9729381929761625,
+      "n_components": 3
+    },
+    {
+      "z": 1.0550000144277771,
+      "central_width": 0.3062964875601575,
+      "central_depth": 0.22001264821644617,
+      "central_chord_ratio": 0.9714733946099625,
+      "n_components": 3
+    },
+    {
+      "z": 1.0650000144277771,
+      "central_width": 0.30535795702078145,
+      "central_depth": 0.22000013374991803,
+      "central_chord_ratio": 0.9682274000994026,
+      "n_components": 3
+    },
+    {
+      "z": 1.0750000144277772,
+      "central_width": 0.30299652552266076,
+      "central_depth": 0.2204955805875123,
+      "central_chord_ratio": 0.9679049031595516,
+      "n_components": 3
+    },
+    {
+      "z": 1.0850000144277772,
+      "central_width": 0.29949349884669874,
+      "central_depth": 0.22146095241274016,
+      "central_chord_ratio": 0.9682952433268811,
+      "n_components": 3
+    },
+    {
+      "z": 1.0950000144277772,
+      "central_width": 0.29791879838525176,
+      "central_depth": 0.22236087132213211,
+      "central_chord_ratio": 0.9689773652378644,
+      "n_components": 3
+    },
+    {
+      "z": 1.1050000144277772,
+      "central_width": 0.29733058980485805,
+      "central_depth": 0.22382041358868746,
+      "central_chord_ratio": 0.9722775031163667,
+      "n_components": 3
+    },
+    {
+      "z": 1.1150000144277772,
+      "central_width": 0.2962813373215233,
+      "central_depth": 0.22628078756018555,
+      "central_chord_ratio": 0.9782774542313893,
+      "n_components": 3
+    },
+    {
+      "z": 1.1250000144277772,
+      "central_width": 0.29687555649391345,
+      "central_depth": 0.22921570224506926,
+      "central_chord_ratio": 0.9828023186504393,
+      "n_components": 3
+    },
+    {
+      "z": 1.1350000144277772,
+      "central_width": 0.29801582882779243,
+      "central_depth": 0.23166447287200562,
+      "central_chord_ratio": 0.986453679674271,
+      "n_components": 3
+    },
+    {
+      "z": 1.1450000144277772,
+      "central_width": 0.298430373344587,
+      "central_depth": 0.2336789557347692,
+      "central_chord_ratio": 0.9891752392635405,
+      "n_components": 3
+    },
+    {
+      "z": 1.1550000144277772,
+      "central_width": 0.30034704149139047,
+      "central_depth": 0.2356887199838858,
+      "central_chord_ratio": 0.9914906797518771,
+      "n_components": 3
+    },
+    {
+      "z": 1.165000014427777,
+      "central_width": 0.3065168242099351,
+      "central_depth": 0.23756193766097938,
+      "central_chord_ratio": 0.9909208782355373,
+      "n_components": 3
+    },
+    {
+      "z": 1.175000014427777,
+      "central_width": 0.3119295166573758,
+      "central_depth": 0.23843754574975123,
+      "central_chord_ratio": 0.9874232030776546,
+      "n_components": 3
+    },
+    {
+      "z": 1.185000014427777,
+      "central_width": 0.31648174315730176,
+      "central_depth": 0.23950562337439152,
+      "central_chord_ratio": 0.9833158835198038,
+      "n_components": 3
+    },
+    {
+      "z": 1.195000014427777,
+      "central_width": 0.32125966017058205,
+      "central_depth": 0.24013930837639952,
+      "central_chord_ratio": 0.9816832632400226,
+      "n_components": 3
+    },
+    {
+      "z": 1.205000014427777,
+      "central_width": 0.3270242092671305,
+      "central_depth": 0.24111487696238668,
+      "central_chord_ratio": 0.9800875112437974,
+      "n_components": 3
+    },
+    {
+      "z": 1.215000014427777,
+      "central_width": 0.33270818319599094,
+      "central_depth": 0.24190495941971885,
+      "central_chord_ratio": 0.978442304142911,
+      "n_components": 3
+    },
+    {
+      "z": 1.225000014427777,
+      "central_width": 0.3380371380989968,
+      "central_depth": 0.24189465899491736,
+      "central_chord_ratio": 0.9783973694295279,
+      "n_components": 3
+    },
+    {
+      "z": 1.235000014427777,
+      "central_width": 0.3429209408446569,
+      "central_depth": 0.24332796591693456,
+      "central_chord_ratio": 0.9661642133504246,
+      "n_components": 3
+    },
+    {
+      "z": 1.245000014427777,
+      "central_width": 0.3468951373986382,
+      "central_depth": 0.24461896058663707,
+      "central_chord_ratio": 0.9522204036534823,
+      "n_components": 3
+    },
+    {
+      "z": 1.255000014427777,
+      "central_width": 0.34653412144762696,
+      "central_depth": 0.24541948433076427,
+      "central_chord_ratio": 0.9364326833337974,
+      "n_components": 3
+    },
+    {
+      "z": 1.265000014427777,
+      "central_width": 0.34637774450180137,
+      "central_depth": 0.24453153624841673,
+      "central_chord_ratio": 0.9233297551340905,
+      "n_components": 3
+    },
+    {
+      "z": 1.275000014427777,
+      "central_width": 0.34791504249815464,
+      "central_depth": 0.2437237343079136,
+      "central_chord_ratio": 0.9137168954590015,
+      "n_components": 3
+    },
+    {
+      "z": 1.2850000144277771,
+      "central_width": 0.35077051124053193,
+      "central_depth": 0.2430895376075069,
+      "central_chord_ratio": 0.9034211680919586,
+      "n_components": 3
+    },
+    {
+      "z": 1.2950000144277771,
+      "central_width": 0.3528658145032125,
+      "central_depth": 0.24032640151206974,
+      "central_chord_ratio": 0.8998255945451492,
+      "n_components": 3
+    },
+    {
+      "z": 1.3050000144277771,
+      "central_width": 0.5330630970798109,
+      "central_depth": 0.23728231922158377,
+      "central_chord_ratio": 0.8947535818972293,
+      "n_components": 1
+    },
+    {
+      "z": 1.3150000144277771,
+      "central_width": 0.5324809934714272,
+      "central_depth": 0.23315728791936136,
+      "central_chord_ratio": 0.8937370521631152,
+      "n_components": 1
+    },
+    {
+      "z": 1.3250000144277772,
+      "central_width": 0.5321726208417924,
+      "central_depth": 0.22765600181185436,
+      "central_chord_ratio": 0.896503174882479,
+      "n_components": 1
+    },
+    {
+      "z": 1.3350000144277772,
+      "central_width": 0.5317521226832336,
+      "central_depth": 0.22224586492882337,
+      "central_chord_ratio": 0.8963935175539204,
+      "n_components": 1
+    },
+    {
+      "z": 1.3450000144277772,
+      "central_width": 0.5311191781590345,
+      "central_depth": 0.21615638592694042,
+      "central_chord_ratio": 0.8964689262692852,
+      "n_components": 1
+    },
+    {
+      "z": 1.3550000144277772,
+      "central_width": 0.5295207481033162,
+      "central_depth": 0.2096876071701878,
+      "central_chord_ratio": 0.8984130043957874,
+      "n_components": 1
+    },
+    {
+      "z": 1.3650000144277772,
+      "central_width": 0.5277645296981281,
+      "central_depth": 0.20270883442003307,
+      "central_chord_ratio": 0.8964590510832092,
+      "n_components": 1
+    },
+    {
+      "z": 1.3750000144277772,
+      "central_width": 0.5230556683861957,
+      "central_depth": 0.19545561537249406,
+      "central_chord_ratio": 0.8946899002884505,
+      "n_components": 1
+    },
+    {
+      "z": 1.3850000144277772,
+      "central_width": 0.5179162803804686,
+      "central_depth": 0.18736933329473293,
+      "central_chord_ratio": 0.8960082177542216,
+      "n_components": 1
+    },
+    {
+      "z": 1.3950000144277772,
+      "central_width": 0.5070132701497382,
+      "central_depth": 0.1787984960699579,
+      "central_chord_ratio": 0.8900269882913889,
+      "n_components": 1
+    },
+    {
+      "z": 1.4050000144277772,
+      "central_width": 0.4943525610689464,
+      "central_depth": 0.17057825650880645,
+      "central_chord_ratio": 0.8915528445335832,
+      "n_components": 1
+    },
+    {
+      "z": 1.415000014427777,
+      "central_width": 0.4778100531819989,
+      "central_depth": 0.16307818830301835,
+      "central_chord_ratio": 0.8953654013345405,
+      "n_components": 1
+    },
+    {
+      "z": 1.425000014427777,
+      "central_width": 0.4479048190700333,
+      "central_depth": 0.1551699471755228,
+      "central_chord_ratio": 0.9031848482261952,
+      "n_components": 1
+    },
+    {
+      "z": 1.435000014427777,
+      "central_width": 0.4154901019255792,
+      "central_depth": 0.14691001751162197,
+      "central_chord_ratio": 0.9170929923916529,
+      "n_components": 1
+    },
+    {
+      "z": 1.445000014427777,
+      "central_width": 0.38024785502933633,
+      "central_depth": 0.13754624054129042,
+      "central_chord_ratio": 0.9554053183746816,
+      "n_components": 1
+    },
+    {
+      "z": 1.455000014427777,
+      "central_width": 0.3306745053146881,
+      "central_depth": 0.13124368386968005,
+      "central_chord_ratio": 0.9849141155599578,
+      "n_components": 1
+    },
+    {
+      "z": 1.465000014427777,
+      "central_width": 0.2565144239094202,
+      "central_depth": 0.12959720078792464,
+      "central_chord_ratio": 0.9940705353515759,
+      "n_components": 1
+    },
+    {
+      "z": 1.475000014427777,
+      "central_width": 0.17001807382318468,
+      "central_depth": 0.12933437317128693,
+      "central_chord_ratio": 0.9999999999794642,
+      "n_components": 1
+    },
+    {
+      "z": 1.485000014427777,
+      "central_width": 0.1347658081638128,
+      "central_depth": 0.13195680494045608,
+      "central_chord_ratio": 0.9999999999919905,
+      "n_components": 1
+    },
+    {
+      "z": 1.495000014427777,
+      "central_width": 0.12257357450618821,
+      "central_depth": 0.13682318843238062,
+      "central_chord_ratio": 0.9999999999983991,
+      "n_components": 1
+    },
+    {
+      "z": 1.505000014427777,
+      "central_width": 0.11740990035383787,
+      "central_depth": 0.17172893736822845,
+      "central_chord_ratio": 1.0,
+      "n_components": 1
+    },
+    {
+      "z": 1.515000014427777,
+      "central_width": 0.11523653938117814,
+      "central_depth": 0.17569689023606275,
+      "central_chord_ratio": 1.0,
+      "n_components": 1
+    },
+    {
+      "z": 1.525000014427777,
+      "central_width": 0.11632960095472432,
+      "central_depth": 0.17464120798084917,
+      "central_chord_ratio": 1.0,
+      "n_components": 1
+    },
+    {
+      "z": 1.5350000144277771,
+      "central_width": 0.11756058299289811,
+      "central_depth": 0.17910912544931265,
+      "central_chord_ratio": 1.0,
+      "n_components": 1
+    },
+    {
+      "z": 1.5450000144277771,
+      "central_width": 0.12297155179945068,
+      "central_depth": 0.1771949888080678,
+      "central_chord_ratio": 1.0,
+      "n_components": 1
+    },
+    {
+      "z": 1.5550000144277771,
+      "central_width": 0.13154350003235987,
+      "central_depth": 0.1842340115045853,
+      "central_chord_ratio": 1.0,
+      "n_components": 1
+    },
+    {
+      "z": 1.5650000144277771,
+      "central_width": 0.1381897280523162,
+      "central_depth": 0.1810017465526642,
+      "central_chord_ratio": 0.9993287666332794,
+      "n_components": 1
+    },
+    {
+      "z": 1.5750000144277772,
+      "central_width": 0.14732438877944076,
+      "central_depth": 0.19331169994981356,
+      "central_chord_ratio": 1.0,
+      "n_components": 1
+    },
+    {
+      "z": 1.5850000144277772,
+      "central_width": 0.1719566511341885,
+      "central_depth": 0.20548198454443353,
+      "central_chord_ratio": 1.0,
+      "n_components": 1
+    },
+    {
+      "z": 1.5950000144277772,
+      "central_width": 0.17531460476225197,
+      "central_depth": 0.20820119243159382,
+      "central_chord_ratio": 1.0,
+      "n_components": 3
+    },
+    {
+      "z": 1.6050000144277772,
+      "central_width": 0.17730894542992706,
+      "central_depth": 0.20735234490298513,
+      "central_chord_ratio": 1.0,
+      "n_components": 1
+    },
+    {
+      "z": 1.6150000144277772,
+      "central_width": 0.18239611962888339,
+      "central_depth": 0.20595665078657738,
+      "central_chord_ratio": 1.0,
+      "n_components": 3
+    },
+    {
+      "z": 1.6250000144277772,
+      "central_width": 0.1820897212006694,
+      "central_depth": 0.2081465673595178,
+      "central_chord_ratio": 1.0,
+      "n_components": 1
+    },
+    {
+      "z": 1.6350000144277772,
+      "central_width": 0.15427510514941542,
+      "central_depth": 0.2134239647288243,
+      "central_chord_ratio": 1.0,
+      "n_components": 3
+    },
+    {
+      "z": 1.6450000144277772,
+      "central_width": 0.1529837718213448,
+      "central_depth": 0.2175225095743462,
+      "central_chord_ratio": 1.0,
+      "n_components": 1
+    },
+    {
+      "z": 1.6550000144277772,
+      "central_width": 0.15221604266486533,
+      "central_depth": 0.2175741051204167,
+      "central_chord_ratio": 0.9989132517678201,
+      "n_components": 1
+    },
+    {
+      "z": 1.6650000144277772,
+      "central_width": 0.15064766954888936,
+      "central_depth": 0.21562218887387782,
+      "central_chord_ratio": 0.9989295344069765,
+      "n_components": 1
+    },
+    {
+      "z": 1.675000014427777,
+      "central_width": 0.14814487348721106,
+      "central_depth": 0.2097977920112691,
+      "central_chord_ratio": 0.999440954347335,
+      "n_components": 1
+    },
+    {
+      "z": 1.685000014427777,
+      "central_width": 0.14524276228855917,
+      "central_depth": 0.2016539430998832,
+      "central_chord_ratio": 1.0,
+      "n_components": 1
+    },
+    {
+      "z": 1.695000014427777,
+      "central_width": 0.14012423023981013,
+      "central_depth": 0.19073492225334715,
+      "central_chord_ratio": 1.0,
+      "n_components": 1
+    },
+    {
+      "z": 1.705000014427777,
+      "central_width": 0.1310774284809849,
+      "central_depth": 0.17834020190381442,
+      "central_chord_ratio": 1.0,
+      "n_components": 1
+    },
+    {
+      "z": 1.715000014427777,
+      "central_width": 0.1172666774518611,
+      "central_depth": 0.15870160816126816,
+      "central_chord_ratio": 1.0,
+      "n_components": 1
+    },
+    {
+      "z": 1.725000014427777,
+      "central_width": 0.09800092006337162,
+      "central_depth": 0.13218311742216537,
+      "central_chord_ratio": 1.0,
+      "n_components": 1
+    },
+    {
+      "z": 1.7350000095367433,
+      "central_width": 0.05942701471252994,
+      "central_depth": 0.07584752803193999,
+      "central_chord_ratio": 1.0,
+      "n_components": 1
+    }
+  ],
+  "input": {
+    "file": "C:\\Users\\dohwa\\AppData\\Local\\Temp\\claude\\38fab8ca4d56512e\\c0b63213-a417-4d37-93ab-c89856f74b0f\\scratchpad\\c03b\\visitor-male-growth.blend",
+    "object": "Body",
+    "object_selected_by": "arg:--object",
+    "armature": "visitor_male_Rig",
+    "armature_selected_by": "modifier",
+    "armature_bones_raw": [
+      "Root",
+      "Hips",
+      "Spine",
+      "Spine1",
+      "Spine2",
+      "LeftShoulder",
+      "LeftArm",
+      "LeftForeArm",
+      "LeftHand",
+      "LeftHandIndex1",
+      "LeftHandIndex2",
+      "LeftHandIndex3",
+      "LeftHandMiddle1",
+      "LeftHandMiddle2",
+      "LeftHandMiddle3",
+      "LeftHandPinky1",
+      "LeftHandPinky2",
+      "LeftHandPinky3",
+      "LeftHandRing1",
+      "LeftHandRing2",
+      "LeftHandRing3",
+      "LeftHandThumb1",
+      "LeftHandThumb2",
+      "LeftHandThumb3",
+      "RightShoulder",
+      "RightArm",
+      "RightForeArm",
+      "RightHand",
+      "RightHandIndex1",
+      "RightHandIndex2",
+      "RightHandIndex3",
+      "RightHandMiddle1",
+      "RightHandMiddle2",
+      "RightHandMiddle3",
+      "RightHandPinky1",
+      "RightHandPinky2",
+      "RightHandPinky3",
+      "RightHandRing1",
+      "RightHandRing2",
+      "RightHandRing3",
+      "RightHandThumb1",
+      "RightHandThumb2",
+      "RightHandThumb3",
+      "Neck",
+      "Head",
+      "LeftUpLeg",
+      "LeftLeg",
+      "LeftFoot",
+      "LeftToeBase",
+      "RightUpLeg",
+      "RightLeg",
+      "RightFoot",
+      "RightToeBase"
+    ],
+    "shape_keys_applied": {},
+    "frame": 1,
+    "scale": 1.0,
+    "modifiers": [
+      "ARMATURE"
+    ],
+    "arm_angle_normalization": {
+      "target_deg": "12.0",
+      "applied": {
+        "left": {
+          "before_deg": 41.11612179582116,
+          "after_deg": 11.99999305838016,
+          "changed": true
+        },
+        "right": {
+          "before_deg": 41.11612179582116,
+          "after_deg": 11.99999305838016,
+          "changed": true
+        }
+      }
+    }
+  },
+  "blender": "4.5.15 LTS",
+  "timestamp": "2026-11-04T14:13:07+0900",
+  "character": "visitor_male",
+  "variant": null,
+  "subject": "visitor_male",
+  "constraints_file": "C:\\Users\\dohwa\\Desktop\\MIND GYM\\assets-src\\scripts\\measure\\constraints.json",
+  "constraints_version": "0.3.0-d11",
+  "checks": [
+    {
+      "id": "H",
+      "level": "nominal",
+      "status": "pass",
+      "metric": "stature",
+      "desc": "키 1.74 m ±2%",
+      "actual": 1.739999995108966,
+      "target": 1.74,
+      "range": [
+        1.7052,
+        1.7748
+      ]
+    },
+    {
+      "id": "VOL",
+      "level": "constraint",
+      "status": "pass",
+      "metric": "volume_m3",
+      "desc": "체적 0.069 m³ ±10% (체중/1.05 g/cm³)",
+      "actual": 0.07327524136227212,
+      "target": 0.069,
+      "range": [
+        0.06210000000000001,
+        0.07590000000000001
+      ]
+    },
+    {
+      "id": "B6a",
+      "level": "constraint",
+      "status": "fail",
+      "metric": "shoulder_to_waist",
+      "desc": "방문자 남 Lv1 어깨/허리 1.45~1.70 (D11)",
+      "actual": 1.7894145929990795,
+      "range": [
+        1.45,
+        1.7
+      ]
+    },
+    {
+      "id": "B6b",
+      "level": "constraint",
+      "status": "pass",
+      "metric": "thigh_to_waist",
+      "desc": "방문자 남 Lv1 허벅지/허리 0.50~0.60 (D11)",
+      "actual": 0.5915354067801178,
+      "range": [
+        0.5,
+        0.6
+      ]
+    }
+  ],
+  "checks_summary": {
+    "pass": 3,
+    "fail": 1,
+    "skip": 0,
+    "info": 0
+  }
+}

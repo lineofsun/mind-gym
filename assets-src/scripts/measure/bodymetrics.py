@@ -6,19 +6,22 @@ T06.md "G1 판정 메모 A. 계측 프로토콜" 구현:
 
 알고리즘
   1. 모든 메시 edge 에 대해 평면 교차점을 한 번만 계산(공유 edge → 동일 점)하고,
-     교차 edge 가 정확히 2개인 삼각형마다 선분(edge id 쌍)을 만든다.
+     교차 edge 가 정확히 2개인 삼각형마다 선분(edge id 쌍)을 만든다. GLB 처럼 정점이 복제된 메시는 먼저 용접한다.
   2. edge id 를 노드로 union-find → 닫힌 윤곽(loop) = 연결 성분. 부동소수 매칭 없음.
-  3. 서로 다른 아일랜드가 겹치는 경우(팔이 몸통에 박혀 있는 합성 메시, 분절 로봇 등)는
-     2D 포함·교차 검사로 윤곽을 합친다.
+  3. 서로 다른 아일랜드가 겹치는 경우(팔이 몸통에 박힌 합성 메시, 분절 로봇 등)는 2D 포함·교차 검사로 윤곽을 합친다.
+     merge_mode="all" 은 겹치는 모든 윤곽을, "central" 은 중심선을 포함하는 윤곽끼리만 합친다(팔·손이 몸통을 뚫어도 섞이지 않음).
   4. "중앙 성분" = X 범위가 중심선(x_center)을 포함하는 성분 중 둘레가 가장 긴 것.
-     "한쪽 성분" = 중심선 한쪽에 있는 성분 중 둘레가 가장 긴 것(허벅지·종아리).
+     "한쪽 성분" = 중심선 한쪽에 있는 성분 중 둘레가 가장 긴 것(허벅지·종아리). 좌우가 맞닿아 한 성분이면
+     중심선 기준 반폭(umax - x_center)으로 '한쪽' 폭을 잰다(split_merged).
+  5. 가랑이 = 아래에서 위로 훑어 중앙 성분이 처음 생기면서 중심선 두께(chord)가 성분 두께의 min_chord_ratio 이상인 높이.
+     맞닿은 허벅지는 중심선에서 얇게 겹치므로(chord 작음) 가랑이로 오인하지 않는다.
 
 좌표: u = X(폭), v = Y(두께), 높이 = Z. 단위는 입력 그대로(미터 권장).
 """
 from __future__ import annotations
 
 import math
-from dataclasses import dataclass, field
+from dataclasses import dataclass
 
 import numpy as np
 
@@ -30,6 +33,7 @@ import numpy as np
 class Component:
     points: np.ndarray            # (K, 2) 평면 내 좌표 (u, v)
     segments: np.ndarray          # (S, 2) points 인덱스
+    points3d: np.ndarray | None = None   # (K, 3) 월드 좌표 (팔 본 근접 검사용)
     umin: float = 0.0
     umax: float = 0.0
     vmin: float = 0.0
@@ -66,6 +70,23 @@ class Component:
 
     def contains_u(self, u: float, tol: float = 0.0) -> bool:
         return (self.umin - tol) <= u <= (self.umax + tol)
+
+    def chord_at_u(self, u: float) -> float:
+        """수직선 u 와 윤곽 선분의 교차 v 값 범위(max-min). 교차가 2개 미만이면 0."""
+        p = self.points
+        a = p[self.segments[:, 0]]
+        b = p[self.segments[:, 1]]
+        cond = (a[:, 0] > u) != (b[:, 0] > u)
+        if cond.sum() < 2:
+            return 0.0
+        a, b = a[cond], b[cond]
+        t = (u - a[:, 0]) / (b[:, 0] - a[:, 0])
+        v = a[:, 1] + t * (b[:, 1] - a[:, 1])
+        return float(v.max() - v.min())
+
+    def half_width(self, u_center: float, side: str) -> float:
+        """중심선 기준 한쪽 폭 (맞닿은 허벅지용). side='left' → +X 쪽."""
+        return (self.umax - u_center) if side == "left" else (u_center - self.umin)
 
     def as_dict(self) -> dict:
         return {
@@ -122,7 +143,7 @@ def _loops_overlap(a: Component, b: Component) -> bool:
     return _segments_intersect_any(pa1, pa2, pb1, pb2)
 
 
-def _merge_components(comps: list[Component]) -> list[Component]:
+def _merge_components(comps: list) -> list:
     n = len(comps)
     if n <= 1:
         return comps
@@ -140,7 +161,7 @@ def _merge_components(comps: list[Component]) -> list[Component]:
                 continue
             if _loops_overlap(comps[i], comps[j]):
                 parent[find(i)] = find(j)
-    groups: dict[int, list[int]] = {}
+    groups: dict = {}
     for i in range(n):
         groups.setdefault(find(i), []).append(i)
     out = []
@@ -148,15 +169,31 @@ def _merge_components(comps: list[Component]) -> list[Component]:
         if len(members) == 1:
             out.append(comps[members[0]])
             continue
-        pts, segs, off = [], [], 0
+        pts, p3, segs, off = [], [], [], 0
         for m in members:
             c = comps[m]
             pts.append(c.points)
+            if c.points3d is not None:
+                p3.append(c.points3d)
             segs.append(c.segments + off)
             off += len(c.points)
-        merged = Component(np.concatenate(pts), np.concatenate(segs), merged_from=len(members)).finalize()
+        p3d = np.concatenate(p3) if len(p3) == len(members) else None
+        merged = Component(np.concatenate(pts), np.concatenate(segs), points3d=p3d, merged_from=len(members)).finalize()
         out.append(merged)
     return out
+
+
+def point_segment_distance(points: np.ndarray, a, b) -> np.ndarray:
+    """points (N,3) 과 선분 a-b 의 거리."""
+    a = np.asarray(a, dtype=np.float64)
+    b = np.asarray(b, dtype=np.float64)
+    ab = b - a
+    L2 = float(ab @ ab)
+    if L2 <= 1e-18:
+        return np.linalg.norm(points - a, axis=1)
+    t = np.clip(((points - a) @ ab) / L2, 0.0, 1.0)
+    proj = a + t[:, None] * ab
+    return np.linalg.norm(points - proj, axis=1)
 
 
 # ---------------------------------------------------------------------------
@@ -214,7 +251,6 @@ class SliceMesh:
                 i = parent[i]
             return i
 
-        # edge → 삼각형 목록 (2개짜리만 union)
         order = np.argsort(self.tri_edges.ravel(), kind="stable")
         eid = self.tri_edges.ravel()[order]
         tid = (np.arange(n * 3) // 3)[order]
@@ -240,7 +276,9 @@ class SliceMesh:
     def n_verts(self) -> int:
         return int(len(self.v))
 
-    def slice(self, origin, normal, u_axis, v_axis, merge_overlap: bool = True, min_points: int = 3) -> list[Component]:
+    def slice(self, origin, normal, u_axis, v_axis, merge_mode: str = "all", u_center: float = 0.0,
+              min_points: int = 3) -> list:
+        """평면으로 잘라 성분 목록을 돌려준다. merge_mode: 'all' | 'central' | 'none'."""
         origin = np.asarray(origin, dtype=np.float64)
         normal = np.asarray(normal, dtype=np.float64)
         normal = normal / np.linalg.norm(normal)
@@ -261,7 +299,6 @@ class SliceMesh:
         te = self.tri_edges[sel]
         order = np.argsort(~tc[sel], axis=1, kind="stable")[:, :2]
         seg_edges = np.take_along_axis(te, order, axis=1)  # (S,2) edge ids
-        # 교차점 (사용되는 edge 만)
         used, inv = np.unique(seg_edges, return_inverse=True)
         inv = inv.reshape(-1, 2)
         ea = self.edges[used, 0]
@@ -272,7 +309,6 @@ class SliceMesh:
         P = self.v[ea] + tpar[:, None] * (self.v[eb] - self.v[ea])
         rel = P - origin
         uv = np.stack([rel @ u_axis, rel @ v_axis], axis=1)
-        # union-find on used edges
         n = len(used)
         parent = list(range(n))
 
@@ -287,7 +323,7 @@ class SliceMesh:
             if ra != rb:
                 parent[ra] = rb
         labels = np.fromiter((find(i) for i in range(n)), dtype=np.int64, count=n)
-        comps: list[Component] = []
+        comps: list = []
         seg_labels = labels[inv[:, 0]]
         for lab in np.unique(labels):
             node_idx = np.nonzero(labels == lab)[0]
@@ -297,26 +333,30 @@ class SliceMesh:
             remap[node_idx] = np.arange(len(node_idx))
             segs = inv[seg_labels == lab]
             segs = remap[segs]
-            comps.append(Component(uv[node_idx], segs).finalize())
-        if merge_overlap:
+            comps.append(Component(uv[node_idx], segs, points3d=P[node_idx]).finalize())
+        if merge_mode == "all":
             comps = _merge_components(comps)
+        elif merge_mode == "central":
+            central = [c for c in comps if c.contains_u(u_center)]
+            others = [c for c in comps if not c.contains_u(u_center)]
+            comps = _merge_components(central) + others
         return comps
 
-    def slice_z(self, z: float, merge_overlap: bool = True) -> list[Component]:
-        return self.slice((0.0, 0.0, z), (0.0, 0.0, 1.0), (1.0, 0.0, 0.0), (0.0, 1.0, 0.0), merge_overlap)
+    def slice_z(self, z: float, merge_mode: str = "all", u_center: float = 0.0) -> list:
+        return self.slice((0.0, 0.0, z), (0.0, 0.0, 1.0), (1.0, 0.0, 0.0), (0.0, 1.0, 0.0), merge_mode, u_center)
 
 
 # ---------------------------------------------------------------------------
 # 성분 선택
 # ---------------------------------------------------------------------------
-def pick_central(comps: list[Component], u_center: float, tol: float = 0.0):
+def pick_central(comps: list, u_center: float, tol: float = 0.0):
     cands = [c for c in comps if c.contains_u(u_center, tol)]
     if not cands:
         return None
     return max(cands, key=lambda c: c.perimeter)
 
 
-def pick_side(comps: list[Component], u_center: float, side: str):
+def pick_side(comps: list, u_center: float, side: str):
     """side='left' → 캐릭터 왼쪽(+X). 중심선을 포함하는 성분은 제외."""
     sign = 1.0 if side == "left" else -1.0
     cands = [c for c in comps if not c.contains_u(u_center) and (c.cu - u_center) * sign > 0]
@@ -325,7 +365,7 @@ def pick_side(comps: list[Component], u_center: float, side: str):
     return max(cands, key=lambda c: c.perimeter)
 
 
-def pick_nearest(comps: list[Component], u: float, v: float):
+def pick_nearest(comps: list, u: float, v: float):
     if not comps:
         return None
     return min(comps, key=lambda c: (c.cu - u) ** 2 + (c.cv - v) ** 2)
@@ -347,34 +387,52 @@ def z_range(lo: float, hi: float, step: float, offset: float = 0.0) -> np.ndarra
 
 
 def scan_window(mesh: SliceMesh, lo: float, hi: float, step: float, u_center: float,
-                select: str = "central", measure: str = "width", mode: str = "max", offset: float = 0.0):
+                select: str = "central", measure: str = "width", mode: str = "max", offset: float = 0.0,
+                merge_mode: str = "all", split_merged: bool = False):
     """구간 [lo, hi] 를 step 으로 훑어 select 성분의 measure(width|depth|perimeter) 극값을 찾는다.
 
-    반환 dict: value, z, samples[{z, value, n_components}], missing(성분 없던 슬라이스 수)
+    select='left'/'right' 에서 한쪽 성분이 없고 split_merged=True 이면(허벅지 맞닿음) 중앙 성분의
+    중심선 기준 반폭을 쓴다(merged=True 로 표시).
+    반환 dict: value, z, component, samples[{z, value, n_components, merged}], missing, merged, n_merged_slices
     """
     best = None
     samples = []
     missing = 0
+    n_merged = 0
     for z in z_range(lo, hi, step, offset):
-        comps = mesh.slice_z(float(z))
+        comps = mesh.slice_z(float(z), merge_mode=merge_mode, u_center=u_center)
+        merged = False
+        val = None
         if select == "central":
             c = pick_central(comps, u_center)
+            if c is not None:
+                val = {"width": c.width, "depth": c.depth, "perimeter": c.perimeter}[measure]
         elif select in ("left", "right"):
-            c = pick_side(comps, u_center, select)
+            cc = pick_central(comps, u_center) if (split_merged and measure == "width") else None
+            if cc is not None:
+                # 가랑이 아래에서 중심선을 포함하는 성분은 맞닿은 양쪽 허벅지뿐이다 → 중심선 기준 반폭.
+                # (옆에 손·전완 윤곽이 있어도 그것을 '한쪽 성분'으로 고르지 않는다)
+                c, val, merged = cc, cc.half_width(u_center, select), True
+                n_merged += 1
+            else:
+                c = pick_side(comps, u_center, select)
+                if c is not None:
+                    val = {"width": c.width, "depth": c.depth, "perimeter": c.perimeter}[measure]
         else:
             raise ValueError(select)
-        if c is None:
+        if c is None or val is None:
             missing += 1
-            samples.append({"z": float(z), "value": None, "n_components": len(comps)})
+            samples.append({"z": float(z), "value": None, "n_components": len(comps), "merged": False})
             continue
-        val = {"width": c.width, "depth": c.depth, "perimeter": c.perimeter}[measure]
-        samples.append({"z": float(z), "value": float(val), "n_components": len(comps)})
+        samples.append({"z": float(z), "value": float(val), "n_components": len(comps), "merged": merged})
         if best is None or (mode == "max" and val > best[0]) or (mode == "min" and val < best[0]):
-            best = (float(val), float(z), c)
+            best = (float(val), float(z), c, merged)
     return {
         "value": None if best is None else best[0],
         "z": None if best is None else best[1],
         "component": None if best is None else best[2].as_dict(),
+        "merged": False if best is None else best[3],
+        "n_merged_slices": n_merged,
         "samples": samples,
         "missing": missing,
         "window": [float(min(lo, hi)), float(max(lo, hi))],
@@ -382,29 +440,49 @@ def scan_window(mesh: SliceMesh, lo: float, hi: float, step: float, u_center: fl
     }
 
 
-def find_crotch(mesh: SliceMesh, u_center: float, z_lo: float, z_hi: float, coarse: float = 0.005, fine: float = 0.001):
-    """[z_lo, z_hi] 를 아래서 위로 훑어 중앙 성분이 처음 생기는 높이(가랑이)를 찾는다."""
+def central_with_chord(mesh: SliceMesh, z: float, u_center: float, min_chord_ratio: float):
+    """z 에서 중앙 성분이 있고 중심선 두께(chord) 가 성분 두께의 min_chord_ratio 이상이면 (성분, 비율) 아니면 (None, 비율)."""
+    comps = mesh.slice_z(z, merge_mode="central", u_center=u_center)
+    c = pick_central(comps, u_center)
+    if c is None:
+        return None, None
+    ratio = c.chord_at_u(u_center) / max(c.depth, 1e-9)
+    return (c if ratio >= min_chord_ratio else None), ratio
+
+
+def find_crotch(mesh: SliceMesh, u_center: float, z_lo: float, z_hi: float, coarse: float = 0.005, fine: float = 0.001,
+                min_chord_ratio: float = 0.35):
+    """[z_lo, z_hi] 를 아래서 위로 훑어 '골반다운' 중앙 성분이 처음 생기는 높이(가랑이)를 찾는다.
+
+    맞닿은 허벅지는 중심선에서 얇게 겹쳐(chord ≪ 두께) 조건을 못 넘으므로 무릎 근처로 내려가지 않는다.
+    반환 (z 또는 None, 진단 dict)
+    """
     prev = None
     found = None
+    diag = {"min_chord_ratio": min_chord_ratio, "rejected_merged_levels": 0}
     for z in z_range(z_lo, z_hi, coarse, offset=coarse * 0.37):
-        comps = mesh.slice_z(float(z))
-        if pick_central(comps, u_center) is not None:
+        c, ratio = central_with_chord(mesh, float(z), u_center, min_chord_ratio)
+        if c is not None:
             found = float(z)
+            diag["chord_ratio_at_crotch"] = ratio
             break
+        if ratio is not None:
+            diag["rejected_merged_levels"] += 1
         prev = float(z)
     if found is None:
-        return None
+        return None, diag
     if prev is None:
-        return found  # 구간 시작부터 이미 합쳐져 있음
+        return found, diag
     for z in z_range(prev, found, fine, offset=fine * 0.37):
-        comps = mesh.slice_z(float(z))
-        if pick_central(comps, u_center) is not None:
-            return float(z)
-    return found
+        c, ratio = central_with_chord(mesh, float(z), u_center, min_chord_ratio)
+        if c is not None:
+            diag["chord_ratio_at_crotch"] = ratio
+            return float(z), diag
+    return found, diag
 
 
 def max_perimeter_along_bone(mesh: SliceMesh, head, tail, fractions=None, radius_hint: float = 0.3):
-    """본 축에 수직인 단면으로 head→tail 을 훑어 축에 가장 가까운 성분의 최대 둘레를 돌려준다."""
+    """본 축에 수직인 단면으로 head→tail 을 훑어 축에 가장 가까운 성분의 최대 둘레·최대 지름을 돌려준다."""
     head = np.asarray(head, dtype=np.float64)
     tail = np.asarray(tail, dtype=np.float64)
     axis = tail - head
@@ -422,7 +500,7 @@ def max_perimeter_along_bone(mesh: SliceMesh, head, tail, fractions=None, radius
     samples = []
     for f in fractions:
         origin = head + axis * (length * float(f))
-        comps = mesh.slice(origin, axis, u, v)
+        comps = mesh.slice(origin, axis, u, v, merge_mode="none")
         comps = [c for c in comps if math.hypot(c.cu, c.cv) <= radius_hint]
         c = pick_nearest(comps, 0.0, 0.0)
         if c is None:
@@ -476,7 +554,6 @@ def loft_rings(rings, segments: int = 96, cap: bool = True, axis_dir=None):
             tris.append((a0 + i, a0 + j, b0 + j))
             tris.append((a0 + i, b0 + j, b0 + i))
     if cap:
-        # 아래·위 뚜껑: 중심 정점 추가
         cb = len(verts)
         verts = np.concatenate([verts, (base + ez * rings[0][0] + eu * rings[0][3] + ev * rings[0][4])[None, :]])
         for i in range(segments):
@@ -500,7 +577,6 @@ def sphere_mesh(center, radius: float, segments: int = 48, rings: int = 24):
         ring_list.append((-radius * math.cos(phi), radius * math.sin(phi), radius * math.sin(phi), 0.0, 0.0))
     v, t = loft_rings(ring_list, segments=segments, cap=True)
     v = v + center
-    # 뚜껑 중심을 극점으로 보정
     v[-2] = center + np.array([0.0, 0.0, -radius])
     v[-1] = center + np.array([0.0, 0.0, radius])
     return v, t
@@ -515,17 +591,17 @@ def concat_meshes(parts):
     return np.concatenate(verts), np.concatenate(tris)
 
 
-def synthetic_body_spec(stature: float = 1.80):
+def synthetic_body_spec(stature: float = 1.80, leg_x: float = 0.110, torso_bottom: float = 0.860):
     """자가 검증용 합성 바디 명세. 모든 치수는 해석적으로 알려져 있다(정답표 포함).
 
-    키 1.80 기준 링 높이는 폴백 비율(견봉 0.818H, C7 0.854H, 대전자 0.53H, 가슴 0.72H,
-    무릎 0.285H, 발목 0.04H)에 맞춰 두어 본 없이도 창(window)이 특징을 찾게 한다.
+    키 1.80 기준 링 높이는 폴백 비율(견봉 0.818H, C7 0.854H, 대전자 0.53H, 가슴 0.72H, 무릎 0.285H, 발목 0.04H)에
+    맞춰 두어 본 없이도 창(window)이 특징을 찾게 한다. 가랑이 0.86 = 고관절 0.954 − 0.21×대퇴(0.441) (실측 비율).
+    leg_x < 0.090 이면 허벅지 플래토(반폭 0.090)가 맞닿아 한 성분이 된다('허벅지 맞닿음' 사례).
     """
     H = stature
     s = H / 1.80
-    # 토르소 (z, half_width, half_depth)
     torso = [
-        (0.800, 0.190, 0.110), (0.900, 0.192, 0.115),
+        (torso_bottom, 0.190, 0.110), (max(0.900, torso_bottom + 0.02), 0.192, 0.115),
         (0.949, 0.195, 0.120), (0.959, 0.195, 0.120),     # 엉덩이(대전자 0.53H=0.954) 플래토 → 폭 0.39
         (1.000, 0.170, 0.110), (1.080, 0.150, 0.100),
         (1.095, 0.145, 0.100), (1.105, 0.145, 0.100),     # 허리 플래토 → 폭 0.29
@@ -539,44 +615,42 @@ def synthetic_body_spec(stature: float = 1.80):
     neck = [(1.500, 0.070, 0.065), (1.640, 0.070, 0.065)]  # C7(0.854H=1.537) 폭 0.14
     head_center = (0.0, 0.0, 1.700)
     head_radius = 0.100                                    # 정수리 1.80 = H
-    # 다리 (z, half_width, half_depth), 중심 x=±0.10
     leg = [
         (0.000, 0.040, 0.050), (0.050, 0.040, 0.050),
         (0.300, 0.055, 0.060), (0.355, 0.065, 0.070), (0.365, 0.065, 0.070),   # 종아리 플래토 → 0.13
         (0.450, 0.055, 0.060), (0.513, 0.055, 0.060),                         # 무릎(0.285H)
-        (0.600, 0.080, 0.085), (0.695, 0.090, 0.095), (0.715, 0.090, 0.095),  # 허벅지 플래토 → 0.18
-        (0.780, 0.085, 0.090), (0.830, 0.085, 0.090),                         # 골반 속으로 겹침
+        (0.640, 0.080, 0.085), (0.755, 0.090, 0.095), (0.775, 0.090, 0.095),  # 허벅지 플래토 → 0.18 (가랑이 −0.105~−0.085)
+        (torso_bottom - 0.02, 0.085, 0.090), (torso_bottom + 0.03, 0.085, 0.090),   # 골반 속으로 겹침
     ]
-    leg_x = 0.110
-    # 팔: 어깨 관절 (±0.16, 0, 1.4424 = 견봉 -3cm, 실제 리그처럼 관절 중심이 견봉 아래) 에서 바깥·아래 30° 로
-    # 0.62 m (A포즈). 팔 끝 z≈0.91 → 허벅지 창 위. 창 [견봉±5cm] 안에서 팔의 바깥 가장자리(≤0.22)가
-    # 삼각근 반폭(≥0.245)보다 안쪽에 있도록 잡았다.
+    # 팔: 어깨 관절 (±0.16, 0, 1.4424 = 견봉 -3cm) 에서 바깥·아래 30° 로 0.62 m (A포즈). 팔 끝 z≈0.91 → 허벅지 창 위.
     arm_radius = 0.040
     arm_len = 0.620
     arm_angle = math.radians(30.0)
     arm_top = (0.160, 0.0, 1.4424)
+    thigh_hw = 0.090
+    touching = leg_x < thigh_hw
     spec = {
-        "stature": H, "scale": s,
+        "stature": H, "scale": s, "touching_thighs": touching,
         "torso": [(z * s, hw * s, hd * s, 0.0, 0.0) for z, hw, hd in torso],
         "neck": [(z * s, hw * s, hd * s, 0.0, 0.0) for z, hw, hd in neck],
         "head_center": tuple(c * s for c in head_center), "head_radius": head_radius * s,
         "leg": [(z * s, hw * s, hd * s) for z, hw, hd in leg], "leg_x": leg_x * s,
         "arm_radius": arm_radius * s, "arm_len": arm_len * s, "arm_angle": arm_angle,
         "arm_top": tuple(c * s for c in arm_top),
-        # 정답표 (미터)
         "truth": {
             "stature": H,
             "shoulder_width": 0.500 * s,
             "waist_width": 0.290 * s,
             "hip_width": 0.390 * s,
-            "thigh_width": 0.180 * s,
+            # 맞닿으면 '한쪽' 폭 = 중심선~바깥 가장자리 = leg_x + 반폭
+            "thigh_width": ((leg_x + thigh_hw) if touching else 2 * thigh_hw) * s,
             "calf_width": 0.130 * s,
             "neck_width": 0.140 * s,
+            "neck_min_width": 0.140 * s,
             "chest_depth": 0.250 * s,
-            "crotch_z": 0.800 * s,
+            "crotch_z": torso_bottom * s,
             "forearm_circumference": 2.0 * math.pi * arm_radius * s,
         },
-        # 본 랜드마크 (Mixamo 이름, head 위치) - 자가 검증 리그용
         "bones": {
             "Hips": ((0.0, 0.0, 1.000 * s), (0.0, 0.0, 1.080 * s)),
             "Spine": ((0.0, 0.0, 1.080 * s), (0.0, 0.0, 1.180 * s)),

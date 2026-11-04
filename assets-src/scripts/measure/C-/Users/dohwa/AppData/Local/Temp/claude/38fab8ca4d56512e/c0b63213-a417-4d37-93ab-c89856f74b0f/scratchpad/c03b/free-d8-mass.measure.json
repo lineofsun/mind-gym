@@ -1,0 +1,611 @@
+{
+  "tool": "measure_body.py",
+  "tool_version": "0.3.0",
+  "mesh": {
+    "n_verts": 13380,
+    "n_tris": 26756,
+    "n_verts_welded": 0,
+    "bbox_min": [
+      -0.3545365333557129,
+      -0.16566896438598633,
+      -0.0031205234117805958
+    ],
+    "bbox_max": [
+      0.3545365333557129,
+      0.13577976822853088,
+      1.7599999904632568
+    ]
+  },
+  "stature_m": 1.7631205138750374,
+  "z_floor": -0.0031205234117805958,
+  "u_center": 0.0,
+  "landmark_method": "bones",
+  "bones_found": [
+    "Head",
+    "Hips",
+    "LeftArm",
+    "LeftFoot",
+    "LeftForeArm",
+    "LeftHand",
+    "LeftHandIndex1",
+    "LeftHandIndex2",
+    "LeftHandIndex3",
+    "LeftHandMiddle1",
+    "LeftHandMiddle2",
+    "LeftHandMiddle3",
+    "LeftHandPinky1",
+    "LeftHandPinky2",
+    "LeftHandPinky3",
+    "LeftHandRing1",
+    "LeftHandRing2",
+    "LeftHandRing3",
+    "LeftHandThumb1",
+    "LeftHandThumb2",
+    "LeftHandThumb3",
+    "LeftLeg",
+    "LeftShoulder",
+    "LeftToeBase",
+    "LeftUpLeg",
+    "Neck",
+    "RightArm",
+    "RightFoot",
+    "RightForeArm",
+    "RightHand",
+    "RightHandIndex1",
+    "RightHandIndex2",
+    "RightHandIndex3",
+    "RightHandMiddle1",
+    "RightHandMiddle2",
+    "RightHandMiddle3",
+    "RightHandPinky1",
+    "RightHandPinky2",
+    "RightHandPinky3",
+    "RightHandRing1",
+    "RightHandRing2",
+    "RightHandRing3",
+    "RightHandThumb1",
+    "RightHandThumb2",
+    "RightHandThumb3",
+    "RightLeg",
+    "RightShoulder",
+    "RightToeBase",
+    "RightUpLeg",
+    "Spine",
+    "Spine1",
+    "Spine2"
+  ],
+  "landmarks": {
+    "acromion": {
+      "z": 1.4209358978271485,
+      "source": "bone:LeftArm/RightArm.head+0.03"
+    },
+    "c7": {
+      "z": 1.4972972869873047,
+      "source": "bone:Neck.head"
+    },
+    "hip_joint": {
+      "z": 0.932973325252533,
+      "source": "bone:LeftUpLeg/RightUpLeg.head"
+    },
+    "knee": {
+      "z": 0.49952080845832825,
+      "source": "bone:LeftLeg/RightLeg.head"
+    },
+    "ankle": {
+      "z": 0.06835365295410156,
+      "source": "bone:LeftFoot/RightFoot.head"
+    },
+    "crotch": {
+      "geometry_z": 0.858193325252533,
+      "valid_range": [
+        0.7829733252525329,
+        0.8829733252525329
+      ],
+      "estimate_z": 0.842973325252533,
+      "hip_joint_z": 0.932973325252533,
+      "fallback_below_hip": 0.09,
+      "chord": {
+        "min_chord_ratio": 0.35,
+        "rejected_merged_levels": 4,
+        "chord_ratio_at_crotch": 0.3694266099447333
+      },
+      "z": 0.858193325252533,
+      "source": "geometry:lowest z in band hip_joint-[0.15,0.05] with central component (chord>=0.35x depth) [bones hip_joint]"
+    }
+  },
+  "windows": {
+    "waist": {
+      "lo": 1.0269360542297363,
+      "hi": 1.1776069688796997,
+      "source": "bone:Spine.head ~ Spine2.head+0.03"
+    },
+    "chest": {
+      "lo": 1.1088540744781494,
+      "hi": 1.4172972869873046,
+      "source": "bone:Spine1.head+0.02 ~ Neck.head-0.08"
+    },
+    "shoulder": {
+      "lo": 1.3709358978271484,
+      "hi": 1.4709358978271485,
+      "source": "acromion ±0.05"
+    },
+    "hip": {
+      "lo": 0.9129733252525329,
+      "hi": 0.952973325252533,
+      "source": "hip_joint ±0.02"
+    },
+    "calf": {
+      "lo": 0.11835365295410157,
+      "hi": 0.43952080845832825,
+      "source": "ankle+0.05 ~ knee-0.06"
+    },
+    "neck_min": {
+      "lo": 1.4972972869873047,
+      "hi": 1.5572972869873047,
+      "source": "c7 ~ c7+0.06"
+    },
+    "thigh": {
+      "lo": 0.708193325252533,
+      "hi": 0.778193325252533,
+      "source": "crotch-0.15 ~ min(crotch-0.08, hip_joint-0.1)"
+    }
+  },
+  "fallback_ratios": {
+    "acromion": 0.818,
+    "c7": 0.854,
+    "chest_lo": 0.66,
+    "chest_hi": 0.78,
+    "waist_lo": 0.56,
+    "waist_hi": 0.67,
+    "trochanter": 0.53,
+    "knee": 0.285,
+    "ankle": 0.04
+  },
+  "constants": {
+    "acromion_above_joint": 0.03,
+    "crotch_band_below_hip": [
+      0.05,
+      0.15
+    ],
+    "crotch_fallback_below_hip": 0.09,
+    "thigh_window_max_below_hip": 0.1,
+    "crotch_min_chord_ratio": 0.35,
+    "calf_below_knee": 0.06,
+    "arm_prox_radius": 0.06
+  },
+  "measurements": {
+    "shoulder_width": {
+      "value_m": 0.6389257477823362,
+      "z": 1.3709358978271484,
+      "window": [
+        1.3709358978271484,
+        1.4709358978271485
+      ],
+      "step": 0.002,
+      "missing_slices": 0,
+      "component": {
+        "umin": -0.31946346816916643,
+        "umax": 0.31946227961316975,
+        "vmin": -0.13721765950858023,
+        "vmax": 0.11394413070454579,
+        "cu": -2.8231242710230475e-07,
+        "cv": -0.0002120278305746937,
+        "width": 0.6389257477823362,
+        "depth": 0.251161790213126,
+        "perimeter": 1.5174486907307434,
+        "n_points": 140,
+        "merged_from": 1
+      }
+    },
+    "waist_width": {
+      "value_m": 0.29331970109164984,
+      "z": 1.1249360542297364,
+      "window": [
+        1.0269360542297363,
+        1.1776069688796997
+      ],
+      "step": 0.002,
+      "missing_slices": 0,
+      "component": {
+        "umin": -0.14665985054582492,
+        "umax": 0.14665985054582492,
+        "vmin": -0.13539996534650237,
+        "vmax": 0.08234405381780549,
+        "cu": 8.673617379884035e-19,
+        "cv": -0.022401517053393556,
+        "width": 0.29331970109164984,
+        "depth": 0.21774401916430786,
+        "perimeter": 0.8471660585413183,
+        "n_points": 88,
+        "merged_from": 1
+      }
+    },
+    "hip_width": {
+      "value_m": 0.3451943363019151,
+      "z": 0.9129733252525329,
+      "window": [
+        0.9129733252525329,
+        0.952973325252533
+      ],
+      "step": 0.002,
+      "missing_slices": 0,
+      "component": {
+        "umin": -0.17259697755460632,
+        "umax": 0.1725973587473088,
+        "vmin": -0.10220883111213329,
+        "vmax": 0.09476442950110377,
+        "cu": 1.639746961203288e-06,
+        "cv": -0.008809132760647206,
+        "width": 0.3451943363019151,
+        "depth": 0.19697326061323706,
+        "perimeter": 0.9560109073426014,
+        "n_points": 88,
+        "merged_from": 1
+      }
+    },
+    "thigh_width": {
+      "value_m": 0.22308266132980126,
+      "side": "left",
+      "z": 0.738193325252533,
+      "window": [
+        0.708193325252533,
+        0.778193325252533
+      ],
+      "left": {
+        "value_m": 0.22308266132980126,
+        "z": 0.738193325252533,
+        "window": [
+          0.708193325252533,
+          0.778193325252533
+        ],
+        "step": 0.002,
+        "missing_slices": 0,
+        "component": {
+          "umin": -0.22308266132980126,
+          "umax": 0.22308266132980126,
+          "vmin": -0.10877241978403872,
+          "vmax": 0.08758840549580008,
+          "cu": -3.9657814699355087e-07,
+          "cv": -0.011085492152716245,
+          "width": 0.4461653226596025,
+          "depth": 0.19636082527983878,
+          "perimeter": 1.3505723926127027,
+          "n_points": 88,
+          "merged_from": 2
+        },
+        "merged": true,
+        "n_merged_slices": 36
+      },
+      "right": {
+        "value_m": 0.22308266132980126,
+        "z": 0.738193325252533,
+        "window": [
+          0.708193325252533,
+          0.778193325252533
+        ],
+        "step": 0.002,
+        "missing_slices": 0,
+        "component": {
+          "umin": -0.22308266132980126,
+          "umax": 0.22308266132980126,
+          "vmin": -0.10877241978403872,
+          "vmax": 0.08758840549580008,
+          "cu": -3.9657814699355087e-07,
+          "cv": -0.011085492152716245,
+          "width": 0.4461653226596025,
+          "depth": 0.19636082527983878,
+          "perimeter": 1.3505723926127027,
+          "n_points": 88,
+          "merged_from": 2
+        },
+        "merged": true,
+        "n_merged_slices": 36
+      },
+      "asymmetry": 0.0,
+      "merged": true,
+      "method": "merged thighs: half width from midline (umax - x_center)",
+      "leg_splay_deg": 4.0000010020535,
+      "value_axis_corrected_m": 0.22253924290674074
+    },
+    "calf_width": {
+      "value_m": 0.1749304796935498,
+      "side": "left",
+      "z": 0.3423536529541016,
+      "window": [
+        0.11835365295410157,
+        0.43952080845832825
+      ],
+      "left": {
+        "value_m": 0.1749304796935498,
+        "z": 0.3423536529541016,
+        "window": [
+          0.11835365295410157,
+          0.43952080845832825
+        ],
+        "step": 0.002,
+        "missing_slices": 0,
+        "component": {
+          "umin": 0.06906891266992138,
+          "umax": 0.24399939236347118,
+          "vmin": -0.03129123964652126,
+          "vmax": 0.1344637638107454,
+          "cu": 0.15612779419346043,
+          "cv": 0.0533643762425938,
+          "width": 0.1749304796935498,
+          "depth": 0.16575500345726665,
+          "perimeter": 0.5299893884095817,
+          "n_points": 40,
+          "merged_from": 1
+        }
+      },
+      "right": {
+        "value_m": 0.1749304796935498,
+        "z": 0.3423536529541016,
+        "window": [
+          0.11835365295410157,
+          0.43952080845832825
+        ],
+        "step": 0.002,
+        "missing_slices": 0,
+        "component": {
+          "umin": -0.24399939236347118,
+          "umax": -0.06906891266992138,
+          "vmin": -0.03129123964652126,
+          "vmax": 0.1344637638107454,
+          "cu": -0.15612779418854777,
+          "cv": 0.05336437619969766,
+          "width": 0.1749304796935498,
+          "depth": 0.16575500345726665,
+          "perimeter": 0.5299893884864127,
+          "n_points": 40,
+          "merged_from": 1
+        }
+      },
+      "asymmetry": 0.0,
+      "leg_splay_deg": 4.0000010020535,
+      "value_axis_corrected_m": 0.17450435762357971
+    },
+    "neck_width": {
+      "value_m": 0.36577081623452024,
+      "z": 1.4972972869873047,
+      "component": {
+        "umin": -0.18288446520305598,
+        "umax": 0.18288635103146428,
+        "vmin": -0.08247945016146603,
+        "vmax": 0.06400174161831894,
+        "cu": 6.030178215281692e-07,
+        "cv": 0.00920097551132988,
+        "width": 0.36577081623452024,
+        "depth": 0.14648119177978497,
+        "perimeter": 0.8378452751447447,
+        "n_points": 112,
+        "merged_from": 1
+      },
+      "n_components": 1,
+      "note": "C7 높이 폭 = 승모(트랩) 포함. 진짜 목은 neck_min_width",
+      "min_above_c7": {
+        "value_m": 0.13695717549666453,
+        "z": 1.5572972869873047,
+        "window": [
+          1.4972972869873047,
+          1.5572972869873047
+        ]
+      }
+    },
+    "neck_min_width": {
+      "value_m": 0.13695717549666453,
+      "z": 1.5572972869873047,
+      "window": [
+        1.4972972869873047,
+        1.5572972869873047
+      ],
+      "step": 0.002,
+      "missing_slices": 0,
+      "component": {
+        "umin": -0.06847858774833226,
+        "umax": 0.06847858774833226,
+        "vmin": -0.14440213517107114,
+        "vmax": 0.031180858388738988,
+        "cu": 0.0,
+        "cv": -0.06193245248921353,
+        "width": 0.13695717549666453,
+        "depth": 0.17558299355981014,
+        "perimeter": 0.8021057801260805,
+        "n_points": 210,
+        "merged_from": 2
+      }
+    },
+    "chest_depth": {
+      "value_m": 0.2658693544153426,
+      "z": 1.2988540744781494,
+      "window": [
+        1.1088540744781494,
+        1.4172972869873046
+      ],
+      "step": 0.002,
+      "missing_slices": 0,
+      "component": {
+        "umin": -0.31650572184503184,
+        "umax": 0.3165096106125009,
+        "vmin": -0.1557725211939933,
+        "vmax": 0.11009683322134929,
+        "cu": 2.277409040588041e-06,
+        "cv": -0.0002137751112434908,
+        "width": 0.6330153324575327,
+        "depth": 0.2658693544153426,
+        "perimeter": 2.06950792529762,
+        "n_points": 236,
+        "merged_from": 1
+      }
+    },
+    "forearm_circumference": {
+      "value_m": 0.35344744675182094,
+      "side": "left",
+      "left": {
+        "value_m": 0.35344744675182094,
+        "t": 0.12,
+        "bone_length": 0.25545182314165094,
+        "max_width": 0.1222035904874483
+      },
+      "right": {
+        "value_m": 0.35314447152402706,
+        "t": 0.12,
+        "bone_length": 0.25545182314165094,
+        "max_width": 0.1222035904874483
+      },
+      "method": "bone-axis perpendicular slices (LeftForeArm/RightForeArm)"
+    },
+    "forearm_width": {
+      "value_m": 0.1222035904874483,
+      "side": "left",
+      "left": 0.1222035904874483,
+      "right": 0.1222035904874483,
+      "method": "max diameter (max of width/depth) of bone-axis perpendicular slices"
+    },
+    "volume_m3": {
+      "value_m3": 0.08992683426127664,
+      "watertight": true,
+      "boundary_edges": 0,
+      "nonmanifold_edges": 0,
+      "n_islands": 1,
+      "island_volumes_m3": [
+        0.08992683426127664
+      ],
+      "n_verts_welded": 0,
+      "method": "divergence theorem per edge-connected island (welded mesh)"
+    }
+  },
+  "ratios": {
+    "shoulder_to_waist": 2.1782571896958918,
+    "shoulder_to_hip": 1.850916079988974,
+    "thigh_to_waist": 0.7605444179151727,
+    "hip_to_waist": 1.1768535663209907,
+    "calf_to_thigh": 0.7841509449940434,
+    "neck_to_waist": 1.2470039171362461,
+    "shoulder_width_norm": 0.36238348017293875,
+    "calf_width_norm": 0.09921640541126853,
+    "chest_depth_norm": 0.1507947711588967
+  },
+  "pose_check": {
+    "z": 1.1249360542297364,
+    "n_components": 3,
+    "n_non_central": 2,
+    "arm_abduction_deg": {
+      "arm_left": 11.999999854501937,
+      "arm_right": 11.999999854501937,
+      "leg_left": 4.0000010020535,
+      "leg_right": 4.0000010020535
+    },
+    "arm_angle_warn_deg": 30.0,
+    "arm_proximity": {
+      "waist": {
+        "checked": true,
+        "z": 1.1249360542297364,
+        "min_dist_torso_to_arm_bone": 0.13113906013663196,
+        "nearest_bone": "LeftForeArm",
+        "arm_loops_nearby": 2,
+        "merged_into_torso": false
+      },
+      "hip": {
+        "checked": true,
+        "z": 0.9129733252525329,
+        "min_dist_torso_to_arm_bone": 0.14890429104278688,
+        "nearest_bone": "LeftForeArm",
+        "arm_loops_nearby": 2,
+        "merged_into_torso": false
+      }
+    },
+    "note": "A포즈라면 허리 높이에 팔(손) 성분 2개가 몸통과 분리돼 있어야 한다"
+  },
+  "warnings": [
+    "thigh_width: 창 안에서 좌우가 한 성분(허벅지 맞닿음) → 중심선 기준 한쪽 폭 0.2231 사용"
+  ],
+  "input": {
+    "file": "C:\\Users\\dohwa\\AppData\\Local\\Temp\\claude\\38fab8ca4d56512e\\c0b63213-a417-4d37-93ab-c89856f74b0f\\scratchpad\\c03b\\free-d8-mass.blend",
+    "object": "Body",
+    "object_selected_by": "custom-prop:qa_role=unclothed_base",
+    "armature": "trainer_free_Rig",
+    "armature_selected_by": "modifier",
+    "armature_bones_raw": [
+      "Root",
+      "Hips",
+      "Spine",
+      "Spine1",
+      "Spine2",
+      "LeftShoulder",
+      "LeftArm",
+      "LeftForeArm",
+      "LeftHand",
+      "LeftHandIndex1",
+      "LeftHandIndex2",
+      "LeftHandIndex3",
+      "LeftHandMiddle1",
+      "LeftHandMiddle2",
+      "LeftHandMiddle3",
+      "LeftHandPinky1",
+      "LeftHandPinky2",
+      "LeftHandPinky3",
+      "LeftHandRing1",
+      "LeftHandRing2",
+      "LeftHandRing3",
+      "LeftHandThumb1",
+      "LeftHandThumb2",
+      "LeftHandThumb3",
+      "RightShoulder",
+      "RightArm",
+      "RightForeArm",
+      "RightHand",
+      "RightHandIndex1",
+      "RightHandIndex2",
+      "RightHandIndex3",
+      "RightHandMiddle1",
+      "RightHandMiddle2",
+      "RightHandMiddle3",
+      "RightHandPinky1",
+      "RightHandPinky2",
+      "RightHandPinky3",
+      "RightHandRing1",
+      "RightHandRing2",
+      "RightHandRing3",
+      "RightHandThumb1",
+      "RightHandThumb2",
+      "RightHandThumb3",
+      "Neck",
+      "Head",
+      "LeftUpLeg",
+      "LeftLeg",
+      "LeftFoot",
+      "LeftToeBase",
+      "RightUpLeg",
+      "RightLeg",
+      "RightFoot",
+      "RightToeBase"
+    ],
+    "shape_keys_applied": {},
+    "frame": null,
+    "scale": 1.0,
+    "modifiers": [
+      "ARMATURE"
+    ],
+    "arm_angle_normalization": {
+      "target_deg": "12.0",
+      "applied": {
+        "left": {
+          "before_deg": 11.999976632662005,
+          "after_deg": 11.99999305838016,
+          "changed": true
+        },
+        "right": {
+          "before_deg": 11.999976632662005,
+          "after_deg": 11.99999305838016,
+          "changed": true
+        }
+      }
+    }
+  },
+  "blender": "4.5.15 LTS",
+  "timestamp": "2026-11-04T14:10:52+0900",
+  "character": null,
+  "variant": null,
+  "subject": null
+}
