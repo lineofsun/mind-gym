@@ -1,130 +1,179 @@
 /**
- * T09 샌드박스 E2E: 스쿼트 시연 → 체험(레슨 6단계) 1세트 → 요약 카드.
+ * T09 샌드박스 E2E(V1에서 T09V 실제 구현의 셀렉터로 정렬): 스쿼트 시연 → 체험(레슨 6단계) → 요약 카드.
  *
- * 작성만 하고 실행은 V4에서 한다(공유 폴더에서 Playwright 실행 금지).
- * 샌드박스 `/dev/sim`(Codex T09V 소유)에 대한 가정:
- *  - 기구 목록에서 "바벨 백스쿼트"를 고르면 시연이 시작되고, "체험하기" 버튼으로 체험 모드에 들어간다.
- *  - 홀드 입력은 Space 키 또는 "홀드" 버튼, 레슨 전진은 "다음" 버튼, 체크 항목은 checkbox 역할.
- *  - 요약 카드에는 "요약" 제목과 반복 수·템포 정확도·자세 팁, "운동기록에 저장" 버튼이 있다.
- * 셀렉터가 실제 구현과 다르면 V4에서 data-testid(`sim-hold`, `sim-next`, `sim-summary`)로 맞춘다.
+ * - `/dev/sim`(T09V): 운동 선택은 `exercise-select`, 모드는 `mode-demo`/`mode-experience`,
+ *   홀드는 `hold-button`에 포커스 후 Space(엔진 규약: 누름=수축, 뗌=이완), 레슨 전진은 `.sim-next`,
+ *   체크 항목은 `lesson-panel` 안의 checkbox, 요약은 `sim-summary`, 샌드박스 완료 콜백은 `sandbox-completion`.
+ * - "운동기록에 저장"은 T08 ClientApi 연결 전이라 검사하지 않는다(V1 리포트: 연결 대기).
+ * - 레슨 2단계 호흡 드릴 타이머는 pause와 무관하게 흐른다(T09V 문서화된 제한).
  */
 import AxeBuilder from "@axe-core/playwright";
 import { expect, test, type Page } from "@playwright/test";
+import spec from "../../content/sim/back_squat.json" with { type: "json" };
 
-const EXERCISE_KO = "바벨 백스쿼트";
-const HOLD_BUTTON = /홀드|누르기|밀기|hold/i;
+const EXERCISE_ID = "back_squat";
 
-async function holdFor(page: Page, seconds: number) {
-  const button = page.getByRole("button", { name: HOLD_BUTTON }).first();
-  if (await button.isVisible().catch(() => false)) {
-    await button.dispatchEvent("pointerdown");
-    await page.waitForTimeout(seconds * 1000);
-    await button.dispatchEvent("pointerup");
-    return;
+type Phase = { name: string; role?: string; durationSec: number };
+type LessonStep = {
+  kind?: string;
+  breathDrill?: { cycles: number; inSec: number; outSec: number };
+  reps?: number;
+};
+const phases = spec.phases as unknown as Phase[];
+const lessonSteps = (spec as unknown as { lesson: { steps: LessonStep[] } }).lesson.steps;
+
+async function setHolding(page: Page, value: boolean) {
+  const button = page.getByTestId("hold-button");
+  await button.focus();
+  if (value) await page.keyboard.down("Space");
+  else await page.keyboard.up("Space");
+}
+
+/** 엔진 위상(data-phase)을 보며 입력한다: 이완=뗌, 정지 뒤 수축=누름. 벽시계 대기만으로는 느린 PC에서 어긋난다. */
+async function driveReps(page: Page, target: number) {
+  const sim = page.getByTestId("machine-sim");
+  const roleOf = (name: string) => phases.find((p) => p.name === name)?.role ?? name;
+  let holding = false;
+  const hold = async (value: boolean) => {
+    if (holding === value) return;
+    await setHolding(page, value);
+    holding = value;
+  };
+  // 이완 먼저인 운동: 첫 누름=준비, 뗌=시작
+  if (roleOf(phases[1].name) === "eccentric") {
+    await hold(true);
+    await page.waitForTimeout(200);
+    await hold(false);
   }
-  await page.keyboard.down("Space");
-  await page.waitForTimeout(seconds * 1000);
-  await page.keyboard.up("Space");
+  let lastPhase = "";
+  let phaseSince = Date.now();
+  const deadline = Date.now() + target * 15_000;
+  while (Date.now() < deadline) {
+    const rep = Number(await sim.getAttribute("data-rep"));
+    if (rep >= target) {
+      await hold(false);
+      return;
+    }
+    const phase = (await sim.getAttribute("data-phase")) ?? "";
+    if (phase !== lastPhase) {
+      lastPhase = phase;
+      phaseSince = Date.now();
+    }
+    const role = roleOf(phase);
+    if (role === "eccentric") await hold(false);
+    else if (role === "concentric") await hold(true);
+    else if (role === "pause") {
+      const index = phases.findIndex((p) => p.name === phase);
+      const next = phases[(index + 1) % phases.length];
+      const nextRole = next ? roleOf(next.name) : "concentric";
+      const wait = (phases[index]?.durationSec ?? 0.5) * 1000 * 1.2;
+      if (Date.now() - phaseSince >= wait) await hold(nextRole === "concentric");
+    }
+    await page.waitForTimeout(60);
+  }
+  throw new Error(
+    `반복 ${target}회에 도달하지 못했습니다 (rep=${await sim.getAttribute("data-rep")}, phase=${lastPhase})`,
+  );
 }
 
-async function nextStep(page: Page) {
-  const next = page.getByTestId("sim-next").or(page.getByRole("button", { name: /다음/ })).first();
-  await expect(next).toBeEnabled();
-  await next.click();
-}
-
-async function checkAllItems(page: Page) {
-  const boxes = page.getByRole("checkbox");
-  const count = await boxes.count();
-  for (let i = 0; i < count; i += 1) {
-    const box = boxes.nth(i);
+async function checkAll(page: Page) {
+  const panel = page.getByTestId("lesson-panel");
+  for (const box of await panel.locator('input[type="checkbox"]').all()) {
     if (!(await box.isChecked())) await box.check();
   }
 }
 
-/** 백스쿼트 1회: 뗌 3초(하강) → 하단 0.5초 → 누름 1.5초(상승) */
-async function squatRep(page: Page, first: boolean) {
-  if (first) {
-    await page.keyboard.down("Space");
-    await page.waitForTimeout(300);
-  }
-  await page.keyboard.up("Space");
-  await page.waitForTimeout(3500);
-  await page.keyboard.down("Space");
-  await page.waitForTimeout(1600);
+async function selectExercise(page: Page) {
+  await page.getByTestId("exercise-select").selectOption(EXERCISE_ID);
+  await page.locator(`canvas[data-rig-ready="${EXERCISE_ID}"]`).waitFor({ timeout: 30_000 });
 }
 
 test.describe("시연·체험 샌드박스", () => {
-  test("스쿼트 시연에서 자막·속도·실수 고스트가 동작한다", async ({ page }) => {
+  test("스쿼트 시연에서 자막·속도·일시정지·실수 고스트가 동작한다", async ({ page }) => {
     const errors: string[] = [];
     page.on("pageerror", (error) => errors.push(error.message));
 
-    await page.goto("/dev/sim");
-    await page.getByRole("button", { name: EXERCISE_KO }).or(page.getByText(EXERCISE_KO)).first().click();
-    await expect(page.locator("canvas").first()).toBeVisible();
+    await page.goto("/dev/sim", { waitUntil: "networkidle" });
+    await selectExercise(page);
+    const sim = page.getByTestId("machine-sim");
+    await expect(sim).toHaveAttribute("data-mode", "demo");
+    await expect(page.getByTestId("sim-caption")).not.toBeEmpty({ timeout: 10_000 });
 
-    // 단계 자막이 위상에 맞춰 바뀐다(setup → eccentric)
-    await expect(page.getByText(/세이프티 바|내려가요|일어나요/)).toBeVisible({ timeout: 10_000 });
+    // 0.5× 속도와 일시정지/재생
+    await page.getByRole("button", { name: "0.5×", exact: true }).click();
+    await expect(page.getByRole("button", { name: "0.5×", exact: true })).toHaveAttribute("aria-pressed", "true");
+    await page.getByRole("button", { name: "일시정지", exact: true }).click();
+    await expect(sim).toHaveAttribute("data-playing", "false");
+    await page.getByRole("button", { name: "재생", exact: true }).click();
+    await expect(sim).toHaveAttribute("data-playing", "true");
 
-    // 0.5× 속도와 일시정지
-    await page.getByRole("button", { name: /0\.5/ }).click();
-    await page.getByRole("button", { name: /일시정지|멈추기|pause/i }).click();
-
-    // 흔한 실수 고스트 비교 토글
-    const mistake = page.getByRole("button", { name: /무릎이 안으로 모임/ }).or(page.getByLabel(/무릎이 안으로 모임/));
-    await mistake.first().click();
-    await expect(page.getByText(/무릎이 안으로 모임/)).toBeVisible();
+    // 흔한 실수 고스트 비교(첫 번째 실수) → 다시 정상 동작만
+    const firstMistake = (spec.mistakes as Array<{ id: string; labelKo: string }>)[0];
+    await page.getByTestId("mistake-select").selectOption(firstMistake.id);
+    await expect(page.getByTestId("mistake-select")).toHaveValue(firstMistake.id);
+    await page.getByTestId("mistake-select").selectOption("");
 
     expect(errors).toEqual([]);
   });
 
   test("체험 모드 레슨 6단계를 끝내면 요약 카드가 뜬다", async ({ page }) => {
-    test.setTimeout(180_000);
-    await page.goto("/dev/sim");
-    await page.getByRole("button", { name: EXERCISE_KO }).or(page.getByText(EXERCISE_KO)).first().click();
-    await page.getByRole("button", { name: /체험하기/ }).click();
+    test.setTimeout(240_000);
+    const errors: string[] = [];
+    page.on("pageerror", (error) => errors.push(error.message));
 
-    // ① 세팅 검증
-    await expect(page.getByText(/세팅 검증/)).toBeVisible();
-    await expect(page.getByText(/20kg|빈 봉/)).toBeVisible();
-    await checkAllItems(page);
-    await nextStep(page);
+    await page.goto("/dev/sim", { waitUntil: "networkidle" });
+    await selectExercise(page);
+    await page.getByTestId("mode-experience").click();
+    const sim = page.getByTestId("machine-sim");
+    const panel = page.getByTestId("lesson-panel");
+    await expect(sim).toHaveAttribute("data-lesson", "1");
 
-    // ② 브레이싱·호흡: 누른 채 들이마시고 떼며 내쉬기 × 2
-    await expect(page.getByText(/브레이싱/)).toBeVisible();
-    for (let i = 0; i < 2; i += 1) {
-      await holdFor(page, 2.2);
-      await page.waitForTimeout(1600);
+    // ① 세팅 검증: 항목을 모두 확인하기 전에는 다음으로 갈 수 없다
+    await expect(panel.locator(".sim-next")).toBeDisabled();
+    await checkAll(page);
+    await panel.locator(".sim-next").click();
+    await expect(sim).toHaveAttribute("data-lesson", "2");
+
+    // ② 브레이싱·호흡 드릴: 누른 채 들이마시고 떼며 내쉬기 × cycles
+    const drill = lessonSteps[1].breathDrill!;
+    for (let i = 0; i < drill.cycles; i += 1) {
+      await setHolding(page, true);
+      await page.waitForTimeout((drill.inSec + 0.2) * 1000);
+      await setHolding(page, false);
+      await page.waitForTimeout((drill.outSec + 0.2) * 1000);
     }
-    await nextStep(page);
+    await panel.locator(".sim-next").click();
+    await expect(sim).toHaveAttribute("data-lesson", "3");
 
-    // ③ 체크포인트 4개 확인(데모가 해당 위상에 멈춤)
-    await expect(page.getByText(/체크포인트/)).toBeVisible();
-    await checkAllItems(page);
-    await nextStep(page);
+    // ③ 동작 체크포인트 확인
+    await checkAll(page);
+    await panel.locator(".sim-next").click();
+    await expect(sim).toHaveAttribute("data-lesson", "4");
 
-    // ④ 템포 체험 1세트 × 5회(빈 봉 20kg)
-    await expect(page.getByText(/템포 체험/)).toBeVisible();
-    for (let rep = 0; rep < 5; rep += 1) await squatRep(page, rep === 0);
-    await page.keyboard.up("Space");
-    await expect(page.getByText(/5\s*회|5 \/ 5|5\/5/)).toBeVisible({ timeout: 10_000 });
-    await nextStep(page);
+    // ④ 템포 체험: 빈 봉 1세트 × reps
+    const reps = lessonSteps[3].reps ?? 5;
+    await driveReps(page, reps);
+    await expect(sim).toHaveAttribute("data-rep", String(reps), { timeout: 15_000 });
+    await panel.locator(".sim-next").click();
+    await expect(sim).toHaveAttribute("data-lesson", "5");
 
-    // ⑤ 흔한 실수 고스트 비교: 4종 모두 열람
-    await expect(page.getByText(/실수/)).toBeVisible();
-    for (const label of ["무릎이 안으로 모임", "벗 윙크", "굿모닝", "고개 젖힘"]) {
-      await page.getByRole("button", { name: new RegExp(label) }).or(page.getByLabel(new RegExp(label))).first().click();
-    }
-    await nextStep(page);
+    // ⑤ 흔한 실수 고스트 비교: 모두 열람
+    await checkAll(page);
+    await panel.locator(".sim-next").click();
 
-    // ⑥ 요약 카드
-    const summary = page.getByTestId("sim-summary").or(page.getByText(/결과 요약|요약 카드/).locator(".."));
-    await expect(summary.first()).toBeVisible();
-    await expect(page.getByText(/템포 정확도/)).toBeVisible();
-    await expect(page.getByText(/자세 점수|자세 팁/)).toBeVisible();
-    await expect(page.getByRole("button", { name: /운동기록에 저장|저장/ })).toBeVisible();
+    // ⑥ 요약 카드 + 완료 콜백(샌드박스는 실제 운동기록에 저장하지 않음)
+    const summary = page.getByTestId("sim-summary");
+    await expect(summary).toBeVisible();
+    await expect(summary).toContainText(/템포 정확도/);
+    await expect(page.getByTestId("sandbox-completion")).toBeVisible();
+    await expect(sim).toHaveAttribute("data-completed", "true");
 
     const accessibility = await new AxeBuilder({ page }).analyze();
     expect(accessibility.violations).toEqual([]);
+    expect(errors).toEqual([]);
+
+    // 다시 연습하기 → 레슨 1단계로 복귀
+    await page.getByRole("button", { name: "다시 연습하기", exact: true }).click();
+    await expect(sim).toHaveAttribute("data-lesson", "1");
   });
 });

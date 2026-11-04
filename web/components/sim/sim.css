@@ -882,3 +882,14 @@
     scroll-behavior: auto !important;
   }
 }
+
+/* V1 배선: 기구 패널(좌측 패널·바텀시트·우측 비모달 패널) 안에 끼울 때는 한 열로 쌓는다. */
+.sim-embedded .machine-sim {
+  display: block;
+}
+.sim-embedded .sim-stage {
+  height: min(340px, 50dvh);
+}
+.sim-embedded .sim-controls {
+  margin-top: 12px;
+}

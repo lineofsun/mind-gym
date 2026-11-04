@@ -1,7 +1,16 @@
 "use client";
-import dynamic from "next/dynamic";
 import Link from "next/link";
-import { useEffect, useRef, useState, type FormEvent } from "react";
+import {
+  createContext,
+  useCallback,
+  useContext,
+  useEffect,
+  useMemo,
+  useRef,
+  useState,
+  useSyncExternalStore,
+  type FormEvent,
+} from "react";
 import {
   ArrowUpRight,
   Dumbbell,
@@ -20,16 +29,60 @@ import { Button, Input, SegmentedControl, Toast } from "@/components/ui/kit";
 import { HudShell } from "@/components/hud/hud-shell";
 import { LoadingScreen } from "@/components/hud/loading-screen";
 import type { ClientApi } from "@/lib/client-api";
-const LandingScene = dynamic(() => import("./landing-scene"), {
-  ssr: false,
-  loading: () => (
-    <div className="mg-scene mg-scene-wait">
-      공간 미리보기를 준비하고 있어요.
-    </div>
-  ),
+import { LandingScene } from "@/components/world";
+import type { HudWorldActions } from "@/components/hud/hud-shell";
+import { exerciseIdForEquipment } from "@/lib/world/equipment-exercise";
+import type { Equipment } from "@/lib/world/types";
+import SimpleScene from "./landing-scene";
+// V1 배선: T02 월드(LandingScene)를 직접 연결한다. WebGL을 못 쓰는 기기는 "간편 보기"
+// (T01b 그림 안내 + 패널 기능 그대로)로 대체한다(ADR-007: 구동·의미 전달 > 그래픽).
+type WorldMode = "loading" | "ready" | "simple";
+const WorldModeContext = createContext<{ mode: WorldMode; onReady: () => void }>({
+  mode: "loading",
+  onReady: () => {},
 });
-// V1 병합 후 위 import를 @/components/world의 LandingScene으로 교체합니다.
-// entered / onEntered / className 계약은 T02의 공개 API와 같습니다.
+let webglSupport: boolean | null = null;
+function webglSupported() {
+  if (webglSupport !== null) return webglSupport;
+  try {
+    const canvas = document.createElement("canvas");
+    const gl = canvas.getContext("webgl2") ?? canvas.getContext("webgl");
+    webglSupport = gl !== null;
+    gl?.getExtension("WEBGL_lose_context")?.loseContext();
+  } catch {
+    webglSupport = false;
+  }
+  return webglSupport;
+}
+const subscribeNoop = () => () => {};
+function useWebglSupported() {
+  return useSyncExternalStore(subscribeNoop, webglSupported, () => true);
+}
+/** HudShell의 renderWorld 슬롯(모듈 수준이라 재렌더 시 월드가 다시 마운트되지 않는다). */
+function HudWorld(actions: HudWorldActions) {
+  const { mode, onReady } = useContext(WorldModeContext);
+  if (mode === "simple")
+    return (
+      <div className="mg-simple-view">
+        <SimpleScene entered className="mg-scene-hud" />
+        <p className="mg-simple-note" role="status">
+          간편 보기: 이 기기는 3D를 지원하지 않아 그림 안내로 보여드려요.
+          기록·문의·기구 정보는 아래 메뉴에서 그대로 쓸 수 있어요.
+        </p>
+      </div>
+    );
+  return (
+    <LandingScene
+      entered
+      className="mg-scene-hud"
+      onEntered={onReady}
+      onEquipmentSelect={(equipment: Equipment) => {
+        const id = exerciseIdForEquipment(equipment);
+        if (id) actions.onEquipmentSelect(id);
+      }}
+    />
+  );
+}
 export default function LandingClient() {
   const authRef = useRef<AuthClient | null>(null);
   const [mode, setMode] = useState<"signup" | "signin">("signup");
@@ -39,6 +92,24 @@ export default function LandingClient() {
   const [visitor, setVisitor] = useState<Visitor | null>(null);
   const [clientApi, setClientApi] = useState<ClientApi | null>(null);
   const [error, setError] = useState("");
+  const webgl = useWebglSupported();
+  const [worldReady, setWorldReady] = useState(false);
+  const onWorldReady = useCallback(() => setWorldReady(true), []);
+  const worldMode: WorldMode = !webgl
+    ? "simple"
+    : worldReady
+      ? "ready"
+      : "loading";
+  const worldContext = useMemo(
+    () => ({ mode: worldMode, onReady: onWorldReady }),
+    [worldMode, onWorldReady],
+  );
+  useEffect(() => {
+    // 로딩 표시는 입장 전환이 끝나면 사라지고, 늦어도 30초 뒤에는 접는다(HUD 메뉴는 그동안도 사용 가능).
+    if (!visitor || worldMode !== "loading") return;
+    const timer = window.setTimeout(() => setWorldReady(true), 30_000);
+    return () => window.clearTimeout(timer);
+  }, [visitor, worldMode]);
   useEffect(() => {
     let active = true;
     try {
@@ -114,22 +185,34 @@ export default function LandingClient() {
   if (visitor && clientApi)
     return (
       <>
-        <HudShell
-          api={clientApi}
-          nickname={visitor.nickname}
-          onLogout={async () => {
-            try {
-              await authRef.current?.signOut();
-              setVisitor(null);
-              setError("");
-              setMode("signin");
-            } catch {
-              setError("로그아웃하지 못했어요. 잠시 후 다시 시도해 주세요.");
-            }
-          }}
-        >
-          <LandingScene entered className="mg-scene-hud" />
-        </HudShell>
+        <WorldModeContext.Provider value={worldContext}>
+          <HudShell
+            api={clientApi}
+            nickname={visitor.nickname}
+            renderWorld={HudWorld}
+            onLogout={async () => {
+              try {
+                await authRef.current?.signOut();
+                setVisitor(null);
+                setWorldReady(false);
+                setError("");
+                setMode("signin");
+              } catch {
+                setError("로그아웃하지 못했어요. 잠시 후 다시 시도해 주세요.");
+              }
+            }}
+          />
+        </WorldModeContext.Provider>
+        {worldMode === "loading" && (
+          <div
+            className="mg-world-loading mg-glass"
+            role="status"
+            aria-live="polite"
+          >
+            <span className="mg-world-loading-bar" aria-hidden />
+            3D 공간을 불러오는 중이에요. 메뉴는 바로 쓸 수 있어요.
+          </div>
+        )}
         {error && <Toast message={error} onDismiss={() => setError("")} />}
       </>
     );
@@ -312,7 +395,17 @@ export default function LandingClient() {
           className="mg-landing-visual"
           aria-label="가상 헬스장 미리보기"
         >
-          <LandingScene entered={false} />
+          {worldMode === "simple" ? (
+            <SimpleScene entered={false} />
+          ) : (
+            <div className="mg-scene mg-scene-world">
+              <LandingScene
+                entered={false}
+                showControls={false}
+                interactive={false}
+              />
+            </div>
+          )}
           <div className="mg-welcome-note">
             <span className="mg-welcome-dot" />
             <span>운동을 몰라도, 둘러보기부터.</span>

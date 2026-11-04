@@ -8,6 +8,8 @@ import {
   type Exercise,
 } from "@/lib/content";
 import { fieldClass, sectionClass } from "./panel-utils";
+import { MachineSim } from "@/components/sim";
+import { hasSimSpec, type SimSummary } from "@/lib/sim";
 const muscleNames: Record<string, string> = {
   quadriceps: "앞 허벅지",
   hamstrings: "뒤 허벅지",
@@ -258,10 +260,13 @@ export function EquipmentPanel({
   exerciseId,
   onSelect,
   onNavigateToEquipment,
+  onExperienceComplete,
 }: {
   exerciseId: string;
   onSelect: (id: string) => void;
   onNavigateToEquipment: (id: string) => void;
+  /** V1 배선: 체험 완료 요약(T09) → 호스트가 운동기록 제안(§6.9 ⑥)으로 바꾼다. */
+  onExperienceComplete?: (summary: SimSummary) => void;
 }) {
   const [tabReset, setTabReset] = useState(0),
     exercise = getExercise(exerciseId);
@@ -328,7 +333,11 @@ export function EquipmentPanel({
           {
             value: "demo",
             label: "시연 보기",
-            content: (
+            content: hasSimSpec(exercise.id) ? (
+              <div className="sim-embedded" data-machine-sim-slot="demo">
+                <MachineSim exerciseId={exercise.id} mode="demo" />
+              </div>
+            ) : (
               <div className={sectionClass}>
                 <h4 className="font-semibold">시연 장면을 준비하고 있어요</h4>
                 <p className="text-sm">
@@ -347,7 +356,15 @@ export function EquipmentPanel({
           {
             value: "experience",
             label: "체험하기",
-            content: (
+            content: hasSimSpec(exercise.id) ? (
+              <div className="sim-embedded" data-machine-sim-slot="experience">
+                <MachineSim
+                  exerciseId={exercise.id}
+                  mode="experience"
+                  onComplete={onExperienceComplete}
+                />
+              </div>
+            ) : (
               <div className={sectionClass}>
                 <h4 className="font-semibold">함께 따라 하는 체험</h4>
                 <p className="text-sm">
