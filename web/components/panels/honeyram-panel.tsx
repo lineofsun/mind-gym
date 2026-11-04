@@ -522,6 +522,7 @@ function RoutineDetail({
         <span>내 운동 경력</span>
         <select
           className="mg-input"
+          aria-label="내 운동 경력"
           value={userLevel}
           onChange={(event) => setUserLevel(event.target.value as UserLevel)}
         >
