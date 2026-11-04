@@ -4,6 +4,7 @@ import { useFrame } from "@react-three/fiber";
 import { CanvasTexture, SRGBColorSpace, Vector3, type Sprite } from "three";
 import type { NpcProfile, NpcState } from "@/lib/npc/types";
 import { useNpcValue } from "./npc-context";
+import { BABY_TRAINER_CARD_Y } from "@/lib/characters/baby-dimensions";
 
 export function TrainerCard({
   profile,
@@ -70,7 +71,7 @@ export function TrainerCard({
   });
   // A faint depth-independent backing remains visible when walls occlude the primary card.
   return (
-    <group position={[0, robot ? 2.65 : 2.35, 0]}>
+    <group position={[0, robot ? 2.65 : BABY_TRAINER_CARD_Y, 0]}>
       <sprite ref={sprite} scale={[1.9, 0.71, 1]}>
         <spriteMaterial
           map={texture}

@@ -82,3 +82,13 @@ ZIP SHA256: `811f43accbb31a88266d932f8f5563b2d13586fca0ba2693aad1f5fe582b3515` (
 - 변환: 미사용 클립 제거, 1.74m 기준 정규화, meshopt 압축. 최종 아기 후보는 단색 재질이라 이미지 텍스처가 없으며 WebP 변환할 이미지도 없다. 포징은 원본에 팔꿈치/무릎이 없는 구조를 유지한 4개 팔다리 방향 표현(사용자/코디네이터 승인 베타 단순화)이다.
 - 원본 격리: `%LOCALAPPDATA%/MIND_GYM/downloads/T16-20261104-210336/`. ZIP의 실행파일·스크립트·Blender 파일은 실행하지 않았으며 원본은 커밋하지 않는다. 기존 회원 GLB 4개는 같은 폴더의 `previous-visitors/`에 백업했다.
 - Quaternius Universal Animation Library(CC0) 회색 마네킹은 비교만 했으며 최종 배포에 포함하지 않는다. NPC 원본 GLB·재질은 변경하지 않는다.
+
+
+## T17 아기 트레이너·회원 크기 수정 (2026-11-04)
+
+- 리그와 동작: T16과 동일한 Kenney Mini Characters 1의 **CC0 1.0** 7관절 리그와 원본 idle/walk만 사용한다. 출처와 라이선스 증거는 위 T16 절 및 `docs/qa/T16/LICENSE-Kenney.txt`를 따른다.
+- 몸·얼굴: T16 오리지널 아기 메시를 재사용한다. 머리·눈·코·입·귀·머리카락은 목 기준 0.8배로 함께 축소하고, 몸과 팔다리의 비율은 그대로다.
+- 옷·머리: `docs/qa/T17/prepare-model.cjs`에서 작성한 단색 기하 형상이다. 회색/흰색/검정 티, 검정 반바지, 손목 밴드, 갈색 단발과 집업·레깅스를 표현한다. 타 작품 캐릭터·실존 인물 얼굴·로고를 복제하지 않는다.
+- 크기: 기존 T16 원본 기준 회원 0.7배, 트레이너 4인 0.9배를 GLB 부모에 굽는다. 머리 추가 축소 후 키는 약 1.10m / 1.41m이며 런타임에서 이중 스케일하지 않는다.
+- 배포 파일: visitor_base 및 trainer_lower/upper/free/yoga의 lod0/lod1, 총 10개. 이전 TRELLIS 트레이너 파일은 Git 이력에 남고 public 경로는 새 모델로 교체한다. 하니램봇 코드 로봇·크기·이름표는 유지한다.
+- 증거: `docs/qa/T17/model-report.json`, `playback-report.json`, `honeyram-preservation.json`, `npc-baby-lineup.png`. 외부 다운로드나 유료 에셋 추가 없음.

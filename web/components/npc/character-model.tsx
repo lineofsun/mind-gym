@@ -1,12 +1,7 @@
 "use client";
 import { useEffect, useRef, useState } from "react";
 import { useFrame } from "@react-three/fiber";
-import {
-  AnimationMixer,
-  LoopRepeat,
-  Vector3,
-  type Group,
-} from "three";
+import { AnimationMixer, LoopRepeat, Vector3, type Group } from "three";
 import { GLTFLoader, type GLTF } from "three/addons/loaders/GLTFLoader.js";
 import { MeshoptDecoder } from "three/addons/libs/meshopt_decoder.module.js";
 import { animationFor } from "@/lib/npc/anim-contract";
@@ -96,7 +91,7 @@ export function NpcCharacter({ id, state }: { id: NpcId; state: NpcState }) {
       <CharacterAsset
         key={`${id}:${useLowLod}`}
         id={id}
-        state={state}
+        state={id.startsWith("ai_") || state === "Wander" ? state : "Idle"}
         low={useLowLod}
       />
     </group>
@@ -151,16 +146,8 @@ function CharacterAsset({
       if (loaded) disposeModel(loaded);
     };
   }, [id, low]);
-  const needsPlaceholder =
-    model &&
-    (state === "Class" || state === "Demonstrate") &&
-    !animationFor(
-      id,
-      state,
-      model.animations.map((c) => c.name),
-      false,
-    );
-  return model && !needsPlaceholder ? (
+  // Missing event clips use animationFor's idle fallback on this same model.
+  return model ? (
     <LoadedCharacter model={model} id={id} state={state} />
   ) : (
     <NpcMannequin id={id} state={state} seated={state === "Class"} />

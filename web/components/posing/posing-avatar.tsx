@@ -95,7 +95,15 @@ function useCharacterModel(id: string | undefined, color: string) {
       trainer_yoga: 1.65,
       visitor_base: 1.74,
     };
-    const factor = size.y > 0 ? (heights[id ?? ""] ?? 1.78) / size.y : 1;
+    let bakedBabySize = false;
+    object.traverse((node) => {
+      if (node.userData.body === "T16") bakedBabySize = true;
+    });
+    const factor = bakedBabySize
+      ? 1
+      : size.y > 0
+        ? (heights[id ?? ""] ?? 1.78) / size.y
+        : 1;
     object.scale.multiplyScalar(factor);
     object.position.set(
       (-(bounds.min.x + bounds.max.x) * factor) / 2,
@@ -215,8 +223,7 @@ export function PosingAvatar({
     }
     rig?.apply(preset, speed);
   }, -0.6);
-  const shoulder =
-    npcId === "trainer_free" ? 0.3 : 0.26;
+  const shoulder = npcId === "trainer_free" ? 0.3 : 0.26;
   return (
     <group ref={root} name="posing-avatar-rig">
       {model ? (

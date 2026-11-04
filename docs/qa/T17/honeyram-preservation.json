@@ -1,0 +1,146 @@
+[
+  {
+    "path": "web/components/npc/mannequin.tsx",
+    "before": "703a2e2f1f2a9aa34ef30e9dfa0d57ff783eec7b",
+    "after": "703a2e2f1f2a9aa34ef30e9dfa0d57ff783eec7b",
+    "unchanged": true
+  },
+  {
+    "path": "assets-src/characters/ai_honeyram/concept/concept-sheet-v1-original.png",
+    "before": "6c9ad0e19ad6d7e1a1368c982aa401b05a26e049",
+    "after": "6c9ad0e19ad6d7e1a1368c982aa401b05a26e049",
+    "unchanged": true
+  },
+  {
+    "path": "assets-src/characters/ai_honeyram/concept/concept-sheet.png",
+    "before": "3095992eec098d23c69830a98f4721ed30be032b",
+    "after": "3095992eec098d23c69830a98f4721ed30be032b",
+    "unchanged": true
+  },
+  {
+    "path": "assets-src/characters/ai_honeyram/concept/front-silhouette.png",
+    "before": "99e1c2143999b4105bdc14f5d3f1721003e84fa1",
+    "after": "99e1c2143999b4105bdc14f5d3f1721003e84fa1",
+    "unchanged": true
+  },
+  {
+    "path": "assets-src/characters/ai_honeyram/concept/front.png",
+    "before": "efb87e39ec3b3528c372b8349ea1fd4b9b54cea2",
+    "after": "efb87e39ec3b3528c372b8349ea1fd4b9b54cea2",
+    "unchanged": true
+  },
+  {
+    "path": "assets-src/characters/ai_honeyram/concept/prompts.md",
+    "before": "c9376a0b027644546d2bc424e0e19d4f038a9af1",
+    "after": "c9376a0b027644546d2bc424e0e19d4f038a9af1",
+    "unchanged": true
+  },
+  {
+    "path": "docs/decisions/ADR-005-honeyram-ai-auto-answer-d10.md",
+    "before": "13faf9bdca4f4dd57c786d612e7aaccbd90450a2",
+    "after": "13faf9bdca4f4dd57c786d612e7aaccbd90450a2",
+    "unchanged": true
+  },
+  {
+    "path": "docs/qa/T08/honeyram-1024-axe.json",
+    "before": "af1ddaa7f70d539a73ce56054211e35bcbc0c9b2",
+    "after": "af1ddaa7f70d539a73ce56054211e35bcbc0c9b2",
+    "unchanged": true
+  },
+  {
+    "path": "docs/qa/T08/honeyram-1024.png",
+    "before": "66a91437655254e29c115b6620f44316c1d2e5c5",
+    "after": "66a91437655254e29c115b6620f44316c1d2e5c5",
+    "unchanged": true
+  },
+  {
+    "path": "docs/qa/T08/honeyram-1440-axe.json",
+    "before": "cfa70bd24d2d6d5d37902cca9b18327e578530a5",
+    "after": "cfa70bd24d2d6d5d37902cca9b18327e578530a5",
+    "unchanged": true
+  },
+  {
+    "path": "docs/qa/T08/honeyram-1440.png",
+    "before": "2f78373d28119d9e2ced2073aee655efca7fcf1b",
+    "after": "2f78373d28119d9e2ced2073aee655efca7fcf1b",
+    "unchanged": true
+  },
+  {
+    "path": "docs/qa/T08/honeyram-375-axe.json",
+    "before": "622fbbc9c793db79d3b5b55ed8113867bd1d68da",
+    "after": "622fbbc9c793db79d3b5b55ed8113867bd1d68da",
+    "unchanged": true
+  },
+  {
+    "path": "docs/qa/T08/honeyram-375.png",
+    "before": "e0fba4331daf973c6d7291ac44b6e037f1216969",
+    "after": "e0fba4331daf973c6d7291ac44b6e037f1216969",
+    "unchanged": true
+  },
+  {
+    "path": "docs/qa/T08/honeyram-768-axe.json",
+    "before": "94c216d4c19790bcfd627156e8a460c9c45f3727",
+    "after": "94c216d4c19790bcfd627156e8a460c9c45f3727",
+    "unchanged": true
+  },
+  {
+    "path": "docs/qa/T08/honeyram-768.png",
+    "before": "5e1ccdfc68fa5da44c8ff1cc97302c8589c70e7c",
+    "after": "5e1ccdfc68fa5da44c8ff1cc97302c8589c70e7c",
+    "unchanged": true
+  },
+  {
+    "path": "docs/qa/T08b/npc-honeyram-design-request-axe.json",
+    "before": "cfa70bd24d2d6d5d37902cca9b18327e578530a5",
+    "after": "cfa70bd24d2d6d5d37902cca9b18327e578530a5",
+    "unchanged": true
+  },
+  {
+    "path": "docs/qa/T08b/npc-honeyram-design-request.png",
+    "before": "91c1902f390bad59b39cc51ce3279a22010c326a",
+    "after": "91c1902f390bad59b39cc51ce3279a22010c326a",
+    "unchanged": true
+  },
+  {
+    "path": "docs/qa/T08b/npc-honeyram-faq-axe.json",
+    "before": "cfa70bd24d2d6d5d37902cca9b18327e578530a5",
+    "after": "cfa70bd24d2d6d5d37902cca9b18327e578530a5",
+    "unchanged": true
+  },
+  {
+    "path": "docs/qa/T08b/npc-honeyram-faq.png",
+    "before": "2dd997ebb3a12df4dc4f4f336b1cae27ec13da63",
+    "after": "2dd997ebb3a12df4dc4f4f336b1cae27ec13da63",
+    "unchanged": true
+  },
+  {
+    "path": "docs/qa/T08b/npc-honeyram-routines-axe.json",
+    "before": "cfa70bd24d2d6d5d37902cca9b18327e578530a5",
+    "after": "cfa70bd24d2d6d5d37902cca9b18327e578530a5",
+    "unchanged": true
+  },
+  {
+    "path": "docs/qa/T08b/npc-honeyram-routines.png",
+    "before": "5005cbbf1ca482ed7b57c4a55ad9844bb32b4705",
+    "after": "5005cbbf1ca482ed7b57c4a55ad9844bb32b4705",
+    "unchanged": true
+  },
+  {
+    "path": "web/components/panels/honeyram-panel.tsx",
+    "before": "48a42c9ab5143707818e6a1c86886130df02201e",
+    "after": "48a42c9ab5143707818e6a1c86886130df02201e",
+    "unchanged": true
+  },
+  {
+    "path": "web/content/npc/ai_honeyram.json",
+    "before": "64a1dcb829816d6d4024b4ebb58611364b90607a",
+    "after": "64a1dcb829816d6d4024b4ebb58611364b90607a",
+    "unchanged": true
+  },
+  {
+    "path": "web/content/npc/ai_honeyram_holo.json",
+    "before": "fdbf3545da5707d7de92e0e235d3de296d777507",
+    "after": "fdbf3545da5707d7de92e0e235d3de296d777507",
+    "unchanged": true
+  }
+]

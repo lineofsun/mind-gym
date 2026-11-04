@@ -17,7 +17,8 @@ export function NpcOverlay() {
     focused = useNpcValue((s) => s.focusedId),
     snapshots = useNpcValue((s) => s.actors);
   const position = useWorldValue((s) => s.position),
-    view = useWorldValue((s) => s.view);
+    view = useWorldValue((s) => s.view),
+    mobile = useWorldValue((s) => s.mobile);
   const nearby = snapshots.filter((a) => distance(a.position, position) <= 4);
   const open = (id: NpcId) => {
     runtime.stop();
@@ -76,9 +77,7 @@ export function NpcOverlay() {
     <>
       {nearby.length > 0 && !selected && (
         <aside className="npc-nearby npc-panel" aria-label="근처 트레이너">
-          <p>
-            트레이너 선택 <small>Tab · Enter</small>
-          </p>
+          <p>트레이너 선택 {!mobile && <small>Tab · Enter</small>}</p>
           {nearby.map((a) => (
             <button
               key={a.id}
@@ -90,7 +89,8 @@ export function NpcOverlay() {
           ))}
           {focused && (
             <span className="npc-sr-only" role="status">
-              {profileById[focused].displayName} 선택됨. Enter로 프로필 열기.
+              {profileById[focused].displayName} 선택됨.
+              {mobile ? " 버튼을 눌러 프로필 열기." : " Enter로 프로필 열기."}
             </span>
           )}
         </aside>
@@ -108,7 +108,7 @@ export function NpcOverlay() {
           <div className="npc-posing-toast npc-toast" role="status">
             <p>
               포징 타임! {profileById[posing.id].displayName}가 Posing Room에서
-              포즈를 시연해요
+              함께해요
             </p>
             <button
               onClick={() =>

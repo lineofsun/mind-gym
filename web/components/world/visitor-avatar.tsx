@@ -6,6 +6,7 @@ import { GLTFLoader, type GLTF } from "three/addons/loaders/GLTFLoader.js";
 import { MeshoptDecoder } from "three/addons/libs/meshopt_decoder.module.js";
 import { NpcMannequin } from "../npc/mannequin";
 import { useWorldValue } from "./world-context";
+import { BABY_VISITOR_LABEL_Y } from "@/lib/characters/baby-dimensions";
 import type { WorldCanvasProps } from "@/lib/world/types";
 import {
   applyCharacterToonMaterials,
@@ -16,25 +17,11 @@ function dispose(model: GLTF) {
   disposeCharacterModel(model.scene);
 }
 
-export function VisitorAvatar({
-  nickname = "방문자",
-}: WorldCanvasProps) {
+export function VisitorAvatar({ nickname = "방문자" }: WorldCanvasProps) {
   const low = useWorldValue((s) => s.quality === "low");
-  return (
-    <VisitorModel
-      key={String(low)}
-      nickname={nickname}
-      low={low}
-    />
-  );
+  return <VisitorModel key={String(low)} nickname={nickname} low={low} />;
 }
-function VisitorModel({
-  nickname,
-  low,
-}: {
-  nickname: string;
-  low: boolean;
-}) {
+function VisitorModel({ nickname, low }: { nickname: string; low: boolean }) {
   const root = useRef<Group>(null);
   const moving = useWorldValue((s) => s.moving);
   const view = useWorldValue((s) => s.view);
@@ -110,7 +97,7 @@ function VisitorModel({
         <NpcMannequin id="visitor" state={moving ? "Wander" : "Idle"} />
       )}
       {view === "third" && (
-        <sprite position={[0, 1.95, 0]} scale={[0.65, 0.11, 1]}>
+        <sprite position={[0, BABY_VISITOR_LABEL_Y, 0]} scale={[0.65, 0.11, 1]}>
           <spriteMaterial map={nameTexture} transparent depthWrite={false} />
         </sprite>
       )}

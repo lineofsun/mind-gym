@@ -1,0 +1,67 @@
+{
+  "errors": [],
+  "models": [
+    {
+      "url": "http://127.0.0.1:3621/models/characters/visitor_base/lod0.glb",
+      "status": 200
+    },
+    {
+      "url": "http://127.0.0.1:3621/models/characters/trainer_lower/lod0.glb",
+      "status": 200
+    },
+    {
+      "url": "http://127.0.0.1:3621/models/characters/trainer_upper/lod0.glb",
+      "status": 200
+    },
+    {
+      "url": "http://127.0.0.1:3621/models/characters/trainer_free/lod0.glb",
+      "status": 200
+    },
+    {
+      "url": "http://127.0.0.1:3621/models/characters/trainer_yoga/lod0.glb",
+      "status": 200
+    },
+    {
+      "url": "http://127.0.0.1:3621/models/characters/trainer_lower/lod0.glb",
+      "status": 200
+    },
+    {
+      "url": "http://127.0.0.1:3621/models/characters/trainer_upper/lod0.glb",
+      "status": 200
+    },
+    {
+      "url": "http://127.0.0.1:3621/models/characters/trainer_free/lod0.glb",
+      "status": 200
+    },
+    {
+      "url": "http://127.0.0.1:3621/models/characters/trainer_yoga/lod0.glb",
+      "status": 200
+    },
+    {
+      "url": "http://127.0.0.1:3621/models/characters/trainer_lower/lod1.glb",
+      "status": 200
+    },
+    {
+      "url": "http://127.0.0.1:3621/models/characters/trainer_upper/lod1.glb",
+      "status": 200
+    },
+    {
+      "url": "http://127.0.0.1:3621/models/characters/trainer_yoga/lod1.glb",
+      "status": 200
+    },
+    {
+      "url": "http://127.0.0.1:3621/models/characters/trainer_lower/lod1.glb",
+      "status": 200
+    },
+    {
+      "url": "http://127.0.0.1:3621/models/characters/trainer_upper/lod1.glb",
+      "status": 200
+    },
+    {
+      "url": "http://127.0.0.1:3621/models/characters/trainer_yoga/lod1.glb",
+      "status": 200
+    }
+  ],
+  "scope": "Mobile 390x844 production app, local mock API session and candidate GLBs intercepted before main approval. Motion independently checked in playback-report.json.",
+  "passed": true
+}

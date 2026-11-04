@@ -1,0 +1,62 @@
+[
+  {
+    "path": "web/public/models/characters/trainer_free/lod0.glb",
+    "bytes": 145576,
+    "sha256": "2446bef93c741b4ea2e549abfe9f26d5ed5b69722deaaad38c925b2d1835ce2e",
+    "matchesApprovedCandidate": true
+  },
+  {
+    "path": "web/public/models/characters/trainer_free/lod1.glb",
+    "bytes": 141916,
+    "sha256": "4a6bca86b6ac39bd285c3a58dce8eb857800bc29e92f72e6b2f11335196fd3e7",
+    "matchesApprovedCandidate": true
+  },
+  {
+    "path": "web/public/models/characters/trainer_lower/lod0.glb",
+    "bytes": 140240,
+    "sha256": "e8ccc0368a08e6af20a1e9930e55a8639e83b22436ff11e7b3f02564aa109830",
+    "matchesApprovedCandidate": true
+  },
+  {
+    "path": "web/public/models/characters/trainer_lower/lod1.glb",
+    "bytes": 138200,
+    "sha256": "0b5fcd3cd4b4845f5977a9fcf8fd499c2b905fe4a958aaeaa733f7acbb058040",
+    "matchesApprovedCandidate": true
+  },
+  {
+    "path": "web/public/models/characters/trainer_upper/lod0.glb",
+    "bytes": 140240,
+    "sha256": "0e57bbd96558cb10ab9431a1c8f8a7bb2912abe9d11a005a96a085263a862be6",
+    "matchesApprovedCandidate": true
+  },
+  {
+    "path": "web/public/models/characters/trainer_upper/lod1.glb",
+    "bytes": 138200,
+    "sha256": "c3f914d3dedb3289cf661cb2e7d139d848c326d1541754ae3cda3b85673d4ea6",
+    "matchesApprovedCandidate": true
+  },
+  {
+    "path": "web/public/models/characters/trainer_yoga/lod0.glb",
+    "bytes": 146112,
+    "sha256": "3eb19fcd375f41493fa332c5aa4eb6233006e0741e47d0bfb97d03110a7b71a6",
+    "matchesApprovedCandidate": true
+  },
+  {
+    "path": "web/public/models/characters/trainer_yoga/lod1.glb",
+    "bytes": 140452,
+    "sha256": "e17b70f44bc518f037e8087b44300cc1fb3f26380943a530bcfdc8a320d2cf49",
+    "matchesApprovedCandidate": true
+  },
+  {
+    "path": "web/public/models/characters/visitor_base/lod0.glb",
+    "bytes": 126288,
+    "sha256": "dfd8a5cac41f284aa56a1d5306371d0f1b59210fdf423c042d158d08c5b3a848",
+    "matchesApprovedCandidate": true
+  },
+  {
+    "path": "web/public/models/characters/visitor_base/lod1.glb",
+    "bytes": 130112,
+    "sha256": "9216c1fa4fb124de27d137581969d17f79343a94d00c20a9f99f3a62e441377b",
+    "matchesApprovedCandidate": true
+  }
+]

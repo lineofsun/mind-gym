@@ -1,5 +1,4 @@
 "use client";
-/* eslint-disable react-hooks/immutability -- Actors and Three nodes are the imperative frame runtime. */
 import { useFrame } from "@react-three/fiber";
 import { useRef } from "react";
 import { Vector3, type Group } from "three";
@@ -14,9 +13,7 @@ import { useNpc, useNpcValue } from "./npc-context";
 import { NpcCharacter } from "./character-model";
 import { TrainerCard } from "./trainer-card";
 import { NpcMannequin } from "./mannequin";
-import { PosingShow } from "../posing/posing-show";
-import { posingRoutines } from "@/lib/posing/catalog";
-import type { PosingNpcId } from "@/lib/posing/types";
+import { npcVisualState } from "@/lib/npc/visual-state";
 
 function Actor({
   actor,
@@ -33,16 +30,12 @@ function Actor({
       group.current.rotation.y = actor.yaw;
     }
   });
-  const showing = snapshot.posingPhase === "show";
-  const routine = showing
-    ? posingRoutines.find((r) => r.trainerId === actor.id)
-    : null;
   return (
     <>
       <group
         ref={group}
         name={`npc-${actor.id}`}
-        userData={{ npcId: actor.id, posingMirrorActor: !showing }}
+        userData={{ npcId: actor.id, posingMirrorActor: true }}
         onClick={(e) => {
           e.stopPropagation();
           // V-final: 시점 드래그가 NPC 위에서 끝나도 프로필을 열지 않는다(7px 이동 임계).
@@ -50,30 +43,9 @@ function Actor({
           onSelect(actor.id);
         }}
       >
-        {!showing && (
-          <NpcCharacter
-            id={actor.id}
-            state={
-              snapshot.state === "PosingTime" ||
-              (snapshot.state === "Demonstrate" && snapshot.path.length > 0)
-                ? "Wander"
-                : snapshot.state
-            }
-          />
-        )}
+        <NpcCharacter id={actor.id} state={npcVisualState(snapshot)} />
         <TrainerCard profile={profileById[actor.id]} state={snapshot.state} />
       </group>
-      {showing && routine && (
-        <PosingShow
-          key={snapshot.eventId}
-          npcId={actor.id as PosingNpcId}
-          routineId={routine.id}
-          onDone={() => {
-            actor.posingPhase = "return";
-            actor.path = [];
-          }}
-        />
-      )}
     </>
   );
 }

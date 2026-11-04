@@ -15,6 +15,7 @@ import {
 import { getGPUTier } from "detect-gpu";
 import { layout } from "@/lib/world/layout";
 import { entryCamera, FIRST_PERSON_CAMERA } from "@/lib/world/entry-camera";
+import { BABY_THIRD_PERSON_FOCUS_Y } from "@/lib/characters/baby-dimensions";
 import { pointInPolygon } from "@/lib/world/geometry";
 import { CapsuleCollision } from "@/lib/world/physics";
 import { createNavigation } from "@/lib/world/navigation";
@@ -621,10 +622,11 @@ export function PlayerController({
       s.euler.set(runtime.pitch, runtime.yaw, 0);
       camera.quaternion.setFromEuler(s.euler);
       if (state.view === "third") {
+        s.eye.y = runtime.position.y + BABY_THIRD_PERSON_FOCUS_Y;
         s.forward.set(0, 0, 1).applyEuler(s.euler);
         s.focus.copy(s.eye);
-        s.focus.x += Math.cos(runtime.yaw) * 0.6;
-        s.focus.z -= Math.sin(runtime.yaw) * 0.6;
+        s.focus.x += Math.cos(runtime.yaw) * 0.42;
+        s.focus.z -= Math.sin(runtime.yaw) * 0.42;
         s.desired.copy(s.focus).addScaledVector(s.forward, runtime.zoom);
         s.desired.y += 0.25;
         s.desired.clamp(s.indoorMin, s.indoorMax);

@@ -1,0 +1,80 @@
+{
+  "errors": [],
+  "models": [
+    {
+      "url": "http://127.0.0.1:3621/models/characters/trainer_lower/lod0.glb",
+      "status": 200
+    },
+    {
+      "url": "http://127.0.0.1:3621/models/characters/visitor_base/lod0.glb",
+      "status": 200
+    },
+    {
+      "url": "http://127.0.0.1:3621/models/characters/trainer_upper/lod0.glb",
+      "status": 200
+    },
+    {
+      "url": "http://127.0.0.1:3621/models/characters/trainer_free/lod0.glb",
+      "status": 200
+    },
+    {
+      "url": "http://127.0.0.1:3621/models/characters/trainer_yoga/lod0.glb",
+      "status": 200
+    },
+    {
+      "url": "http://127.0.0.1:3621/models/characters/trainer_lower/lod0.glb",
+      "status": 200
+    },
+    {
+      "url": "http://127.0.0.1:3621/models/characters/trainer_upper/lod0.glb",
+      "status": 200
+    },
+    {
+      "url": "http://127.0.0.1:3621/models/characters/trainer_free/lod0.glb",
+      "status": 200
+    },
+    {
+      "url": "http://127.0.0.1:3621/models/characters/trainer_yoga/lod0.glb",
+      "status": 200
+    },
+    {
+      "url": "http://127.0.0.1:3621/models/characters/trainer_lower/lod1.glb",
+      "status": 200
+    },
+    {
+      "url": "http://127.0.0.1:3621/models/characters/visitor_base/lod1.glb",
+      "status": 200
+    },
+    {
+      "url": "http://127.0.0.1:3621/models/characters/trainer_upper/lod1.glb",
+      "status": 200
+    },
+    {
+      "url": "http://127.0.0.1:3621/models/characters/trainer_yoga/lod1.glb",
+      "status": 200
+    },
+    {
+      "url": "http://127.0.0.1:3621/models/characters/trainer_free/lod1.glb",
+      "status": 200
+    },
+    {
+      "url": "http://127.0.0.1:3621/models/characters/trainer_lower/lod1.glb",
+      "status": 200
+    },
+    {
+      "url": "http://127.0.0.1:3621/models/characters/trainer_upper/lod1.glb",
+      "status": 200
+    },
+    {
+      "url": "http://127.0.0.1:3621/models/characters/trainer_yoga/lod1.glb",
+      "status": 200
+    },
+    {
+      "url": "http://127.0.0.1:3621/models/characters/trainer_free/lod1.glb",
+      "status": 200
+    }
+  ],
+  "keyboardHintVisible": false,
+  "scope": "Final production app, real public GLBs and touch device emulation 390x844; only API session locally mocked. Motion checked independently in playback-report.json.",
+  "passed": true
+}
