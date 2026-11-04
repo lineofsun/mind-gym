@@ -12,7 +12,8 @@ export const QUALITY_PRESETS = {
     label: "보통",
     dpr: 1,
     shadows: false,
-    mirrorResolution: 256,
+    // ADR-007(베타): 실시간 거울 반사는 High에서만. 기본 티어(Medium/Low)는 정적 반사.
+    mirrorResolution: 0,
     drawCallBudget: 150,
   },
   low: {
