@@ -1,6 +1,13 @@
 "use client";
 
-import { useEffect, useId, useRef, useState, type FormEvent } from "react";
+import {
+  useEffect,
+  useId,
+  useLayoutEffect,
+  useRef,
+  useState,
+  type FormEvent,
+} from "react";
 import Link from "next/link";
 import {
   ArrowLeft,
@@ -40,12 +47,19 @@ const trainerLabels: Record<string, string> = {
 const muted = "text-sm leading-relaxed text-[var(--mg-muted)]";
 const box = "rounded-2xl border border-[var(--mg-border)] bg-white/5 p-4";
 
+export interface InquiryUpdate {
+  revision: number;
+  summary: InquirySummary;
+}
+
 export interface InquiryPanelProps {
   api: ClientApi;
   initialCategory?: InquiryCategory;
   initialTrainerId?: string;
   initialContent?: string;
   initialMeta?: InquiryMeta;
+  latestUpdate?: InquiryUpdate;
+  latestUpdates?: readonly InquiryUpdate[];
   onNavigateToEquipment?: (exerciseId: string) => void;
   onChanged?: () => void;
 }
@@ -65,6 +79,8 @@ function InquirySession({
   initialTrainerId = "trainer_free",
   initialContent = "",
   initialMeta,
+  latestUpdate,
+  latestUpdates,
   onNavigateToEquipment,
   onChanged,
 }: InquiryPanelProps) {
@@ -117,6 +133,10 @@ function InquirySession({
   const [pending, setPending] = useState(false);
   const [error, setError] = useState("");
   const [listError, setListError] = useState("");
+  const [updateNotice, setUpdateNotice] = useState("");
+  const [processedRevisions, setProcessedRevisions] = useState(
+    () => new Map<string, number>(),
+  );
   const [attempts, setAttempts] = useState<number | null>(null);
   const [lockedUntil, setLockedUntil] = useState<string | null>(null);
   const [clock, setClock] = useState(0);
@@ -124,6 +144,11 @@ function InquirySession({
     ReturnType<ClientApi["inquiries"]["availability"]>
   > | null>(null);
   const heading = useRef<HTMLHeadingElement>(null);
+  const lastUpdateRevisions = useRef(new Map<string, number>());
+  const updateEpoch = useRef(0);
+  const updatesByCode = useRef(
+    new Map<string, { epoch: number; summary: InquirySummary }>(),
+  );
   const formId = useId();
   const lockedFor = lockedUntil
     ? Math.max(0, Math.ceil((Date.parse(lockedUntil) - clock) / 1000))
@@ -169,10 +194,13 @@ function InquirySession({
 
   useEffect(() => {
     let active = true;
+    const startedAtEpoch = updateEpoch.current;
     api.inquiries.mine().then(
       (data) => {
         if (!active) return;
-        setItems(data);
+        setItems(
+          mergeInquiryUpdates(data, updatesByCode.current, startedAtEpoch),
+        );
         setLoading(false);
       },
       (cause: unknown) => {
@@ -185,6 +213,59 @@ function InquirySession({
       active = false;
     };
   }, [api]);
+
+  // Adjust prop-derived UI before commit, so a retraction cannot paint stale details.
+  const unseenUpdates = unseenInquiryUpdates(
+    latestUpdates,
+    latestUpdate,
+    processedRevisions,
+  );
+  if (unseenUpdates.length > 0) {
+    const revisions = new Map(processedRevisions);
+    for (const update of unseenUpdates) {
+      revisions.set(update.summary.code, update.revision);
+    }
+    setProcessedRevisions(revisions);
+    setItems((current) =>
+      unseenUpdates.reduce(
+        (items, update) =>
+          upsertInquirySummary(items, inquirySummaryOnly(update.summary)),
+        current,
+      ),
+    );
+    const selectedUpdate = unseenUpdates.find(
+      (update) => update.summary.code === selected?.code,
+    );
+    if (selectedUpdate) {
+      const summary = inquirySummaryOnly(selectedUpdate.summary);
+      setSelected(summary);
+      setDetail(null);
+      if (view === "open") {
+        setPin("");
+        setError("");
+        setUpdateNotice(
+          summary.reviewStatus === "retracted" ||
+            ["revoked", "reviewing"].includes(summary.status)
+            ? "답변을 검토하고 있어요. 이전 답변은 숨겼어요."
+            : "문의 상태가 바뀌었어요. PIN으로 다시 확인해 주세요.",
+        );
+      }
+    }
+  }
+
+  // Commit request epochs before pending promises can publish an older result.
+  useLayoutEffect(() => {
+    for (const update of unseenInquiryUpdates(
+      latestUpdates,
+      latestUpdate,
+      lastUpdateRevisions.current,
+    )) {
+      const summary = inquirySummaryOnly(update.summary);
+      lastUpdateRevisions.current.set(summary.code, update.revision);
+      const epoch = ++updateEpoch.current;
+      updatesByCode.current.set(summary.code, { epoch, summary });
+    }
+  }, [latestUpdate, latestUpdates]);
 
   useEffect(() => {
     if (!isHoneyramFlow) return;
@@ -213,10 +294,14 @@ function InquirySession({
   }, [view, step, detail]);
 
   async function refresh() {
+    const startedAtEpoch = updateEpoch.current;
     setLoading(true);
     setListError("");
     try {
-      setItems(await api.inquiries.mine());
+      const data = await api.inquiries.mine();
+      setItems(
+        mergeInquiryUpdates(data, updatesByCode.current, startedAtEpoch),
+      );
       onChanged?.();
     } catch (cause) {
       setListError(errorMessage(cause));
@@ -230,6 +315,7 @@ function InquirySession({
     setDetail(null);
     setPin("");
     setError("");
+    setUpdateNotice("");
     setAttempts(null);
     setLockedUntil(null);
     setView("open");
@@ -312,11 +398,17 @@ function InquirySession({
   async function openInquiry(event: FormEvent<HTMLFormElement>) {
     event.preventDefault();
     if (!selected || lockedFor > 0 || pending) return;
+    const code = selected.code;
+    const startedAtEpoch = updatesByCode.current.get(code)?.epoch ?? 0;
+    const isCurrent = () =>
+      (updatesByCode.current.get(code)?.epoch ?? 0) === startedAtEpoch;
     setError("");
     setPending(true);
     try {
-      const opened = await api.inquiries.open({ code: selected.code, pin });
+      const opened = await api.inquiries.open({ code, pin });
+      if (!isCurrent()) return;
       setDetail(opened);
+      setUpdateNotice("");
       setPin("");
       setAttempts(null);
       setLockedUntil(null);
@@ -325,6 +417,7 @@ function InquirySession({
       ]);
       onChanged?.();
     } catch (cause) {
+      if (!isCurrent()) return;
       if (cause instanceof ClientApiError) {
         setAttempts(cause.attemptsRemaining ?? null);
         setLockedUntil(cause.lockedUntil ?? null);
@@ -920,6 +1013,11 @@ function InquirySession({
             {detail ? "문의와 답변" : "PIN으로 문의 열기"}
           </h3>
           <p className="break-all font-mono text-sm">{selected.code}</p>
+          {updateNotice && (
+            <p role="status" className={muted}>
+              {updateNotice}
+            </p>
+          )}
           {!detail ? (
             <form
               onSubmit={openInquiry}
@@ -1169,6 +1267,62 @@ function InquirySession({
       )}
     </div>
   );
+}
+
+function unseenInquiryUpdates(
+  updates: readonly InquiryUpdate[] | undefined,
+  update: InquiryUpdate | undefined,
+  revisions: ReadonlyMap<string, number>,
+) {
+  const byCode = new Map<string, InquiryUpdate>();
+  for (const incoming of [...(updates ?? []), ...(update ? [update] : [])]) {
+    const code = incoming.summary.code;
+    if (
+      incoming.revision > (revisions.get(code) ?? -Infinity) &&
+      incoming.revision > (byCode.get(code)?.revision ?? -Infinity)
+    )
+      byCode.set(code, incoming);
+  }
+  return [...byCode.values()].sort((a, b) => a.revision - b.revision);
+}
+
+function upsertInquirySummary(
+  items: InquirySummary[],
+  summary: InquirySummary,
+) {
+  return items.some((item) => item.code === summary.code)
+    ? items.map((item) => (item.code === summary.code ? summary : item))
+    : [summary, ...items];
+}
+
+function mergeInquiryUpdates(
+  items: InquirySummary[],
+  updates: Map<string, { epoch: number; summary: InquirySummary }>,
+  startedAtEpoch: number,
+) {
+  let result = items;
+  for (const { epoch, summary } of updates.values()) {
+    if (epoch > startedAtEpoch) result = upsertInquirySummary(result, summary);
+  }
+  return result;
+}
+
+// Subscription payloads can update public metadata, never PIN-gated details.
+function inquirySummaryOnly(inquiry: InquirySummary): InquirySummary {
+  return {
+    code: inquiry.code,
+    category: inquiry.category,
+    status: inquiry.status,
+    aiConsent: inquiry.aiConsent,
+    createdAt: inquiry.createdAt,
+    answeredAt: inquiry.answeredAt,
+    answerSource: inquiry.answerSource,
+    answerVersion: inquiry.answerVersion,
+    reviewStatus: inquiry.reviewStatus,
+    reviewerName: inquiry.reviewerName,
+    trainerId: inquiry.trainerId,
+    demo: inquiry.demo,
+  };
 }
 
 function isPublishedAnswer(inquiry: InquirySummary) {

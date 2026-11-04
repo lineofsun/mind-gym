@@ -12,6 +12,19 @@
 | 결정 위임 | 질문·선택·승인 → Fable 결정 에이전트(claude-fable-5-1 max). 사용자 게이트: 결제·공개 배포·자격증명·실존 인물 정보 |
 | 최종 보관 | 작업 완료 후 비공개 GitHub 저장소로 push(사용자 지시) |
 
+## 3시간 베타 계획 (사용자 지시 2026-11-04 14:15, 마감 17:15, ADR-007)
+| 작업 | 담당 | dispatch | 하드 마감 | 비고 |
+|---|---|---|---|---|
+| V1 → 최종 통합·검증 | Claude Fable (mg-verify, integration/v1) | `ctx_3ad1c396f9db` | 15:00 1차 그린 / 16:45 최종 병합 / 17:10 검증 | main+world+sim+backend → 이후 npc·characters·main 재병합 |
+| T07a NPC | Codex high (mg-npc) | `ctx_211aaf834d10` | 16:15 | 하니램봇은 코드 로봇, GLB 없으면 플레이스홀더 |
+| T07b Posing Room | Codex high (mg-npc 공유) | `ctx_fea7b03a6855` · `task_f7973c8927ad` | 16:15 | 가짜 거울·PosingShow·포즈 6종 |
+| T08b 실서버 연결·성능 기본값·브리지·D9 | Codex A (main, T08 터미널 재사용) | `task_4a1a46479293` | 16:15 | 15:00 이후 T05 실제 ClientApi 연결 |
+| T06 캐릭터(베타-라이트) | Codex (mg-characters) | `ctx_d2b349941c88` | 16:15 | 한 명씩 GLB 커밋, idle·walk·wave |
+| T11 orca-bridge | Claude Fable (main) | `ctx_49c0b12d8041` | 15:30 | 모의 E2E 핵심만 |
+| C03b | Claude Fable (main) | `ctx_436d56273327` | 즉시 | 마무리 커밋 |
+| T05 백엔드 | — | `ctx_c09b2dc7db1b` | **완료** | 3501d3a·5e5ef41·bb945fa·737813e·ce99234 |
+| T08 기능 UI | — | `ctx_77d13bd6857b` | **완료** | e1f5c30(API)·eb49f15(UI) |
+
 ## Tasks / Dispatches
 | Task | task_id | 담당 | 터미널/워크트리 | dispatch_id | 상태 | 결과·비고 |
 |---|---|---|---|---|---|---|

@@ -119,12 +119,8 @@ test("WebGL이 없어도 가입·자동 출석·문의 패널을 사용할 수 �
   ).toBeVisible();
   await page.getByRole("button", { name: "메뉴 닫기", exact: true }).click();
   await page.getByRole("button", { name: "출석 열기", exact: true }).click();
-  // 자동 출석의 증거: HUD 알림("오늘 출석 완료", 5초 뒤 사라짐)이 아니라 출석 패널의 연속 출석 일수(≥1)를 본다(V1).
   await expect(
-    page
-      .getByRole("dialog", { name: "출석", exact: true })
-      .locator("strong", { hasText: /^[1-9][0-9]*일$/ })
-      .first(),
+    page.getByRole("group", { name: /출석 달력$/ }).getByLabel(/일 출석 완료$/),
   ).toBeVisible();
   await page.getByRole("button", { name: "출석 닫기", exact: true }).click();
   await page.getByRole("button", { name: "문의 열기", exact: true }).click();

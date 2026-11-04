@@ -1,6 +1,12 @@
 "use client";
 import Link from "next/link";
-import { useEffect, useRef, useState, type FormEvent } from "react";
+import {
+  useCallback,
+  useEffect,
+  useRef,
+  useState,
+  type FormEvent,
+} from "react";
 import {
   ArrowUpRight,
   Dumbbell,
@@ -10,7 +16,7 @@ import {
   UserRound,
 } from "lucide-react";
 import {
-  MockAuthClient,
+  createAuthClient,
   type AuthClient,
   type Gender,
   type Visitor,
@@ -19,6 +25,11 @@ import { Button, Input, SegmentedControl, Toast } from "@/components/ui/kit";
 import { HudShell } from "@/components/hud/hud-shell";
 import { LoadingScreen } from "@/components/hud/loading-screen";
 import { GraphicsBoundary } from "@/components/hud/graphics-boundary";
+import {
+  RecoveryCodeForm,
+  RecoveryCodeNotice,
+} from "@/components/panels/recovery-code-panel";
+import { TurnstileField } from "@/components/ui/turnstile-field";
 import type { ClientApi } from "@/lib/client-api";
 import { LandingScene } from "@/components/world";
 import type { HudWorldActions } from "@/components/hud/hud-shell";
@@ -41,6 +52,15 @@ function HudWorld(actions: HudWorldActions) {
 }
 export default function LandingClient() {
   const authRef = useRef<AuthClient | null>(null);
+  const authPromise = useRef<Promise<AuthClient> | null>(null);
+  const authIntent = useRef(0);
+  const submitting = useRef(false);
+  const turnstileToken = useRef<string | null>(null);
+  const [securityAttempt, setSecurityAttempt] = useState(0);
+  const [recoveryCode, setRecoveryCode] = useState<string | null>(null);
+  const [recovering, setRecovering] = useState(false);
+  const live = process.env.NEXT_PUBLIC_API_MODE === "live";
+  const siteKey = process.env.NEXT_PUBLIC_TURNSTILE_SITE_KEY;
   const [mode, setMode] = useState<"signup" | "signin">("signup");
   const [gender, setGender] = useState<Gender>("male");
   const [showPassword, setShowPassword] = useState(false);
@@ -48,39 +68,60 @@ export default function LandingClient() {
   const [visitor, setVisitor] = useState<Visitor | null>(null);
   const [clientApi, setClientApi] = useState<ClientApi | null>(null);
   const [error, setError] = useState("");
+  const getAuth = useCallback(() => {
+    if (!authPromise.current) {
+      authPromise.current = createAuthClient({
+        mode: process.env.NEXT_PUBLIC_API_MODE,
+        storage: () => window.localStorage,
+        loadLive: async () => {
+          const { createRealClientApi } = await import("@/lib/client-api/real");
+          return createRealClientApi({
+            onRecoveryCode: setRecoveryCode,
+            turnstileToken: () => turnstileToken.current ?? undefined,
+          });
+        },
+      })
+        .then((auth) => {
+          authRef.current = auth;
+          return auth;
+        })
+        .catch((cause: unknown) => {
+          authPromise.current = null;
+          throw cause;
+        });
+    }
+    return authPromise.current;
+  }, []);
+  const changeToken = useCallback((token: string | null) => {
+    turnstileToken.current = token;
+  }, []);
   useEffect(() => {
     let active = true;
-    try {
-      const auth = authRef.current ?? new MockAuthClient(window.localStorage);
-      authRef.current = auth;
-      auth.api.auth
-        .session()
-        .then((user) => {
-          if (active) {
-            setClientApi(auth.api);
-            if (user) setVisitor(user);
-          }
-        })
-        .catch(() => {
-          if (active)
-            setError(
-              "체험 데이터를 읽지 못했어요. 브라우저 저장소 설정을 확인해 주세요.",
-            );
-        });
-    } catch {
-      Promise.resolve().then(() => {
-        if (active)
+    const intent = authIntent.current;
+    void getAuth()
+      .then(async (auth) => {
+        if (!active) return;
+        setClientApi(auth.api);
+        const user = await auth.api.auth.session();
+        if (active && intent === authIntent.current && user) setVisitor(user);
+      })
+      .catch((cause: unknown) => {
+        if (active && intent === authIntent.current)
           setError(
-            "브라우저 저장소를 사용할 수 없어요. 저장소 설정을 확인해 주세요.",
+            live
+              ? "기록 서비스에 연결하지 못했어요. 연결을 확인하거나 닉네임으로 다시 로그인해 주세요."
+              : cause instanceof Error
+                ? cause.message
+                : "체험 데이터를 읽지 못했어요. 브라우저 저장소 설정을 확인해 주세요.",
           );
       });
-    }
     return () => {
       active = false;
     };
-  }, []);
+  }, [getAuth, live]);
   async function submit(event: FormEvent<HTMLFormElement>) {
     event.preventDefault();
+    if (submitting.current) return;
     setError("");
     const form = new FormData(event.currentTarget);
     const nickname = String(form.get("nickname") || "").trim(),
@@ -95,10 +136,15 @@ export default function LandingClient() {
       setError("두 비밀번호가 같지 않아요. 다시 확인해 주세요.");
       return;
     }
+    if (mode === "signup" && live && siteKey && !turnstileToken.current) {
+      setError("가입 보안 확인을 완료해 주세요.");
+      return;
+    }
+    authIntent.current += 1;
+    submitting.current = true;
     setPending(true);
     try {
-      const auth = authRef.current ?? new MockAuthClient(window.localStorage);
-      authRef.current = auth;
+      const auth = await getAuth();
       setClientApi(auth.api);
       const user =
         mode === "signup"
@@ -111,15 +157,33 @@ export default function LandingClient() {
           : await auth.signIn({ nickname, password });
       setVisitor(user);
     } catch (e) {
+      if (
+        mode === "signup" &&
+        e instanceof Error &&
+        "code" in e &&
+        e.code === "UNAUTHENTICATED"
+      )
+        setMode("signin");
       setError(
         e instanceof Error
           ? e.message
           : "입장하지 못했어요. 다시 시도해 주세요.",
       );
     } finally {
+      submitting.current = false;
+      if (mode === "signup") {
+        turnstileToken.current = null;
+        setSecurityAttempt((value) => value + 1);
+      }
       setPending(false);
     }
   }
+  const recoveryNotice = recoveryCode ? (
+    <RecoveryCodeNotice
+      code={recoveryCode}
+      onDone={() => setRecoveryCode(null)}
+    />
+  ) : null;
   if (visitor && clientApi)
     return (
       <>
@@ -128,6 +192,7 @@ export default function LandingClient() {
           nickname={visitor.nickname}
           renderWorld={HudWorld}
           onLogout={async () => {
+            authIntent.current += 1;
             try {
               await authRef.current?.signOut();
               setVisitor(null);
@@ -138,6 +203,7 @@ export default function LandingClient() {
             }
           }}
         />
+        {recoveryNotice}
         {error && <Toast message={error} onDismiss={() => setError("")} />}
       </>
     );
@@ -168,129 +234,183 @@ export default function LandingClient() {
               나에게 맞는 운동을 알아가는 곳.
             </p>
           </div>
-          <form onSubmit={submit} className="mg-entry-form">
-            {mode === "signup" && (
-              <>
-                <div className="mg-avatar-preview">
-                  <div className={"mg-avatar mg-avatar-" + gender}>
-                    <UserRound size={48} strokeWidth={1.2} aria-hidden />
-                  </div>
-                  <div>
-                    <strong>나의 첫 모습</strong>
-                    <span>기본 아바타 미리보기</span>
-                  </div>
-                </div>
-                <SegmentedControl
-                  label="캐릭터 성별"
-                  value={gender}
-                  onValueChange={(v) => setGender(v as Gender)}
-                  options={[
-                    { value: "male", label: "남" },
-                    { value: "female", label: "여" },
-                  ]}
-                />
-              </>
-            )}
-            {mode === "signin" && (
-              <h2 className="mg-form-title">다시 만나 반가워요.</h2>
-            )}
-            <Input
-              label="닉네임"
-              name="nickname"
-              placeholder="어떻게 불러드릴까요?"
-              autoComplete="username"
-              minLength={2}
-              maxLength={12}
-              pattern="[가-힣a-zA-Z0-9]{2,12}"
-              required
-              hint="한글·영문·숫자 2~12자"
-            />
-            <div className="mg-password-field">
-              <Input
-                label="비밀번호"
-                name="password"
-                placeholder="8자 이상 입력해 주세요"
-                type={showPassword ? "text" : "password"}
-                autoComplete={
-                  mode === "signup" ? "new-password" : "current-password"
+          {recovering ? (
+            <RecoveryCodeForm
+              recover={async (input) => {
+                setPending(true);
+                try {
+                  const auth = await getAuth();
+                  if (!auth.recover)
+                    throw new Error("복구 서비스를 연결하지 못했어요.");
+                  await auth.recover(input);
+                } finally {
+                  setPending(false);
                 }
-                minLength={8}
-                maxLength={128}
-                required
-              />
-              <button
-                type="button"
-                className="mg-password-reveal mg-icon-button"
-                onClick={() => setShowPassword((v) => !v)}
-                aria-label={showPassword ? "비밀번호 숨기기" : "비밀번호 보기"}
-              >
-                {showPassword ? <EyeOff size={19} /> : <Eye size={19} />}
-              </button>
-            </div>
-            {mode === "signup" && (
-              <Input
-                label="비밀번호 확인"
-                name="confirm"
-                type={showPassword ? "text" : "password"}
-                autoComplete="new-password"
-                placeholder="한 번 더 입력해 주세요"
-                minLength={8}
-                maxLength={128}
-                required
-              />
-            )}
-            {error && (
-              <p role="alert" className="mg-form-error">
-                {error}
-              </p>
-            )}
-            {mode === "signup" && (
-              <label className="flex min-h-11 cursor-pointer items-start gap-3 rounded-xl border border-white/15 px-3 py-3 text-sm leading-6">
-                <input
-                  type="checkbox"
-                  name="ageConfirmed"
-                  required
-                  className="mt-1 h-5 w-5 shrink-0 accent-[var(--mg-lime)]"
-                  aria-describedby="entry-age-note"
-                />
-                <span>
-                  <span className="font-semibold">만 14세 이상입니다</span>
-                  <span className="ml-1 text-[var(--mg-muted)]">(필수)</span>
-                  <span
-                    id="entry-age-note"
-                    className="block text-xs text-[var(--mg-muted)]"
-                  >
-                    만 14세 미만은 가입할 수 없어요.
-                  </span>
-                </span>
-              </label>
-            )}
-            <Button
-              type="submit"
-              disabled={pending}
-              className="mg-entry-submit"
-            >
-              {pending ? "입장 준비 중…" : "MIND GYM 입장하기"}
-              <MoveUpRight size={18} aria-hidden />
-            </Button>
-            <p className="mg-entry-help">
-              닉네임으로 가볍게 시작하는 운동 기록
-            </p>
-            <button
-              type="button"
-              className="mg-mode-switch"
-              onClick={() => {
-                setMode(mode === "signup" ? "signin" : "signup");
+              }}
+              onRecovered={() => {
+                setRecovering(false);
+                setMode("signin");
                 setError("");
               }}
-            >
-              {mode === "signup"
-                ? "다시 오셨나요? 닉네임으로 입장"
-                : "처음 오셨나요? 나만의 캐릭터 만들기"}
-            </button>
-          </form>
+              onCancel={() => {
+                setRecovering(false);
+                setError("");
+              }}
+            />
+          ) : (
+            <form onSubmit={submit} className="mg-entry-form">
+              {mode === "signup" && (
+                <>
+                  <div className="mg-avatar-preview">
+                    <div className={"mg-avatar mg-avatar-" + gender}>
+                      <UserRound size={48} strokeWidth={1.2} aria-hidden />
+                    </div>
+                    <div>
+                      <strong>나의 첫 모습</strong>
+                      <span>기본 아바타 미리보기</span>
+                    </div>
+                  </div>
+                  <SegmentedControl
+                    label="캐릭터 성별"
+                    value={gender}
+                    onValueChange={(v) => setGender(v as Gender)}
+                    options={[
+                      { value: "male", label: "남" },
+                      { value: "female", label: "여" },
+                    ]}
+                  />
+                </>
+              )}
+              {mode === "signin" && (
+                <h2 className="mg-form-title">다시 만나 반가워요.</h2>
+              )}
+              <Input
+                label="닉네임"
+                name="nickname"
+                placeholder="어떻게 불러드릴까요?"
+                autoComplete="username"
+                minLength={2}
+                maxLength={12}
+                pattern="[가-힣a-zA-Z0-9]{2,12}"
+                required
+                hint="한글·영문·숫자 2~12자"
+              />
+              <div className="mg-password-field">
+                <Input
+                  label="비밀번호"
+                  name="password"
+                  placeholder="8자 이상 입력해 주세요"
+                  type={showPassword ? "text" : "password"}
+                  autoComplete={
+                    mode === "signup" ? "new-password" : "current-password"
+                  }
+                  minLength={8}
+                  maxLength={128}
+                  required
+                />
+                <button
+                  type="button"
+                  className="mg-password-reveal mg-icon-button"
+                  onClick={() => setShowPassword((v) => !v)}
+                  aria-label={
+                    showPassword ? "비밀번호 숨기기" : "비밀번호 보기"
+                  }
+                >
+                  {showPassword ? <EyeOff size={19} /> : <Eye size={19} />}
+                </button>
+              </div>
+              {mode === "signup" && (
+                <Input
+                  label="비밀번호 확인"
+                  name="confirm"
+                  type={showPassword ? "text" : "password"}
+                  autoComplete="new-password"
+                  placeholder="한 번 더 입력해 주세요"
+                  minLength={8}
+                  maxLength={128}
+                  required
+                />
+              )}
+              {error && (
+                <p role="alert" className="mg-form-error">
+                  {error}
+                </p>
+              )}
+              {mode === "signup" && (
+                <label className="flex min-h-11 cursor-pointer items-start gap-3 rounded-xl border border-white/15 px-3 py-3 text-sm leading-6">
+                  <input
+                    type="checkbox"
+                    name="ageConfirmed"
+                    required
+                    className="mt-1 h-5 w-5 shrink-0 accent-[var(--mg-lime)]"
+                    aria-describedby="entry-age-note"
+                  />
+                  <span>
+                    <span className="font-semibold">만 14세 이상입니다</span>
+                    <span className="ml-1 text-[var(--mg-muted)]">(필수)</span>
+                    <span
+                      id="entry-age-note"
+                      className="block text-xs text-[var(--mg-muted)]"
+                    >
+                      만 14세 미만은 가입할 수 없어요.
+                    </span>
+                  </span>
+                </label>
+              )}
+              {mode === "signup" && live && siteKey && (
+                <TurnstileField
+                  key={securityAttempt}
+                  siteKey={siteKey}
+                  onTokenChange={changeToken}
+                  onError={setError}
+                />
+              )}
+              <Button
+                type="submit"
+                disabled={pending}
+                className="mg-entry-submit"
+              >
+                {pending ? "입장 준비 중…" : "MIND GYM 입장하기"}
+                <MoveUpRight size={18} aria-hidden />
+              </Button>
+              <p className="mg-entry-help">
+                닉네임으로 가볍게 시작하는 운동 기록
+              </p>
+              <button
+                type="button"
+                className="mg-mode-switch"
+                disabled={pending}
+                onClick={() => {
+                  authIntent.current += 1;
+                  turnstileToken.current = null;
+                  setSecurityAttempt((value) => value + 1);
+                  setMode(mode === "signup" ? "signin" : "signup");
+                  setError("");
+                }}
+              >
+                {mode === "signup"
+                  ? "다시 오셨나요? 닉네임으로 입장"
+                  : "처음 오셨나요? 나만의 캐릭터 만들기"}
+              </button>
+              {mode === "signin" && live && (
+                <Button
+                  variant="ghost"
+                  disabled={pending}
+                  onClick={() => {
+                    authIntent.current += 1;
+                    setRecovering(true);
+                    setError("");
+                  }}
+                >
+                  복구 코드로 비밀번호 재설정
+                </Button>
+              )}
+            </form>
+          )}
           <p className="mg-demo-disclosure">
-            체험 모드 · 이 브라우저에만 저장됩니다.
+            {live
+              ? "닉네임으로 로그인하면 내 기록과 문의를 이어갈 수 있어요."
+              : "체험 모드 · 이 브라우저에만 저장됩니다."}
             <br />
             다른 서비스에서 쓰지 않는 비밀번호를 사용해 주세요.
           </p>
@@ -337,9 +457,14 @@ export default function LandingClient() {
       </div>
       <footer className="mg-landing-footer">
         <span>잘하는 것보다, 시작하는 마음.</span>
-        <span>아직은 체험 공간이에요. 함께 채워갈 준비 중입니다.</span>
+        <span>
+          {live
+            ? "베타 서비스 · 내 속도로 운동 습관을 만들어 가요."
+            : "아직은 체험 공간이에요. 함께 채워갈 준비 중입니다."}
+        </span>
       </footer>
-      {pending && <LoadingScreen />}
+      {pending && !recoveryCode && <LoadingScreen />}
+      {recoveryNotice}
     </main>
   );
 }

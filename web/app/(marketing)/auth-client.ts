@@ -5,6 +5,11 @@ import {
   type SignupInput,
   type Visitor,
 } from "@/lib/client-api";
+import {
+  ClientApiConfigurationError,
+  createConfiguredClientApi,
+  type MockStorage,
+} from "@/lib/client-api/provider";
 export { validateCredentials } from "@/lib/client-api";
 export type { Credentials, Gender, Visitor } from "@/lib/client-api";
 export type RecoveryInput = {
@@ -45,4 +50,27 @@ export class MockAuthClient extends ApiAuthClient {
   constructor(storage: Pick<Storage, "getItem" | "setItem">) {
     super(createMockClientApi({ storage }));
   }
+}
+
+export interface CreateAuthClientOptions {
+  mode?: string;
+  storage?: () => MockStorage;
+  /** The host supplies the dynamic import; only live mode invokes it. */
+  loadLive: () => Promise<RecoverableApi>;
+}
+
+export async function createAuthClient(
+  options: CreateAuthClientOptions,
+): Promise<AuthClient> {
+  const { mode, storage } = options;
+  const liveApi = mode === "live" ? await options.loadLive() : undefined;
+  const api = createConfiguredClientApi({
+    mode,
+    storage,
+    createLive: () => {
+      if (!liveApi) throw new ClientApiConfigurationError();
+      return liveApi;
+    },
+  });
+  return new ApiAuthClient(api);
 }
