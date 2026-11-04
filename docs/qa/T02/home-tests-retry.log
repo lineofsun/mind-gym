@@ -1,0 +1,8 @@
+
+ RUN  v5.1.0 C:/Users/dohwa/orca/workspaces/MIND GYM/mg-world/web
+
+
+ Test Files  1 passed (1)
+      Tests  3 passed (3)
+   Start at  12:49:15
+   Duration  31.60s (environment 70%, setup 25%, transform 3%, tests 1%, import 1%)

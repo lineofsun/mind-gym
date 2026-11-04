@@ -1,0 +1,44 @@
+[
+  {
+    "name": "content-validate",
+    "command": "pnpm -C web content:validate",
+    "exitCode": 0,
+    "started": "2026-11-04T12:40:04.5145524+09:00",
+    "seconds": 6.88
+  },
+  {
+    "name": "lint",
+    "command": "pnpm -C web lint",
+    "exitCode": 0,
+    "started": "2026-11-04T12:40:11.4404535+09:00",
+    "seconds": 72.12
+  },
+  {
+    "name": "typecheck",
+    "command": "pnpm -C web typecheck",
+    "exitCode": 0,
+    "started": "2026-11-04T12:41:23.5746123+09:00",
+    "seconds": 86.48
+  },
+  {
+    "name": "home-tests",
+    "command": "pnpm -C web test",
+    "exitCode": 1,
+    "started": "2026-11-04T12:42:50.0774151+09:00",
+    "seconds": 88.94
+  },
+  {
+    "name": "world-tests",
+    "command": "pnpm -C web exec vitest run --config lib/world/vitest.config.mts",
+    "exitCode": 0,
+    "started": "2026-11-04T12:44:19.0334134+09:00",
+    "seconds": 140.24
+  },
+  {
+    "name": "build",
+    "command": "pnpm -C web build",
+    "exitCode": 0,
+    "started": "2026-11-04T12:46:39.3025630+09:00",
+    "seconds": 97.31
+  }
+]

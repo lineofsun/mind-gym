@@ -1,7 +1,13 @@
 "use client";
 
 import dynamic from "next/dynamic";
-import { Component, type ReactNode, useState } from "react";
+import { LandingScene } from "./world-canvas";
+import {
+  Component,
+  type ReactNode,
+  useState,
+  useSyncExternalStore,
+} from "react";
 import { useReducedMotion } from "@/lib/world/use-reduced-motion";
 
 const SmokeScene = dynamic(() => import("./smoke-scene"), {
@@ -36,7 +42,7 @@ class PreviewBoundary extends Component<
   }
 }
 
-export function SmokeCanvas() {
+function LegacySmokeCanvas() {
   const [paused, setPaused] = useState(false);
   const reducedMotion = useReducedMotion();
   const animate = !paused && !reducedMotion;
@@ -68,5 +74,22 @@ export function SmokeCanvas() {
         </div>
       </PreviewBoundary>
     </section>
+  );
+}
+const subscribePreview = () => () => {};
+const getPreview = () =>
+  new URLSearchParams(window.location.search).get("world-preview") === "1";
+/** 기존 T01a 검사를 유지하며, 명시적인 URL에서만 T02 전체 화면을 엽니다. */
+export function SmokeCanvas() {
+  const preview = useSyncExternalStore(
+    subscribePreview,
+    getPreview,
+    () => false,
+  );
+  if (!preview) return <LegacySmokeCanvas />;
+  return (
+    <div style={{ position: "fixed", inset: 0, zIndex: 1 }}>
+      <LandingScene />
+    </div>
   );
 }

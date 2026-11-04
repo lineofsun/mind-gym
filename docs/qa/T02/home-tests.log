@@ -1,0 +1,29 @@
+$ vitest run
+
+ RUN  v5.1.0 C:/Users/dohwa/orca/workspaces/MIND GYM/mg-world/web
+
+⎯⎯⎯⎯⎯⎯ Unhandled Errors ⎯⎯⎯⎯⎯⎯
+
+Vitest caught 1 unhandled error during the test run.
+This might cause false positive tests. Resolve unhandled errors to make sure your tests are not affected.
+
+⎯⎯⎯⎯⎯⎯ Unhandled Error ⎯⎯⎯⎯⎯⎯⎯
+Error: [vitest-pool]: Failed to start forks worker for test files C:/Users/dohwa/orca/workspaces/MIND GYM/mg-world/web/tests/unit/home.test.tsx.
+ ❯ node_modules/.pnpm/vitest@5.1.0_@opentelemetry_8de16570836a1954a0a57d0a8ebcea9c/node_modules/vitest/dist/chunks/index.Di8au7q4.js:5932:94
+ ❯ Pool.schedule node_modules/.pnpm/vitest@5.1.0_@opentelemetry_8de16570836a1954a0a57d0a8ebcea9c/node_modules/vitest/dist/chunks/index.Di8au7q4.js:5932:5
+
+Caused by: Error: [vitest-pool-runner]: Timeout waiting for worker to respond
+ ❯ Timeout.<anonymous> node_modules/.pnpm/vitest@5.1.0_@opentelemetry_8de16570836a1954a0a57d0a8ebcea9c/node_modules/vitest/dist/chunks/index.Di8au7q4.js:5429:58
+ ❯ listOnTimeout node:internal/timers:685:17
+ ❯ process.processTimers node:internal/timers:618:7
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯
+
+
+ Test Files  no tests
+      Tests  no tests
+     Errors  1 error
+   Start at  12:43:15
+   Duration  61.15s
+
+[ELIFECYCLE] Test failed. See above for more details.
