@@ -20,6 +20,7 @@ export function PosingPanel({ api }: { api?: ClientApi }) {
   const view = useWorldValue((s) => s.view);
   const [fallbackApi] = useState(() => createMockClientApi());
   const dialog = useRef<HTMLDialogElement>(null);
+  const caption = useRef<HTMLDivElement>(null);
   const trigger = useRef<HTMLButtonElement>(null);
   const pose = getPosingPose(state.poseId);
   const near =
@@ -29,6 +30,43 @@ export function PosingPanel({ api }: { api?: ClientApi }) {
       position[2] - POSING_STAGE.position[2],
     ) <= POSING_STAGE.interactionRadius &&
     view !== "dollhouse";
+  const showCaption = Boolean(state.show && near);
+  useEffect(() => {
+    const element = caption.current;
+    if (!showCaption || !element) return;
+    const world = element.closest(".mgw-world");
+    if (!(world instanceof HTMLElement)) return;
+    const obstacles = Array.from(
+      world.querySelectorAll<HTMLElement>(
+        ".npc-nearby, .mgw-toolbar, .mg-scene-hud .mgw-help",
+      ),
+    );
+    const place = () => {
+      if (window.innerWidth > 640) {
+        element.style.top = "";
+        element.style.bottom = "";
+        return;
+      }
+      const origin = world.getBoundingClientRect().top;
+      const bottom = Math.max(
+        0,
+        ...obstacles
+          .filter((node) => node.offsetHeight > 0)
+          .map((node) => node.getBoundingClientRect().bottom - origin),
+      );
+      element.style.top = `${Math.ceil(bottom + 12)}px`;
+      element.style.bottom = "auto";
+    };
+    const observer = new ResizeObserver(place);
+    obstacles.forEach((node) => observer.observe(node));
+    observer.observe(world);
+    window.addEventListener("resize", place);
+    place();
+    return () => {
+      observer.disconnect();
+      window.removeEventListener("resize", place);
+    };
+  }, [showCaption]);
   useEffect(() => {
     let live = true;
     (api ?? fallbackApi).auth
@@ -70,7 +108,7 @@ export function PosingPanel({ api }: { api?: ClientApi }) {
         </div>
       )}
       {state.show && near && (
-        <div className="posing-show-caption" role="status">
+        <div ref={caption} className="posing-show-caption" role="status">
           <strong>포징 타임</strong>
           <p>{state.show.caption}</p>
           <span>{state.show.remaining}초 남음</span>

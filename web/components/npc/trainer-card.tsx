@@ -1,7 +1,14 @@
 "use client";
 import { useEffect, useMemo, useRef } from "react";
-import { useFrame } from "@react-three/fiber";
-import { CanvasTexture, SRGBColorSpace, Vector3, type Sprite } from "three";
+import { useFrame, useThree } from "@react-three/fiber";
+import {
+  CanvasTexture,
+  SRGBColorSpace,
+  LinearFilter,
+  LinearMipmapLinearFilter,
+  Vector3,
+  type Sprite,
+} from "three";
 import type { NpcProfile, NpcState } from "@/lib/npc/types";
 import { useNpcValue } from "./npc-context";
 import { BABY_TRAINER_CARD_Y } from "@/lib/characters/baby-dimensions";
@@ -13,6 +20,7 @@ export function TrainerCard({
   profile: NpcProfile;
   state: NpcState;
 }) {
+  const gl = useThree((s) => s.gl);
   const sprite = useRef<Sprite>(null);
   const worldPosition = useRef(new Vector3());
   const availability = useNpcValue((s) => s.availability);
@@ -21,9 +29,11 @@ export function TrainerCard({
     robot && availability?.status === "online" && availability.queueDepth < 3;
   const texture = useMemo(() => {
     const canvas = document.createElement("canvas");
-    canvas.width = 512;
-    canvas.height = 192;
+    const scale = 2 * Math.min(2, Math.max(1, window.devicePixelRatio || 1));
+    canvas.width = 512 * scale;
+    canvas.height = 192 * scale;
     const ctx = canvas.getContext("2d")!;
+    ctx.scale(scale, scale);
     ctx.fillStyle = "#111e2e";
     ctx.beginPath();
     ctx.roundRect(3, 3, 506, 186, 22);
@@ -57,8 +67,12 @@ export function TrainerCard({
     );
     const t = new CanvasTexture(canvas);
     t.colorSpace = SRGBColorSpace;
+    t.generateMipmaps = true;
+    t.minFilter = LinearMipmapLinearFilter;
+    t.magFilter = LinearFilter;
+    t.anisotropy = Math.min(8, gl.capabilities.getMaxAnisotropy());
     return t;
-  }, [online, profile, robot, state]);
+  }, [gl, online, profile, robot, state]);
   useEffect(() => () => texture.dispose(), [texture]);
   useFrame(({ camera }) => {
     if (!sprite.current) return;
@@ -75,6 +89,7 @@ export function TrainerCard({
       <sprite ref={sprite} scale={[1.9, 0.71, 1]}>
         <spriteMaterial
           map={texture}
+          toneMapped={false}
           transparent
           depthWrite={false}
           depthTest
@@ -83,6 +98,7 @@ export function TrainerCard({
         <sprite scale={[1, 1, 1]} renderOrder={-1}>
           <spriteMaterial
             map={texture}
+            toneMapped={false}
             transparent
             opacity={0.16}
             depthWrite={false}

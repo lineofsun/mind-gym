@@ -155,13 +155,24 @@ export function applyCharacterToonMaterials(
           `,
         );
         if (mode === "soft-toon") {
+          // Continuous wrapped diffuse lighting avoids visible ramp bands on round faces.
+          shader.fragmentShader = shader.fragmentShader
+            .replace(
+              /vec3 getGradientIrradiance\(vec3 normal, vec3 lightDirection\) \{[\s\S]*?\n          \}/,
+              `vec3 getGradientIrradiance(vec3 normal, vec3 lightDirection) {
+              float light = dot(normal, lightDirection) * 0.5 + 0.5;
+              return vec3(mix(0.28, 0.98, smoothstep(0.0, 1.0, light)));
+            }`,
+            )
+            .replace("mgContour * 0.72", "0.0")
+            .replace("* 0.10;", "* 0.06;");
           shader.fragmentShader = shader.fragmentShader.replace(
             "#include <opaque_fragment>",
             "outgoingLight = mix(diffuseColor.rgb, outgoingLight, 0.24);\n#include <opaque_fragment>",
           );
         }
       };
-      toon.customProgramCacheKey = () => `mind-gym-character-toon-v3-${mode}`;
+      toon.customProgramCacheKey = () => `mind-gym-character-toon-v4-${mode}`;
       liveMaterials.add(toon);
       // The model loader owns materials; its existing disposal also releases the ramp.
       toon.addEventListener("dispose", () => {

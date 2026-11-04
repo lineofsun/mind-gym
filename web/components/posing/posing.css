@@ -244,6 +244,19 @@
   }
 }
 @media (max-width: 640px) {
+  /* Reserve a separate row below the 171px trainer selector and toolbar. */
+  .posing-show-caption {
+    top: 184px;
+    left: 12px;
+    right: 12px;
+    max-width: none;
+    transform: none;
+    padding: 10px 12px;
+  }
+  .posing-show-caption p {
+    font-size: 12px;
+    line-height: 1.45;
+  }
   .posing-panel {
     inset: auto 8px 8px 8px;
     width: auto;
@@ -279,5 +292,13 @@
   }
   .posing-entry > span {
     font-size: 11px;
+  }
+}
+
+@media (max-width: 640px) {
+  /* Main HUD reserves the upper rows for help, minimap and trainer selection. */
+  .mg-scene-hud .posing-show-caption {
+    top: auto;
+    bottom: 238px;
   }
 }

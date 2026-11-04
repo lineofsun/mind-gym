@@ -3,14 +3,14 @@ import type { QualityTier } from "./types";
 export const QUALITY_PRESETS = {
   high: {
     label: "높음",
-    dpr: 1.5,
+    dpr: 2.5,
     shadows: true,
     mirrorResolution: 512,
     drawCallBudget: 300,
   },
   medium: {
     label: "보통",
-    dpr: 1,
+    dpr: 2.5,
     shadows: false,
     // ADR-007(베타): 실시간 거울 반사는 High에서만. 기본 티어(Medium/Low)는 정적 반사.
     mirrorResolution: 0,
@@ -18,7 +18,7 @@ export const QUALITY_PRESETS = {
   },
   low: {
     label: "낮음",
-    dpr: 0.75,
+    dpr: 2,
     shadows: false,
     mirrorResolution: 0,
     drawCallBudget: 100,

@@ -1,0 +1,22 @@
+<!doctype html><html lang="ko"><meta charset="utf-8"><title>캐릭터 화질 비교</title><style>body{margin:0;background:#edf0f3;color:#273342;font-family:Arial,sans-serif}h1{margin:22px 32px 4px;font-size:24px}p{margin:0 32px 10px}#labels{display:flex;margin:0 50px;justify-content:space-around;font-size:18px}canvas{display:block}</style><h1>회원과 트레이너 · 곡면 및 셰이딩 비교</h1><p id="phase"></p><div id="view"></div><div id="labels"><span>회원</span><span>하체 트레이너</span><span>상체 트레이너</span><span>프리웨이트 트레이너</span><span>요가 트레이너</span></div>
+<script type="importmap">{"imports":{"three":"/three/build/three.module.js","three/addons/":"/three/examples/jsm/"}}</script><script type="module">
+import * as T from 'three';import {GLTFLoader} from 'three/addons/loaders/GLTFLoader.js';import {MeshoptDecoder} from 'three/addons/libs/meshopt_decoder.module.js';import {applyCharacterToonMaterials} from '/material.js';import {createPoseRig} from '/rig.js';import {getPosePreset} from '/presets.ts';
+const phase=new URLSearchParams(location.search).get('phase');document.querySelector('#phase').textContent=phase==='before'?'수정 전 · 동일한 카메라·조명':'수정 후 · 더 매끈한 곡면·연속 명암';
+const renderer=new T.WebGLRenderer({antialias:true});renderer.setSize(1440,480);renderer.setPixelRatio(2);document.querySelector('#view').append(renderer.domElement);
+const scene=new T.Scene();scene.background=new T.Color('#edf0f3');scene.add(new T.HemisphereLight(0xffffff,0x647287,2));const light=new T.DirectionalLight(0xffffff,2);light.position.set(3,4,5);scene.add(light);
+const camera=new T.OrthographicCamera(-3.7,3.7,1.233,-1.233,.01,50);camera.position.set(0,.6,8);camera.lookAt(0,.6,0);
+const loader=new GLTFLoader().setMeshoptDecoder(MeshoptDecoder),results=[];
+try{
+for(const [i,id] of ['visitor_base','trainer_lower','trainer_upper','trainer_free','trainer_yoga'].entries()){
+ for(const lod of [0,1]){
+  const gltf=await loader.loadAsync(`/model/${id}/lod${lod}.glb?phase=${phase}`);applyCharacterToonMaterials(gltf.scene);const mixer=new T.AnimationMixer(gltf.scene),meshes=[];gltf.scene.traverse(n=>{if(n.isMesh)meshes.push(n)});const point=new T.Vector3();let invalid=0;
+  const check=()=>{gltf.scene.updateMatrixWorld(true);for(const m of meshes){m.skeleton?.update();for(let j=0;j<m.geometry.attributes.position.count;j++){m.getVertexPosition(j,point);if(!point.toArray().every(Number.isFinite))invalid++;}}};
+  for(const clip of gltf.animations){mixer.stopAllAction();mixer.clipAction(clip).play();for(let t=0;t<=clip.duration;t+=.1){mixer.setTime(t);check();}}
+  mixer.stopAllAction();const rig=createPoseRig(gltf.scene);const poses=['front_double_biceps','back_double_biceps','front_lat_spread','side_chest','abs_and_thighs','physique_front'];for(const p of poses){rig.apply(getPosePreset(p));check();}mixer.stopAllAction();
+  results.push({id,lod,clips:gltf.animations.map(c=>c.name),poses:poses.length,jointCount:rig.jointCount,invalid});
+  if(lod===0){mixer.clipAction(gltf.animations.find(c=>c.name==='idle')).play();mixer.setTime(.4);gltf.scene.position.x=(i-2)*1.45;scene.add(gltf.scene);}
+ }
+}
+renderer.render(scene,camera);window.result={ready:true,results,passed:results.every(r=>r.invalid===0&&r.jointCount===4&&r.clips.length===2)};
+}catch(error){window.result={ready:true,passed:false,error:String(error)}}
+</script>

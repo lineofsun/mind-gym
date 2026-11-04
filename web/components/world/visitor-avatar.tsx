@@ -1,7 +1,14 @@
 "use client";
 import { useEffect, useMemo, useRef, useState } from "react";
-import { useFrame } from "@react-three/fiber";
-import { AnimationMixer, CanvasTexture, Group, SRGBColorSpace } from "three";
+import { useFrame, useThree } from "@react-three/fiber";
+import {
+  AnimationMixer,
+  CanvasTexture,
+  Group,
+  SRGBColorSpace,
+  LinearFilter,
+  LinearMipmapLinearFilter,
+} from "three";
 import { GLTFLoader, type GLTF } from "three/addons/loaders/GLTFLoader.js";
 import { MeshoptDecoder } from "three/addons/libs/meshopt_decoder.module.js";
 import { useWorldValue } from "./world-context";
@@ -21,6 +28,7 @@ export function VisitorAvatar({ nickname = "방문자" }: WorldCanvasProps) {
   return <VisitorModel key={String(low)} nickname={nickname} low={low} />;
 }
 function VisitorModel({ nickname, low }: { nickname: string; low: boolean }) {
+  const gl = useThree((s) => s.gl);
   const root = useRef<Group>(null);
   const moving = useWorldValue((s) => s.moving);
   const view = useWorldValue((s) => s.view);
@@ -28,9 +36,11 @@ function VisitorModel({ nickname, low }: { nickname: string; low: boolean }) {
   const mixer = useRef<AnimationMixer | null>(null);
   const nameTexture = useMemo(() => {
     const canvas = document.createElement("canvas");
-    canvas.width = 512;
-    canvas.height = 80;
+    const scale = 2 * Math.min(2, Math.max(1, window.devicePixelRatio || 1));
+    canvas.width = 512 * scale;
+    canvas.height = 80 * scale;
     const context = canvas.getContext("2d")!;
+    context.scale(scale, scale);
     context.fillStyle = "#17222d";
     context.beginPath();
     context.roundRect(0, 0, 512, 80, 35);
@@ -41,8 +51,12 @@ function VisitorModel({ nickname, low }: { nickname: string; low: boolean }) {
     context.fillText(`나 · ${nickname}`, 256, 51, 470);
     const texture = new CanvasTexture(canvas);
     texture.colorSpace = SRGBColorSpace;
+    texture.generateMipmaps = true;
+    texture.minFilter = LinearMipmapLinearFilter;
+    texture.magFilter = LinearFilter;
+    texture.anisotropy = Math.min(8, gl.capabilities.getMaxAnisotropy());
     return texture;
-  }, [nickname]);
+  }, [gl, nickname]);
   useEffect(() => () => nameTexture.dispose(), [nameTexture]);
   useEffect(() => {
     let active = true;
@@ -93,7 +107,12 @@ function VisitorModel({ nickname, low }: { nickname: string; low: boolean }) {
       {model && <primitive object={model.scene} />}
       {view === "third" && (
         <sprite position={[0, BABY_VISITOR_LABEL_Y, 0]} scale={[0.65, 0.11, 1]}>
-          <spriteMaterial map={nameTexture} transparent depthWrite={false} />
+          <spriteMaterial
+            map={nameTexture}
+            toneMapped={false}
+            transparent
+            depthWrite={false}
+          />
         </sprite>
       )}
     </group>
