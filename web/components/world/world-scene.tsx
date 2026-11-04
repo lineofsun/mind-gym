@@ -1,6 +1,7 @@
 "use client";
 /* eslint-disable react-hooks/immutability -- 프레임 런타임은 React 렌더 외부의 명령형 입력 큐입니다. */
 import { Canvas } from "@react-three/fiber";
+import { PerformanceMonitor } from "@react-three/drei";
 import { useEffect, useRef, useState } from "react";
 import { layout } from "@/lib/world/layout";
 import { entryCamera, FIRST_PERSON_CAMERA } from "@/lib/world/entry-camera";
@@ -38,6 +39,13 @@ function SceneCanvas({
     (s) => s.position[0] >= 24.5 && s.position[2] >= 17.3,
   );
   const preset = QUALITY_PRESETS[quality];
+  // 고정 DPR(최대 2.5)은 저사양 폰에서 프레임이 떨어질 수 있어, 기기 DPR(최소 1.5 슈퍼샘플)로 상한을 두고
+  // 실제 프레임이 떨어지면 PerformanceMonitor가 0.25 단위로 낮춘다(최저 1).
+  const [dprScale, setDprScale] = useState(1);
+  const deviceDpr =
+    typeof window === "undefined" ? 1 : window.devicePixelRatio || 1;
+  const targetDpr = Math.min(preset.dpr, Math.max(deviceDpr, 1.5));
+  const dpr = Math.max(1, Math.round(targetDpr * dprScale * 4) / 4);
   return (
     <Canvas
       camera={{
@@ -47,7 +55,7 @@ function SceneCanvas({
         near: FIRST_PERSON_CAMERA.near,
         far: FIRST_PERSON_CAMERA.far,
       }}
-      dpr={preset.dpr}
+      dpr={dpr}
       shadows={false}
       onCreated={({ gl }) => {
         gl.info.autoReset = false;
@@ -66,6 +74,12 @@ function SceneCanvas({
         </div>
       }
     >
+      <PerformanceMonitor
+        flipflops={3}
+        onDecline={() => setDprScale((s) => Math.max(0.5, s - 0.25))}
+        onIncline={() => setDprScale((s) => Math.min(1, s + 0.25))}
+        onFallback={() => setDprScale(0.5)}
+      />
       <color
         attach="background"
         args={[view === "dollhouse" ? "#728e9c" : "#233741"]}
