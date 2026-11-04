@@ -1,0 +1,464 @@
+[
+  {
+    "name": "entered",
+    "mobile": false,
+    "tier": "medium",
+    "view": "third",
+    "quality": "medium",
+    "qualityMode": "medium",
+    "ready": true,
+    "locked": false,
+    "flying": false,
+    "moving": false,
+    "reducedMotion": false,
+    "status": "WASD 또는 방향키로 천천히 걸어 보세요.",
+    "selected": null,
+    "zone": "free",
+    "position": [
+      23,
+      0,
+      15.5
+    ],
+    "yaw": 1.4835298641951802,
+    "fps": 57.99226769810113,
+    "frameP95": 18.100000023841858,
+    "calls": 103,
+    "triangles": 60436,
+    "renderer": "ANGLE (Intel, Intel(R) UHD Graphics (0x00004626) Direct3D11 vs_5_0 ps_5_0, D3D11)",
+    "fov": 72,
+    "vignette": true,
+    "contextLost": false,
+    "clickToMove": false,
+    "zoom": 3,
+    "camera": {
+      "position": [
+        26.04087753992383,
+        1.9,
+        15.163750409387927
+      ],
+      "direction": [
+        -0.9927536007693675,
+        -0.08304547985373997,
+        -0.08685468574186084
+      ],
+      "fov": 72,
+      "near": 0.05,
+      "far": 160
+    },
+    "rendererInfo": {
+      "geometries": 127,
+      "textures": 82,
+      "pixelRatio": 1,
+      "drawingBuffer": [
+        1440,
+        900
+      ]
+    },
+    "pathLength": 0,
+    "sampleFrames": 120,
+    "measuredFps": 59.93407252058459,
+    "frameP95Measured": 18.099999964237213,
+    "gpuFrames": 120,
+    "gpuCallsMax": 106,
+    "gpuTrianglesMax": 64102,
+    "gpuMeasuredFps": 59.99999999999994,
+    "textureMemoryMiBUpperBound": 17.790451049804613,
+    "errors": []
+  },
+  {
+    "name": "reception",
+    "mobile": false,
+    "tier": "medium",
+    "view": "third",
+    "quality": "medium",
+    "qualityMode": "medium",
+    "ready": true,
+    "locked": false,
+    "flying": false,
+    "moving": false,
+    "reducedMotion": false,
+    "status": "WASD 또는 방향키로 천천히 걸어 보세요.",
+    "selected": null,
+    "zone": "reception",
+    "position": [
+      17.5,
+      0,
+      16.7
+    ],
+    "yaw": 3.141592653589793,
+    "fps": 60.00132599686595,
+    "frameP95": 17.900000035762787,
+    "calls": 56,
+    "triangles": 41462,
+    "renderer": "ANGLE (Intel, Intel(R) UHD Graphics (0x00004626) Direct3D11 vs_5_0 ps_5_0, D3D11)",
+    "fov": 72,
+    "vignette": true,
+    "contextLost": false,
+    "clickToMove": false,
+    "zoom": 3,
+    "camera": {
+      "position": [
+        16.9,
+        1.9,
+        13.7
+      ],
+      "direction": [
+        0,
+        -0.08304547985373999,
+        0.9965457582448798
+      ],
+      "fov": 72,
+      "near": 0.05,
+      "far": 160
+    },
+    "rendererInfo": {
+      "geometries": 115,
+      "textures": 79,
+      "pixelRatio": 1,
+      "drawingBuffer": [
+        1440,
+        900
+      ]
+    },
+    "pathLength": 0,
+    "sampleFrames": 120,
+    "measuredFps": 59.99100134944001,
+    "frameP95Measured": 17.700000047683716,
+    "gpuFrames": 120,
+    "gpuCallsMax": 56,
+    "gpuTrianglesMax": 41462,
+    "gpuMeasuredFps": 60.00300015000757,
+    "textureMemoryMiBUpperBound": 17.29043579101555,
+    "errors": []
+  },
+  {
+    "name": "free",
+    "mobile": false,
+    "tier": "medium",
+    "view": "third",
+    "quality": "medium",
+    "qualityMode": "medium",
+    "ready": true,
+    "locked": false,
+    "flying": false,
+    "moving": false,
+    "reducedMotion": false,
+    "status": "WASD 또는 방향키로 천천히 걸어 보세요.",
+    "selected": null,
+    "zone": "free",
+    "position": [
+      24.6,
+      0,
+      13.8
+    ],
+    "yaw": 1.5707963267948966,
+    "fps": 59.98541790993244,
+    "frameP95": 17.80000001192093,
+    "calls": 104,
+    "triangles": 60448,
+    "renderer": "ANGLE (Intel, Intel(R) UHD Graphics (0x00004626) Direct3D11 vs_5_0 ps_5_0, D3D11)",
+    "fov": 72,
+    "vignette": true,
+    "contextLost": false,
+    "clickToMove": false,
+    "zoom": 3,
+    "camera": {
+      "position": [
+        27.6,
+        1.9,
+        13.200000000000001
+      ],
+      "direction": [
+        -0.9965457582448797,
+        -0.08304547985373997,
+        2.220446049250313e-16
+      ],
+      "fov": 72,
+      "near": 0.05,
+      "far": 160
+    },
+    "rendererInfo": {
+      "geometries": 111,
+      "textures": 102,
+      "pixelRatio": 1,
+      "drawingBuffer": [
+        1440,
+        900
+      ]
+    },
+    "pathLength": 0,
+    "sampleFrames": 120,
+    "measuredFps": 56.24824224148702,
+    "frameP95Measured": 18,
+    "gpuFrames": 120,
+    "gpuCallsMax": 105,
+    "gpuTrianglesMax": 64362,
+    "gpuMeasuredFps": 56.25351584474027,
+    "textureMemoryMiBUpperBound": 17.819081624348858,
+    "errors": []
+  },
+  {
+    "name": "yoga",
+    "mobile": false,
+    "tier": "medium",
+    "view": "third",
+    "quality": "medium",
+    "qualityMode": "medium",
+    "ready": true,
+    "locked": false,
+    "flying": false,
+    "moving": false,
+    "reducedMotion": false,
+    "status": "WASD 또는 방향키로 천천히 걸어 보세요.",
+    "selected": null,
+    "zone": "yoga",
+    "position": [
+      7.8,
+      0,
+      13.4
+    ],
+    "yaw": 1.5707963267948966,
+    "fps": 58.34189677485182,
+    "frameP95": 18,
+    "calls": 48,
+    "triangles": 42838,
+    "renderer": "ANGLE (Intel, Intel(R) UHD Graphics (0x00004626) Direct3D11 vs_5_0 ps_5_0, D3D11)",
+    "fov": 72,
+    "vignette": true,
+    "contextLost": false,
+    "clickToMove": false,
+    "zoom": 3,
+    "camera": {
+      "position": [
+        10.8,
+        1.9,
+        12.8
+      ],
+      "direction": [
+        -0.9965457582448797,
+        -0.08304547985373995,
+        2.220446049250313e-16
+      ],
+      "fov": 72,
+      "near": 0.05,
+      "far": 160
+    },
+    "rendererInfo": {
+      "geometries": 100,
+      "textures": 99,
+      "pixelRatio": 1,
+      "drawingBuffer": [
+        1440,
+        900
+      ]
+    },
+    "pathLength": 0,
+    "sampleFrames": 120,
+    "measuredFps": 59.99100134944001,
+    "frameP95Measured": 18.099999964237213,
+    "gpuFrames": 120,
+    "gpuCallsMax": 48,
+    "gpuTrianglesMax": 42838,
+    "gpuMeasuredFps": 59.99999999999999,
+    "textureMemoryMiBUpperBound": 17.319066365559795,
+    "errors": []
+  },
+  {
+    "name": "cardio",
+    "mobile": false,
+    "tier": "medium",
+    "view": "third",
+    "quality": "medium",
+    "qualityMode": "medium",
+    "ready": true,
+    "locked": false,
+    "flying": false,
+    "moving": false,
+    "reducedMotion": false,
+    "status": "WASD 또는 방향키로 천천히 걸어 보세요.",
+    "selected": null,
+    "zone": "cardio",
+    "position": [
+      8.2,
+      0,
+      9.6
+    ],
+    "yaw": 0,
+    "fps": 60.033167495854066,
+    "frameP95": 17.899999976158142,
+    "calls": 55,
+    "triangles": 37994,
+    "renderer": "ANGLE (Intel, Intel(R) UHD Graphics (0x00004626) Direct3D11 vs_5_0 ps_5_0, D3D11)",
+    "fov": 72,
+    "vignette": true,
+    "contextLost": false,
+    "clickToMove": false,
+    "zoom": 3,
+    "camera": {
+      "position": [
+        8.799999999999999,
+        1.9,
+        12.6
+      ],
+      "direction": [
+        0,
+        -0.08304547985373997,
+        -0.9965457582448797
+      ],
+      "fov": 72,
+      "near": 0.05,
+      "far": 160
+    },
+    "rendererInfo": {
+      "geometries": 101,
+      "textures": 99,
+      "pixelRatio": 1,
+      "drawingBuffer": [
+        1440,
+        900
+      ]
+    },
+    "pathLength": 0,
+    "sampleFrames": 120,
+    "measuredFps": 59.982005399452724,
+    "frameP95Measured": 17.899999976158142,
+    "gpuFrames": 120,
+    "gpuCallsMax": 55,
+    "gpuTrianglesMax": 37994,
+    "gpuMeasuredFps": 59.99999999999999,
+    "textureMemoryMiBUpperBound": 17.319066365559795,
+    "errors": []
+  },
+  {
+    "name": "conditioning",
+    "mobile": false,
+    "tier": "medium",
+    "view": "third",
+    "quality": "medium",
+    "qualityMode": "medium",
+    "ready": true,
+    "locked": false,
+    "flying": false,
+    "moving": false,
+    "reducedMotion": false,
+    "status": "WASD 또는 방향키로 천천히 걸어 보세요.",
+    "selected": null,
+    "zone": "conditioning",
+    "position": [
+      28,
+      0,
+      9.6
+    ],
+    "yaw": 0,
+    "fps": 60.0132625994695,
+    "frameP95": 17.80000001192093,
+    "calls": 30,
+    "triangles": 35692,
+    "renderer": "ANGLE (Intel, Intel(R) UHD Graphics (0x00004626) Direct3D11 vs_5_0 ps_5_0, D3D11)",
+    "fov": 72,
+    "vignette": true,
+    "contextLost": false,
+    "clickToMove": false,
+    "zoom": 3,
+    "camera": {
+      "position": [
+        28.6,
+        1.9,
+        12.6
+      ],
+      "direction": [
+        0,
+        -0.08304547985373997,
+        -0.9965457582448797
+      ],
+      "fov": 72,
+      "near": 0.05,
+      "far": 160
+    },
+    "rendererInfo": {
+      "geometries": 101,
+      "textures": 98,
+      "pixelRatio": 1,
+      "drawingBuffer": [
+        1440,
+        900
+      ]
+    },
+    "pathLength": 0,
+    "sampleFrames": 120,
+    "measuredFps": 60.00900135056027,
+    "frameP95Measured": 17.80000001192093,
+    "gpuFrames": 120,
+    "gpuCallsMax": 30,
+    "gpuTrianglesMax": 35692,
+    "gpuMeasuredFps": 60.00300015000745,
+    "textureMemoryMiBUpperBound": 16.819066365559795,
+    "errors": []
+  },
+  {
+    "name": "posing",
+    "mobile": false,
+    "tier": "medium",
+    "view": "third",
+    "quality": "medium",
+    "qualityMode": "medium",
+    "ready": true,
+    "locked": false,
+    "flying": false,
+    "moving": false,
+    "reducedMotion": false,
+    "status": "WASD 또는 방향키로 천천히 걸어 보세요.",
+    "selected": null,
+    "zone": "posing",
+    "position": [
+      29.4,
+      0,
+      18.65
+    ],
+    "yaw": 1.5707963267948966,
+    "fps": 59.98000666444519,
+    "frameP95": 17.80000001192093,
+    "calls": 210,
+    "triangles": 87040,
+    "renderer": "ANGLE (Intel, Intel(R) UHD Graphics (0x00004626) Direct3D11 vs_5_0 ps_5_0, D3D11)",
+    "fov": 72,
+    "vignette": true,
+    "contextLost": false,
+    "clickToMove": false,
+    "zoom": 3,
+    "camera": {
+      "position": [
+        31.65,
+        1.9,
+        18.049999999999997
+      ],
+      "direction": [
+        -0.9938837346736189,
+        -0.11043152607484653,
+        -3.3306690738754706e-16
+      ],
+      "fov": 72,
+      "near": 0.05,
+      "far": 160
+    },
+    "rendererInfo": {
+      "geometries": 152,
+      "textures": 142,
+      "pixelRatio": 1,
+      "drawingBuffer": [
+        1440,
+        900
+      ]
+    },
+    "pathLength": 0,
+    "sampleFrames": 120,
+    "measuredFps": 60.00600059970231,
+    "frameP95Measured": 18,
+    "gpuFrames": 120,
+    "gpuCallsMax": 210,
+    "gpuTrianglesMax": 87040,
+    "gpuMeasuredFps": 60.00300015000745,
+    "textureMemoryMiBUpperBound": 17.371164957682144,
+    "errors": []
+  }
+]

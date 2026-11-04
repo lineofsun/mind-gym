@@ -1,0 +1,179 @@
+{
+  "commit": "db882be039754d7a8f3d548db5be34d83000b3d9",
+  "manifestSha256": "dd0ef3ac8e88cb55f0d1102a7a0934672af2ac3c28d730e67d07aa0c3c284624",
+  "gitBlob": "34dcf07028cbe61be45189651b2df74fa2a3d8e8",
+  "frozenBlob": "34dcf07028cbe61be45189651b2df74fa2a3d8e8",
+  "materialKey": "interior-palette-ee89e18377fd",
+  "assets": [
+    {
+      "id": "dumbbell-light",
+      "sha256": "55d43389630a79c5f0d9c45da97a2be91a7a5eff3a16a467a52c351764afbb43",
+      "valid": true
+    },
+    {
+      "id": "dumbbell-medium",
+      "sha256": "e7093c987bc2c06ac2cbe6e7bb6857b9261b20ee6165b232151d81b990775feb",
+      "valid": true
+    },
+    {
+      "id": "dumbbell-heavy",
+      "sha256": "959a66f8a732f05aa4cd5dad20fb1798f483147a81336315b5580c75c7a28efb",
+      "valid": true
+    },
+    {
+      "id": "dumbbell-rack",
+      "sha256": "66037036d3f8bfd8d185d2fdb58cf61a3d4eb62e0e0db8078d675b62b9e87b91",
+      "valid": true
+    },
+    {
+      "id": "barbell-loaded",
+      "sha256": "e7e8690d6a1ac22f970f52dc51b2133f7a2b8131333ad0747ef78ac0c53dcdf4",
+      "valid": true
+    },
+    {
+      "id": "olympic-bar",
+      "sha256": "ec66e47031cb1c14c0428c140e81d0c25fc553c1e06d2f96627ea95ec4e90d3c",
+      "valid": true
+    },
+    {
+      "id": "kettlebell",
+      "sha256": "1b4deea41305211869a3392322b3f5b2cbe1d9f8d4e8fcbe3674ae09eac1a2d1",
+      "valid": true
+    },
+    {
+      "id": "kettlebell-rack",
+      "sha256": "e2988d3ca6459d8e8a6ef109d8f2721915d3b5a6d0588f451a84b6babefc25cb",
+      "valid": true
+    },
+    {
+      "id": "plate-tree",
+      "sha256": "848eed0367919f235ed9545fa73293c53ba7285a1bd9420e25f9619f0e3fc27b",
+      "valid": true
+    },
+    {
+      "id": "plate-stack",
+      "sha256": "7df3f36902bfa8ebafd056131b76fa9329cdcf70099e1913437ed14bcbb0a4d7",
+      "valid": true
+    },
+    {
+      "id": "power-rack",
+      "sha256": "d9b455c373b9e7215debeaed4bd39dbd45c524192d862dad56018a54963c41e4",
+      "valid": true
+    },
+    {
+      "id": "flat-bench",
+      "sha256": "5dcb7114d8bc2ca6b2c2e497f4496fc5b58c8709d750dfb330c6987e5f0f15d4",
+      "valid": true
+    },
+    {
+      "id": "incline-bench",
+      "sha256": "48a85dd784136f902a319a0e0ad2a3ec79327daab9a83aa0c97de9ea4d82401b",
+      "valid": true
+    },
+    {
+      "id": "treadmill",
+      "sha256": "ad95fe357bd61c16f2aa291212c8d669b4af6ed621c1ff85236eafefa07668d5",
+      "valid": true
+    },
+    {
+      "id": "rowing-machine",
+      "sha256": "9b1ddef9cbf471f4c15ad867b3ba15f1d7f2095df3eefd9474cb837776890bbc",
+      "valid": true
+    },
+    {
+      "id": "exercise-bike",
+      "sha256": "de6de04f9764d88a9dd7af55fd4dbcd04f2dc725452e8f8c74906f5cb054fee9",
+      "valid": true
+    },
+    {
+      "id": "spin-bike",
+      "sha256": "8e27fce05a377ea708b572afbe88e65ce5e025637ae47e034c00292bb1b7b2e7",
+      "valid": true
+    },
+    {
+      "id": "lat-pulldown",
+      "sha256": "adacf341db5d1b7c70e1e33e7330359b31bd1cc7b8be6cfa4c7c1982ace1fac1",
+      "valid": true
+    },
+    {
+      "id": "leg-press",
+      "sha256": "547ba591fcebe62bb3de5dcd9014c2ac003292e5b7dfcb59123940ec00f69c6d",
+      "valid": true
+    },
+    {
+      "id": "cable-crossover",
+      "sha256": "163e43079ef0093001b8b1b3c9ff68241b10bc0c37d1ba7d70abb7e84ec437f5",
+      "valid": true
+    },
+    {
+      "id": "yoga-mat-rolled",
+      "sha256": "3e4e5c54b32a2e85224d0427ac16e98313d5551ca64e6fa07c3db36dfa7cbaa1",
+      "valid": true
+    },
+    {
+      "id": "yoga-mat",
+      "sha256": "3e9a387e395b7d4a60c1539c7b6e0bdb4ab42721a893dac715a52a6189973f15",
+      "valid": true
+    },
+    {
+      "id": "foam-roller",
+      "sha256": "f113914a1328cd3aa267ef5c053c5b34c7f49979e73c179c1ca1414436ce1d69",
+      "valid": true
+    },
+    {
+      "id": "rubber-tile",
+      "sha256": "063159582f69a5a94081293a284b5d1bea8a9377af581381ebfa01b211700381",
+      "valid": true
+    },
+    {
+      "id": "locker-bank",
+      "sha256": "9b9afeb40ea29dbb5400425fdf05e2ef98ee89fc9f68d597e8d65347ae16a5c4",
+      "valid": true
+    },
+    {
+      "id": "changing-bench",
+      "sha256": "f5e22e83848e0d09fa12c2e7aedcb9c96a08baed0ef469defadf47f2a21d0879",
+      "valid": true
+    },
+    {
+      "id": "water-cooler",
+      "sha256": "79c0ee1aa6be3f36736b0c66c84b29a05886129925d63c427ac1177bb4d01a8e",
+      "valid": true
+    },
+    {
+      "id": "towel-rack",
+      "sha256": "c41fb716123410d59fbda2aeee405c46d3db24149d673a1581f598afb734453f",
+      "valid": true
+    },
+    {
+      "id": "folded-towel",
+      "sha256": "6b4d051b531f56df40a0c12f4a0dcc71b784be9854b02791c5d64c79a1334362",
+      "valid": true
+    },
+    {
+      "id": "medicine-ball-rack",
+      "sha256": "0040692515140331f22a6d89e9d320d5ad4c0bdb80a6e96c780b2d38b7458a75",
+      "valid": true
+    },
+    {
+      "id": "plyo-box",
+      "sha256": "77d0e14c89ce5effa00b61413ab4d94c9bc9336195f85fa3e635dce78f2f9ad2",
+      "valid": true
+    },
+    {
+      "id": "potted-plant",
+      "sha256": "f97bcffea5c98ff0eee951ac7181d055f562469e8a7121375708edf7833d977e",
+      "valid": true
+    },
+    {
+      "id": "lounge-sofa",
+      "sha256": "f0d13d90d171ae7fe62c41ee26b17fe1062cd355320ca656b6d5db48c49bd559",
+      "valid": true
+    },
+    {
+      "id": "ceiling-light",
+      "sha256": "e9d409da51191014a3bf664069ecbe10bb7c0c4fd15d08f52c296ea3a4d945ed",
+      "valid": true
+    }
+  ]
+}

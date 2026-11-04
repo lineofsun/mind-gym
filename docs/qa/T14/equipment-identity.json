@@ -1,0 +1,17 @@
+{
+  "equipmentIds": 177,
+  "expectedIds": 177,
+  "parts": 1333,
+  "finiteCoordinates": true,
+  "positiveDimensions": true,
+  "layoutUnchangedExceptCeiling": true,
+  "ceilingBefore": 4.2,
+  "ceilingAfter": 4.7,
+  "modelAssets": 18,
+  "modelPlacements": 71,
+  "modelReplacementIds": 64,
+  "modelTriangles": 118480,
+  "modelIdsPreserved": 177,
+  "modelsFitOriginalBounds": true,
+  "sharedPalette": "interior-palette-ee89e18377fd"
+}

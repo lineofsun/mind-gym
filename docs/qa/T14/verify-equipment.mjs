@@ -1,0 +1,28 @@
+import {readFileSync, writeFileSync} from 'node:fs';
+import {execFileSync} from 'node:child_process';
+import assert from 'node:assert/strict';
+import {equipmentParts} from '../../../web/lib/world/proxies.ts';
+import {interiorEquipmentParts} from '../../../web/components/world/interior/equipment-details.ts';
+import {interiorModelPlacements} from '../../../web/components/world/interior/model-layout.ts';
+const current = JSON.parse(readFileSync('web/content/layout.json','utf8'));
+const baseline = JSON.parse(execFileSync('git',['show','HEAD:web/content/layout.json'],{encoding:'utf8'}));
+const compare = structuredClone(current);
+compare.building.ceiling = baseline.building.ceiling;
+assert.deepEqual(compare, baseline, 'Only authorized ceiling height may change in layout');
+assert.equal(current.building.ceiling,4.7);
+const replaced = new Set(current.equipment.filter(e=>['dumbbell_rack','plate_rack','dumbbell_set','plate_set','kettlebell_set'].includes(e.type)).map(e=>e.id));
+const parts = [...equipmentParts(current).filter(p=>!replaced.has(p.equipmentId)),...interiorEquipmentParts(current)];
+const ids = new Set(parts.map(p=>p.equipmentId));
+assert.deepEqual([...ids].sort(), current.equipment.map(e=>e.id).sort());
+assert(parts.every(p=>[...p.pos,...p.size,p.rotY,p.rotX??0,p.rotZ??0].every(Number.isFinite)));
+assert(parts.every(p=>p.size.every(v=>v>0)));
+const manifest=JSON.parse(readFileSync('web/public/models/interior/manifest.json','utf8'));
+const placements=interiorModelPlacements(current,manifest.models);
+const modelIds=new Set(placements.filter(p=>p.replacement).map(p=>p.equipmentId));
+const finalIds=new Set([...parts.filter(p=>!modelIds.has(p.equipmentId)).map(p=>p.equipmentId),...placements.map(p=>p.equipmentId)]);
+assert.deepEqual([...finalIds].sort(),[...ids].sort());
+let triangles=0;
+for(const p of placements){const asset=manifest.models.find(a=>a.id===p.assetId);assert(asset);assert.equal(asset.materialKey,manifest.materialKey);triangles+=asset.triangles;if(p.replacement){const e=current.equipment.find(e=>e.id===p.equipmentId);assert(asset.sizeMeters.every((s,i)=>s*p.scale<=current.catalog[e.type].size[i]+1e-6));}}
+const report = {equipmentIds:ids.size,expectedIds:177,parts:parts.length,finiteCoordinates:true,positiveDimensions:true,layoutUnchangedExceptCeiling:true,ceilingBefore:baseline.building.ceiling,ceilingAfter:current.building.ceiling,modelAssets:new Set(placements.map(p=>p.assetId)).size,modelPlacements:placements.length,modelReplacementIds:modelIds.size,modelTriangles:triangles,modelIdsPreserved:finalIds.size,modelsFitOriginalBounds:true,sharedPalette:manifest.materialKey};
+writeFileSync('docs/qa/T14/equipment-identity.json',JSON.stringify(report,null,2));
+console.log(JSON.stringify(report));

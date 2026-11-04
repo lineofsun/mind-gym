@@ -1,0 +1,74 @@
+[
+  {
+    "asset": "rubber_tiles",
+    "map": "Diffuse",
+    "source": "C:\\Users\\dohwa\\AppData\\Local\\MIND_GYM\\downloads\\polyhaven-T14-20261104-1850\\rubber_tiles-Diffuse.jpg",
+    "source_sha256": "07c66caf17f14b1eae8a60bfd11a3b00a88af0101d51aab370609a2f13bb8c04",
+    "output": "web\\public\\textures\\interior\\rubber-tiles-color-1k.webp",
+    "sha256": "148f31809a2df8b19eb8879a99907132b2e66d225825aeade3c67c27a5cd0a4c",
+    "bytes": 105416
+  },
+  {
+    "asset": "rubber_tiles",
+    "map": "Rough",
+    "source": "C:\\Users\\dohwa\\AppData\\Local\\MIND_GYM\\downloads\\polyhaven-T14-20261104-1850\\rubber_tiles-Rough.jpg",
+    "source_sha256": "a5b1f7f48bcb1d7d4d6ac87e19a0566a58b097e29292704649c46da60dc207a4",
+    "output": "web\\public\\textures\\interior\\rubber-tiles-rough-1k.webp",
+    "sha256": "77b098bbce223bf23da3d9450135c6e67ccde4ca1dc2a3d5181f8307233b7a3f",
+    "bytes": 246822
+  },
+  {
+    "asset": "rubber_tiles",
+    "map": "nor_gl",
+    "source": "C:\\Users\\dohwa\\AppData\\Local\\MIND_GYM\\downloads\\polyhaven-T14-20261104-1850\\rubber_tiles-nor_gl.jpg",
+    "source_sha256": "9d030b6b52c039af437e5bd58590bf0b8abfbead85c02567211a341d292e5aa5",
+    "output": "web\\public\\textures\\interior\\rubber-tiles-normal-1k.webp",
+    "sha256": "6950ddf7fa7bdf5050897c74e7249e10fe54a05fd142cd244ccedb520a10f113",
+    "bytes": 35334
+  },
+  {
+    "asset": "wooden_floor_01",
+    "map": "Diffuse",
+    "source": "C:\\Users\\dohwa\\AppData\\Local\\MIND_GYM\\downloads\\polyhaven-T14-20261104-1850\\wooden_floor_01-Diffuse.jpg",
+    "source_sha256": "3487144bf5c7d07a5bea07b2b3754420e583d1f3fe128ecf1df25111e50ecbbc",
+    "output": "web\\public\\textures\\interior\\wood-floor-color-1k.webp",
+    "sha256": "019af03d45e8840eccbe064f691e7e61ff8e773694c253d75b7250542f3768f2",
+    "bytes": 367794
+  },
+  {
+    "asset": "wooden_floor_01",
+    "map": "Rough",
+    "source": "C:\\Users\\dohwa\\AppData\\Local\\MIND_GYM\\downloads\\polyhaven-T14-20261104-1850\\wooden_floor_01-Rough.jpg",
+    "source_sha256": "6fd83a4c6b33f15fe4d4c8f5bd5b03b70215cef2ecba89cb55f300fdf03f989a",
+    "output": "web\\public\\textures\\interior\\wood-floor-rough-1k.webp",
+    "sha256": "a92c3368e8d02e0a6d80b9f0e3936ed9104095a1b1a22577fb879725d2e5e0dd",
+    "bytes": 123560
+  },
+  {
+    "asset": "wooden_floor_01",
+    "map": "nor_gl",
+    "source": "C:\\Users\\dohwa\\AppData\\Local\\MIND_GYM\\downloads\\polyhaven-T14-20261104-1850\\wooden_floor_01-nor_gl.jpg",
+    "source_sha256": "4120ac8d1498132e2e631e71cdfb524f18f2835fb19f12c5b452a8432f3f8b3a",
+    "output": "web\\public\\textures\\interior\\wood-floor-normal-1k.webp",
+    "sha256": "cb790942c6597d3371889f90f13543ecd61931d9f3e2def9797bea68c06e8149",
+    "bytes": 24412
+  },
+  {
+    "asset": "beige_wall_001",
+    "map": "Diffuse",
+    "source": "C:\\Users\\dohwa\\AppData\\Local\\MIND_GYM\\downloads\\polyhaven-T14-wall-20261104-1858\\beige_wall_001-Diffuse.jpg",
+    "source_sha256": "72104704d0b9bd3713c5f6238971252b63eccf6e61263059c674caa8f3d0fa6d",
+    "output": "web\\public\\textures\\interior\\painted-wall-color-1k.webp",
+    "sha256": "0d4b7944468845961a2d84a87f6622143e2e09910a999eb2be8cc7cf3b3035a3",
+    "bytes": 21188
+  },
+  {
+    "asset": "beige_wall_001",
+    "map": "nor_gl",
+    "source": "C:\\Users\\dohwa\\AppData\\Local\\MIND_GYM\\downloads\\polyhaven-T14-wall-20261104-1858\\beige_wall_001-nor_gl.jpg",
+    "source_sha256": "cec747be50f91da0693986080b6f59ef868d53cb2ab7d577982165ece63ed75e",
+    "output": "web\\public\\textures\\interior\\painted-wall-normal-1k.webp",
+    "sha256": "b4fd286472f205a650ae713e80e474a783955f9cf4d53eecc212b064e7e5fd98",
+    "bytes": 141778
+  }
+]

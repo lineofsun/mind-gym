@@ -4,9 +4,14 @@ import { useFrame, useThree } from "@react-three/fiber";
 import {
   AlwaysDepth,
   AlwaysStencilFunc,
+  BoxGeometry,
+  Color,
+  CylinderGeometry,
   DoubleSide,
   EqualStencilFunc,
+  Float32BufferAttribute,
   Group,
+  InstancedMesh,
   KeepStencilOp,
   Material,
   Matrix4,
@@ -17,10 +22,32 @@ import {
   Vector3,
 } from "three";
 import { clone } from "three/addons/utils/SkeletonUtils.js";
+import { mergeGeometries } from "three/addons/utils/BufferGeometryUtils.js";
 import { layout } from "../../lib/world/layout";
 import type { Mirror } from "../../lib/world/types.ts";
 import { insidePosingRoom } from "../../lib/posing/reflection.ts";
 import { useWorld } from "../world/world-context";
+import { StaticBoxes, type StaticBox } from "../world/static-boxes";
+
+const frameBoxes: StaticBox[] = layout.mirrors
+  .filter((m) => m.zone === "posing")
+  .flatMap((m) => {
+    const cx = (m.from[0] + m.to[0]) / 2,
+      cz = (m.from[1] + m.to[1]) / 2;
+    const width = Math.hypot(m.to[0] - m.from[0], m.to[1] - m.from[1]);
+    const rotation =
+      m.facing === "east"
+        ? Math.PI / 2
+        : m.facing === "west"
+          ? -Math.PI / 2
+          : 0;
+    return [m.bottom - 0.025, m.bottom + m.height + 0.025].map((y) => ({
+      position: [cx, y, cz],
+      size: [width + 0.06, 0.05, 0.06],
+      color: "#d9b965",
+      rotation,
+    }));
+  });
 
 interface ActorCopy {
   source: Object3D;
@@ -56,6 +83,25 @@ function VirtualMirror({
         ? -Math.PI / 2
         : 0;
   const order = 100 + stencilId * 10;
+  const roomGeometry = useMemo(() => {
+    const pieces = [
+      new BoxGeometry(7.5, 0.05, 4).translate(28.25, 0.025, 18.1),
+      new BoxGeometry(7.5, 3, 0.06).translate(28.25, 1.5, 20.04),
+      new CylinderGeometry(1.05, 1.05, 0.24, 24).translate(29.4, 0.13, 18.65),
+      new BoxGeometry(7.1, 0.05, 0.08).translate(28.25, 2.8, 20),
+    ];
+    pieces.forEach((g, index) => {
+      const c = new Color(["#263b49", "#475c69", "#a88b49", "#d6e3df"][index]);
+      const colors = [];
+      for (let i = 0; i < g.attributes.position.count; i++)
+        colors.push(c.r, c.g, c.b);
+      g.setAttribute("color", new Float32BufferAttribute(colors, 3));
+    });
+    const geometry = mergeGeometries(pieces)!;
+    pieces.forEach((g) => g.dispose());
+    return geometry;
+  }, []);
+  useEffect(() => () => roomGeometry.dispose(), [roomGeometry]);
   const reflection = useMemo(
     () =>
       new Matrix4().set(
@@ -190,6 +236,14 @@ function VirtualMirror({
         copies.current.set(source.uuid, copy);
       }
       for (const [original, duplicate] of copy.pairs) {
+        if (
+          original instanceof InstancedMesh &&
+          duplicate instanceof InstancedMesh
+        ) {
+          duplicate.count = original.count;
+          duplicate.instanceMatrix.copy(original.instanceMatrix);
+          duplicate.instanceMatrix.needsUpdate = true;
+        }
         if (original !== source) {
           duplicate.position.copy(original.position);
           duplicate.quaternion.copy(original.quaternion);
@@ -254,35 +308,11 @@ function VirtualMirror({
         />
       </mesh>
       <group ref={virtualRoom} matrix={reflection} matrixAutoUpdate={false}>
-        <mesh position={[28.25, 0.025, 18.1]} renderOrder={order + 2}>
-          <boxGeometry args={[7.5, 0.05, 4]} />
-          <meshBasicMaterial color="#263b49" {...stencilMaterial} />
-        </mesh>
-        <mesh position={[28.25, 1.5, 20.04]} renderOrder={order + 2}>
-          <boxGeometry args={[7.5, 3, 0.06]} />
-          <meshBasicMaterial color="#475c69" {...stencilMaterial} />
-        </mesh>
-        <mesh position={[29.4, 0.13, 18.65]} renderOrder={order + 2}>
-          <cylinderGeometry args={[1.05, 1.05, 0.24, 24]} />
-          <meshBasicMaterial color="#a88b49" {...stencilMaterial} />
-        </mesh>
-        <mesh position={[28.25, 2.8, 20]} renderOrder={order + 2}>
-          <boxGeometry args={[7.1, 0.05, 0.08]} />
-          <meshBasicMaterial color="#d6e3df" {...stencilMaterial} />
+        <mesh geometry={roomGeometry} renderOrder={order + 2}>
+          <meshBasicMaterial vertexColors {...stencilMaterial} />
         </mesh>
       </group>
       <group ref={actors} name={`reflection-actors-${mirror.id}`} />
-      <mesh position={[cx, mirror.bottom - 0.025, cz]} rotation={[0, angle, 0]}>
-        <boxGeometry args={[width + 0.06, 0.05, 0.06]} />
-        <meshStandardMaterial color="#d9b965" />
-      </mesh>
-      <mesh
-        position={[cx, mirror.bottom + mirror.height + 0.025, cz]}
-        rotation={[0, angle, 0]}
-      >
-        <boxGeometry args={[width + 0.06, 0.05, 0.06]} />
-        <meshStandardMaterial color="#d9b965" />
-      </mesh>
     </group>
   );
 }
@@ -291,6 +321,10 @@ function VirtualMirror({
 export function PosingMirrors() {
   return (
     <group name="posing-fake-mirrors">
+      <StaticBoxes
+        boxes={frameBoxes}
+        material={{ roughness: 1, metalness: 0 }}
+      />
       {layout.mirrors
         .filter((mirror) => mirror.zone === "posing")
         .map((mirror, index) => (

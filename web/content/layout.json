@@ -12,7 +12,7 @@
   "building": {
     "width": 32,
     "depth": 20,
-    "ceiling": 4.2,
+    "ceiling": 4.7,
     "glassWalls": [
       "north",
       "west"

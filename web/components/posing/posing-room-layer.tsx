@@ -212,13 +212,6 @@ export function PosingRoomLayer() {
           instant={reduced}
         />
       </group>
-      <pointLight
-        position={[29.4, 2.9, 19.1]}
-        intensity={5}
-        distance={5}
-        decay={2}
-        castShadow={false}
-      />
       <mesh
         position={[29.4, 0.31, 18.65]}
         rotation={[-Math.PI / 2, 0, 0]}

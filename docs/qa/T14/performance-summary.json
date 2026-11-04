@@ -1,0 +1,29 @@
+[
+  {
+    "tier": "PC Medium",
+    "scenes": 7,
+    "callsMax": 137,
+    "trianglesMax": 253783,
+    "textureMiBUpperBound": 65.49748229980484,
+    "fpsMin": 57.603686635944676,
+    "budgetPass": true
+  },
+  {
+    "tier": "모바일 Low",
+    "scenes": 7,
+    "callsMax": 89,
+    "trianglesMax": 165211,
+    "textureMiBUpperBound": 37.9349822998048,
+    "fpsMin": 59.99999999999999,
+    "budgetPass": true
+  },
+  {
+    "tier": "모바일 Medium",
+    "scenes": 7,
+    "callsMax": 93,
+    "trianglesMax": 240930,
+    "textureMiBUpperBound": 65.9740295410156,
+    "fpsMin": 59.020263623844265,
+    "budgetPass": true
+  }
+]

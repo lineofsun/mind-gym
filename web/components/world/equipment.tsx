@@ -1,26 +1,65 @@
 "use client";
 import { WorldMaterial } from "./world-material";
-import { useLayoutEffect, useMemo, useRef } from "react";
+import { useEffect, useLayoutEffect, useMemo, useRef } from "react";
 import { type ThreeEvent } from "@react-three/fiber";
-import { InstancedMesh, Object3D } from "three";
+import {
+  BoxGeometry,
+  Color,
+  CylinderGeometry,
+  InstancedMesh,
+  Object3D,
+  SphereGeometry,
+} from "three";
+import { RoundedBoxGeometry } from "three/addons/geometries/RoundedBoxGeometry.js";
 import { layout } from "@/lib/world/layout";
-import { equipmentParts, type ProxyPart } from "@/lib/world/proxies";
-import { useWorld } from "./world-context";
+import { equipmentParts } from "@/lib/world/proxies";
+import { useWorld, useWorldValue } from "./world-context";
+import {
+  interiorEquipmentParts,
+  type InteriorPart,
+} from "./interior/equipment-details";
+import { useInteriorTiles } from "./interior/surfaces";
+import {
+  InteriorModelBatch,
+  useInteriorModelLibrary,
+} from "./interior/model-assets";
 
-function Batch({ parts }: { parts: ProxyPart[] }) {
+function Batch({ parts }: { parts: InteriorPart[] }) {
   const mesh = useRef<InstancedMesh>(null);
   const { store } = useWorld();
+  const quality = useWorldValue((s) => s.quality);
+  const shape = parts[0].shape;
+  const geometry = useMemo(
+    () =>
+      shape === "box"
+        ? quality === "low"
+          ? new BoxGeometry()
+          : new RoundedBoxGeometry(1, 1, 1, 1, 0.025)
+        : shape === "cylinder"
+          ? new CylinderGeometry(0.5, 0.5, 1, quality === "low" ? 10 : 16)
+          : new SphereGeometry(
+              0.5,
+              quality === "low" ? 8 : 14,
+              quality === "low" ? 6 : 10,
+            ),
+    [shape, quality],
+  );
+  useEffect(() => () => geometry.dispose(), [geometry]);
+  const [, wood] = useInteriorTiles();
   useLayoutEffect(() => {
     if (!mesh.current) return;
     const dummy = new Object3D();
     parts.forEach((p, i) => {
       dummy.position.set(...p.pos);
       dummy.scale.set(...p.size);
-      dummy.rotation.set(0, p.rotY, 0);
+      dummy.rotation.set(p.rotX ?? 0, p.rotY, p.rotZ ?? 0, "YXZ");
       dummy.updateMatrix();
       mesh.current!.setMatrixAt(i, dummy.matrix);
+      mesh.current!.setColorAt(i, new Color(p.color));
     });
     mesh.current.instanceMatrix.needsUpdate = true;
+    if (mesh.current.instanceColor)
+      mesh.current.instanceColor.needsUpdate = true;
     mesh.current.computeBoundingSphere();
   }, [parts]);
   const select = (event: ThreeEvent<MouseEvent>) => {
@@ -35,29 +74,62 @@ function Batch({ parts }: { parts: ProxyPart[] }) {
       onClick={select}
       userData={{ equipment: true, ids: parts.map((p) => p.equipmentId) }}
     >
-      {parts[0].shape === "box" ? (
-        <boxGeometry />
-      ) : parts[0].shape === "cylinder" ? (
-        <cylinderGeometry args={[0.5, 0.5, 1, 12]} />
-      ) : (
-        <sphereGeometry args={[0.5, 10, 8]} />
-      )}
-      <WorldMaterial color={parts[0].color} metalness={0.3} roughness={0.62} />
+      <primitive attach="geometry" object={geometry} />
+      <WorldMaterial
+        map={parts[0].finish === "wood" ? wood : undefined}
+        metalness={parts[0].finish === "metal" ? 0.45 : 0}
+        roughness={parts[0].finish === "metal" ? 0.38 : 0.9}
+      />
     </instancedMesh>
   );
 }
 export function EquipmentProxies() {
+  const { library, replaced: modelsReplaced } = useInteriorModelLibrary();
   const batches = useMemo(() => {
-    const groups = new Map<string, ProxyPart[]>();
-    for (const part of equipmentParts(layout)) {
-      const key = `${part.shape}/${part.color}`;
+    const groups = new Map<string, InteriorPart[]>();
+    const replaced = new Set(
+      layout.equipment
+        .filter((e) =>
+          [
+            "dumbbell_rack",
+            "plate_rack",
+            "dumbbell_set",
+            "plate_set",
+            "kettlebell_set",
+          ].includes(e.type),
+        )
+        .map((e) => e.id),
+    );
+    const base: InteriorPart[] = equipmentParts(layout)
+      .filter(
+        (p) =>
+          !replaced.has(p.equipmentId) && !modelsReplaced.has(p.equipmentId),
+      )
+      .map((p) => ({
+        ...p,
+        finish: p.color === "#11171d" ? "soft" : "metal",
+        color:
+          p.color === "#11171d"
+            ? "#263740"
+            : p.color === "#73818c"
+              ? "#53636d"
+              : p.color,
+      }));
+    for (const part of [
+      ...base,
+      ...interiorEquipmentParts(layout).filter(
+        (p) => !modelsReplaced.has(p.equipmentId),
+      ),
+    ]) {
+      const key = `${part.shape}/${part.finish ?? "metal"}`;
       if (!groups.has(key)) groups.set(key, []);
       groups.get(key)!.push(part);
     }
     return [...groups.entries()];
-  }, []);
+  }, [modelsReplaced]);
   return (
     <group name="equipment-proxies">
+      <InteriorModelBatch library={library} />
       {batches.map(([key, parts]) => (
         <Batch key={key} parts={parts} />
       ))}

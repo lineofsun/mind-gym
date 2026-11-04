@@ -1,5 +1,6 @@
 "use client";
 import { WorldMaterial } from "./world-material";
+import type { ThreeElements } from "@react-three/fiber";
 import { useEffect, useMemo } from "react";
 import { BoxGeometry, Color, Float32BufferAttribute, Matrix4 } from "three";
 import { mergeGeometries } from "three/addons/utils/BufferGeometryUtils.js";
@@ -14,15 +15,29 @@ export interface StaticBox {
 export function StaticBoxes({
   boxes,
   unlit = false,
+  material,
+  tileSize,
 }: {
   boxes: StaticBox[];
   unlit?: boolean;
+  material?: ThreeElements["meshStandardMaterial"];
+  tileSize?: number;
 }) {
   const geometry = useMemo(() => {
     const pieces = boxes.map((b) => {
       const g = new BoxGeometry(...b.size);
       if (b.rotation) g.applyMatrix4(new Matrix4().makeRotationY(b.rotation));
       g.translate(...b.position);
+      if (tileSize) {
+        const p = g.attributes.position,
+          n = g.attributes.normal,
+          uv = g.attributes.uv;
+        for (let i = 0; i < p.count; i++) {
+          const u = Math.abs(n.getX(i)) > 0.5 ? p.getZ(i) : p.getX(i);
+          const v = Math.abs(n.getY(i)) > 0.5 ? p.getZ(i) : p.getY(i);
+          uv.setXY(i, u / tileSize, v / tileSize);
+        }
+      }
       const color = new Color(b.color);
       const colors = [];
       for (let i = 0; i < g.attributes.position.count; i++)
@@ -33,14 +48,19 @@ export function StaticBoxes({
     const merged = mergeGeometries(pieces);
     pieces.forEach((g) => g.dispose());
     return merged;
-  }, [boxes]);
+  }, [boxes, tileSize]);
   useEffect(() => () => geometry?.dispose(), [geometry]);
   return geometry ? (
     <mesh geometry={geometry}>
       {unlit ? (
-        <meshBasicMaterial vertexColors />
+        <meshBasicMaterial vertexColors toneMapped={false} />
       ) : (
-        <WorldMaterial vertexColors roughness={0.85} metalness={0.12} />
+        <WorldMaterial
+          vertexColors
+          roughness={0.85}
+          metalness={0.12}
+          {...material}
+        />
       )}
     </mesh>
   ) : null;

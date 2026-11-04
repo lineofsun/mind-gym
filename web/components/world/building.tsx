@@ -1,4 +1,10 @@
 "use client";
+import { InteriorFloors, useInteriorWall } from "./interior/surfaces";
+import { InteriorFixtures } from "./interior/fixtures";
+import { InteriorSigns } from "./interior/signage";
+import { InteriorArtworks } from "./interior/artworks";
+import { InteriorDaylight } from "./interior/daylight";
+import { interiorWalls } from "./interior/walls";
 import { WorldMaterial } from "./world-material";
 import { useEffect, useMemo, useRef } from "react";
 import { useFrame } from "@react-three/fiber";
@@ -16,13 +22,13 @@ import { StaticBoxes, type StaticBox } from "./static-boxes";
 
 const frames: StaticBox[] = [
   ...Array.from({ length: 17 }, (_, i) => ({
-    position: [i * 2, 2.1, 0.02] as Vec3,
-    size: [0.06, 4.2, 0.08] as Vec3,
+    position: [i * 2, layout.building.ceiling / 2, 0.02] as Vec3,
+    size: [0.06, layout.building.ceiling, 0.08] as Vec3,
     color: "#64727d",
   })),
   ...Array.from({ length: 11 }, (_, i) => ({
-    position: [0.02, 2.1, i * 2] as Vec3,
-    size: [0.08, 4.2, 0.06] as Vec3,
+    position: [0.02, layout.building.ceiling / 2, i * 2] as Vec3,
+    size: [0.08, layout.building.ceiling, 0.06] as Vec3,
     color: "#64727d",
   })),
 ];
@@ -37,21 +43,6 @@ const lines: StaticBox[] = layout.zones.flatMap((zone) =>
     };
   }),
 );
-const wood: StaticBox[] = Array.from({ length: 15 }, (_, i) => ({
-  position: [0.4 + i * 0.65, 0.02, 13],
-  size: [0.015, 0.01, 5.8],
-  color: "#7b654e",
-}));
-const beams: StaticBox[] = Array.from({ length: 6 }, (_, i) => ({
-  position: [2 + i * 5.5, 4.04, 10],
-  size: [0.14, 0.28, 20],
-  color: "#1b252d",
-}));
-const leds: StaticBox[] = Array.from({ length: 6 }, (_, i) => ({
-  position: [2.3 + i * 5.5, 3.87, 10],
-  size: [0.05, 0.025, 18],
-  color: "#e5f2ed",
-}));
 const city: StaticBox[] = [
   ...Array.from({ length: 18 }, (_, i) => {
     const h = 5 + ((i * 7) % 14);
@@ -122,8 +113,14 @@ export function Sign({
 export function Building() {
   const view = useWorldValue((s) => s.view);
   const flying = useWorldValue((s) => s.flying);
+  const inPosingRoom = useWorldValue(
+    (s) => s.position[0] >= 24.5 && s.position[2] >= 17.3,
+  );
+  const wall = useInteriorWall();
   // 입장 카메라가 천장 위에서 내려오는 동안 내부 배치를 가리지 않습니다.
   const overview = view === "dollhouse" || flying;
+  const solidWalls = useMemo(() => interiorWalls(overview, false), [overview]);
+  const glassWalls = useMemo(() => interiorWalls(overview, true), [overview]);
   const stageTarget = useMemo(() => {
     const target = new Object3D();
     target.position.set(29.4, 0, 18.65);
@@ -131,141 +128,72 @@ export function Building() {
   }, []);
   return (
     <group name="building-shell">
+      {!overview && <InteriorDaylight />}
       <mesh position={[16, -0.17, 10]} receiveShadow>
         <boxGeometry args={[32.2, 0.3, 20.2]} />
         <WorldMaterial color="#1b242d" roughness={0.9} />
       </mesh>
-      {layout.zones.map((zone) => {
-        const p = zone.polygon,
-          w = p[2][0] - p[0][0],
-          d = p[2][1] - p[0][1];
-        return (
-          <group key={zone.id}>
-            <mesh
-              userData={{ floor: true }}
-              rotation={[-Math.PI / 2, 0, 0]}
-              position={[p[0][0] + w / 2, 0.005, p[0][1] + d / 2]}
-              receiveShadow
-            >
-              <planeGeometry args={[w, d]} />
-              <WorldMaterial
-                color={
-                  zone.surface === "wood"
-                    ? "#a18460"
-                    : zone.id === "posing"
-                      ? "#29282b"
-                      : zone.id === "reception"
-                        ? "#57616a"
-                        : "#303a43"
-                }
-                roughness={0.94}
-              />
-            </mesh>
-            {zone.id !== "office" && (
-              <Sign
-                text={zone.nameKo}
-                subtitle={zone.nameEn}
-                color={zone.color}
-                position={[
-                  p[0][0] + w / 2,
-                  overview ? 2 : 3.15,
-                  p[0][1] + (d > 6 ? 7.5 : d / 2),
-                ]}
-                width={zone.id === "posing" ? 3.7 : 3.4}
-              />
-            )}
-          </group>
-        );
-      })}
+      <InteriorFloors />
+      <InteriorSigns overview={overview} />
+      <InteriorArtworks />
       <StaticBoxes boxes={lines} unlit />
       <StaticBoxes boxes={frames} />
-      <StaticBoxes boxes={wood} unlit />
-      {layout.walls.map((wall) => {
-        const isCut =
-          overview &&
-          (wall.id.startsWith("south") ||
-            wall.id === "east" ||
-            wall.id.startsWith("posing"));
-        const height = isCut ? 0.35 : wall.height;
-        return (
-          <mesh
-            key={wall.id}
-            position={[
-              (wall.from[0] + wall.to[0]) / 2,
-              height / 2,
-              (wall.from[1] + wall.to[1]) / 2,
-            ]}
-            rotation={[
-              0,
-              -Math.atan2(wall.to[1] - wall.from[1], wall.to[0] - wall.from[0]),
-              0,
-            ]}
-          >
-            <boxGeometry
-              args={[
-                Math.hypot(
-                  wall.to[0] - wall.from[0],
-                  wall.to[1] - wall.from[1],
-                ),
-                height,
-                wall.thickness,
-              ]}
-            />
-            <WorldMaterial
-              color={wall.material === "glass" ? "#a5ced8" : "#687984"}
-              transparent={wall.material === "glass"}
-              opacity={wall.material === "glass" ? 0.15 : 1}
-              depthWrite={wall.material !== "glass"}
-              roughness={wall.material === "glass" ? 0.1 : 0.85}
-              metalness={0.2}
-            />
-          </mesh>
-        );
-      })}
+      <StaticBoxes
+        boxes={solidWalls}
+        tileSize={3}
+        material={{
+          map: wall.color,
+          normalMap: wall.normal,
+          normalScale: [0.18, 0.18],
+          roughness: 0.9,
+          metalness: 0,
+        }}
+      />
+      <StaticBoxes
+        boxes={glassWalls}
+        material={{
+          transparent: true,
+          opacity: 0.1,
+          depthWrite: false,
+          roughness: 0.12,
+          metalness: 0.05,
+        }}
+      />
       {!overview && (
-        <group name="exposed-ceiling">
-          <mesh position={[16, 4.25, 10]}>
-            <boxGeometry args={[32, 0.1, 20]} />
-            <WorldMaterial color="#45545e" />
-          </mesh>
-          <StaticBoxes boxes={beams} />
-          <StaticBoxes boxes={leds} unlit />
-        </group>
+        <mesh position={[16, layout.building.ceiling + 0.05, 10]}>
+          <boxGeometry args={[32, 0.1, 20]} />
+          <WorldMaterial color="#263139" roughness={0.95} />
+        </mesh>
       )}
-      <mesh position={[5, 3.75, 13]}>
+      <InteriorFixtures overview={overview} />
+      <mesh position={[5, layout.building.ceiling - 0.45, 13]}>
         <boxGeometry args={[6, 0.035, 0.12]} />
         <meshBasicMaterial color="#ffd7a1" />
       </mesh>
       <pointLight
-        position={[4, 3.3, 13]}
+        position={[4, layout.building.ceiling - 0.9, 13]}
         intensity={18}
         distance={7}
         color="#ffd2a0"
         decay={2}
       />
       <primitive object={stageTarget} />
+      {/* 조명 개수를 고정해 포징룸 진입 때 모든 실내 셰이더를 다시 컴파일하지 않습니다. */}
+      <pointLight
+        position={[29.4, 2.9, 19.1]}
+        intensity={inPosingRoom ? 5 : 0}
+        distance={5}
+        decay={2}
+        castShadow={false}
+      />
       <spotLight
-        position={[29.4, 3.9, 18.65]}
+        position={[29.4, layout.building.ceiling - 0.3, 18.65]}
         target={stageTarget}
         intensity={30}
-        distance={5}
+        distance={6}
         angle={0.7}
         penumbra={0.5}
         color="#ffe4b8"
-      />
-      <Sign
-        text="처음이어도 괜찮아요"
-        subtitle="MIND GYM"
-        color="#7c5cff"
-        position={[17.5, 2.55, 18.7]}
-        width={3.4}
-      />
-      <Sign
-        text="헐크호건의 요가·명상"
-        subtitle="천천히, 나의 호흡으로"
-        color="#8fbf9f"
-        position={[4, 2.7, 12.5]}
-        width={3.2}
       />
     </group>
   );

@@ -8,10 +8,18 @@ export function WorldMaterial(props: ThreeElements["meshStandardMaterial"]) {
   return quality === "low" ? (
     <meshLambertMaterial
       color={props.color}
+      map={props.map}
+      alphaMap={props.alphaMap}
+      emissive={props.emissive}
+      emissiveIntensity={props.emissiveIntensity}
+      emissiveMap={props.emissiveMap}
+      side={props.side}
+      toneMapped={props.toneMapped}
       vertexColors={props.vertexColors}
       transparent={props.transparent}
       opacity={props.opacity}
       depthWrite={props.depthWrite}
+      depthTest={props.depthTest}
       envMap={props.envMap}
       reflectivity={0.45}
     />

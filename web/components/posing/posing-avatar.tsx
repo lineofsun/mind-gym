@@ -8,6 +8,7 @@ import { clone } from "three/addons/utils/SkeletonUtils.js";
 import { getPosePreset, nextPoseYaw } from "../../lib/posing/presets.ts";
 import { createPoseRig } from "../../lib/posing/rig.ts";
 import type { PosingVector3 } from "../../lib/posing/types.ts";
+import { PosingBodyBatch, PosingHeadBatch } from "./posing-body-batch";
 
 export interface PosingAvatarProps {
   poseId?: string | null;
@@ -24,11 +25,20 @@ function Part({
   size,
   position = [0, 0, 0],
   color,
+  batch = true,
 }: {
   size: PosingVector3;
   position?: PosingVector3;
   color: string;
+  batch?: boolean;
 }) {
+  if (batch)
+    return (
+      <group
+        position={position}
+        userData={{ posingBodyPart: true, size, color }}
+      />
+    );
   return (
     <mesh position={position}>
       <boxGeometry args={size} />
@@ -216,6 +226,7 @@ export function PosingAvatar({
         <primitive object={model} />
       ) : (
         <group name="posing-mannequin">
+          <PosingBodyBatch root={root} />
           <Part
             size={[shoulder * 2, 0.47, 0.27]}
             position={[0, 1.24, 0]}
@@ -227,26 +238,7 @@ export function PosingAvatar({
             color="#263f55"
           />
           <group name="posing-head" visible={!hideHead}>
-            <Part
-              size={[0.12, 0.12, 0.12]}
-              position={[0, 1.53, 0]}
-              color={skin}
-            />
-            <mesh position={[0, 1.7, 0]}>
-              <sphereGeometry args={[0.16, 10, 8]} />
-              <meshStandardMaterial color={skin} roughness={0.9} />
-            </mesh>
-            <Part
-              size={[0.065, 0.04, 0.04]}
-              position={[0, 1.69, 0.155]}
-              color="#b57c60"
-            />
-            {gender === "female" && (
-              <mesh position={[0, 1.72, -0.12]}>
-                <sphereGeometry args={[0.11, 8, 6]} />
-                <meshStandardMaterial color="#42312e" />
-              </mesh>
-            )}
+            <PosingHeadBatch female={gender === "female"} />
           </group>
           {([1, -1] as const).map((side) => (
             <group key={side}>
