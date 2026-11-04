@@ -1,6 +1,6 @@
 # T04 / T04b 전체 산출물 목록
 
-총 44개 파일. 모든 경로는 저장소 루트 기준.
+총 46개 파일. 모든 경로는 저장소 루트 기준.
 
 ```text
 assets-src/characters/ai_honeyram/concept/concept-sheet-v1-original.png
@@ -15,6 +15,7 @@ assets-src/characters/trainer_free/concept/front.png
 assets-src/characters/trainer_free/concept/prompts.md
 assets-src/characters/trainer_lower/concept/concept-sheet-v1-curly.png
 assets-src/characters/trainer_lower/concept/concept-sheet-v2-tank.png
+assets-src/characters/trainer_lower/concept/concept-sheet-v3-before-bulk.png
 assets-src/characters/trainer_lower/concept/concept-sheet.png
 assets-src/characters/trainer_lower/concept/front-silhouette.png
 assets-src/characters/trainer_lower/concept/front.png
@@ -36,6 +37,7 @@ assets-src/characters/visitor_male/concept/concept-sheet.png
 assets-src/characters/visitor_male/concept/front.png
 assets-src/characters/visitor_male/concept/prompts.md
 docs/handoff/progress/T04b.md
+docs/handoff/progress/USER-lower-muscle-20261104.md
 docs/reference/concepts/addenda-contact-sheet.png
 docs/reference/concepts/build_review_sheets.py
 docs/reference/concepts/characters.json

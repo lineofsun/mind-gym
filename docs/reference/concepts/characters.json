@@ -1,6 +1,6 @@
 {
-  "taskId": "task_1fd166811142",
-  "dispatchId": "ctx_c9c57febb5f4",
+  "taskId": null,
+  "dispatchId": null,
   "generationTool": "image_gen (built-in)",
   "referenceImages": [
     "assets-src/characters/trainer_upper/concept/concept-sheet-v1-stringer.png",
@@ -8,7 +8,8 @@
     "assets-src/characters/trainer_lower/concept/concept-sheet-v1-curly.png",
     "assets-src/characters/trainer_lower/concept/concept-sheet-v2-tank.png",
     "assets-src/characters/trainer_free/concept/concept-sheet.png",
-    "assets-src/characters/trainer_yoga/concept/concept-sheet.png"
+    "assets-src/characters/trainer_yoga/concept/concept-sheet.png",
+    "assets-src/characters/trainer_lower/concept/concept-sheet-v3-before-bulk.png"
   ],
   "assemblyAuthorization": "코디네이터 ask 응답: 생성 결과의 정면 크롭·배열·흑백 실루엣 마스크를 Pillow로 제작 승인",
   "approvalGate": "조건부 승인(Fable 2026-11-04, ADR-003)",
@@ -22,16 +23,17 @@
       "shoulderWaistTarget": 1.55,
       "thighWaistTarget": 0.72,
       "source": "마스터 §5.2 NPC-1",
-      "silhouette": "오버핏 티·굵은 종아리·레깅스 쇼츠",
+      "silhouette": "두꺼운 상하체·밀착 쇼츠·굵은 종아리",
       "silhouetteCode": "A",
+      "baselineRowMinInkFraction": 0.9,
       "frontCrop": [
         8,
         55,
         418,
         934
       ],
-      "generatedSourceFile": "exec-4cc356e5-66ed-467f-a199-7d8fe1c9432f.png",
-      "generatedSourceSha256": "2ced4772b9b71bfac596e13520bcfef000d27407f7024ed0e3a34b4f90966025",
+      "generatedSourceFile": "exec-428249e4-aa48-42ab-8802-5019ab0fc197.png",
+      "generatedSourceSha256": "c63219c90b28a2d2b179fa6b96bb2ac9545477eaf7806b4982806d64bddae71d",
       "conceptPath": "assets-src/characters/trainer_lower/concept/concept-sheet.png",
       "promptsPath": "assets-src/characters/trainer_lower/concept/prompts.md",
       "previousVersion": {
@@ -39,15 +41,30 @@
         "sha256": "008aee7ff6cee3a92bf23b9aab600e9533dded5fb3b7eceb891f09c680103426",
         "generatedSourceFile": "exec-7187f736-f6c2-477b-8de9-2b04ebbc4f67.png"
       },
-      "revisionNote": "하체 볼륨 소폭 축소·숏컷·남성적인 얼굴 유지; 최신 사용자 요청 회색 오버핏 반팔 티·검정 7인치 레깅스 쇼츠·무상표 로우컷 캔버스화",
+      "revisionNote": "프리웨이트와 유사한 수준으로 상체·하체 근육량을 함께 증가; 회색 오버핏 티·7인치 레깅스 쇼츠·로우컷화와 얼굴·숏컷·원형 안경 유지",
       "additionalPreviousVersions": [
         {
           "path": "assets-src/characters/trainer_lower/concept/concept-sheet-v2-tank.png",
           "sha256": "d29ec768f501e1de94ba88dc95cdf013bc58a278584c0a5da7dd904b4ee877ad",
           "generatedSourceFile": "exec-43cb9c5f-67f3-408c-9087-ed6e81265dd3.png",
           "description": "사용자 숏컷·남성형 얼굴·다리 축소 반영 후 의상 변경 전 시트"
+        },
+        {
+          "path": "assets-src/characters/trainer_lower/concept/concept-sheet-v3-before-bulk.png",
+          "sha256": "2ced4772b9b71bfac596e13520bcfef000d27407f7024ed0e3a34b4f90966025",
+          "generatedSourceFile": "exec-4cc356e5-66ed-467f-a199-7d8fe1c9432f.png",
+          "description": "오버핏 티·7인치 레깅스 쇼츠·로우컷화 반영 후, 최신 근육량 증가 전 시트"
         }
-      ]
+      ],
+      "muscleMassDirection": {
+        "authority": "latest-direct-user-request",
+        "target": "프리웨이트 트레이너와 유사한 전체 근육량·밀도",
+        "editTargetBackup": "assets-src/characters/trainer_lower/concept/concept-sheet-v3-before-bulk.png",
+        "buildReferencePath": "assets-src/characters/trainer_free/concept/concept-sheet.png",
+        "buildReferenceSha256": "b3df9aae0aca1a5ea62ecd1c8c2f9cf7f6325b33a2ecfefd65dcc6ec8d1ccd64",
+        "measurementStatus": "시각적 조형 목표; 체중·근육량·폭 비율 실측 아님",
+        "supersedes": "기존 다리 축소량과 프리웨이트만 최대 덩치로 읽혀야 한다는 이전 조형 방향"
+      }
     },
     {
       "id": "trainer_upper",
@@ -209,7 +226,7 @@
       "promptsPath": "assets-src/characters/visitor_female/concept/prompts.md"
     }
   ],
-  "referenceImagePolicy": "최초 7종 텍스트 생성, 사용자 직접 수정 4회와 T04b 보강 시도 3회는 자체 오리지널 시트만 사용; D5에 따라 하체 보강은 미채택, 최종 보강은 프리웨이트·요가 2종; 저작권 레퍼런스·실존 인물 사진 입력 없음.",
+  "referenceImagePolicy": "최초 7종은 텍스트 생성; 후속 편집은 자체 오리지널만 사용. 최신 하체 근육량 편집은 하체 시트 1장(편집 대상)과 프리웨이트 시트 1장(근육량 비교용)을 입력했으며 저작권 레퍼런스·실존 인물 사진 입력 없음.",
   "revision": {
     "authority": "direct-user-request",
     "date": "2026-11-04",
@@ -224,11 +241,12 @@
       },
       {
         "characterId": "trainer_lower",
-        "description": "하체 볼륨 소폭 축소·숏컷·남성적인 얼굴 유지; 최신 사용자 요청 회색 오버핏 반팔 티·검정 7인치 레깅스 쇼츠·무상표 로우컷 캔버스화"
+        "description": "프리웨이트와 유사한 수준으로 상체·하체 근육량을 함께 증가; 회색 오버핏 티·7인치 레깅스 쇼츠·로우컷화와 얼굴·숏컷·원형 안경 유지"
       }
     ],
     "originalDispatchAlreadySettled": true,
-    "latestDirectUserRequest": "T04b 진행 중 하체 복장 추가 변경: 회색 오버핏 티·부담스럽지 않은 5~7인치 레깅스 쇼츠·하이탑 대신 낮은 캔버스화"
+    "latestDirectUserRequest": "하체 트레이너의 상하체 근육량을 좀 더 늘려줘 / 프리웨이트 트레이너와 유사하게",
+    "latestChangeAfterDispatchSettlement": true
   },
   "originTask": {
     "taskId": "task_aff2bc623b03",
@@ -242,15 +260,14 @@
     "addendumReview": "Claude V2 대기",
     "blocksT06": false,
     "revision": "D5: 사용자 직접 수정 우선; T04b-1 취소, T04b-2·3 유지",
-    "latestDirectUserRevision": "하체 오버핏 티·7인치 레깅스 쇼츠·로우컷 신발 반영, 보강과 함께 Claude V2 확인"
+    "latestDirectUserRevision": "프리웨이트 수준의 하체 상하체 근육량 증가; 기존 G1 조건부 승인은 이전 버전 판정이며 이번 수정은 제작자 육안 확인"
   },
   "frontWriteScope": [
-    "trainer_lower",
-    "trainer_free",
-    "trainer_yoga"
+    "trainer_lower"
   ],
   "additionalManifestPaths": [
-    "docs/handoff/progress/T04b.md"
+    "docs/handoff/progress/T04b.md",
+    "docs/handoff/progress/USER-lower-muscle-20261104.md"
   ],
   "g1Addenda": [
     {
@@ -303,11 +320,20 @@
     "lowerVsUpperMin": 1.3,
     "upperShoulderHipMin": 1.35,
     "lowerShoulderHipMax": 1.2,
-    "priority": "절대값보다 순서 제약 우선"
+    "priority": "절대값보다 순서 제약 우선",
+    "latestUserOverride": "하체의 최신 전체 근육량 증가는 기존 감소 방향보다 우선; 수치들은 기존 3D 설계 목표이며 최신 래스터 근육량의 계측값이 아님"
   },
   "posingOverrideG1": {
     "source": "ADR-003 D5",
     "trainer_upper": "같은 흰 컴프레션의 민소매 버전; 기본 긴팔 유지; 상의 탈의 없음; 별도 패널 생성 없음",
     "bodybuilders": "ADR-003 D5: 포징 타임 상의 탈의 없음; 하체는 후속 사용자 지정 오버핏 티를 우선 적용"
+  },
+  "workContext": {
+    "type": "direct-user-request",
+    "date": "2026-11-04",
+    "description": "하체 상·하체 근육량을 프리웨이트와 유사하게 증가",
+    "previousTaskId": "task_1fd166811142",
+    "previousDispatchId": "ctx_c9c57febb5f4",
+    "previousDispatchSettled": true
   }
 }

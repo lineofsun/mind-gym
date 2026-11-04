@@ -1,7 +1,15 @@
 {
-  "taskId": "task_1fd166811142",
-  "dispatchId": "ctx_c9c57febb5f4",
-  "fileCountIncludingManifest": 44,
+  "taskId": null,
+  "dispatchId": null,
+  "workContext": {
+    "type": "direct-user-request",
+    "date": "2026-11-04",
+    "description": "하체 상·하체 근육량을 프리웨이트와 유사하게 증가",
+    "previousTaskId": "task_1fd166811142",
+    "previousDispatchId": "ctx_c9c57febb5f4",
+    "previousDispatchSettled": true
+  },
+  "fileCountIncludingManifest": 46,
   "manifestSelfHashExcluded": true,
   "files": [
     {
@@ -65,24 +73,29 @@
       "sha256": "d29ec768f501e1de94ba88dc95cdf013bc58a278584c0a5da7dd904b4ee877ad"
     },
     {
-      "path": "assets-src/characters/trainer_lower/concept/concept-sheet.png",
+      "path": "assets-src/characters/trainer_lower/concept/concept-sheet-v3-before-bulk.png",
       "bytes": 1846365,
       "sha256": "2ced4772b9b71bfac596e13520bcfef000d27407f7024ed0e3a34b4f90966025"
     },
     {
+      "path": "assets-src/characters/trainer_lower/concept/concept-sheet.png",
+      "bytes": 1997031,
+      "sha256": "c63219c90b28a2d2b179fa6b96bb2ac9545477eaf7806b4982806d64bddae71d"
+    },
+    {
       "path": "assets-src/characters/trainer_lower/concept/front-silhouette.png",
-      "bytes": 6458,
-      "sha256": "a110fcdd1ce2467358048a4f63c34b75062475b9571c6b777796a3359bca26bb"
+      "bytes": 6594,
+      "sha256": "7b6e55719782537229352ea01534532dbd9d222af5113a41a389b04463c2780f"
     },
     {
       "path": "assets-src/characters/trainer_lower/concept/front.png",
-      "bytes": 265040,
-      "sha256": "666b87f3a78c2c02bdf7eb63c12aa84f2ea0b562725038576368f315b7d5b0f5"
+      "bytes": 311296,
+      "sha256": "e04ddbf0eef78cfbca0ef86face69e9c67ce33fca0380515b22439340ade3f5f"
     },
     {
       "path": "assets-src/characters/trainer_lower/concept/prompts.md",
-      "bytes": 15659,
-      "sha256": "e42ea35042d304c6dc96e159a569398885c085214c1c13c83308a68ec0ab1585"
+      "bytes": 20762,
+      "sha256": "a6727f502f75eb17da5a6362a255aa8c3d253581de316f6adbf1d6faba61d59c"
     },
     {
       "path": "assets-src/characters/trainer_upper/concept/concept-sheet-v1-stringer.png",
@@ -170,34 +183,39 @@
       "sha256": "d526c6c4da33892f94b3d3f4667b01d68c4f7de02cfa896bc6365d61467597db"
     },
     {
+      "path": "docs/handoff/progress/USER-lower-muscle-20261104.md",
+      "bytes": 1554,
+      "sha256": "dde49a7fb6d9bd5441dba064108212f22372626c43162a204e6bcc8b3266f550"
+    },
+    {
       "path": "docs/reference/concepts/addenda-contact-sheet.png",
       "bytes": 2080703,
       "sha256": "86725598b9cecb8504e565ff27243a3303ef9644ca5b7fe6d74f5c7bb8ada521"
     },
     {
       "path": "docs/reference/concepts/build_review_sheets.py",
-      "bytes": 12503,
-      "sha256": "e8db319e9d6cd48c342782c96c628b11bfce773fcfc8a87382981cf84d9ef549"
+      "bytes": 12715,
+      "sha256": "cc9ead2252eae74adec1b5b4d421604cf48f5a2a095c020f2e90d5d2422c3509"
     },
     {
       "path": "docs/reference/concepts/characters.json",
-      "bytes": 13787,
-      "sha256": "47067d1835cec1378d3df19a68f0df9e20ee6e3a444d674ec5772bb0291544f0"
+      "bytes": 15601,
+      "sha256": "b729febbbea3a139443494cbe33a576dc6124fc23af3dd7b61dc9b4cdf86655f"
     },
     {
       "path": "docs/reference/concepts/contact-sheet.png",
-      "bytes": 1921706,
-      "sha256": "7b977092b61a0e833e21c044f780fa80ec3aefeacc5e1a0a6fb38c1a2d2cb669"
+      "bytes": 1970531,
+      "sha256": "fe3033acd2ed4cfbfe5cef006ba21366a5ffce08e0b85d98d91f5a23b9db54ac"
     },
     {
       "path": "docs/reference/concepts/file-list.md",
-      "bytes": 2614,
-      "sha256": "89d11883e8ac773fd993f71f4f4494c9374440855e0185513ed7d5d432e93df0"
+      "bytes": 2743,
+      "sha256": "9212947ec62db8ba54a33eae2aefa928e66e382ff3eda1d2f32eb6554b7d1364"
     },
     {
       "path": "docs/reference/concepts/G1-overrides.md",
-      "bytes": 4640,
-      "sha256": "911000c27c8df9bba54038501b031d9b704c3fd63a99e02c00e3bf12ab4df418"
+      "bytes": 5516,
+      "sha256": "fb479a27917beef101fcf2fd5672142df55555645c68aa4379516b533638bd5d"
     },
     {
       "path": "docs/reference/concepts/progress.md",
@@ -206,18 +224,18 @@
     },
     {
       "path": "docs/reference/concepts/qa.json",
-      "bytes": 13054,
-      "sha256": "3da7a2004f0e2481cf926fcb6433b716ed1ae6a5f6e271367e222803fc14565a"
+      "bytes": 13690,
+      "sha256": "cfdad67160f7f858387f326decbb0e6d9d65398607542790413949f8e4ec3230"
     },
     {
       "path": "docs/reference/concepts/silhouettes.png",
-      "bytes": 55245,
-      "sha256": "1b62b2c8e243a1c4b6b6c9c3792106f94eb2413b51505b617c16a0a69525da77"
+      "bytes": 55361,
+      "sha256": "97d2b159fa12719678f8fd69b6b1f9cb6c2b6de08a062e50cb3c4e97752a1bfd"
     },
     {
       "path": "docs/reference/concepts/summary.md",
-      "bytes": 14932,
-      "sha256": "9ba25d45a17510d47c830251af13f1ccb9834f32f425b94b8b3c8c1facf7b30a"
+      "bytes": 16333,
+      "sha256": "c9722b9f70e307fb04a71860b97318f79d814b9d765b99693ec7a6974c53ff23"
     }
   ]
 }

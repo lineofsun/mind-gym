@@ -64,7 +64,8 @@ def extract_front(character: dict) -> tuple[Image.Image, dict]:
 
     # 하체 시트 바닥선처럼 시트 편집용으로 그려진 긴 수평선만 제거한다.
     # 캐릭터의 발이나 체형 폭을 잘라내거나 비율을 바꾸지는 않는다.
-    baseline_rows = np.where(ink.mean(axis=1) > 0.95)[0]
+    baseline_threshold = character.get("baselineRowMinInkFraction", 0.95)
+    baseline_rows = np.where(ink.mean(axis=1) > baseline_threshold)[0]
     baseline_rows = baseline_rows[baseline_rows > crop.height * 0.94]
     ink[baseline_rows] = False
     components, count = ndimage.label(ink, structure=np.ones((3, 3)))
@@ -129,7 +130,7 @@ def compose(fronts: dict, reviews: dict, silhouettes: bool) -> None:
     draw = ImageDraw.Draw(sheet)
     title = "NPC 실루엣 검토" if silhouettes else "MIND GYM · 오리지널 캐릭터"
     subtitle = ("이름·색·표정 없이 형태로 구분 · 정답은 summary.md"
-                if silhouettes else "정면 7종 · G1 조건부 승인 · T04b 보강 반영")
+                if silhouettes else "정면 7종 · 사용자 최신 체형 반영 · G1 기록은 summary.md")
     draw.text((64, 40), title, font=font(55, True), fill="#202226")
     draw.text((66, 119), subtitle, font=font(28), fill="#555961")
     draw.line((64, 180, width - 64, 180), fill="#d9dce1", width=2)
@@ -202,6 +203,7 @@ def write_manifest() -> int:
     records = [{"path": path.relative_to(ROOT).as_posix(), "bytes": path.stat().st_size,
                 "sha256": sha256(path)} for path in paths if path.name != "manifest.json"]
     manifest = {"taskId": CONFIG["taskId"], "dispatchId": CONFIG["dispatchId"],
+                "workContext": CONFIG.get("workContext"),
                 "fileCountIncludingManifest": len(paths), "manifestSelfHashExcluded": True,
                 "files": records}
     (HERE / "manifest.json").write_text(json.dumps(manifest, ensure_ascii=False, indent=2) + "\n", encoding="utf-8", newline="\n")
@@ -218,6 +220,7 @@ def main() -> None:
     report = {
         "taskId": CONFIG["taskId"],
         "dispatchId": CONFIG["dispatchId"],
+        "workContext": CONFIG.get("workContext"),
         "generationTool": CONFIG["generationTool"],
         "inputReferenceImages": CONFIG.get("referenceImages", []),
         "inputReferenceImagePolicy": CONFIG.get("referenceImagePolicy", "텍스트만 생성"),

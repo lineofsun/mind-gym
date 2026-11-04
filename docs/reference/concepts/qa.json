@@ -1,6 +1,14 @@
 {
-  "taskId": "task_1fd166811142",
-  "dispatchId": "ctx_c9c57febb5f4",
+  "taskId": null,
+  "dispatchId": null,
+  "workContext": {
+    "type": "direct-user-request",
+    "date": "2026-11-04",
+    "description": "하체 상·하체 근육량을 프리웨이트와 유사하게 증가",
+    "previousTaskId": "task_1fd166811142",
+    "previousDispatchId": "ctx_c9c57febb5f4",
+    "previousDispatchSettled": true
+  },
   "generationTool": "image_gen (built-in)",
   "inputReferenceImages": [
     "assets-src/characters/trainer_upper/concept/concept-sheet-v1-stringer.png",
@@ -8,9 +16,10 @@
     "assets-src/characters/trainer_lower/concept/concept-sheet-v1-curly.png",
     "assets-src/characters/trainer_lower/concept/concept-sheet-v2-tank.png",
     "assets-src/characters/trainer_free/concept/concept-sheet.png",
-    "assets-src/characters/trainer_yoga/concept/concept-sheet.png"
+    "assets-src/characters/trainer_yoga/concept/concept-sheet.png",
+    "assets-src/characters/trainer_lower/concept/concept-sheet-v3-before-bulk.png"
   ],
-  "inputReferenceImagePolicy": "최초 7종 텍스트 생성, 사용자 직접 수정 4회와 T04b 보강 시도 3회는 자체 오리지널 시트만 사용; D5에 따라 하체 보강은 미채택, 최종 보강은 프리웨이트·요가 2종; 저작권 레퍼런스·실존 인물 사진 입력 없음.",
+  "inputReferenceImagePolicy": "최초 7종은 텍스트 생성; 후속 편집은 자체 오리지널만 사용. 최신 하체 근육량 편집은 하체 시트 1장(편집 대상)과 프리웨이트 시트 1장(근육량 비교용)을 입력했으며 저작권 레퍼런스·실존 인물 사진 입력 없음.",
   "revision": {
     "authority": "direct-user-request",
     "date": "2026-11-04",
@@ -25,11 +34,12 @@
       },
       {
         "characterId": "trainer_lower",
-        "description": "하체 볼륨 소폭 축소·숏컷·남성적인 얼굴 유지; 최신 사용자 요청 회색 오버핏 반팔 티·검정 7인치 레깅스 쇼츠·무상표 로우컷 캔버스화"
+        "description": "프리웨이트와 유사한 수준으로 상체·하체 근육량을 함께 증가; 회색 오버핏 티·7인치 레깅스 쇼츠·로우컷화와 얼굴·숏컷·원형 안경 유지"
       }
     ],
     "originalDispatchAlreadySettled": true,
-    "latestDirectUserRequest": "T04b 진행 중 하체 복장 추가 변경: 회색 오버핏 티·부담스럽지 않은 5~7인치 레깅스 쇼츠·하이탑 대신 낮은 캔버스화"
+    "latestDirectUserRequest": "하체 트레이너의 상하체 근육량을 좀 더 늘려줘 / 프리웨이트 트레이너와 유사하게",
+    "latestChangeAfterDispatchSettlement": true
   },
   "conceptSets": 7,
   "npcSilhouettes": 5,
@@ -92,7 +102,8 @@
     "lowerVsUpperMin": 1.3,
     "upperShoulderHipMin": 1.35,
     "lowerShoulderHipMax": 1.2,
-    "priority": "절대값보다 순서 제약 우선"
+    "priority": "절대값보다 순서 제약 우선",
+    "latestUserOverride": "하체의 최신 전체 근육량 증가는 기존 감소 방향보다 우선; 수치들은 기존 3D 설계 목표이며 최신 래스터 근육량의 계측값이 아님"
   },
   "posingOverrideG1": {
     "source": "ADR-003 D5",
@@ -107,7 +118,7 @@
     "addendumReview": "Claude V2 대기",
     "blocksT06": false,
     "revision": "D5: 사용자 직접 수정 우선; T04b-1 취소, T04b-2·3 유지",
-    "latestDirectUserRevision": "하체 오버핏 티·7인치 레깅스 쇼츠·로우컷 신발 반영, 보강과 함께 Claude V2 확인"
+    "latestDirectUserRevision": "프리웨이트 수준의 하체 상하체 근육량 증가; 기존 G1 조건부 승인은 이전 버전 판정이며 이번 수정은 제작자 육안 확인"
   },
   "assembly": "원본 생성 시트 정면 추출, 등방 확대·축소, 배열, 외곽 마스크",
   "qa": {
@@ -133,25 +144,26 @@
         934
       ],
       "frontSourcePath": "assets-src/characters/trainer_lower/concept/concept-sheet.png",
-      "frontSourceSha256": "2ced4772b9b71bfac596e13520bcfef000d27407f7024ed0e3a34b4f90966025",
+      "frontSourceSha256": "c63219c90b28a2d2b179fa6b96bb2ac9545477eaf7806b4982806d64bddae71d",
       "frontSize": [
-        406,
+        409,
         880
       ],
       "bodyPixelHeight": 864,
       "contentBoundsWithinCrop": [
-        14,
-        12,
+        11,
+        11,
         404,
-        876
+        875
       ],
-      "silhouetteAreaPixels": 148691,
-      "silhouetteAreaPerHeightSquared": 0.19919,
+      "silhouetteAreaPixels": 170894,
+      "silhouetteAreaPerHeightSquared": 0.22893,
       "excludedBaselineRows": [
+        875,
         876
       ],
-      "conceptSha256": "2ced4772b9b71bfac596e13520bcfef000d27407f7024ed0e3a34b4f90966025",
-      "frontSha256": "666b87f3a78c2c02bdf7eb63c12aa84f2ea0b562725038576368f315b7d5b0f5",
+      "conceptSha256": "c63219c90b28a2d2b179fa6b96bb2ac9545477eaf7806b4982806d64bddae71d",
+      "frontSha256": "e04ddbf0eef78cfbca0ef86face69e9c67ce33fca0380515b22439340ade3f5f",
       "aspectRatioPreserved": true,
       "bodyRatiosMeasured": false
     },
@@ -359,14 +371,14 @@
       3500,
       1400
     ],
-    "sha256": "7b977092b61a0e833e21c044f780fa80ec3aefeacc5e1a0a6fb38c1a2d2cb669"
+    "sha256": "fe3033acd2ed4cfbfe5cef006ba21366a5ffce08e0b85d98d91f5a23b9db54ac"
   },
   "silhouettes": {
     "size": [
       2600,
       1400
     ],
-    "sha256": "1b62b2c8e243a1c4b6b6c9c3792106f94eb2413b51505b617c16a0a69525da77"
+    "sha256": "97d2b159fa12719678f8fd69b6b1f9cb6c2b6de08a062e50cb3c4e97752a1bfd"
   },
   "addenda-contact-sheet": {
     "size": [
