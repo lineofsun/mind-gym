@@ -1,0 +1,25 @@
+const fs=require("node:fs");
+const path=require("node:path");
+const {chromium,devices}=require(path.resolve(__dirname,"../../../web/node_modules/@playwright/test"));
+const pause=ms=>new Promise(r=>setTimeout(r,ms));
+const snapshot=page=>page.evaluate(()=>{const s=window.__MIND_GYM__.snapshot();delete s.samples;return s;});
+const report={at:new Date().toISOString(),errors:[]};
+(async()=>{let browser;try{
+ browser=await chromium.launch({headless:true});
+ const context=await browser.newContext({...devices["Pixel 7"],viewport:{width:375,height:812},reducedMotion:"reduce"});
+ const page=await context.newPage();page.on("pageerror",e=>report.errors.push(e.message));
+ await page.goto("http://127.0.0.1:3210/?world-preview=1",{waitUntil:"domcontentloaded"});await page.waitForFunction(()=>window.__MIND_GYM__?.snapshot().ready);
+ await page.getByRole("button",{name:"입장하기",exact:true}).tap();await pause(300);
+ report.reducedMotion=await snapshot(page);if(report.reducedMotion.flying||!report.reducedMotion.reducedMotion)throw new Error("움직임 줄이기 전환 실패");
+ await page.getByRole("button",{name:/내 모습/}).tap();const before=await snapshot(page);
+ const cdp=await context.newCDPSession(page);
+ await cdp.send("Input.dispatchTouchEvent",{type:"touchStart",touchPoints:[{x:220,y:350},{x:315,y:350}]});await pause(80);
+ await cdp.send("Input.dispatchTouchEvent",{type:"touchMove",touchPoints:[{x:200,y:350},{x:350,y:350}]});await pause(100);
+ await cdp.send("Input.dispatchTouchEvent",{type:"touchEnd",touchPoints:[]});await pause(100);
+ const after=await snapshot(page);report.pinch={before:before.zoom,after:after.zoom};if(Math.abs(after.zoom-before.zoom)<.1)throw new Error("핀치 줌 실패");
+ await page.getByRole("button",{name:"설정",exact:true}).tap();const position=[...after.position];const slider=page.getByRole("slider");await slider.focus();await slider.press("ArrowRight");await pause(250);const input=await snapshot(page);report.focusedInput={fov:input.fov,movement:Math.hypot(input.position[0]-position[0],input.position[2]-position[2])};if(report.focusedInput.movement>.01||input.fov===after.fov)throw new Error("입력 필드 키보드 격리 실패");await page.getByRole("button",{name:"설정",exact:true}).tap();
+ await page.evaluate(()=>{const gl=document.querySelector("canvas").getContext("webgl2");const ext=gl.getExtension("WEBGL_lose_context");window.__qaRestore=()=>ext.restoreContext();ext.loseContext();});
+ await page.waitForFunction(()=>window.__MIND_GYM__.snapshot().contextLost);await page.screenshot({path:path.join(__dirname,"context-lost.png")});
+ await page.evaluate(()=>window.__qaRestore());await page.waitForFunction(()=>{const s=window.__MIND_GYM__.snapshot();return !s.contextLost&&s.ready;},null,{timeout:20000});await pause(1000);report.contextRestored=await snapshot(page);await page.screenshot({path:path.join(__dirname,"mobile-controls.png")});
+ await context.close();
+ }catch(error){report.errors.push(String(error.stack??error));process.exitCode=1;}finally{fs.writeFileSync(path.join(__dirname,"input-report.json"),JSON.stringify(report,null,2));console.log(JSON.stringify(report,null,2));await browser?.close();}})();

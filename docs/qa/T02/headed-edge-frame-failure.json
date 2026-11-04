@@ -1,0 +1,15 @@
+{
+  "at": "2026-11-04T03:10:25.772Z",
+  "browserArgs": [
+    "--use-angle=d3d11",
+    "--enable-gpu-rasterization",
+    "--ignore-gpu-blocklist"
+  ],
+  "headed": true,
+  "browserChannel": "msedge",
+  "desktop": null,
+  "mobile": null,
+  "errors": [
+    "page.waitForFunction: Timeout 60000ms exceeded.\n    at ready (C:\\Users\\dohwa\\orca\\workspaces\\MIND GYM\\mg-world\\docs\\qa\\T02\\qa-world.cjs:20:124)\n    at async desktop (C:\\Users\\dohwa\\orca\\workspaces\\MIND GYM\\mg-world\\docs\\qa\\T02\\qa-world.cjs:30:53)\n    at async C:\\Users\\dohwa\\orca\\workspaces\\MIND GYM\\mg-world\\docs\\qa\\T02\\qa-world.cjs:58:174"
+  ]
+}
