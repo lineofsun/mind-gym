@@ -1,0 +1,8 @@
+
+ RUN  v5.1.0 C:/Users/dohwa/Desktop/MIND GYM/web
+
+
+ Test Files  1 passed (1)
+      Tests  8 passed (8)
+   Start at  12:17:07
+   Duration  6.30s (setup 47%, tests 26%, transform 15%, import 11%)

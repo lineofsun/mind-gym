@@ -1,0 +1,62 @@
+{
+  "id": "dumbbell_bench_press",
+  "nameKo": "덤벨 벤치프레스",
+  "nameEn": "Dumbbell Bench Press",
+  "zone": "free",
+  "category": "free_weight",
+  "equipmentType": "flat_bench_dumbbells",
+  "difficulty": "beginner",
+  "primaryMuscles": ["pectoralis_major", "anterior_deltoid", "triceps_brachii"],
+  "secondaryMuscles": ["serratus_anterior", "rotator_cuff", "core_stabilizers"],
+  "setup": [
+    "플랫 벤치 끝에 앉아 양손에 덤벨을 들고 허벅지 위에 세워 올린다",
+    "허벅지로 덤벨을 가볍게 차 올리는 동시에 등 뒤로 누우며 양발을 바닥에 단단히 딛는다",
+    "견갑골을 뒤로 모아 아래로 내리고 덤벨을 가슴 양옆(팔꿈치 각도 약 45~60도, 손목 중립)에 위치시킨다"
+  ],
+  "execution": [
+    {
+      "phase": "concentric",
+      "cueKo": "숨을 내쉬며 가슴을 모아주는 느낌으로 양쪽 덤벨을 어깨 위쪽으로 1.5초 동안 밀어 올린다(덤벨끼리 세게 부딪치지 않는다)",
+      "tempoSec": 1.5,
+      "breath": "out"
+    },
+    {
+      "phase": "eccentric",
+      "cueKo": "숨을 들이마시며 가슴 근육의 늘어남을 느끼면서 덤벨 손잡이가 가슴 높이에 올 때까지 3초간 천천히 내린다",
+      "tempoSec": 3,
+      "breath": "in"
+    }
+  ],
+  "commonMistakes": [
+    {
+      "id": "excessive_bottom_drop",
+      "mistakeKo": "하단에서 덤벨을 가슴보다 지나치게 깊게 내려 어깨 앞쪽에 과부하가 걸린다",
+      "fixKo": "팔꿈치가 벤치 수평면과 같거나 살짝 아래(덤벨 손잡이가 가슴 높이)에서 멈춘다"
+    },
+    {
+      "id": "clanging_dumbbells_elbow_flare",
+      "mistakeKo": "상단에서 덤벨끼리 강하게 부딪혀 균형을 잃거나 팔꿈치가 90도로 벌어진다",
+      "fixKo": "손목을 살짝 안쪽(15~30도)으로 돌려 팔꿈치를 45~60도로 유지하고 상단에서는 어깨너비 살짝 안쪽에서 멈춘다"
+    }
+  ],
+  "safety": [
+    "빈 봉(20kg)이 무거운 입문자는 덤벨 벤치프레스(한 손 4~8kg)로 좌우 균형과 견갑 고정을 먼저 연습한다",
+    "세트가 끝나면 얼굴 위에서 덤벨을 놓지 말고, 무릎을 들어 덤벨에 댄 뒤 반동으로 앉으며 허벅지 위로 안전하게 내린다"
+  ],
+  "beginnerPrescription": {
+    "sets": "3",
+    "reps": "10-12",
+    "restSec": [60, 90],
+    "rir": 3,
+    "loadGuideKo": "한 손당 4~10kg 덤벨(양팔 흔들림 없이 12회 반복 가능한 무게)"
+  },
+  "alternatives": ["bench_press", "chest_press"],
+  "sources": [
+    "src_ace_exercise_lib",
+    "src_nasm_opt_guide",
+    "src_nsca_2016_essentials",
+    "src_stastny_2017_bench"
+  ],
+  "consensusNotes": "ACE·NASM·NSCA 모두 바벨 벤치프레스 대비 덤벨이 좌우 비대칭 교정과 자유로운 손목·어깨 회전 각도(중립~약간 사선 그립)를 허용해 초보자 견관절 보호에 유리하다고 평가. 하단 가동범위는 어깨 전면 관절낭 보호를 위해 상완이 몸통 수평선 부근에 도달하는 깊이로 채택. [C02 Claude 검증 2026-11-04] Stastny 등(2017) EMG 리뷰(대흉근·삼두근 > 전면 삼각근)와 모순 없음. 팔꿈치 45~60도·하단 깊이 제한은 Green & Comfort(2007)의 외전 45도 전후 원칙과 일치. 안전 문구 선행 공백 제거.",
+  "reviewStatus": "claude_reviewed"
+}

@@ -1,0 +1,53 @@
+{
+  "id": "back_double_biceps",
+  "nameKo": "백 더블 바이셉스",
+  "nameEn": "Back Double Biceps",
+  "divisions": ["bodybuilding", "classic_physique", "sports_model"],
+  "descriptionKo": [
+    "거울을 등지고 서서 한 발을 뒤로 반걸음 빼 앞꿈치로 서요.",
+    "프론트 더블 바이셉스처럼 두 팔을 어깨 높이로 들어 팔꿈치를 굽히고 주먹을 귀 높이에 둬요.",
+    "가슴을 들고 팔꿈치를 심사위원(거울) 쪽으로 살짝 보내며 등 근육을 넓게 펼쳐요.",
+    "뒤로 뺀 발의 앞꿈치로 바닥을 눌러 종아리와 허벅지 뒤를 조여요.",
+    "5초 유지하며 거울 속 등 근육의 결을 확인해 보세요."
+  ],
+  "keyTipsKo": [
+    "주먹은 귀 높이 이상, 팔꿈치는 심사위원 쪽으로! 등과 팔이 함께 커 보여요.",
+    "승모부터 허리, 엉덩이, 햄스트링, 종아리까지 뒤쪽 근육 전체를 한 번에 조여요."
+  ],
+  "commonMistakesKo": [
+    "상체를 뒤로 너무 젖힌다 → 몸통은 곧게 두고 가슴만 들어요.",
+    "발을 너무 멀리 뒤로 뺀다 → 반걸음만 빼야 햄스트링과 종아리가 조여져요.",
+    "팔꿈치가 어깨 아래로 처진다 → 프론트 더블 바이셉스와 같은 팔 높이를 지켜요."
+  ],
+  "holdSec": 5,
+  "demoBy": "trainer_free",
+  "animationClip": "back_double_biceps",
+  "sources": [
+    "src_ifbb_bb_2026",
+    "src_ifbb_cp_2019",
+    "src_wnbf_2026",
+    "src_npc_bb",
+    "src_ifbbprokorea_bb",
+    "src_unmo_bb",
+    "src_unmo_sm_m"
+  ],
+  "set": "basic",
+  "order": 4,
+  "facing": "back",
+  "aliasesKo": ["리어 더블 바이셉스", "백 더블 바이셉"],
+  "judgingFocusKo": "팔 근육을 먼저 본 뒤 목·삼각근·승모·광배·척추기립근·둔근·햄스트링·종아리까지 가장 많은 근육을 훑어 밀도와 선명도를 판단해요.",
+  "variantsKo": [
+    "국내 스포츠모델(WNGP·MUSA 계열) 규정 포즈의 백 포즈는 주먹 대신 손을 펴고 같은 자세를 잡아요.",
+    "클래식피지크(WNBF)는 한 손을 펴거나 몸을 비스듬히 트는 방식도 허용해요."
+  ],
+  "sourceLocators": {
+    "src_ifbb_bb_2026": "Appendix 1, 1.1-4 Back Double Biceps (팔은 프론트와 같게, 한 발 뒤로 앞꿈치); Art. 8-5 규정 포즈 4번",
+    "src_ifbb_cp_2019": "Art. 8-6(g); Appendix 1, 1.1-3 Back Double Biceps",
+    "src_wnbf_2026": "2.2.1 Men's Bodybuilding – Rear Double Biceps (뒤로 젖히지 않기·발 너무 빼지 않기 팁); 2.2.2 Rear Double Biceps(한 손 펴기)",
+    "src_npc_bb": "Judging – 규정 포즈 8종 중 4번",
+    "src_ifbbprokorea_bb": "규정 포즈 4. 백 더블 바이셉스",
+    "src_unmo_bb": "보디빌딩 규정포즈 이미지 4번째(백 더블 바이셉스)",
+    "src_unmo_sm_m": "SPORTS MODEL MAN(규정포즈) 이미지 – 프론트 → 백(손을 편 더블 바이셉스)"
+  },
+  "reviewStatus": "draft"
+}

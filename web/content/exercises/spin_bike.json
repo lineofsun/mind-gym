@@ -1,0 +1,71 @@
+{
+  "id": "spin_bike",
+  "nameKo": "스핀 바이크 (인도어 사이클)",
+  "nameEn": "Indoor Spin Bike",
+  "zone": "cardio",
+  "category": "cardio",
+  "equipmentType": "flywheel_spin_bike",
+  "difficulty": "beginner",
+  "primaryMuscles": [
+    "quadriceps",
+    "gluteus_maximus",
+    "hamstrings",
+    "gastrocnemius"
+  ],
+  "secondaryMuscles": [
+    "core_stabilizers",
+    "tibialis_anterior"
+  ],
+  "setup": [
+    "바이크 옆에 서서 안장 높이를 골반 뼈 높이에 맞추고, 안장 앞코에서 핸들바까지의 거리가 팔꿈치~손끝 길이 정도가 되도록 안장 앞뒤를 조절한다",
+    "초보자는 허리 부담을 줄이기 위해 핸들바 높이를 안장 높이보다 같거나 살짝 높게 설정한다",
+    "페달 케이지(스트랩)에 발을 넣고 조인 뒤 저항 다이얼(비상 브레이크 겸용) 위치를 확인한다"
+  ],
+  "execution": [
+    {
+      "phase": "continuous_spin",
+      "cueKo": "엉덩이를 안장 뒤쪽 넓은 부분에 두고 코어에 힘을 준 채, 플라이휠에 약간의 저항이 걸린 상태에서 분당 70~90회(RPM)로 부드럽게 페달을 굴린다",
+      "tempoSec": 1,
+      "breath": "regular"
+    }
+  ],
+  "commonMistakes": [
+    {
+      "id": "zero_resistance_high_rpm_bounce",
+      "mistakeKo": "저항을 거의 0으로 풀어 놓고 다리만 빠르게 돌려 안장 위에서 엉덩이가 위아래로 통통 튄다",
+      "fixKo": "저항 다이얼을 오른쪽(+)으로 돌려 발바닥에 적당한 무게감이 느껴지게 한 뒤 엉덩이가 흔들리지 않는 속도로 탄다"
+    },
+    {
+      "id": "Sudden_pedal_stop_attempt",
+      "mistakeKo": "무거운 플라이휠이 돌아가는 상태에서 다리 힘으로 갑자기 페달을 멈추려 해 무릎과 발목이 꺾인다",
+      "fixKo": "멈출 때는 다리에 힘을 빼지 말고 반드시 중앙의 빨간색 비상 브레이크 노브를 위에서 꾹 눌러 멈춘다"
+    }
+  ],
+  "safety": [
+    "스핀 바이크는 플라이휠과 페달이 직결(고정 기어 방식이 많음)되어 있어 플라이휠이 도는 동안 페달도 함께 강제로 회전하므로 절대 회전 중 발을 빼거나 다리로 급제동하지 않는다",
+    "세트를 마치면 비상 브레이크 노브를 눌러 플라이휠이 완전히 멈춘 것을 확인한 뒤 내려온다"
+  ],
+  "beginnerPrescription": {
+    "sets": "1",
+    "reps": "15-25분 (안장 착석 페달링 기준, 70~85 RPM)",
+    "restSec": [
+      0,
+      0
+    ],
+    "rir": 3,
+    "loadGuideKo": "엉덩이가 안장에서 튀지 않는 적정 저항 + RPE 5~7 중~중고강도 인터벌"
+  },
+  "alternatives": [
+    "upright_bike",
+    "recumbent_bike",
+    "elliptical"
+  ],
+  "sources": [
+    "src_ace_exercise_lib",
+    "src_nasm_opt_guide",
+    "src_acsm_2026_rt",
+    "src_lifefitness_manual"
+  ],
+  "consensusNotes": "ACE·NASM·Life Fitness 인도어 사이클 가이드 모두 스핀 바이크의 가장 중요한 안전 수칙으로 ① 무저항 고속 페달링(안장 바운싱) 금지 ② 플라이휠 관성 급제동 시 비상 브레이크 노브(Emergency Push-Brake) 사용 ③ 초보자 핸들바 높이 상향 세팅을 제시.",
+  "reviewStatus": "draft"
+}

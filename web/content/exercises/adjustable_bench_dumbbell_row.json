@@ -1,0 +1,82 @@
+{
+  "id": "adjustable_bench_dumbbell_row",
+  "nameKo": "원암 / 체스트 서포티드 덤벨 로우 (조절식 벤치)",
+  "nameEn": "Adjustable Bench Dumbbell Row",
+  "zone": "free",
+  "category": "free_weight",
+  "equipmentType": "adjustable_incline_bench_dumbbell",
+  "difficulty": "beginner",
+  "primaryMuscles": [
+    "latissimus_dorsi",
+    "rhomboids",
+    "middle_trapezius"
+  ],
+  "secondaryMuscles": [
+    "teres_major",
+    "posterior_deltoid",
+    "biceps_brachii"
+  ],
+  "setup": [
+    "조절식 벤치 등받이를 약 30~45도 각도로 세우고 가슴과 배를 등받이 패드에 대고 엎드려 앉거나, 한 손·한 무릎을 벤치에 짚고 등을 평평하게 만든다",
+    "양발을 바닥에 넓게 딛어 하체를 고정하고 덤벨을 든 팔을 바닥 쪽으로 자연스럽게 늘어뜨린다",
+    "어깨가 귀 쪽으로 올라가지 않게 내리고 시선은 벤치 앞쪽 바닥을 향해 목과 척추를 일직선으로 맞춘다"
+  ],
+  "execution": [
+    {
+      "phase": "concentric",
+      "cueKo": "숨을 내쉬며 손이 아닌 팔꿈치를 골반(뒷주머니) 방향을 향해 호를 그리며 1.5초간 당겨 올린다",
+      "tempoSec": 1.5,
+      "breath": "out"
+    },
+    {
+      "phase": "peak",
+      "cueKo": "팔꿈치가 몸통 옆선을 살짝 지난 지점에서 광배근과 등 중앙을 0.5초간 조인다",
+      "tempoSec": 0.5,
+      "breath": "hold"
+    },
+    {
+      "phase": "eccentric",
+      "cueKo": "숨을 들이마시며 등 근육이 늘어나는 것을 느끼면서 3초간 천천히 팔을 아래로 뻗는다",
+      "tempoSec": 3,
+      "breath": "in"
+    }
+  ],
+  "commonMistakes": [
+    {
+      "id": "pulling_to_shoulder_bicep_curl",
+      "mistakeKo": "덤벨을 어깨·가슴 쪽으로 수직으로 들어 올려 승모근과 팔(이두근)만 쓰인다",
+      "fixKo": "덤벨을 골반 옆(아랫배) 방향으로 포물선을 그리듯 낮게 당긴다"
+    },
+    {
+      "id": "twisting_torso_rounding_back",
+      "mistakeKo": "당길 때 몸통을 과도하게 비틀거나 허리가 둥글게 말린다",
+      "fixKo": "가슴을 벤치 패드에 붙이거나 코어를 고정해 양쪽 어깨 높이를 수평으로 유지한다"
+    }
+  ],
+  "safety": [
+    "조절식 벤치의 등받이 각도 고정 핀이 홈에 완전히 들어갔는지 손으로 눌러 확인한 뒤 사용한다",
+    "허리 부담을 가장 줄이려면 30~45도 인클라인 벤치에 가슴을 대고 엎드리는 체스트 서포티드 방식을 권장한다"
+  ],
+  "beginnerPrescription": {
+    "sets": "3",
+    "reps": "10-12",
+    "restSec": [
+      60,
+      90
+    ],
+    "rir": 3,
+    "loadGuideKo": "한 손당 4~10kg 덤벨(몸통 흔들림 없이 팔꿈치를 골반 쪽으로 당길 수 있는 무게)"
+  },
+  "alternatives": [
+    "seated_row",
+    "lat_pulldown"
+  ],
+  "sources": [
+    "src_nsca_2016_essentials",
+    "src_ace_exercise_lib",
+    "src_nasm_opt_guide",
+    "src_hammer_strength_manual"
+  ],
+  "consensusNotes": "NSCA·ACE·NASM 모두 조절식 벤치를 활용한 덤벨 로우(원암 또는 인클라인 체스트 서포티드)가 척추 전단 부담을 크게 낮추면서 광배근·능형근 수축 학습에 탁월함에 일치.",
+  "reviewStatus": "draft"
+}

@@ -1,0 +1,77 @@
+{
+  "id": "stretch_station",
+  "nameKo": "스트레칭 스테이션 (전신 가동성·햄스트링·흉추 스트레칭)",
+  "nameEn": "Stretching Station Mobility Routine",
+  "zone": "free",
+  "category": "functional",
+  "equipmentType": "seated_stretch_cage_station",
+  "difficulty": "beginner",
+  "primaryMuscles": [
+    "hamstrings",
+    "latissimus_dorsi",
+    "pectoralis_major"
+  ],
+  "secondaryMuscles": [
+    "gluteus_maximus",
+    "iliopsoas",
+    "erector_spinae",
+    "gastrocnemius"
+  ],
+  "setup": [
+    "스트레칭 스테이션 시트(또는 무릎 패드)에 안정되게 앉아 양발을 앞쪽 발판이나 롤러에 걸친다",
+    "앞쪽 멀티 그립 바 중 자신의 팔 길이에 맞는 위치의 손잡이를 양손으로 잡는다",
+    "어깨에 긴장을 빼고 깊고 편안한 복식 호흡을 준비한다"
+  ],
+  "execution": [
+    {
+      "phase": "eccentric",
+      "cueKo": "코로 깊게 숨을 들이마신 뒤, 입으로 길게 내쉬면서 양손으로 바를 잡고 엉덩이를 뒤로 밀며 상체를 숙여 등(광배근)과 허벅지 뒤쪽(햄스트링)을 15~30초간 지그시 늘린다",
+      "tempoSec": 15,
+      "breath": "out"
+    },
+    {
+      "phase": "concentric",
+      "cueKo": "숨을 들이마시며 손잡이를 당겨 상체를 천천히 세우고 가슴을 활짝 열어 흉추와 앞가슴을 5초간 펴준다",
+      "tempoSec": 5,
+      "breath": "in"
+    }
+  ],
+  "commonMistakes": [
+    {
+      "id": "ballistic_bouncing_pain",
+      "mistakeKo": "근육이 당긴다고 상체를 위아래로 반동을 주며 까딱거리거나 통증이 날 때까지 억지로 당긴다",
+      "fixKo": "반동을 주지 말고 기분 좋은 당김(약간 뻐근한 정도)이 느껴지는 지점에서 호흡을 내쉬며 가만히 유지한다"
+    },
+    {
+      "id": "holding_breath_tensing_neck",
+      "mistakeKo": "스트레칭하는 동안 숨을 참아 온몸이 경직되고 승모근에 힘이 들어간다",
+      "fixKo": "숨을 내쉴 때 부교감신경이 활성화되어 근육이 이완되므로 4초 들이마시고 6초 내쉬는 호흡을 이어간다"
+    }
+  ],
+  "safety": [
+    "본운동 전(워밍업)에는 한 자세를 오래 버티기보다 5~10초씩 부드럽게 움직이는 동적 스트레칭으로 활용하고, 본운동 후(쿨다운)에는 20~30초 정적 스트레칭으로 활용한다",
+    "일어설 때는 어지러울 수 있으므로 손잡이를 잡고 천천히 일어선다"
+  ],
+  "beginnerPrescription": {
+    "sets": "2-3",
+    "reps": "부위별 20-30초 유지",
+    "restSec": [
+      15,
+      30
+    ],
+    "rir": 4,
+    "loadGuideKo": "통증이 아닌 시원한 신장감이 느껴지는 가동범위(RPE 3~4)"
+  },
+  "alternatives": [
+    "foam_roller",
+    "yoga_flow"
+  ],
+  "sources": [
+    "src_acsm_2026_rt",
+    "src_kspo_nfa100",
+    "src_kdca_kssm_2023",
+    "src_lifefitness_manual"
+  ],
+  "consensusNotes": "ACSM·KSPO 국민체력100 등 주요 지침 모두 정적 스트레칭 시 반동(Ballistic bouncing)을 금하고 통증 역치 직전(Point of mild discomfort)에서 호흡과 함께 15~30초간 2~4회 유지할 것을 권고. [C02 Claude 검증 2026-11-04] 대한스포츠의학회는 학회 홈페이지만 확인되어 출처 레지스트리(src_kdca_kssm_2023)를 질병관리청 국가건강정보포털(신체활동 지침서 2023)로 교체. 15~30초×2~4회·반동 금지는 ACSM 유연성 권고와 일치(표본 외, 안전 검토만 수행).",
+  "reviewStatus": "draft"
+}

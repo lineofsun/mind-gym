@@ -1,0 +1,80 @@
+{
+  "id": "multi_jungle",
+  "nameKo": "멀티 정글 4-스택 (케이블 푸시다운 & 풀다운)",
+  "nameEn": "Multi-Jungle 4-Stack Station",
+  "zone": "free",
+  "category": "functional",
+  "equipmentType": "multi_jungle_4stack_cable",
+  "difficulty": "beginner",
+  "primaryMuscles": [
+    "triceps_brachii",
+    "latissimus_dorsi"
+  ],
+  "secondaryMuscles": [
+    "core_stabilizers",
+    "posterior_deltoid"
+  ],
+  "setup": [
+    "멀티 정글의 하이 풀리(상단 도르래) 스테이션 앞에 서서 로프 또는 스트레이트 바를 연결하고 알맞은 무게에 핀을 꽂는다",
+    "양발을 골반 너비로 벌리고 무릎을 살짝 구부린 뒤 상체를 앞으로 약 10~15도 기울여 안정된 자세를 잡는다",
+    "양손으로 바(또는 로프)를 잡고 팔꿈치를 옆구리에 딱 붙여 고정한다"
+  ],
+  "execution": [
+    {
+      "phase": "concentric",
+      "cueKo": "숨을 내쉬며 팔꿈치가 앞뒤로 움직이지 않게 옆구리에 고정한 채, 전완만 아래로 1.5초간 펴 내려 삼두근을 수축한다(로프는 하단에서 살짝 바깥으로 벌린다)",
+      "tempoSec": 1.5,
+      "breath": "out"
+    },
+    {
+      "phase": "peak",
+      "cueKo": "팔이 완전히 펴진 하단에서 삼두근을 0.5초간 강하게 조인다",
+      "tempoSec": 0.5,
+      "breath": "hold"
+    },
+    {
+      "phase": "eccentric",
+      "cueKo": "숨을 들이마시며 팔꿈치가 앞으로 딸려 나가지 않게 고정한 채 전완이 바닥과 수평보다 살짝 위(약 80~90도)에 올 때까지 2.5초간 천천히 올린다",
+      "tempoSec": 2.5,
+      "breath": "in"
+    }
+  ],
+  "commonMistakes": [
+    {
+      "id": "elbows_drifting_forward_lat_press",
+      "mistakeKo": "올라갈 때 팔꿈치가 앞으로 딸려 나가고 내려올 때 어깨와 광배근으로 찍어 누른다",
+      "fixKo": "팔꿈치를 옆구리에 못 박은 듯 고정하고 오직 팔꿈치 아래(전완)만 움직인다"
+    },
+    {
+      "id": "hunching_over_bar",
+      "mistakeKo": "무거운 무게를 누르려고 어깨를 말고 상체를 바 위로 덮치듯 숙인다",
+      "fixKo": "가슴을 펴고 날개뼈를 뒤로 모은 바른 자세로 통제 가능한 무게로 낮춘다"
+    }
+  ],
+  "safety": [
+    "멀티 정글은 4방향에서 여러 사람이 동시에 운동하는 기구이므로 주변 사용자의 동작 반경을 먼저 살핀다",
+    "세트 종료 시 바를 갑자기 놓아 웨이트 스택이 부딪히지 않도록 상단까지 끝까지 잡고 올린다"
+  ],
+  "beginnerPrescription": {
+    "sets": "3",
+    "reps": "12-15",
+    "restSec": [
+      45,
+      60
+    ],
+    "rir": 3,
+    "loadGuideKo": "팔꿈치 고정 상태로 15회 가능한 무게(7.5~15kg)"
+  },
+  "alternatives": [
+    "triceps_extension_machine",
+    "cable_crossover"
+  ],
+  "sources": [
+    "src_lifefitness_manual",
+    "src_technogym_manual",
+    "src_ace_exercise_lib",
+    "src_nasm_opt_guide"
+  ],
+  "consensusNotes": "Life Fitness·Technogym 멀티정글 매뉴얼과 ACE·NASM 모두 하이 풀리 케이블 푸시다운에서 상완(팔꿈치) 옆구리 고정과 견갑 하강 유지를 삼두근 고립의 핵심 기준으로 일치.",
+  "reviewStatus": "draft"
+}

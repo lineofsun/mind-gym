@@ -1,0 +1,72 @@
+{
+  "id": "sled_push",
+  "nameKo": "슬레드 푸시 (파워 썰매 밀기)",
+  "nameEn": "Prowler Sled Push",
+  "zone": "free",
+  "category": "functional",
+  "equipmentType": "weighted_prowler_sled",
+  "difficulty": "beginner",
+  "primaryMuscles": [
+    "quadriceps",
+    "gluteus_maximus",
+    "gastrocnemius"
+  ],
+  "secondaryMuscles": [
+    "hamstrings",
+    "core_stabilizers",
+    "anterior_deltoid",
+    "triceps_brachii"
+  ],
+  "setup": [
+    "슬레드(썰매) 기둥의 높은 위치(초보자 권장)를 양손으로 잡고 팔을 곧게 뻗거나 팔꿈치를 옆구리에 단단히 고정한다",
+    "몸을 앞으로 약 45도 기울여 머리부터 어깨, 엉덩이, 뒷발목까지 사선 일직선(스프린트 출발 각도)을 만든다",
+    "시선은 앞쪽 바닥 2~3m 지점을 바라보고 복부에 브레이싱을 유지한다"
+  ],
+  "execution": [
+    {
+      "phase": "concentric",
+      "cueKo": "숨을 고르게 내쉬고 들이마시며 상체 각도를 고정한 채, 앞발바닥으로 바닥을 뒤로 강하게 밀어내며 일정한 보폭으로 10~15m 레인을 끝까지 전진한다",
+      "tempoSec": 1,
+      "breath": "regular"
+    }
+  ],
+  "commonMistakes": [
+    {
+      "id": "hips_too_high_rounded_back",
+      "mistakeKo": "엉덩이만 하늘로 높이 치켜들고 허리를 둥글게 말아 다리 힘이 썰매에 전달되지 않는다",
+      "fixKo": "가슴을 펴고 엉덩이를 낮춰 머리-골반-뒷발이 45도 일직선 막대기처럼 연결되게 한다"
+    },
+    {
+      "id": "looking_up_losing_core",
+      "mistakeKo": "고개를 들어 정면 위를 보면서 허리가 꺾이고 보폭이 너무 길어져 미끄러진다",
+      "fixKo": "턱을 당겨 목을 척추와 일직선으로 맞추고 짧고 힘찬 걸음으로 바닥을 밀어낸다"
+    }
+  ],
+  "safety": [
+    "슬레드 푸시는 내려오는 구간(이완)이 거의 없어 다음 날 근육통이 적고 무릎 재활(뒤로 끌기 포함)과 하체 컨디셔닝에 매우 안전하다",
+    "출발하기 전에 인조잔디(터프) 레인 위에 다른 사람이나 기구가 없는지 반드시 확인한다"
+  ],
+  "beginnerPrescription": {
+    "sets": "3-4",
+    "reps": "왕복 15-20m (1회 당 약 20~30초)",
+    "restSec": [
+      60,
+      90
+    ],
+    "rir": 2,
+    "loadGuideKo": "빈 슬레드 또는 10~20kg 원판 1장으로 일정한 속도를 유지하며 밀기"
+  },
+  "alternatives": [
+    "leg_press",
+    "stair_climber",
+    "treadmill"
+  ],
+  "sources": [
+    "src_nsca_2016_essentials",
+    "src_ace_exercise_lib",
+    "src_nasm_opt_guide",
+    "src_acsm_2026_rt"
+  ],
+  "consensusNotes": "NSCA·ACE·NASM 모두 슬레드 푸시에서 힘 전달 효율(Force Vector) 극대화와 요추 보호를 위해 머리-어깨-골반-발목의 45도 사선 직선 정렬(Triple Extension Drive) 유지를 핵심으로 일치.",
+  "reviewStatus": "draft"
+}

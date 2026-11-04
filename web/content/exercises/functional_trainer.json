@@ -1,0 +1,84 @@
+{
+  "id": "functional_trainer",
+  "nameKo": "펑셔널 트레이너 (케이블 페이스풀 & 회전 코어)",
+  "nameEn": "Functional Trainer Cable Station",
+  "zone": "free",
+  "category": "functional",
+  "equipmentType": "dual_cable_functional_trainer",
+  "difficulty": "beginner",
+  "primaryMuscles": [
+    "posterior_deltoid",
+    "rhomboids",
+    "middle_trapezius",
+    "rotator_cuff"
+  ],
+  "secondaryMuscles": [
+    "external_obliques",
+    "internal_obliques",
+    "core_stabilizers"
+  ],
+  "setup": [
+    "펑셔널 트레이너 도르래를 눈높이(얼굴 위)에 맞추고 로프 어태치먼트를 연결한다",
+    "양손으로 로프 끝 매듭을 잡고 한두 걸음 뒤로 물러서서 팔을 뻗었을 때 웨이트가 살짝 들리는 거리에 선다",
+    "무릎을 살짝 구부리고 복부와 둔근에 힘을 주어 상체가 앞으로 끌려가지 않게 중심을 잡는다"
+  ],
+  "execution": [
+    {
+      "phase": "concentric",
+      "cueKo": "숨을 내쉬며 로프 양끝을 좌우로 벌리면서 이마(눈높이) 쪽으로 당기고, 동시에 엄지손가락이 뒤쪽을 향하도록 어깨를 외회전하며 1.5초간 당긴다",
+      "tempoSec": 1.5,
+      "breath": "out"
+    },
+    {
+      "phase": "peak",
+      "cueKo": "양손이 귀 옆에 오고 날개뼈와 후면 어깨가 조여진 상태에서 1초간 멈춘다",
+      "tempoSec": 1,
+      "breath": "hold"
+    },
+    {
+      "phase": "eccentric",
+      "cueKo": "숨을 들이마시며 상체가 흔들리지 않게 버티면서 2.5초간 천천히 시작 위치로 팔을 뻗는다",
+      "tempoSec": 2.5,
+      "breath": "in"
+    }
+  ],
+  "commonMistakes": [
+    {
+      "id": "leaning_back_with_low_back",
+      "mistakeKo": "무게를 너무 무겁게 설정해 허리를 뒤로 젖히며 체중으로 잡아당긴다",
+      "fixKo": "상체를 수직으로 세운 채 후면 어깨와 날개뼈 힘만으로 1초간 멈출 수 있는 가벼운 무게로 낮춘다"
+    },
+    {
+      "id": "elbows_dropping_internal_rotation",
+      "mistakeKo": "팔꿈치가 아래로 처지고 손목만 얼굴 쪽으로 당겨 어깨 외회전이 일어나지 않는다",
+      "fixKo": "팔꿈치를 어깨 높이로 높게 유지하고 마지막에 더블 바이셉스 포즈를 잡듯 주먹을 귀 옆으로 벌린다"
+    }
+  ],
+  "safety": [
+    "라운드숄더(말린 어깨) 교정과 벤치프레스 전 회전근개 워밍업에 가장 좋은 운동이다",
+    "도르래 높이를 조절할 때는 핀이 레일 구멍에 딸깍 소리가 나며 완전히 걸렸는지 확인한다"
+  ],
+  "beginnerPrescription": {
+    "sets": "3",
+    "reps": "15-20",
+    "restSec": [
+      45,
+      60
+    ],
+    "rir": 3,
+    "loadGuideKo": "5~12.5kg의 가벼운 무게로 후면 어깨와 회전근개 수축에 집중"
+  },
+  "alternatives": [
+    "pec_deck",
+    "seated_row",
+    "cable_crossover"
+  ],
+  "sources": [
+    "src_nasm_opt_guide",
+    "src_ace_exercise_lib",
+    "src_nsca_2016_essentials",
+    "src_lifefitness_manual"
+  ],
+  "consensusNotes": "NASM·ACE·NSCA·Life Fitness 모두 펑셔널 트레이너의 대표 자세 교정·견관절 안정화 운동으로 케이블 페이스풀(수평 외전 + 견관절 외회전 결합)을 권장.",
+  "reviewStatus": "draft"
+}

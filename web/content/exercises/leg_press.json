@@ -1,0 +1,68 @@
+{
+  "id": "leg_press",
+  "nameKo": "레그 프레스",
+  "nameEn": "Leg Press",
+  "zone": "lower",
+  "category": "machine",
+  "equipmentType": "plate_loaded_45deg",
+  "difficulty": "beginner",
+  "primaryMuscles": ["quadriceps", "gluteus_maximus"],
+  "secondaryMuscles": ["hamstrings", "adductors"],
+  "setup": [
+    "시트에 앉아 등받이에 엉덩이와 등 전체를 빈틈없이 완전히 밀착시킨다",
+    "양발을 발판(풋플레이트) 중앙에 어깨너비로 올리고 발끝을 바깥쪽으로 10~15도 벌린다",
+    "다리를 살짝 밀어 올려 양옆의 세이프티 스토퍼(안전 레버)를 바깥쪽으로 제쳐 해제한 뒤 양손으로 손잡이를 단단히 잡는다"
+  ],
+  "execution": [
+    {
+      "phase": "eccentric",
+      "cueKo": "숨을 들이마시며 무릎이 발끝 방향을 유지한 채 약 90도가 될 때까지 3초간 천천히 내린다",
+      "tempoSec": 3,
+      "breath": "in"
+    },
+    {
+      "phase": "bottom",
+      "cueKo": "엉덩이와 허리가 시트에서 들리지 않는 깊이(무릎 약 90도)에서 0.5초간 정지한다",
+      "tempoSec": 0.5,
+      "breath": "hold"
+    },
+    {
+      "phase": "concentric",
+      "cueKo": "발뒤꿈치와 발바닥 전체로 발판을 밀어 올리되 상단에서 무릎을 완전히 잠그지(Lockout 금지) 않고 1.5초간 밀며 숨을 내쉰다",
+      "tempoSec": 1.5,
+      "breath": "out"
+    }
+  ],
+  "commonMistakes": [
+    {
+      "id": "knee_valgus",
+      "mistakeKo": "밀어 올릴 때 무릎이 안쪽으로 모인다",
+      "fixKo": "발바닥 바깥쪽까지 고르게 힘을 주어 무릎을 두 번째·세 번째 발가락 방향으로 밀어낸다"
+    },
+    {
+      "id": "hip_lift_knee_lockout",
+      "mistakeKo": "하단에서 엉덩이가 시트에서 말려 들리거나 상단에서 무릎을 완전히 펴 잠근다",
+      "fixKo": "가동범위를 무릎 90도 내외로 줄여 골반을 시트에 고정하고 상단에서는 무릎을 5~10도 살짝 구부린 상태로 멈춘다"
+    }
+  ],
+  "safety": [
+    "세트를 시작할 때와 끝낼 때 반드시 세이프티 스토퍼(안전 레버)가 완전히 걸렸는지 눈으로 확인한 후 발을 뗀다",
+    "고중량에서 무릎 관절을 완전히 펴 잠그면 관절 과신전 부상 위험이 크므로 절대 무릎을 튕겨 펴지 않는다"
+  ],
+  "beginnerPrescription": {
+    "sets": "2-3",
+    "reps": "10-15",
+    "restSec": [60, 90],
+    "rir": 3,
+    "loadGuideKo": "빈 썰매(또는 20~40kg)로 시작해 15회를 엉덩이 들림 없이 수행할 수 있는 무게"
+  },
+  "alternatives": ["goblet_squat", "smith_squat", "back_squat"],
+  "sources": [
+    "src_acsm_2026_rt",
+    "src_ace_exercise_lib",
+    "src_nasm_opt_guide",
+    "src_lifefitness_manual"
+  ],
+  "consensusNotes": "출처 간 하단 무릎 굴곡 각도 권장 범위(80~100도)에 소폭 차이가 있으나, 모든 출처(ACSM·ACE·NASM·Life Fitness)가 '요추 굴곡(엉덩이 들림) 방지'와 '상단 무릎 완전 잠금(Lockout) 금지'를 최우선 안전 기준으로 제시함. 초보자 기준 무릎 90도 굴곡 채택. [C02 Claude 검증 2026-11-04] 세이프티 스토퍼 확인·무릎 완전 잠금 금지·엉덩이 들림 방지 큐가 제조사 매뉴얼(Life Fitness 매뉴얼 허브 URL 갱신)·ACE 표준과 일치. 초보 처방(2~3세트×10~15회, RIR 3)은 ACSM(2009) 입문 8~12RM 권고 범위 안.",
+  "reviewStatus": "claude_reviewed"
+}

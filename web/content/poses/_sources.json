@@ -1,0 +1,200 @@
+{
+  "src_ifbb_bb_2026": {
+    "title": "IFBB Federation Rules — Section 2: Men's Bodybuilding (2026 Edition)",
+    "publisher": "IFBB (International Fitness & Bodybuilding Federation)",
+    "url": "https://ifbb.com/wp-content/uploads/2025/07/Mens-Bodybuilding-Rules-2026-1.pdf",
+    "accessed": "2026-11-04",
+    "tier": "Tier 1",
+    "kind": "rulebook",
+    "language": "en",
+    "divisions": ["bodybuilding"],
+    "notesKo": "국제 연맹 공식 규정집. 예선 4포즈(Art. 5.2), 1라운드 규정 포즈 7종(Art. 8-5), 부록 1에 7포즈 동작·심사 포인트를 문장으로 규정. 모스트 머스큘러는 규정 포즈에 없음."
+  },
+  "src_ifbb_cbb_2026": {
+    "title": "IFBB Federation Rules — Section 3: Men's Classic Bodybuilding and Games Classic Bodybuilding (2026 Edition)",
+    "publisher": "IFBB (International Fitness & Bodybuilding Federation)",
+    "url": "https://ifbb.com/wp-content/uploads/2026/03/Mens-Classic-Bodybuilding-Rules-2026-2.pdf",
+    "accessed": "2026-11-04",
+    "tier": "Tier 1",
+    "kind": "rulebook",
+    "language": "en",
+    "divisions": ["bodybuilding"],
+    "notesKo": "보디빌딩과 같은 규정 포즈 7종(부록 1). 백 랫 스프레드에서 뒷발 앞꿈치로 종아리를 수축하라는 문장이 추가로 있어 교차 확인용으로 사용."
+  },
+  "src_ifbb_cp_2019": {
+    "title": "IFBB Rules — Section 16: Men's Classic Physique (2019 Edition)",
+    "publisher": "IFBB (International Fitness & Bodybuilding Federation)",
+    "url": "https://ifbb.com/wp-content/uploads/RULES/Mens-Classic-Physique-2019.pdf",
+    "accessed": "2026-11-04",
+    "tier": "Tier 1",
+    "kind": "rulebook",
+    "language": "en",
+    "divisions": ["classic_physique"],
+    "notesKo": "ifbb.com에서 확인한 클래식피지크 최신판(2019). 예선 4포즈에 배큠 포함·배큠 불가 시 실격(Art. 5.2 Note 4), 1라운드 쿼터 턴 4회 + 규정 포즈 7종(Art. 8-6), 개인 루틴 최대 60초(Art. 15), 부록 1(포즈 설명)·부록 2(쿼터 턴 설명)."
+  },
+  "src_ifbb_mp_2024": {
+    "title": "IFBB Federation Rules — Section 9: Men's Physique & Muscular Men's Physique (2024 Edition)",
+    "publisher": "IFBB (International Fitness & Bodybuilding Federation)",
+    "url": "https://ifbb.com/wp-content/uploads/2025/04/Mens-Physique-2024.pdf",
+    "accessed": "2026-11-04",
+    "tier": "Tier 1",
+    "kind": "rulebook",
+    "language": "en",
+    "divisions": ["physique"],
+    "notesKo": "쿼터 턴 4회(오른쪽 → 뒤 → 오른쪽 → 정면, Art. 5.2), 앞·뒤 턴에서 광배는 보디빌더식 최대 수축 없이 자연스럽게(Art. 5.2-5), 보드 숏츠(Art. 6), 부록 1에 프론트·쿼터 턴·백 자세를 문장으로 규정, 부록 2에 과도한 근육·선명도 감점."
+  },
+  "src_ifbb_mensfit_2026": {
+    "title": "IFBB Men's Fit Category — A proposal for male athletes (March 2026)",
+    "publisher": "IFBB (International Fitness & Bodybuilding Federation)",
+    "url": "https://ifbb.com/wp-content/uploads/2026/03/mens-fit-2026.pdf",
+    "accessed": "2026-11-04",
+    "tier": "Tier 1",
+    "kind": "division_proposal",
+    "language": "en",
+    "divisions": [],
+    "notesKo": "입문 선수용 신설 종목 안내. 쿼터 턴(정면·옆·뒤 자세)과 프론트·백 더블 바이셉스만 쓰는 구성이라 쿼터 턴 자세 교차 확인용으로만 사용(4개 대상 종목에는 해당 없음)."
+  },
+  "src_wnbf_2026": {
+    "title": "2026 World Natural Bodybuilding Federation (WNBF) Judging Criteria and Rules",
+    "publisher": "WNBF (World Natural Bodybuilding Federation)",
+    "url": "https://docs.google.com/document/d/151BXb00D9LTF9d7QIIKYlPcln3-Hexq5YDTrp6Vb7E4/edit?usp=sharing",
+    "accessed": "2026-11-04",
+    "tier": "Tier 1",
+    "kind": "judging_criteria",
+    "language": "en",
+    "divisions": ["bodybuilding", "classic_physique", "physique"],
+    "notesKo": "worldnaturalbb.com 종목 페이지(/competition-category/bodybuilding/, /physique/)의 'Full Criteria Document' 링크 문서. 2.2.1 보디빌딩(규정 포즈 동작·팁, 모스트 머스큘러 핸즈 온 힙·크랩), 2.2.2 클래식피지크(배큠 선택, 모스트 머스큘러·랫 스프레드 불가), 2.2.3 피지크(한 손 엉덩이, 포즈당 3초 이내·개인 프리젠테이션 30초)."
+  },
+  "src_npc_bb": {
+    "title": "Official Bodybuilding Rules",
+    "publisher": "NPC (National Physique Committee) — NPC News Online",
+    "url": "https://npcnewsonline.com/official-bodybuilding-rules/",
+    "accessed": "2026-11-04",
+    "tier": "Tier 2",
+    "kind": "official_rules_page",
+    "language": "en",
+    "divisions": ["bodybuilding"],
+    "notesKo": "규정 포즈 8종 목록과 순서(8번 모스트 머스큘러), 규정 포즈 최대 60초, 결선 개인 루틴 최대 60초, 문 포즈 금지. 포즈별 동작 설명은 없음."
+  },
+  "src_npc_cp": {
+    "title": "IFBB Professional League Pro Qualifier Competition Rules: Men's Classic Physique",
+    "publisher": "NPC (National Physique Committee) — NPC News Online",
+    "url": "https://npcnewsonline.com/ifbb-professional-league-pro-qualifier-competition-rules-mens-classic-physique/404452/",
+    "accessed": "2026-11-04",
+    "tier": "Tier 2",
+    "kind": "official_rules_page",
+    "language": "en",
+    "divisions": ["classic_physique"],
+    "notesKo": "2018-01-06 게시. 규정 포즈 5종(FDB, 사이드 체스트, BDB, 앱도미널 앤 사이, 페이보릿 클래식 포즈 — 모스트 머스큘러 불가), 배큠 언급 없음, 결선 루틴 최대 60초."
+  },
+  "src_npc_mp": {
+    "title": "Official NPC Men's Physique Division",
+    "publisher": "NPC (National Physique Committee) — NPC News Online",
+    "url": "https://npcnewsonline.com/official-npc-mens-physique-division/",
+    "accessed": "2026-11-04",
+    "tier": "Tier 2",
+    "kind": "official_rules_page",
+    "language": "en",
+    "divisions": ["physique"],
+    "notesKo": "중앙으로 걸어 나와 프론트·백 턴, 선수당 최대 30초, 'This is not a bodybuilding contest so extreme muscularity will be marked down', 보드 숏츠. 손·발 위치 설명은 없음."
+  },
+  "src_ifbbpro_rules": {
+    "title": "IFBB Professional League — Pro Competition Rules",
+    "publisher": "IFBB Professional League",
+    "url": "https://www.ifbbpro.com/rules",
+    "accessed": "2026-11-04",
+    "tier": "Tier 2",
+    "kind": "official_rules_page",
+    "language": "en",
+    "divisions": ["bodybuilding", "classic_physique", "physique"],
+    "notesKo": "오픈·212 보디빌딩 규정 포즈 8종(모스트 머스큘러 포함, 최대 60초), 클래식피지크 규정 포즈 5종(모스트 머스큘러 없음, 배큠 언급 없음), 멘즈 피지크는 규정 포즈 없이 프론트·백 턴. 각 종목 쿼터 턴 후 비교."
+  },
+  "src_ifbbprokorea_bb": {
+    "title": "보디빌딩 규정",
+    "publisher": "NPC/IFBB PRO KOREA",
+    "url": "https://ifbbprokorea.com/division_rules/bb/",
+    "accessed": "2026-11-04",
+    "tier": "Tier 2",
+    "kind": "official_rules_page",
+    "language": "ko",
+    "divisions": ["bodybuilding"],
+    "notesKo": "국내 NPC/IFBB Pro 계열 규정. 규정 포즈 한국어 표기 7종(프론트 더블 바이셉스 … 앱도미널스 앤 싸이), 트렁크를 치켜올리거나 랫 스프레드에서 옆으로 당기기 금지, 자유 포징·개인 루틴 최대 60초. 소개문은 '8가지 규정 포즈'라고 쓰지만 목록에는 7종만 있음."
+  },
+  "src_ifbbprokorea_cp": {
+    "title": "클래식 피지크 규정",
+    "publisher": "NPC/IFBB PRO KOREA",
+    "url": "https://ifbbprokorea.com/rules/cp/",
+    "accessed": "2026-11-04",
+    "tier": "Tier 2",
+    "kind": "official_rules_page",
+    "language": "ko",
+    "divisions": ["classic_physique"],
+    "notesKo": "규정 포즈 4종 + '모스트 머스큘러를 제외한 개인 포즈', 배큠 언급 없음, 검정 트렁크(사이드 4.5인치 이상), 개인 루틴 최대 60초."
+  },
+  "src_ifbbprokorea_mp": {
+    "title": "멘즈 피지크 규정",
+    "publisher": "NPC/IFBB PRO KOREA",
+    "url": "https://ifbbprokorea.com/division_rules/mp/",
+    "accessed": "2026-11-04",
+    "tier": "Tier 2",
+    "kind": "official_rules_page",
+    "language": "ko",
+    "divisions": ["physique"],
+    "notesKo": "번호 순서로 등장해 프론트 포즈와 백 포즈, 개인 프리젠테이션 30초 이내, '보디빌딩 경기가 아니기 때문에 과한 근육은 감점', 무릎 바로 위 길이 보드복."
+  },
+  "src_unmo_bb": {
+    "title": "보디빌딩 심사기준 [BODYBUILDING JUDGING GUIDE]",
+    "publisher": "운동의모든것(unmo.kr) — MUSA·WNGP·BOB·ANBC 심사규정&종목소개",
+    "url": "https://unmo.kr/m/bbs/board_read.php?index_no=72&boardid=44&page=1",
+    "accessed": "2026-11-04",
+    "tier": "Tier 2",
+    "kind": "judging_guide",
+    "language": "ko",
+    "divisions": ["bodybuilding"],
+    "notesKo": "2025-05-14 게시. 본문은 심사 기준(X-테이퍼, 사이즈와 분리도, 후면 견갑 제어 등), 첨부 이미지에 쿼터 턴(정면 → 옆 → 뒤 → 옆 → 정면)과 규정 포즈 8종(마지막은 크랩형 모스트 머스큘러). 게시글에 적용 대회명은 따로 적혀 있지 않음(사이트 공통 기준)."
+  },
+  "src_unmo_cp": {
+    "title": "클래식피지크 심사기준 [CLASSIC PHYSIQUE JUDGING GUIDE]",
+    "publisher": "운동의모든것(unmo.kr) — MUSA·WNGP·BOB·ANBC 심사규정&종목소개",
+    "url": "https://unmo.kr/m/bbs/board_read.php?index_no=74&boardid=44&page=1",
+    "accessed": "2026-11-04",
+    "tier": "Tier 2",
+    "kind": "judging_guide",
+    "language": "ko",
+    "divisions": ["classic_physique"],
+    "notesKo": "2025-05-14 게시. 본문에 '베큠 포즈는 적절히 쓰면 가산점, 과하게 집어넣다 상·하체 포인트를 놓치지 않게 주의', 첨부 이미지에 쿼터 턴과 규정 포즈(FDB → 사이드 체스트 → BDB → 앱도미널 앤 사이 → 페이보릿 클래식)."
+  },
+  "src_unmo_physique": {
+    "title": "피지크 심사기준 [PHYSIQUE JUDGING GUIDE]",
+    "publisher": "운동의모든것(unmo.kr) — MUSA·WNGP·BOB·ANBC 심사규정&종목소개",
+    "url": "https://unmo.kr/m/bbs/board_read.php?index_no=70&boardid=44&page=1",
+    "accessed": "2026-11-04",
+    "tier": "Tier 2",
+    "kind": "judging_guide",
+    "language": "ko",
+    "divisions": ["physique"],
+    "notesKo": "2025-05-14 게시. 본문에 전면·측면·후면별 심사 포인트(측면: 어깨 정렬·복압, 후면: 후면 삼각근·승모·광배 상부 분리와 견갑 컨트롤), 첨부 이미지에 규정 포즈 순서(프론트(두 손 허리) → 쿼터 턴 → 백 → 쿼터 턴 → 프론트)."
+  },
+  "src_unmo_sm_m": {
+    "title": "남자 스포츠모델 심사기준 [MEN'S SPORTS MODEL JUDGING GUIDE]",
+    "publisher": "운동의모든것(unmo.kr) — MUSA·WNGP·BOB·ANBC 심사규정&종목소개",
+    "url": "https://unmo.kr/m/bbs/board_read.php?index_no=69&boardid=44&page=1",
+    "accessed": "2026-11-04",
+    "tier": "Tier 2",
+    "kind": "judging_guide",
+    "language": "ko",
+    "divisions": ["sports_model"],
+    "notesKo": "2025-05-14 게시. 본문에 심사 기준 5항(X 테이퍼, 전면·후면 체형, 포즈 유지·복압·견갑 컨트롤, 근매스와 조형미, 종합)과 감점 요소(과도한 볼륨, 불안정한 포징 등), 첨부 이미지에 규정 포즈 2종(프론트: 두 손 허리 → 백: 손을 편 더블 바이셉스)과 트렁크형 경기복."
+  },
+  "src_anbf_bb": {
+    "title": "ANBF Bodybuilding Guidelines",
+    "publisher": "ANBF (American Natural Bodybuilding Federation)",
+    "url": "https://anbfnatural.com/bodybuilding-guidelines/",
+    "accessed": "2026-11-04",
+    "tier": "Tier 2",
+    "kind": "official_rules_page",
+    "language": "en",
+    "divisions": ["bodybuilding"],
+    "notesKo": "© 2024. 근육 포즈(Muscularity Poses) 동작 설명 — 특히 모스트 머스큘러 크랩(팔을 앞으로 굽혀 손은 허리 높이, 가슴 수축, 한 다리 앞)과 핸즈 온 힙(두 손 엉덩이, 상체 수축)."
+  }
+}

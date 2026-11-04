@@ -1,0 +1,70 @@
+{
+  "id": "recumbent_bike",
+  "nameKo": "리컴번트 바이크 (등받이 실내 자전거)",
+  "nameEn": "Recumbent Stationary Bike",
+  "zone": "cardio",
+  "category": "cardio",
+  "equipmentType": "recumbent_cycle_ergometer",
+  "difficulty": "beginner",
+  "primaryMuscles": [
+    "quadriceps",
+    "hamstrings",
+    "gluteus_maximus"
+  ],
+  "secondaryMuscles": [
+    "gastrocnemius",
+    "tibialis_anterior"
+  ],
+  "setup": [
+    "시트 아래(또는 옆) 레버를 당겨 시트를 앞뒤로 조절하고, 한쪽 페달을 가장 멀리 뻗었을 때 무릎이 완전히 펴지지 않고 약 10~15도 살짝 구부러지는 거리로 고정한다",
+    "넓은 등받이에 엉덩이와 허리를 깊숙이 밀착시켜 앉고 발 스트랩에 양발을 끼운다",
+    "시트 양옆 손잡이(심박 센서 바)를 가볍게 잡고 어깨에 힘을 뺀다"
+  ],
+  "execution": [
+    {
+      "phase": "continuous_pedal",
+      "cueKo": "등과 엉덩이를 등받이에 붙인 채 앞으로 부드럽게 페달을 밀어내며 분당 60~80회(RPM)의 일정한 리듬을 유지한다",
+      "tempoSec": 1,
+      "breath": "regular"
+    }
+  ],
+  "commonMistakes": [
+    {
+      "id": "seat_too_far_knee_lock",
+      "mistakeKo": "시트가 너무 멀어 페달을 끝까지 뻗을 때 무릎이 완전히 펴지거나 엉덩이가 앞으로 미끄러진다",
+      "fixKo": "시트를 한두 칸 앞으로 당겨 페달 최대 거리에서도 무릎이 살짝(10~15도) 굽혀지게 맞춘다"
+    },
+    {
+      "id": "hips_sliding_forward_slouch",
+      "mistakeKo": "엉덩이를 앞으로 빼서 허리와 등받이 사이에 빈 공간이 생겨 허리가 말린다",
+      "fixKo": "엉덩이를 등받이 가장 안쪽 끝까지 밀어 넣어 요추 지지대를 온전히 받는다"
+    }
+  ],
+  "safety": [
+    "허리 통증이 있거나 균형 감각이 약한 입문자, 과체중 사용자에게 가장 안전하고 편안한 유산소 기구다",
+    "시트 앞뒤 레버가 완전히 고정되었는지 확인한 후 페달링을 시작한다"
+  ],
+  "beginnerPrescription": {
+    "sets": "1",
+    "reps": "20-30분 (저항 레벨 3~6, 60~75 RPM)",
+    "restSec": [
+      0,
+      0
+    ],
+    "rir": 3,
+    "loadGuideKo": "RPE 5~6 (허리에 부담 없이 편안하게 대화 가능한 중강도 유산소)"
+  },
+  "alternatives": [
+    "upright_bike",
+    "elliptical",
+    "treadmill"
+  ],
+  "sources": [
+    "src_acsm_2026_rt",
+    "src_nasm_opt_guide",
+    "src_lifefitness_manual",
+    "src_kspo_nfa100"
+  ],
+  "consensusNotes": "ACSM·NASM·Life Fitness·KSPO 모두 리컴번트 바이크가 요추 지지 등받이와 낮은 무게중심 덕분에 요통 경험자·초보자·재활 단계 사용자에게 최적의 유산소 선택지임에 일치.",
+  "reviewStatus": "draft"
+}

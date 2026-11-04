@@ -1,0 +1,1096 @@
+{
+  "id": "intermediate-hypertrophy-4d",
+  "nameKo": "중급 (1~3년) 근비대 주 4일 루틴",
+  "nameEn": "Intermediate (1-3 Years) Hypertrophy Specialization 4-Day Routine",
+  "level": "intermediate",
+  "levelKo": "중급 (1~3년)",
+  "goal": "hypertrophy",
+  "goalKo": "근비대",
+  "daysPerWeek": 4,
+  "sessionMinutes": 60,
+  "weeks": [
+    {
+      "week": 1,
+      "focusKo": "1주 차 (적응·축적 1): 기준 중량 세팅 및 목표 반복수 RIR 2(상급 RIR 2) 수행",
+      "sessions": [
+        {
+          "day": "Day 1 (월) — Upper A (수평 밀기/당기기 중점 상체)",
+          "exercises": [
+            {
+              "exerciseId": "bench_press",
+              "sets": "3-4",
+              "reps": "8-12",
+              "restSec": [
+                90,
+                150
+              ],
+              "rir": 2
+            },
+            {
+              "exerciseId": "seated_row",
+              "sets": "3-4",
+              "reps": "8-12",
+              "restSec": [
+                90,
+                150
+              ],
+              "rir": 2
+            },
+            {
+              "exerciseId": "incline_chest_press",
+              "sets": "3-4",
+              "reps": "8-12",
+              "restSec": [
+                90,
+                150
+              ],
+              "rir": 2
+            },
+            {
+              "exerciseId": "lat_pulldown",
+              "sets": "3-4",
+              "reps": "8-12",
+              "restSec": [
+                90,
+                150
+              ],
+              "rir": 2
+            },
+            {
+              "exerciseId": "dumbbell_lateral_raise",
+              "sets": "3",
+              "reps": "10-15",
+              "restSec": [
+                60,
+                90
+              ],
+              "rir": 2
+            },
+            {
+              "exerciseId": "multi_jungle",
+              "sets": "3",
+              "reps": "10-15",
+              "restSec": [
+                60,
+                90
+              ],
+              "rir": 2
+            }
+          ]
+        },
+        {
+          "day": "Day 2 (화) — Lower A (무릎 우세 스쿼트 중점 하체)",
+          "exercises": [
+            {
+              "exerciseId": "back_squat",
+              "sets": "3-4",
+              "reps": "8-12",
+              "restSec": [
+                90,
+                150
+              ],
+              "rir": 2
+            },
+            {
+              "exerciseId": "romanian_deadlift",
+              "sets": "3-4",
+              "reps": "8-12",
+              "restSec": [
+                90,
+                150
+              ],
+              "rir": 2
+            },
+            {
+              "exerciseId": "leg_press",
+              "sets": "3-4",
+              "reps": "8-12",
+              "restSec": [
+                90,
+                150
+              ],
+              "rir": 2
+            },
+            {
+              "exerciseId": "leg_extension",
+              "sets": "3",
+              "reps": "10-15",
+              "restSec": [
+                60,
+                90
+              ],
+              "rir": 2
+            },
+            {
+              "exerciseId": "calf_raise",
+              "sets": "3",
+              "reps": "15-20",
+              "restSec": [
+                60,
+                90
+              ],
+              "rir": 2
+            },
+            {
+              "exerciseId": "upright_bike",
+              "sets": "1",
+              "reps": "10분 (RPE 5 쿨다운 유산소)",
+              "restSec": [
+                0,
+                0
+              ],
+              "rir": 3
+            }
+          ]
+        },
+        {
+          "day": "Day 3 (목) — Upper B (수직 밀기/당기기 중점 상체)",
+          "exercises": [
+            {
+              "exerciseId": "power_rack_overhead_press",
+              "sets": "3-4",
+              "reps": "8-12",
+              "restSec": [
+                90,
+                150
+              ],
+              "rir": 2
+            },
+            {
+              "exerciseId": "functional_rig",
+              "sets": "3-4",
+              "reps": "8-12",
+              "restSec": [
+                90,
+                150
+              ],
+              "rir": 2
+            },
+            {
+              "exerciseId": "dumbbell_bench_press",
+              "sets": "3-4",
+              "reps": "8-12",
+              "restSec": [
+                90,
+                150
+              ],
+              "rir": 2
+            },
+            {
+              "exerciseId": "adjustable_bench_dumbbell_row",
+              "sets": "3-4",
+              "reps": "8-12",
+              "restSec": [
+                90,
+                150
+              ],
+              "rir": 2
+            },
+            {
+              "exerciseId": "functional_trainer",
+              "sets": "3",
+              "reps": "15-20",
+              "restSec": [
+                60,
+                90
+              ],
+              "rir": 2
+            },
+            {
+              "exerciseId": "biceps_curl_machine",
+              "sets": "3",
+              "reps": "10-15",
+              "restSec": [
+                60,
+                90
+              ],
+              "rir": 2
+            }
+          ]
+        },
+        {
+          "day": "Day 4 (금) — Lower B (고관절 우세 데드리프트 중점 하체)",
+          "exercises": [
+            {
+              "exerciseId": "conventional_deadlift",
+              "sets": "3-4",
+              "reps": "8-12",
+              "restSec": [
+                90,
+                150
+              ],
+              "rir": 2
+            },
+            {
+              "exerciseId": "hack_squat",
+              "sets": "3-4",
+              "reps": "8-12",
+              "restSec": [
+                90,
+                150
+              ],
+              "rir": 2
+            },
+            {
+              "exerciseId": "leg_curl",
+              "sets": "3",
+              "reps": "10-15",
+              "restSec": [
+                60,
+                90
+              ],
+              "rir": 2
+            },
+            {
+              "exerciseId": "glute_machine",
+              "sets": "3",
+              "reps": "10-15",
+              "restSec": [
+                60,
+                90
+              ],
+              "rir": 2
+            },
+            {
+              "exerciseId": "hip_abduction",
+              "sets": "3",
+              "reps": "15-20",
+              "restSec": [
+                60,
+                90
+              ],
+              "rir": 2
+            },
+            {
+              "exerciseId": "upright_bike",
+              "sets": "1",
+              "reps": "10분 (RPE 5 쿨다운 유산소)",
+              "restSec": [
+                0,
+                0
+              ],
+              "rir": 3
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "week": 2,
+      "focusKo": "2주 차 (축적 2): 주 복합운동 2.5% 증량 또는 반복수 +1회 확장",
+      "sessions": [
+        {
+          "day": "Day 1 (월) — Upper A (수평 밀기/당기기 중점 상체)",
+          "exercises": [
+            {
+              "exerciseId": "bench_press",
+              "sets": "3-4",
+              "reps": "8-12",
+              "restSec": [
+                90,
+                150
+              ],
+              "rir": 2
+            },
+            {
+              "exerciseId": "seated_row",
+              "sets": "3-4",
+              "reps": "8-12",
+              "restSec": [
+                90,
+                150
+              ],
+              "rir": 2
+            },
+            {
+              "exerciseId": "incline_chest_press",
+              "sets": "3-4",
+              "reps": "8-12",
+              "restSec": [
+                90,
+                150
+              ],
+              "rir": 2
+            },
+            {
+              "exerciseId": "lat_pulldown",
+              "sets": "3-4",
+              "reps": "8-12",
+              "restSec": [
+                90,
+                150
+              ],
+              "rir": 2
+            },
+            {
+              "exerciseId": "dumbbell_lateral_raise",
+              "sets": "3",
+              "reps": "10-15",
+              "restSec": [
+                60,
+                90
+              ],
+              "rir": 2
+            },
+            {
+              "exerciseId": "multi_jungle",
+              "sets": "3",
+              "reps": "10-15",
+              "restSec": [
+                60,
+                90
+              ],
+              "rir": 2
+            }
+          ]
+        },
+        {
+          "day": "Day 2 (화) — Lower A (무릎 우세 스쿼트 중점 하체)",
+          "exercises": [
+            {
+              "exerciseId": "back_squat",
+              "sets": "3-4",
+              "reps": "8-12",
+              "restSec": [
+                90,
+                150
+              ],
+              "rir": 2
+            },
+            {
+              "exerciseId": "romanian_deadlift",
+              "sets": "3-4",
+              "reps": "8-12",
+              "restSec": [
+                90,
+                150
+              ],
+              "rir": 2
+            },
+            {
+              "exerciseId": "leg_press",
+              "sets": "3-4",
+              "reps": "8-12",
+              "restSec": [
+                90,
+                150
+              ],
+              "rir": 2
+            },
+            {
+              "exerciseId": "leg_extension",
+              "sets": "3",
+              "reps": "10-15",
+              "restSec": [
+                60,
+                90
+              ],
+              "rir": 2
+            },
+            {
+              "exerciseId": "calf_raise",
+              "sets": "3",
+              "reps": "15-20",
+              "restSec": [
+                60,
+                90
+              ],
+              "rir": 2
+            },
+            {
+              "exerciseId": "upright_bike",
+              "sets": "1",
+              "reps": "10분 (RPE 5 쿨다운 유산소)",
+              "restSec": [
+                0,
+                0
+              ],
+              "rir": 3
+            }
+          ]
+        },
+        {
+          "day": "Day 3 (목) — Upper B (수직 밀기/당기기 중점 상체)",
+          "exercises": [
+            {
+              "exerciseId": "power_rack_overhead_press",
+              "sets": "3-4",
+              "reps": "8-12",
+              "restSec": [
+                90,
+                150
+              ],
+              "rir": 2
+            },
+            {
+              "exerciseId": "functional_rig",
+              "sets": "3-4",
+              "reps": "8-12",
+              "restSec": [
+                90,
+                150
+              ],
+              "rir": 2
+            },
+            {
+              "exerciseId": "dumbbell_bench_press",
+              "sets": "3-4",
+              "reps": "8-12",
+              "restSec": [
+                90,
+                150
+              ],
+              "rir": 2
+            },
+            {
+              "exerciseId": "adjustable_bench_dumbbell_row",
+              "sets": "3-4",
+              "reps": "8-12",
+              "restSec": [
+                90,
+                150
+              ],
+              "rir": 2
+            },
+            {
+              "exerciseId": "functional_trainer",
+              "sets": "3",
+              "reps": "15-20",
+              "restSec": [
+                60,
+                90
+              ],
+              "rir": 2
+            },
+            {
+              "exerciseId": "biceps_curl_machine",
+              "sets": "3",
+              "reps": "10-15",
+              "restSec": [
+                60,
+                90
+              ],
+              "rir": 2
+            }
+          ]
+        },
+        {
+          "day": "Day 4 (금) — Lower B (고관절 우세 데드리프트 중점 하체)",
+          "exercises": [
+            {
+              "exerciseId": "conventional_deadlift",
+              "sets": "3-4",
+              "reps": "8-12",
+              "restSec": [
+                90,
+                150
+              ],
+              "rir": 2
+            },
+            {
+              "exerciseId": "hack_squat",
+              "sets": "3-4",
+              "reps": "8-12",
+              "restSec": [
+                90,
+                150
+              ],
+              "rir": 2
+            },
+            {
+              "exerciseId": "leg_curl",
+              "sets": "3",
+              "reps": "10-15",
+              "restSec": [
+                60,
+                90
+              ],
+              "rir": 2
+            },
+            {
+              "exerciseId": "glute_machine",
+              "sets": "3",
+              "reps": "10-15",
+              "restSec": [
+                60,
+                90
+              ],
+              "rir": 2
+            },
+            {
+              "exerciseId": "hip_abduction",
+              "sets": "3",
+              "reps": "15-20",
+              "restSec": [
+                60,
+                90
+              ],
+              "rir": 2
+            },
+            {
+              "exerciseId": "upright_bike",
+              "sets": "1",
+              "reps": "10분 (RPE 5 쿨다운 유산소)",
+              "restSec": [
+                0,
+                0
+              ],
+              "rir": 3
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "week": 3,
+      "focusKo": "3주 차 (초과도달 Peak): 목표 RIR 1(고강도 집중) 도달 및 유효 볼륨 극대화",
+      "sessions": [
+        {
+          "day": "Day 1 (월) — Upper A (수평 밀기/당기기 중점 상체)",
+          "exercises": [
+            {
+              "exerciseId": "bench_press",
+              "sets": "3-4",
+              "reps": "8-12",
+              "restSec": [
+                90,
+                150
+              ],
+              "rir": 1
+            },
+            {
+              "exerciseId": "seated_row",
+              "sets": "3-4",
+              "reps": "8-12",
+              "restSec": [
+                90,
+                150
+              ],
+              "rir": 1
+            },
+            {
+              "exerciseId": "incline_chest_press",
+              "sets": "3-4",
+              "reps": "8-12",
+              "restSec": [
+                90,
+                150
+              ],
+              "rir": 1
+            },
+            {
+              "exerciseId": "lat_pulldown",
+              "sets": "3-4",
+              "reps": "8-12",
+              "restSec": [
+                90,
+                150
+              ],
+              "rir": 1
+            },
+            {
+              "exerciseId": "dumbbell_lateral_raise",
+              "sets": "3",
+              "reps": "10-15",
+              "restSec": [
+                60,
+                90
+              ],
+              "rir": 1
+            },
+            {
+              "exerciseId": "multi_jungle",
+              "sets": "3",
+              "reps": "10-15",
+              "restSec": [
+                60,
+                90
+              ],
+              "rir": 1
+            }
+          ]
+        },
+        {
+          "day": "Day 2 (화) — Lower A (무릎 우세 스쿼트 중점 하체)",
+          "exercises": [
+            {
+              "exerciseId": "back_squat",
+              "sets": "3-4",
+              "reps": "8-12",
+              "restSec": [
+                90,
+                150
+              ],
+              "rir": 1
+            },
+            {
+              "exerciseId": "romanian_deadlift",
+              "sets": "3-4",
+              "reps": "8-12",
+              "restSec": [
+                90,
+                150
+              ],
+              "rir": 1
+            },
+            {
+              "exerciseId": "leg_press",
+              "sets": "3-4",
+              "reps": "8-12",
+              "restSec": [
+                90,
+                150
+              ],
+              "rir": 1
+            },
+            {
+              "exerciseId": "leg_extension",
+              "sets": "3",
+              "reps": "10-15",
+              "restSec": [
+                60,
+                90
+              ],
+              "rir": 1
+            },
+            {
+              "exerciseId": "calf_raise",
+              "sets": "3",
+              "reps": "15-20",
+              "restSec": [
+                60,
+                90
+              ],
+              "rir": 1
+            },
+            {
+              "exerciseId": "upright_bike",
+              "sets": "1",
+              "reps": "10분 (RPE 5 쿨다운 유산소)",
+              "restSec": [
+                0,
+                0
+              ],
+              "rir": 2
+            }
+          ]
+        },
+        {
+          "day": "Day 3 (목) — Upper B (수직 밀기/당기기 중점 상체)",
+          "exercises": [
+            {
+              "exerciseId": "power_rack_overhead_press",
+              "sets": "3-4",
+              "reps": "8-12",
+              "restSec": [
+                90,
+                150
+              ],
+              "rir": 1
+            },
+            {
+              "exerciseId": "functional_rig",
+              "sets": "3-4",
+              "reps": "8-12",
+              "restSec": [
+                90,
+                150
+              ],
+              "rir": 1
+            },
+            {
+              "exerciseId": "dumbbell_bench_press",
+              "sets": "3-4",
+              "reps": "8-12",
+              "restSec": [
+                90,
+                150
+              ],
+              "rir": 1
+            },
+            {
+              "exerciseId": "adjustable_bench_dumbbell_row",
+              "sets": "3-4",
+              "reps": "8-12",
+              "restSec": [
+                90,
+                150
+              ],
+              "rir": 1
+            },
+            {
+              "exerciseId": "functional_trainer",
+              "sets": "3",
+              "reps": "15-20",
+              "restSec": [
+                60,
+                90
+              ],
+              "rir": 1
+            },
+            {
+              "exerciseId": "biceps_curl_machine",
+              "sets": "3",
+              "reps": "10-15",
+              "restSec": [
+                60,
+                90
+              ],
+              "rir": 1
+            }
+          ]
+        },
+        {
+          "day": "Day 4 (금) — Lower B (고관절 우세 데드리프트 중점 하체)",
+          "exercises": [
+            {
+              "exerciseId": "conventional_deadlift",
+              "sets": "3-4",
+              "reps": "8-12",
+              "restSec": [
+                90,
+                150
+              ],
+              "rir": 1
+            },
+            {
+              "exerciseId": "hack_squat",
+              "sets": "3-4",
+              "reps": "8-12",
+              "restSec": [
+                90,
+                150
+              ],
+              "rir": 1
+            },
+            {
+              "exerciseId": "leg_curl",
+              "sets": "3",
+              "reps": "10-15",
+              "restSec": [
+                60,
+                90
+              ],
+              "rir": 1
+            },
+            {
+              "exerciseId": "glute_machine",
+              "sets": "3",
+              "reps": "10-15",
+              "restSec": [
+                60,
+                90
+              ],
+              "rir": 1
+            },
+            {
+              "exerciseId": "hip_abduction",
+              "sets": "3",
+              "reps": "15-20",
+              "restSec": [
+                60,
+                90
+              ],
+              "rir": 1
+            },
+            {
+              "exerciseId": "upright_bike",
+              "sets": "1",
+              "reps": "10분 (RPE 5 쿨다운 유산소)",
+              "restSec": [
+                0,
+                0
+              ],
+              "rir": 2
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "week": 4,
+      "focusKo": "4주 차 (디로드 Deload): 세트 수 40% 감량 및 RIR 3~4로 피로 회복·폼롤링 보강",
+      "sessions": [
+        {
+          "day": "Day 1 (월) — Upper A (수평 밀기/당기기 중점 상체)",
+          "exercises": [
+            {
+              "exerciseId": "bench_press",
+              "sets": "3-4",
+              "reps": "8-12",
+              "restSec": [
+                90,
+                150
+              ],
+              "rir": 3
+            },
+            {
+              "exerciseId": "seated_row",
+              "sets": "3-4",
+              "reps": "8-12",
+              "restSec": [
+                90,
+                150
+              ],
+              "rir": 3
+            },
+            {
+              "exerciseId": "incline_chest_press",
+              "sets": "3-4",
+              "reps": "8-12",
+              "restSec": [
+                90,
+                150
+              ],
+              "rir": 3
+            },
+            {
+              "exerciseId": "lat_pulldown",
+              "sets": "3-4",
+              "reps": "8-12",
+              "restSec": [
+                90,
+                150
+              ],
+              "rir": 3
+            },
+            {
+              "exerciseId": "dumbbell_lateral_raise",
+              "sets": "3",
+              "reps": "10-15",
+              "restSec": [
+                60,
+                90
+              ],
+              "rir": 3
+            },
+            {
+              "exerciseId": "multi_jungle",
+              "sets": "3",
+              "reps": "10-15",
+              "restSec": [
+                60,
+                90
+              ],
+              "rir": 3
+            }
+          ]
+        },
+        {
+          "day": "Day 2 (화) — Lower A (무릎 우세 스쿼트 중점 하체)",
+          "exercises": [
+            {
+              "exerciseId": "back_squat",
+              "sets": "3-4",
+              "reps": "8-12",
+              "restSec": [
+                90,
+                150
+              ],
+              "rir": 3
+            },
+            {
+              "exerciseId": "romanian_deadlift",
+              "sets": "3-4",
+              "reps": "8-12",
+              "restSec": [
+                90,
+                150
+              ],
+              "rir": 3
+            },
+            {
+              "exerciseId": "leg_press",
+              "sets": "3-4",
+              "reps": "8-12",
+              "restSec": [
+                90,
+                150
+              ],
+              "rir": 3
+            },
+            {
+              "exerciseId": "leg_extension",
+              "sets": "3",
+              "reps": "10-15",
+              "restSec": [
+                60,
+                90
+              ],
+              "rir": 3
+            },
+            {
+              "exerciseId": "calf_raise",
+              "sets": "3",
+              "reps": "15-20",
+              "restSec": [
+                60,
+                90
+              ],
+              "rir": 3
+            },
+            {
+              "exerciseId": "upright_bike",
+              "sets": "1",
+              "reps": "10분 (RPE 5 쿨다운 유산소)",
+              "restSec": [
+                0,
+                0
+              ],
+              "rir": 3
+            }
+          ]
+        },
+        {
+          "day": "Day 3 (목) — Upper B (수직 밀기/당기기 중점 상체)",
+          "exercises": [
+            {
+              "exerciseId": "power_rack_overhead_press",
+              "sets": "3-4",
+              "reps": "8-12",
+              "restSec": [
+                90,
+                150
+              ],
+              "rir": 3
+            },
+            {
+              "exerciseId": "functional_rig",
+              "sets": "3-4",
+              "reps": "8-12",
+              "restSec": [
+                90,
+                150
+              ],
+              "rir": 3
+            },
+            {
+              "exerciseId": "dumbbell_bench_press",
+              "sets": "3-4",
+              "reps": "8-12",
+              "restSec": [
+                90,
+                150
+              ],
+              "rir": 3
+            },
+            {
+              "exerciseId": "adjustable_bench_dumbbell_row",
+              "sets": "3-4",
+              "reps": "8-12",
+              "restSec": [
+                90,
+                150
+              ],
+              "rir": 3
+            },
+            {
+              "exerciseId": "functional_trainer",
+              "sets": "3",
+              "reps": "15-20",
+              "restSec": [
+                60,
+                90
+              ],
+              "rir": 3
+            },
+            {
+              "exerciseId": "biceps_curl_machine",
+              "sets": "3",
+              "reps": "10-15",
+              "restSec": [
+                60,
+                90
+              ],
+              "rir": 3
+            }
+          ]
+        },
+        {
+          "day": "Day 4 (금) — Lower B (고관절 우세 데드리프트 중점 하체)",
+          "exercises": [
+            {
+              "exerciseId": "conventional_deadlift",
+              "sets": "3-4",
+              "reps": "8-12",
+              "restSec": [
+                90,
+                150
+              ],
+              "rir": 3
+            },
+            {
+              "exerciseId": "hack_squat",
+              "sets": "3-4",
+              "reps": "8-12",
+              "restSec": [
+                90,
+                150
+              ],
+              "rir": 3
+            },
+            {
+              "exerciseId": "leg_curl",
+              "sets": "3",
+              "reps": "10-15",
+              "restSec": [
+                60,
+                90
+              ],
+              "rir": 3
+            },
+            {
+              "exerciseId": "glute_machine",
+              "sets": "3",
+              "reps": "10-15",
+              "restSec": [
+                60,
+                90
+              ],
+              "rir": 3
+            },
+            {
+              "exerciseId": "hip_abduction",
+              "sets": "3",
+              "reps": "15-20",
+              "restSec": [
+                60,
+                90
+              ],
+              "rir": 3
+            },
+            {
+              "exerciseId": "upright_bike",
+              "sets": "1",
+              "reps": "10분 (RPE 5 쿨다운 유산소)",
+              "restSec": [
+                0,
+                0
+              ],
+              "rir": 3
+            }
+          ]
+        }
+      ]
+    }
+  ],
+  "progression": "주간 단위로 다관절 핵심 운동은 파동형 주기화(Daily Undulating Periodization: 중량일·볼륨일 분리)를 적용하고, 보조 머신 운동은 목표 반복 범위 상한 달성 시 2.5~5% 증량(Double Progression)한다.",
+  "deload": "4주(3주 축적 + 1주 디로드) 블록 주기화로 4주 차에는 세트 수를 40% 감량하고 사용 중량을 85~90% 수준으로 낮춰 중추신경계와 관절 피로를 해소한다.",
+  "warmup": [
+    "폼롤러 자가근막이완(대퇴사두·광배·흉추) 3~5분 및 동적 관절 가동성 드릴 5분",
+    "첫 주 운동(3대 운동) 본 세트 전 빈 봉(20kg) → 50% → 70% → 85% 점진적 워밍업 3세트 수행"
+  ],
+  "cooldown": [
+    "스트레칭 스테이션 또는 매트에서 주동근 정적 스트레칭 각 25초 × 2회",
+    "복식 호흡을 통한 부교감신경 활성화 및 심박수 안정화 3분"
+  ],
+  "notesKo": "프리웨이트 다관절 운동의 기계적 장력과 머신·케이블 고립 운동의 대사적 스트레스를 결합해 부위별 주 14~18세트를 충족하는 근비대 루틴입니다.",
+  "sources": [
+    "src_schoenfeld_2017_volume",
+    "src_schoenfeld_2019_freq",
+    "src_iusca_2021_hypertrophy",
+    "src_nsca_2016_essentials"
+  ],
+  "consensusNotes": "Schoenfeld 등(2017, 2019)과 IUSCA(2021) 포지션 스탠드는 중·상급자 근비대 극대화를 위해 주당 근육군별 12~20세트의 유효 볼륨을 주 2회 빈도(3일 PPL/전신, 4일 상·하체 분할, 5일 PPL+상·하체 하이브리드)로 분산 배분할 것을 권고. [C02 Claude 검증 2026-11-04] Schoenfeld 등(2019) 메타분석은 주간 볼륨이 같으면 빈도(주 1회 vs 2~3회)가 근비대에 유의한 차이를 만들지 않는다고 결론지었으므로, 주 2회 분산은 '필수 조건'이 아니라 세션당 유효 세트를 나누기 위한 실용적 선택으로 해석한다. 주당 부위별 12~20세트는 Schoenfeld(2017) 용량-반응(10세트+ 구간에서 가장 큰 효과) 범위 안이며 상급 5일 루틴의 중복 집계 볼륨(전면 삼각근 등)은 보조 운동 세트 수로 조절한다.",
+  "reviewStatus": "claude_reviewed"
+}

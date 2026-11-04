@@ -1,0 +1,71 @@
+{
+  "id": "battle_rope",
+  "nameKo": "배틀 로프 (얼터네이팅 웨이브)",
+  "nameEn": "Battle Rope Alternating Waves",
+  "zone": "free",
+  "category": "functional",
+  "equipmentType": "heavy_battle_ropes",
+  "difficulty": "beginner",
+  "primaryMuscles": [
+    "anterior_deltoid",
+    "latissimus_dorsi",
+    "core_stabilizers"
+  ],
+  "secondaryMuscles": [
+    "biceps_brachii",
+    "forearms",
+    "gluteus_maximus",
+    "quadriceps"
+  ],
+  "setup": [
+    "양손에 로프 끝 손잡이를 하나씩 잡고 로프가 너무 팽팽하지 않도록 한 걸음 앞으로 걸어 나와 여유(슬랙)를 만든다",
+    "양발을 어깨너비보다 살짝 넓게 벌리고 무릎과 엉덩이를 살짝 낮춘 애슬레틱 스탠스(반스쿼트 자세)를 잡는다",
+    "가슴을 펴고 복부에 힘을 주어 허리가 말리지 않게 고정한다"
+  ],
+  "execution": [
+    {
+      "phase": "continuous_wave",
+      "cueKo": "고른 호흡을 유지하며 몸통은 흔들리지 않게 고정한 채, 양팔을 번갈아 어깨 높이에서 골반 높이까지 북을 치듯 빠르고 리드미컬하게 흔들어 로프 끝까지 잔물결을 보낸다",
+      "tempoSec": 1,
+      "breath": "regular"
+    }
+  ],
+  "commonMistakes": [
+    {
+      "id": "standing_stiff_rounding_back",
+      "mistakeKo": "무릎을 뻣뻣하게 펴고 허리만 숙여 로프를 흔들거나 상체가 위아래로 크게 출렁인다",
+      "fixKo": "엉덩이를 낮춘 기마 자세(애슬레틱 스탠스)로 하체와 코어를 단단히 고정하고 팔과 어깨로만 리듬을 만든다"
+    },
+    {
+      "id": "rope_pulled_too_tight",
+      "mistakeKo": "뒤로 너무 물러서서 로프가 팽팽하게 당겨진 상태로 흔들어 파동이 만들어지지 않는다",
+      "fixKo": "앵커 쪽으로 반 걸음 들어가 로프에 적당한 처짐을 만들어야 끝까지 웨이브가 전달된다"
+    }
+  ],
+  "safety": [
+    "단시간에 심박수가 빠르게 올라가는 고강도 인터벌 운동이므로 초보자는 15~20초 수행 후 40~45초 휴식부터 시작한다",
+    "주변에 발이 걸릴 만한 덤벨이나 매트가 없는지 확인하고 로프 레인 안에서만 수행한다"
+  ],
+  "beginnerPrescription": {
+    "sets": "3-4",
+    "reps": "20초 수행 / 40초 휴식 인터벌",
+    "restSec": [
+      40,
+      60
+    ],
+    "rir": 2,
+    "loadGuideKo": "일정한 크기의 물결을 20초간 끊김 없이 끝까지 보낼 수 있는 속도와 진폭"
+  },
+  "alternatives": [
+    "rowing_machine",
+    "medicine_ball"
+  ],
+  "sources": [
+    "src_nsca_2016_essentials",
+    "src_ace_exercise_lib",
+    "src_nasm_opt_guide",
+    "src_acsm_2026_rt"
+  ],
+  "consensusNotes": "NSCA·ACE·NASM 모두 배틀 로프가 관절 착지 충격 없이 높은 심폐 대사 요구량(VO2)과 상체·코어 지구력을 동시에 자극하는 컨디셔닝 도구임에 일치. 애슬레틱 스탠스와 적정 로프 여유(Slack) 유지를 핵심으로 채택.",
+  "reviewStatus": "draft"
+}

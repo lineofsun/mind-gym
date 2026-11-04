@@ -1,0 +1,77 @@
+{
+  "id": "functional_rig",
+  "nameKo": "펑셔널 리그 (어시스트 풀업 & 행잉 코어)",
+  "nameEn": "Functional Rig Pull-up & Hanging Station",
+  "zone": "free",
+  "category": "functional",
+  "equipmentType": "functional_monkey_rig",
+  "difficulty": "intermediate",
+  "primaryMuscles": [
+    "latissimus_dorsi",
+    "teres_major",
+    "rectus_abdominis"
+  ],
+  "secondaryMuscles": [
+    "biceps_brachii",
+    "rhomboids",
+    "iliopsoas",
+    "forearms"
+  ],
+  "setup": [
+    "초보자는 풀업 바에 탄력 밴드를 걸어 한쪽 발(또는 무릎)을 밴드 고리에 끼우거나 발판(플라이오 박스)을 아래에 둔다",
+    "어깨너비보다 약간 넓게 오버핸드 그립으로 바를 잡고 매달린 상태에서 귀와 어깨가 멀어지도록 날개뼈를 먼저 아래로 끌어내린다(액티브 행)",
+    "다리를 살짝 앞으로 모아 복부와 둔근에 힘을 주어 몸이 앞뒤로 흔들리지 않게 고정한다"
+  ],
+  "execution": [
+    {
+      "phase": "concentric",
+      "cueKo": "숨을 내쉬며 가슴을 바 쪽으로 마중 나가는 느낌으로 팔꿈치를 옆구리 아래로 당겨 턱(또는 쇄골)이 바 높이에 올 때까지 1.5초간 올라간다",
+      "tempoSec": 1.5,
+      "breath": "out"
+    },
+    {
+      "phase": "eccentric",
+      "cueKo": "숨을 들이마시며 몸이 툭 떨어지지 않도록 광배근 힘으로 버티며 3초간 천천히 내려온다",
+      "tempoSec": 3,
+      "breath": "in"
+    }
+  ],
+  "commonMistakes": [
+    {
+      "id": "dead_hang_shrugging_neck_crane",
+      "mistakeKo": "어깨가 귀에 파묻힌 채 팔로만 당기며 상단에서 턱만 억지로 치켜든다",
+      "fixKo": "당기기 전 어깨를 아래로 내리는 숄더 패킹(Active Hang)을 먼저 하고 가슴을 바 쪽으로 들어 올린다"
+    },
+    {
+      "id": "kipping_swing_drop",
+      "mistakeKo": "다리를 크게 차는 반동으로 올라가거나 내려올 때 힘을 풀어 관절에 충격을 준다",
+      "fixKo": "복부와 다리를 일자로 단단히 고정(할로우 바디)하고 내려오는 3초 구간을 끝까지 통제한다"
+    }
+  ],
+  "safety": [
+    "밴드 어시스트 풀업 후 내려올 때는 밴드가 갑자기 튕겨 올라오지 않도록 발판에 한 발을 먼저 디딘 뒤 밴드에서 발을 뺀다",
+    "매달리기만 해도 힘든 입문자는 랫풀다운이나 액티브 행(어깨 내리고 매달리기 15초)부터 시작한다"
+  ],
+  "beginnerPrescription": {
+    "sets": "3",
+    "reps": "6-10 (밴드 보조 또는 네거티브/액티브 행)",
+    "restSec": [
+      90,
+      120
+    ],
+    "rir": 3,
+    "loadGuideKo": "탄력 밴드 보조로 반동 없이 8회 수행 가능한 강도 (또는 랫풀다운으로 대체)"
+  },
+  "alternatives": [
+    "lat_pulldown",
+    "suspension_trainer"
+  ],
+  "sources": [
+    "src_nsca_2016_essentials",
+    "src_ace_exercise_lib",
+    "src_nasm_opt_guide",
+    "src_kspo_nfa100"
+  ],
+  "consensusNotes": "NSCA·ACE·NASM 모두 풀업 수행 전 견갑 하강·후인(Active Hang / Scapular Pull)을 통한 견관절 안정화와 통제된 원심성 하강(3초)을 핵심 기술로 제시.",
+  "reviewStatus": "draft"
+}
