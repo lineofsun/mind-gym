@@ -1,0 +1,21 @@
+* text=auto eol=lf
+*.ps1 text eol=crlf
+*.bat text eol=crlf
+
+# binary assets
+*.glb binary
+*.ktx2 binary
+*.png binary
+*.jpg binary
+*.webp binary
+
+# source art goes through Git LFS
+assets-src/**/*.blend filter=lfs diff=lfs merge=lfs -text
+assets-src/**/*.fbx filter=lfs diff=lfs merge=lfs -text
+assets-src/**/*.glb filter=lfs diff=lfs merge=lfs -text
+assets-src/**/*.png filter=lfs diff=lfs merge=lfs -text
+assets-src/**/*.jpg filter=lfs diff=lfs merge=lfs -text
+assets-src/**/*.psd filter=lfs diff=lfs merge=lfs -text
+assets-src/**/*.exr filter=lfs diff=lfs merge=lfs -text
+assets-src/**/*.hdr filter=lfs diff=lfs merge=lfs -text
+assets-src/**/*.wav filter=lfs diff=lfs merge=lfs -text

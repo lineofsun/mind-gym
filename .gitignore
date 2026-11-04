@@ -1,0 +1,36 @@
+# dependencies & builds
+node_modules/
+.next/
+out/
+dist/
+.turbo/
+.vercel/
+*.tsbuildinfo
+
+# env (keep only the example)
+.env
+.env.*
+!.env.example
+
+# logs & test reports
+*.log
+web/test-results/
+web/playwright-report/
+web/coverage/
+
+# OS
+Thumbs.db
+desktop.ini
+.DS_Store
+
+# research scratch
+research/tmp/
+
+# copyrighted reference images: local only (agents read them by absolute path)
+01.공간구상/
+02.캐릭터 구상/
+docs/reference/**/*.jpg
+docs/reference/**/*.jpeg
+docs/reference/**/*.png
+docs/reference/**/*.jfif
+!docs/reference/concepts/**
