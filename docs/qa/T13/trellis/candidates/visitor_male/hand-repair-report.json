@@ -1,0 +1,36 @@
+{
+  "source": "C:\\Users\\dohwa\\AppData\\Local\\MIND_GYM\\downloads\\trellis-user-20261104-T13\\male.glb",
+  "license": "CC0",
+  "author": "Dan Ulrich",
+  "repairs": [
+    {
+      "side": "Left",
+      "removedFaces": 168,
+      "oldWristVertices": 24,
+      "newWristVertices": 24,
+      "bridgeFaces": 48,
+      "openWristEdges": 0,
+      "wristCenterM": [
+        0.31066374604900676,
+        -0.02176897770065504,
+        0.9047999978065491
+      ]
+    },
+    {
+      "side": "Right",
+      "removedFaces": 160,
+      "oldWristVertices": 28,
+      "newWristVertices": 24,
+      "bridgeFaces": 52,
+      "openWristEdges": 0,
+      "wristCenterM": [
+        -0.3129119628242084,
+        -0.02720185078214854,
+        0.9047999978065491
+      ]
+    }
+  ],
+  "backTextureCorrected": true,
+  "backTexelsAdjusted": 198540,
+  "fingerWeightsPending": true
+}

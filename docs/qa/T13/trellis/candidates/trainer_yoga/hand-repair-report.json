@@ -1,0 +1,36 @@
+{
+  "source": "C:\\Users\\dohwa\\AppData\\Local\\MIND_GYM\\downloads\\trellis-user-20261104-T13\\yoga.glb",
+  "license": "CC0",
+  "author": "Dan Ulrich",
+  "repairs": [
+    {
+      "side": "Left",
+      "removedFaces": 100,
+      "oldWristVertices": 25,
+      "newWristVertices": 28,
+      "bridgeFaces": 53,
+      "openWristEdges": 0,
+      "wristCenterM": [
+        0.2942876052856445,
+        -0.02216549243312329,
+        0.8744999766349792
+      ]
+    },
+    {
+      "side": "Right",
+      "removedFaces": 106,
+      "oldWristVertices": 26,
+      "newWristVertices": 28,
+      "bridgeFaces": 54,
+      "openWristEdges": 0,
+      "wristCenterM": [
+        -0.2910365966650156,
+        -0.022283333470113575,
+        0.8744999766349792
+      ]
+    }
+  ],
+  "backTextureCorrected": false,
+  "backTexelsAdjusted": 0,
+  "fingerWeightsPending": true
+}

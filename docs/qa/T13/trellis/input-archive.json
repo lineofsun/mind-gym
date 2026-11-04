@@ -1,0 +1,29 @@
+{
+  "directory": "C:\\Users\\dohwa\\AppData\\Local\\MIND_GYM\\downloads\\trellis-user-20261104-T13",
+  "files": {
+    "male.glb": {
+      "bytes": 2091776,
+      "sha256": "26ad292940fcda64034e5b9e76e6581c168fbdc3b512f11a0efa2b52a0c6ec9a"
+    },
+    "yoga.glb": {
+      "bytes": 2044120,
+      "sha256": "69979e8da26fc620ec7b2102eb88bd80e5e33cb5234521548347029fdb0b2c8a"
+    },
+    "하니램봇.glb": {
+      "bytes": 2228920,
+      "sha256": "83d86572aabe563e69e3d253a472862257fcc77a2c5876352b6b7b491a7e47fd"
+    },
+    "free.glb": {
+      "bytes": 1991472,
+      "sha256": "58e598904e9c04ccd18ae2a7b1615656f7decb93203604bb684e8714a1b1322b"
+    },
+    "lower.glb": {
+      "bytes": 2055184,
+      "sha256": "418c36f29863b2bdbf4668080a38bdc93dee16a0c767453aaec357da4f004a09"
+    },
+    "female.glb": {
+      "bytes": 2051012,
+      "sha256": "6fc2705a42edb540bc4adf1351fcda7f7c3ef365339757a806ecfa1aa4935d96"
+    }
+  }
+}

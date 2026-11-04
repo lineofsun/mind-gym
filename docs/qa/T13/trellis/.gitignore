@@ -1,0 +1,5 @@
+candidates/*/*.glb
+candidates/*/*.blend
+candidates/*/*.blend1
+app/
+*.log

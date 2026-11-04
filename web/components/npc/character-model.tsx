@@ -5,14 +5,16 @@ import {
   AnimationMixer,
   LoopOnce,
   LoopRepeat,
-  Mesh,
   Vector3,
   type Group,
 } from "three";
 import { GLTFLoader, type GLTF } from "three/addons/loaders/GLTFLoader.js";
 import { MeshoptDecoder } from "three/addons/libs/meshopt_decoder.module.js";
 import { animationFor } from "@/lib/npc/anim-contract";
-import { applyCharacterToonMaterials } from "@/lib/characters/toon-material";
+import {
+  applyCharacterToonMaterials,
+  disposeCharacterModel,
+} from "@/lib/characters/toon-material";
 import type { NpcId, NpcState } from "@/lib/npc/types";
 import { NpcMannequin } from "./mannequin";
 import { useWorldValue } from "../world/world-context";
@@ -105,15 +107,7 @@ export function NpcCharacter({ id, state }: { id: NpcId; state: NpcState }) {
   );
 }
 function disposeModel(model: GLTF) {
-  model.scene.traverse((node) => {
-    if (node instanceof Mesh) {
-      node.geometry.dispose();
-      const materials = Array.isArray(node.material)
-        ? node.material
-        : [node.material];
-      materials.forEach((m) => m.dispose());
-    }
-  });
+  disposeCharacterModel(model.scene);
 }
 function CharacterAsset({
   id,

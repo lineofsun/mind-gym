@@ -9,6 +9,10 @@ import { getPosePreset, nextPoseYaw } from "../../lib/posing/presets.ts";
 import { createPoseRig } from "../../lib/posing/rig.ts";
 import type { PosingVector3 } from "../../lib/posing/types.ts";
 import { PosingBodyBatch, PosingHeadBatch } from "./posing-body-batch";
+import {
+  applyCharacterToonMaterials,
+  disposeCharacterModel,
+} from "../../lib/characters/toon-material.ts";
 
 export interface PosingAvatarProps {
   poseId?: string | null;
@@ -68,14 +72,7 @@ function useCharacterModel(id: string | undefined, color: string) {
           .setMeshoptDecoder(MeshoptDecoder)
           .loadAsync(url);
         if (cancelled) {
-          gltf.scene.traverse((o) => {
-            if (o instanceof Mesh) {
-              o.geometry.dispose();
-              (Array.isArray(o.material) ? o.material : [o.material]).forEach(
-                (m) => m.dispose(),
-              );
-            }
-          });
+          disposeCharacterModel(gltf.scene);
           return;
         }
         setLoaded({ id, object: gltf.scene });
@@ -91,7 +88,15 @@ function useCharacterModel(id: string | undefined, color: string) {
     const object = clone(loaded.object);
     const bounds = new Box3().setFromObject(object),
       size = bounds.getSize(new Vector3());
-    const factor = size.y > 0 ? 1.78 / size.y : 1;
+    const heights: Record<string, number> = {
+      trainer_lower: 1.78,
+      trainer_upper: 1.79,
+      trainer_free: 1.76,
+      trainer_yoga: 1.65,
+      visitor_male: 1.74,
+      visitor_female: 1.62,
+    };
+    const factor = size.y > 0 ? (heights[id ?? ""] ?? 1.78) / size.y : 1;
     object.scale.multiplyScalar(factor);
     object.position.set(
       (-(bounds.min.x + bounds.max.x) * factor) / 2,
@@ -139,6 +144,7 @@ function useCharacterModel(id: string | undefined, color: string) {
         child.material = multiple ? copies : copies[0];
       }
     });
+    applyCharacterToonMaterials(object);
     return object;
   }, [loaded, id, color]);
   useEffect(
@@ -154,14 +160,7 @@ function useCharacterModel(id: string | undefined, color: string) {
   );
   useEffect(
     () => () => {
-      loaded?.object.traverse((o) => {
-        if (o instanceof Mesh) {
-          o.geometry.dispose();
-          (Array.isArray(o.material) ? o.material : [o.material]).forEach((m) =>
-            m.dispose(),
-          );
-        }
-      });
+      if (loaded) disposeCharacterModel(loaded.object);
     },
     [loaded],
   );
@@ -179,7 +178,7 @@ export function PosingAvatar({
   mirror = false,
 }: PosingAvatarProps) {
   const root = useRef<Group>(null);
-  const model = useCharacterModel(npcId, color);
+  const model = useCharacterModel(npcId ?? `visitor_${gender}`, color);
   const rig = useMemo(() => (model ? createPoseRig(model) : null), [model]);
   const preset = useMemo(
     () => getPosePreset(poseId, { facing, mirror }),

@@ -1,0 +1,323 @@
+{
+  "id": "trainer_upper",
+  "lods": [
+    {
+      "file": "C:\\Users\\dohwa\\Desktop\\MIND GYM\\docs\\qa\\T13\\trellis\\candidates\\trainer_upper\\lod0.glb",
+      "bytes": 540732,
+      "sha256": "45bf1365f0b9fccf0aec45c196d1a2131c1eb718b43276031b547e28b911a780",
+      "triangles": 5982,
+      "bounds": {
+        "min": [
+          -0.6787011322367016,
+          -1,
+          -0.2882168034913175
+        ],
+        "max": [
+          0.6787011322367016,
+          1,
+          0.2882168034913175
+        ]
+      },
+      "dimensions": [
+        1.3574022644734032,
+        2,
+        0.576433606982635
+      ],
+      "textures": [
+        {
+          "name": "Image_0",
+          "mimeType": "image/webp",
+          "bytes": 138678,
+          "width": 1024,
+          "height": 1024,
+          "estimatedRgbaMipBytes": 5592406
+        }
+      ],
+      "estimatedTextureRgbaMipBytes": 5592406,
+      "skins": [
+        {
+          "name": "trainer_upper_Rig",
+          "joints": [
+            "Root",
+            "Hips",
+            "Spine",
+            "Spine1",
+            "Spine2",
+            "LeftShoulder",
+            "LeftArm",
+            "LeftForeArm",
+            "LeftHand",
+            "LeftHandIndex1",
+            "LeftHandIndex2",
+            "LeftHandIndex3",
+            "LeftHandMiddle1",
+            "LeftHandMiddle2",
+            "LeftHandMiddle3",
+            "LeftHandPinky1",
+            "LeftHandPinky2",
+            "LeftHandPinky3",
+            "LeftHandRing1",
+            "LeftHandRing2",
+            "LeftHandRing3",
+            "LeftHandThumb1",
+            "LeftHandThumb2",
+            "LeftHandThumb3",
+            "RightShoulder",
+            "RightArm",
+            "RightForeArm",
+            "RightHand",
+            "RightHandIndex1",
+            "RightHandIndex2",
+            "RightHandIndex3",
+            "RightHandMiddle1",
+            "RightHandMiddle2",
+            "RightHandMiddle3",
+            "RightHandPinky1",
+            "RightHandPinky2",
+            "RightHandPinky3",
+            "RightHandRing1",
+            "RightHandRing2",
+            "RightHandRing3",
+            "RightHandThumb1",
+            "RightHandThumb2",
+            "RightHandThumb3",
+            "Neck",
+            "Head",
+            "LeftUpLeg",
+            "LeftLeg",
+            "LeftFoot",
+            "LeftToeBase",
+            "RightUpLeg",
+            "RightLeg",
+            "RightFoot",
+            "RightToeBase"
+          ]
+        }
+      ],
+      "animations": [
+        "wave",
+        "idle",
+        "walk"
+      ],
+      "materials": 1,
+      "lod": 0,
+      "skinAudit": {
+        "vertices": 17946,
+        "maxInfluences": 4,
+        "errors": [],
+        "passed": true
+      },
+      "validated": true,
+      "visualReviewRequired": true
+    },
+    {
+      "file": "C:\\Users\\dohwa\\Desktop\\MIND GYM\\docs\\qa\\T13\\trellis\\candidates\\trainer_upper\\lod1.glb",
+      "bytes": 503340,
+      "sha256": "8f4f73d593de34e72dd1d6165ccdc4ba1122e6d6762d9e40de27537c5c252885",
+      "triangles": 5982,
+      "bounds": {
+        "min": [
+          -0.6787011322367016,
+          -1,
+          -0.2882168034913175
+        ],
+        "max": [
+          0.6787011322367016,
+          1,
+          0.2882168034913175
+        ]
+      },
+      "dimensions": [
+        1.3574022644734032,
+        2,
+        0.576433606982635
+      ],
+      "textures": [
+        {
+          "name": "Image_0",
+          "mimeType": "image/webp",
+          "bytes": 101282,
+          "width": 1024,
+          "height": 1024,
+          "estimatedRgbaMipBytes": 5592406
+        }
+      ],
+      "estimatedTextureRgbaMipBytes": 5592406,
+      "skins": [
+        {
+          "name": "trainer_upper_Rig",
+          "joints": [
+            "Root",
+            "Hips",
+            "Spine",
+            "Spine1",
+            "Spine2",
+            "LeftShoulder",
+            "LeftArm",
+            "LeftForeArm",
+            "LeftHand",
+            "LeftHandIndex1",
+            "LeftHandIndex2",
+            "LeftHandIndex3",
+            "LeftHandMiddle1",
+            "LeftHandMiddle2",
+            "LeftHandMiddle3",
+            "LeftHandPinky1",
+            "LeftHandPinky2",
+            "LeftHandPinky3",
+            "LeftHandRing1",
+            "LeftHandRing2",
+            "LeftHandRing3",
+            "LeftHandThumb1",
+            "LeftHandThumb2",
+            "LeftHandThumb3",
+            "RightShoulder",
+            "RightArm",
+            "RightForeArm",
+            "RightHand",
+            "RightHandIndex1",
+            "RightHandIndex2",
+            "RightHandIndex3",
+            "RightHandMiddle1",
+            "RightHandMiddle2",
+            "RightHandMiddle3",
+            "RightHandPinky1",
+            "RightHandPinky2",
+            "RightHandPinky3",
+            "RightHandRing1",
+            "RightHandRing2",
+            "RightHandRing3",
+            "RightHandThumb1",
+            "RightHandThumb2",
+            "RightHandThumb3",
+            "Neck",
+            "Head",
+            "LeftUpLeg",
+            "LeftLeg",
+            "LeftFoot",
+            "LeftToeBase",
+            "RightUpLeg",
+            "RightLeg",
+            "RightFoot",
+            "RightToeBase"
+          ]
+        }
+      ],
+      "animations": [
+        "wave",
+        "idle",
+        "walk"
+      ],
+      "materials": 1,
+      "lod": 1,
+      "skinAudit": {
+        "vertices": 17946,
+        "maxInfluences": 4,
+        "errors": [],
+        "passed": true
+      },
+      "validated": true,
+      "visualReviewRequired": true
+    }
+  ],
+  "rigReport": {
+    "normalization": {
+      "sourceUp": "+Y",
+      "sourceFront": "+Z",
+      "heightMeters": 1.79,
+      "scaleApplied": 2.554492604371527,
+      "sourceOrigin": [
+        -1.4841556549072266e-05,
+        0.0032138414680957794,
+        -0.35012081265449524
+      ],
+      "outputGltfUp": "+Y",
+      "outputGltfFront": "+Z",
+      "footOriginY": 0
+    },
+    "normalBake": {
+      "enabled": false,
+      "baked": false
+    },
+    "rigged": true,
+    "rigFitReviewed": false,
+    "faceMorphsSynthesized": false,
+    "growthMorphSynthesized": false,
+    "collisionVerified": false,
+    "playbackVerified": false,
+    "bones": [
+      "Root",
+      "Hips",
+      "Spine",
+      "Spine1",
+      "Spine2",
+      "LeftShoulder",
+      "LeftArm",
+      "LeftForeArm",
+      "LeftHand",
+      "LeftHandIndex1",
+      "LeftHandIndex2",
+      "LeftHandIndex3",
+      "LeftHandMiddle1",
+      "LeftHandMiddle2",
+      "LeftHandMiddle3",
+      "LeftHandPinky1",
+      "LeftHandPinky2",
+      "LeftHandPinky3",
+      "LeftHandRing1",
+      "LeftHandRing2",
+      "LeftHandRing3",
+      "LeftHandThumb1",
+      "LeftHandThumb2",
+      "LeftHandThumb3",
+      "RightShoulder",
+      "RightArm",
+      "RightForeArm",
+      "RightHand",
+      "RightHandIndex1",
+      "RightHandIndex2",
+      "RightHandIndex3",
+      "RightHandMiddle1",
+      "RightHandMiddle2",
+      "RightHandMiddle3",
+      "RightHandPinky1",
+      "RightHandPinky2",
+      "RightHandPinky3",
+      "RightHandRing1",
+      "RightHandRing2",
+      "RightHandRing3",
+      "RightHandThumb1",
+      "RightHandThumb2",
+      "RightHandThumb3",
+      "Neck",
+      "Head",
+      "LeftUpLeg",
+      "LeftLeg",
+      "LeftFoot",
+      "LeftToeBase",
+      "RightUpLeg",
+      "RightLeg",
+      "RightFoot",
+      "RightToeBase"
+    ],
+    "template": "C:\\Users\\dohwa\\orca\\workspaces\\MIND GYM\\mg-characters\\assets-src\\characters\\trainer_upper\\beta\\trainer_upper.blend",
+    "sourceClips": [
+      "trellis_idle",
+      "trellis_walk",
+      "wave"
+    ],
+    "weightAudit": {
+      "unweightedVertices": 0,
+      "invalidVertices": 0,
+      "faceRegionSuspiciousVertices": 0,
+      "handRegionSuspiciousVertices": 0,
+      "maxInfluences": 4,
+      "weightsNormalized": true
+    },
+    "poseAndYogaCompatibility": "Existing bone-name based poses remain addressable; runtime playback must be checked after input conversion."
+  },
+  "reviewed": true,
+  "animationPlaybackVerified": true,
+  "playbackEvidence": "playback-report.json",
+  "reviewScope": "idle/walk manual screenshots plus structural and finite-geometry playback checks"
+}

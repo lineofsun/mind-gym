@@ -1,14 +1,54 @@
 import {
   DataTexture,
   Mesh,
+  MeshBasicMaterial,
   MeshToonMaterial,
   NearestFilter,
   RGBAFormat,
+  Texture,
 } from "three";
-import type { Material, MeshStandardMaterial, Object3D } from "three";
+import type {
+  BufferGeometry,
+  Material,
+  MeshStandardMaterial,
+  Object3D,
+} from "three";
 
-/** Three light bands plus a subtle, single-pass silhouette treatment. */
-export function applyCharacterToonMaterials(root: Object3D): void {
+/** Release a model owned by one loader, including its newly textured GLB maps. */
+export function disposeCharacterModel(root: Object3D): void {
+  const geometries = new Set<BufferGeometry>();
+  const materials = new Set<Material>();
+  const textures = new Set<Texture>();
+  root.traverse((node) => {
+    if (!(node instanceof Mesh)) return;
+    geometries.add(node.geometry);
+    for (const material of Array.isArray(node.material)
+      ? node.material
+      : [node.material]) {
+      materials.add(material);
+      for (const [key, value] of Object.entries(material)) {
+        // The shared ramp is released by its final material's disposal listener.
+        if (value instanceof Texture && key !== "gradientMap")
+          textures.add(value);
+      }
+    }
+  });
+  geometries.forEach((geometry) => geometry.dispose());
+  materials.forEach((material) => material.dispose());
+  textures.forEach((texture) => texture.dispose());
+}
+
+export type CharacterShadingMode = "toon" | "soft-toon" | "unlit";
+
+export interface CharacterShadingOptions {
+  mode?: CharacterShadingMode;
+}
+
+/** Preserve baked artwork when requested, or apply the shared character lighting. */
+export function applyCharacterToonMaterials(
+  root: Object3D,
+  options: CharacterShadingOptions = {},
+): void {
   const gradient = new DataTexture(
     new Uint8Array([72, 72, 72, 255, 164, 164, 164, 255, 250, 250, 250, 255]),
     3,
@@ -21,7 +61,7 @@ export function applyCharacterToonMaterials(root: Object3D): void {
   gradient.generateMipmaps = false;
   gradient.needsUpdate = true;
 
-  const converted = new Map<string, MeshToonMaterial>();
+  const converted = new Map<string, Material>();
   const originals = new Set<Material>();
   const liveMaterials = new Set<Material>();
   root.traverse((node) => {
@@ -31,9 +71,42 @@ export function applyCharacterToonMaterials(root: Object3D): void {
       : [node.material];
     const hasColors = Boolean(node.geometry.getAttribute("color"));
     const materials = sources.map((source: MeshStandardMaterial) => {
-      const key = `${source.uuid}:${hasColors}`;
+      const metadataMode: unknown = node.userData.mindGymShading;
+      const mode =
+        options.mode ??
+        (metadataMode === "unlit" ||
+        metadataMode === "soft-toon" ||
+        metadataMode === "toon"
+          ? metadataMode
+          : (source as unknown as MeshBasicMaterial).isMeshBasicMaterial
+            ? "unlit"
+            : "toon");
+      const key = `${source.uuid}:${hasColors}:${mode}`;
       const cached = converted.get(key);
       if (cached) return cached;
+      if (mode === "unlit") {
+        const unlit = new MeshBasicMaterial({
+          color: source.color,
+          map: source.map ?? null,
+          vertexColors: source.vertexColors || hasColors,
+          side: source.side,
+          transparent: source.transparent,
+          opacity: source.opacity,
+          alphaTest: source.alphaTest,
+          alphaMap: source.alphaMap ?? null,
+          depthWrite: source.depthWrite,
+          toneMapped: false,
+        });
+        unlit.name = source.name;
+        liveMaterials.add(unlit);
+        unlit.addEventListener("dispose", () => {
+          liveMaterials.delete(unlit);
+          if (liveMaterials.size === 0) gradient.dispose();
+        });
+        converted.set(key, unlit);
+        originals.add(source);
+        return unlit;
+      }
       const toon = new MeshToonMaterial({
         color: source.color,
         map: source.map ?? null,
@@ -47,8 +120,8 @@ export function applyCharacterToonMaterials(root: Object3D): void {
         normalMap: source.normalMap ?? null,
         normalScale: source.normalScale,
         depthWrite: source.depthWrite,
-        emissive: source.emissive,
-        emissiveIntensity: source.emissiveIntensity,
+        emissive: source.emissive ?? 0x000000,
+        emissiveIntensity: source.emissiveIntensity ?? 1,
       });
       toon.name = source.name;
       toon.onBeforeCompile = (shader) => {
@@ -81,9 +154,14 @@ export function applyCharacterToonMaterials(root: Object3D): void {
           #include <opaque_fragment>
           `,
         );
+        if (mode === "soft-toon") {
+          shader.fragmentShader = shader.fragmentShader.replace(
+            "#include <opaque_fragment>",
+            "outgoingLight = mix(diffuseColor.rgb, outgoingLight, 0.24);\n#include <opaque_fragment>",
+          );
+        }
       };
-      toon.customProgramCacheKey = () =>
-        "mind-gym-character-toon-v2-soft-bands";
+      toon.customProgramCacheKey = () => `mind-gym-character-toon-v3-${mode}`;
       liveMaterials.add(toon);
       // The model loader owns materials; its existing disposal also releases the ramp.
       toon.addEventListener("dispose", () => {

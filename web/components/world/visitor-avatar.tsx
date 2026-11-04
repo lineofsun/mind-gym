@@ -1,29 +1,19 @@
 "use client";
 import { useEffect, useMemo, useRef, useState } from "react";
 import { useFrame } from "@react-three/fiber";
-import {
-  AnimationMixer,
-  CanvasTexture,
-  Group,
-  Mesh,
-  SRGBColorSpace,
-} from "three";
+import { AnimationMixer, CanvasTexture, Group, SRGBColorSpace } from "three";
 import { GLTFLoader, type GLTF } from "three/addons/loaders/GLTFLoader.js";
 import { MeshoptDecoder } from "three/addons/libs/meshopt_decoder.module.js";
 import { NpcMannequin } from "../npc/mannequin";
 import { useWorldValue } from "./world-context";
 import type { WorldCanvasProps } from "@/lib/world/types";
-import { applyCharacterToonMaterials } from "@/lib/characters/toon-material";
+import {
+  applyCharacterToonMaterials,
+  disposeCharacterModel,
+} from "@/lib/characters/toon-material";
 
 function dispose(model: GLTF) {
-  model.scene.traverse((node) => {
-    if (node instanceof Mesh) {
-      node.geometry.dispose();
-      (Array.isArray(node.material) ? node.material : [node.material]).forEach(
-        (m) => m.dispose(),
-      );
-    }
-  });
+  disposeCharacterModel(model.scene);
 }
 
 export function VisitorAvatar({

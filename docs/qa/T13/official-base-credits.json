@@ -1,0 +1,80 @@
+[
+  {
+    "name": "Body Female - Primitive (Stylized)",
+    "author": "Paul Kotelevets",
+    "license": "CC0",
+    "description": "Simple objects with subdivision modifiers. Easy for design sculpting and remeshing"
+  },
+  {
+    "name": "Body Female - Primitve (Realistic)",
+    "author": "Paul Kotelevets, Julien Kaspar",
+    "license": "CC0",
+    "description": "Simple objects with subdivision modifiers. Easy for design sculpting and remeshing"
+  },
+  {
+    "name": "Body Female - Realistic",
+    "author": "Dan Ulrich",
+    "license": "CC0",
+    "description": "Realistic scan data model with multiresolution details"
+  },
+  {
+    "name": "Body Female - Stylized",
+    "author": "Julien Kaspar",
+    "license": "CC0",
+    "description": "Generic stylized topology. Based on the open source character \"Rain\""
+  },
+  {
+    "name": "Body Male - Primitve (Realistic)",
+    "author": "Paul Kotelevets, Julien Kaspar",
+    "license": "CC0",
+    "description": "Simple objects with subdivision modifiers. Easy for design sculpting and remeshing"
+  },
+  {
+    "name": "Body Male - Primitve (Stylized)",
+    "author": "Paul Kotelevets",
+    "license": "CC0",
+    "description": "Simple objects with subdivision modifiers. Easy for design sculpting and remeshing"
+  },
+  {
+    "name": "Body Male - Realistic",
+    "author": "Dan Ulrich",
+    "license": "CC0",
+    "description": "Realistic scan data model with multiresolution details"
+  },
+  {
+    "name": "Body Male - Stylized",
+    "author": "Julien Kaspar",
+    "license": "CC0",
+    "description": "Generic stylized topology. Based on the open source character \"Snow\""
+  },
+  {
+    "name": "Head (Animation) - Realistic",
+    "author": "Dan Ulrich",
+    "license": "CC0",
+    "description": "Realistic scan data model with multiresolution details. Topology optimized for rigging and animation"
+  },
+  {
+    "name": "Head (Sculpting) - Realistic",
+    "author": "Dan Ulrich",
+    "license": "CC0",
+    "description": "Realistic scan data model with multiresolution details. Topology is optimized for multiresolution sculpting"
+  },
+  {
+    "name": "Head - Primitives",
+    "author": "Paul Kotelevets, Julien Kaspar",
+    "license": "CC0",
+    "description": "Simple objects with subdivision modifiers. Easy for design sculpting and remeshing"
+  },
+  {
+    "name": "Head - Stylized",
+    "author": "Julien Kaspar",
+    "license": "CC0",
+    "description": "Generic stylized head topology"
+  },
+  {
+    "name": "Skeleton - Realistic",
+    "author": "Paul Kotelevets",
+    "license": "CC0",
+    "description": "Realistic model of a full human skeleton."
+  }
+]

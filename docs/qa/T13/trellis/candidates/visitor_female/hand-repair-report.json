@@ -1,0 +1,36 @@
+{
+  "source": "C:\\Users\\dohwa\\AppData\\Local\\MIND_GYM\\downloads\\trellis-user-20261104-T13\\female.glb",
+  "license": "CC0",
+  "author": "Dan Ulrich",
+  "repairs": [
+    {
+      "side": "Left",
+      "removedFaces": 119,
+      "oldWristVertices": 30,
+      "newWristVertices": 28,
+      "bridgeFaces": 58,
+      "openWristEdges": 0,
+      "wristCenterM": [
+        0.27998256037632624,
+        -0.047027821590503054,
+        0.8666999936103821
+      ]
+    },
+    {
+      "side": "Right",
+      "removedFaces": 125,
+      "oldWristVertices": 25,
+      "newWristVertices": 28,
+      "bridgeFaces": 53,
+      "openWristEdges": 0,
+      "wristCenterM": [
+        -0.28105357646942136,
+        -0.0466729024797678,
+        0.8666999936103821
+      ]
+    }
+  ],
+  "backTextureCorrected": false,
+  "backTexelsAdjusted": 0,
+  "fingerWeightsPending": true
+}

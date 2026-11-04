@@ -4,13 +4,59 @@ import {
   Float32BufferAttribute,
   Group,
   Mesh,
+  MeshBasicMaterial,
   MeshStandardMaterial,
   MeshToonMaterial,
   Texture,
 } from "three";
-import { applyCharacterToonMaterials } from "../../lib/characters/toon-material.ts";
+import {
+  applyCharacterToonMaterials,
+  disposeCharacterModel,
+} from "../../lib/characters/toon-material.ts";
 
 describe("shared character material", () => {
+  it("releases shared GLB textures and geometry once when a model leaves an LOD", () => {
+    const root = new Group();
+    const texture = new Texture(),
+      geometry = new BoxGeometry();
+    const material = new MeshBasicMaterial({ map: texture });
+    root.add(new Mesh(geometry, material), new Mesh(geometry, material));
+    const releaseTexture = vi.fn(),
+      releaseGeometry = vi.fn(),
+      releaseMaterial = vi.fn();
+    texture.addEventListener("dispose", releaseTexture);
+    geometry.addEventListener("dispose", releaseGeometry);
+    material.addEventListener("dispose", releaseMaterial);
+    disposeCharacterModel(root);
+    expect(releaseTexture).toHaveBeenCalledTimes(1);
+    expect(releaseGeometry).toHaveBeenCalledTimes(1);
+    expect(releaseMaterial).toHaveBeenCalledTimes(1);
+  });
+  it("preserves an imported unlit texture without adding scene lighting", () => {
+    const root = new Group();
+    const texture = new Texture();
+    const mesh = new Mesh(
+      new BoxGeometry(),
+      new MeshBasicMaterial({ map: texture, color: "#a77352" }),
+    );
+    root.add(mesh);
+    applyCharacterToonMaterials(root);
+    expect(mesh.material).toBeInstanceOf(MeshBasicMaterial);
+    expect(mesh.material.map).toBe(texture);
+    expect(mesh.material.color.getHexString()).toBe("a77352");
+    expect(mesh.material.toneMapped).toBe(false);
+  });
+
+  it("lets a caller override a TRELLIS material metadata mode", () => {
+    const root = new Group();
+    const mesh = new Mesh(new BoxGeometry(), new MeshStandardMaterial());
+    mesh.userData.mindGymShading = "unlit";
+    root.add(mesh);
+    applyCharacterToonMaterials(root, { mode: "soft-toon" });
+    expect(mesh.material).toBeInstanceOf(MeshToonMaterial);
+    expect(mesh.material.customProgramCacheKey()).toContain("soft-toon");
+  });
+
   it("preserves skin/clothing colors, vertex paint, maps and opacity without extra draw meshes", () => {
     const root = new Group();
     const texture = new Texture();

@@ -1,0 +1,48 @@
+<!doctype html><html lang="ko"><meta charset="utf-8"><title>TRELLIS 캐릭터 검증</title>
+<style>html,body{margin:0;background:#edf0f3}canvas{display:block}</style>
+<script type="importmap">{"imports":{"three":"/three/build/three.module.js","three/addons/":"/three/examples/jsm/"}}</script>
+<script type="module">
+import * as THREE from 'three';
+import {GLTFLoader} from 'three/addons/loaders/GLTFLoader.js';
+import {MeshoptDecoder} from 'three/addons/libs/meshopt_decoder.module.js';
+import {applyCharacterToonMaterials} from '/character-material.js';
+const params=new URLSearchParams(location.search),id=params.get('id'),lod=params.get('lod')||'0';
+const renderer=new THREE.WebGLRenderer({antialias:true,preserveDrawingBuffer:true});renderer.setSize(800,1100);renderer.setPixelRatio(1);renderer.shadowMap.enabled=false;document.body.append(renderer.domElement);
+const scene=new THREE.Scene();scene.background=new THREE.Color('#edf0f3');scene.add(new THREE.HemisphereLight(0xffffff,0x647287,2));const light=new THREE.DirectionalLight(0xffffff,2);light.position.set(3,4,5);scene.add(light);
+const camera=new THREE.PerspectiveCamera(30,800/1100,.01,50);camera.position.set(0,1.0,4.0);camera.lookAt(0,.9,0);
+window.validation={ready:false};
+try {
+  const loader=new GLTFLoader().setMeshoptDecoder(MeshoptDecoder);let gltf;
+  if(params.has('code')){const {NpcMannequin}=await import('/code-robot.js'),adapter=await import('/robot-adapter.js');const root=new THREE.Group();adapter.build(NpcMannequin({id:'ai_honeyram',state:'Idle'}),root);adapter.pose();gltf={scene:root,animations:[]};}
+  else{gltf=await loader.loadAsync(`/model/${id}/lod${lod}.glb`);applyCharacterToonMaterials(gltf.scene);}
+  scene.add(gltf.scene);const mixer=new THREE.AnimationMixer(gltf.scene);const bones=[],meshes=[];
+  gltf.scene.traverse(o=>{if(o.isBone)bones.push(o.name);if(o.isMesh)meshes.push(o);});
+  const clips=[];const v=new THREE.Vector3();
+  for(const clip of gltf.animations) {
+    mixer.stopAllAction();const action=mixer.clipAction(clip);action.setLoop(THREE.LoopOnce,1);action.clampWhenFinished=true;action.play();
+    const frames=Math.max(2,Math.ceil(clip.duration*30)+1);let invalid=0,maxExtent=0;const extrema=new THREE.Box3();
+    for(let frame=0;frame<frames;frame++) {
+      mixer.setTime(Math.min(clip.duration,frame/30));scene.updateMatrixWorld(true);meshes.forEach(m=>m.skeleton?.update());const box=new THREE.Box3();
+      for(const mesh of meshes)for(let i=0;i<mesh.geometry.getAttribute('position').count;i++) {
+        mesh.getVertexPosition(i,v);v.applyMatrix4(mesh.matrixWorld);
+        if(![v.x,v.y,v.z].every(Number.isFinite)){invalid++;continue;}
+        box.expandByPoint(v);
+      }
+      extrema.union(box);const size=box.getSize(new THREE.Vector3());maxExtent=Math.max(maxExtent,size.x,size.y,size.z);
+    }
+    clips.push({name:clip.name,duration:clip.duration,frames,invalidVertices:invalid,maxExtentMeters:maxExtent,passed:invalid===0&&maxExtent<5,bounds:{min:extrema.min.toArray(),max:extrema.max.toArray()}});
+  }
+  mixer.stopAllAction();const idle=gltf.animations.find(c=>c.name.toLowerCase().includes('idle'));
+  if(idle){mixer.clipAction(idle).play();mixer.setTime(.4);}scene.updateMatrixWorld(true);renderer.render(scene,camera);
+  window.captureAngle=(angle)=>{camera.position.set(Math.sin(angle)*4,1.0,Math.cos(angle)*4);camera.lookAt(0,.9,0);renderer.render(scene,camera);};
+  window.captureClip=(name,time)=>{mixer.stopAllAction();const clip=gltf.animations.find(c=>c.name===name);if(clip){mixer.clipAction(clip).play();mixer.setTime(time);}scene.updateMatrixWorld(true);renderer.render(scene,camera);};
+  window.stretchDiagnostics=()=>{
+    const points=mesh=>Array.from({length:mesh.geometry.getAttribute('position').count},(_,i)=>mesh.getVertexPosition(i,new THREE.Vector3()).applyMatrix4(mesh.matrixWorld));
+    window.captureClip('idle',.4);const before=meshes.map(points);window.captureClip('walk',.7);const bad=[];
+    meshes.forEach((mesh,m)=>{const after=points(mesh),indices=mesh.geometry.index.array,weights=mesh.geometry.getAttribute('skinWeight'),joints=mesh.geometry.getAttribute('skinIndex');
+      for(let i=0;i<indices.length;i+=3)for(const [a,b] of [[indices[i],indices[i+1]],[indices[i+1],indices[i+2]],[indices[i+2],indices[i]]]){const length=before[m][a].distanceTo(before[m][b]);if(length<.002)continue;const ratio=after[a].distanceTo(after[b])/length;if(ratio<3)continue;const detail=k=>({vertex:k,before:before[m][k].toArray(),after:after[k].toArray(),weights:[0,1,2,3].map(c=>({bone:mesh.skeleton.bones[joints.getComponent(k,c)]?.name,weight:weights.getComponent(k,c)})).filter(w=>w.weight>.0001)});bad.push({mesh:mesh.name,ratio,a:detail(a),b:detail(b)});}
+    });return bad.sort((a,b)=>b.ratio-a.ratio).slice(0,20);
+  };
+  window.validation={ready:true,id,lod:Number(lod),bones:[...new Set(bones)],clips,drawCalls:renderer.info.render.calls,triangles:renderer.info.render.triangles,textures:renderer.info.memory.textures,passed:clips.every(c=>c.passed),scope:'Finite geometry at 30 fps across exported clips; does not prove collision-free poses, correct anatomy or mobile frame rate.'};
+}catch(error){window.validation={ready:true,passed:false,error:String(error)};}
+</script></html>

@@ -36,6 +36,17 @@ UAL Standard ZIP SHA256: `18ff1a7215f4852b320203e8aaf02a1578b5c8eef9027fbaedfced
 
 ZIP SHA256: `811f43accbb31a88266d932f8f5563b2d13586fca0ba2693aad1f5fe582b3515` (50,643,039 bytes). 원본은 `%LOCALAPPDATA%/MIND_GYM/downloads/blender-human-base-v1.4.1-20261104-T13/`에 두며 저장소에 커밋하지 않는다. 세부 검증은 `docs/qa/T13/BASE_MESH_CANDIDATES.md`, `basemesh-download.json`, `official-base-inventory.json`, `official-base-credits.json` 참조.
 
+### T13 TRELLIS 최종 캐릭터 (2026-11-04)
+
+| 항목 | 출처·저작자 | 권리·라이선스 | 최종 사용 |
+|---|---|---|---|
+| 사용자 제공 TRELLIS 결과 lower/free/yoga/male/female | 사용자 제공 GLB 5개, SHA256는 `docs/qa/T13/trellis/input-archive.json` | 프로젝트 승인 컨셉을 바탕으로 사용자가 제공한 생성 결과. 외부 CC0 모델로 재표기하지 않음 | 사람 6종의 몸·얼굴·의상·헤어. 상체는 하체에서 다리 두께와 티 색만 파생. 원본은 별도 보존 |
+| Hand – Realistic | [Blender 공식 Human Base Meshes v1.4.1](https://www.blender.org/download/demo-files/), Dan Ulrich | CC0, 개별 `.blend` 에셋 메타데이터 확인 | 남성 방문자의 손만 추출·크기/방향/손목 연결 수정, 기존 인물의 피부색 전사 |
+| Body Female – Realistic의 손 부분 | [Blender 공식 번들](https://download.blender.org/demo/asset-bundles/human-base-meshes/human-base-meshes-bundle-v1.4.1.zip), Dan Ulrich | CC0, 컬렉션 메타데이터 확인 | 요가 트레이너·여성 방문자의 손만 추출. 여성 전신이나 남성 손으로 교체하지 않음 |
+| 리깅·idle/walk/wave | 기존 T06 53본, 위 UAL Standard CC0 및 프로젝트 동작 | 원래 출처 유지 | 손가락 동작은 휴지 형태로 고정, 걷기 손목 방향 보정. 하니램봇은 기존 코드 로봇 유지 |
+
+권장 출처 표기: “Hand – Realistic and hands derived from Body Female – Realistic by Dan Ulrich, Blender Human Base Meshes v1.4.1, CC0; modified for MIND GYM.” 위 공개 베이스 조사 표의 ‘웹 미적용’은 전신 교체를 중단했던 시점의 기록이며, 최종 부분 사용은 이 표가 우선한다. 원본 외부 `.blend`·입력 GLB는 저장소에 추가하지 않는다. 최종 런타임은 1K WebP 색상 맵과 vertex color, unlit 재질을 쓰며 노멀맵·표정/Growth 모프를 새로 합성하지 않았다.
+
 ## T14 실내 재질·그래픽 (2026-11-04)
 
 | 항목 | 출처·저작자 | 라이선스·표기 문구 | 적용 |

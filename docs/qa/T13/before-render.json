@@ -1,0 +1,98 @@
+{
+  "baseline": "9c356a21082bdc1afe8bb89c3a5bb3a6d131a1d7",
+  "errors": [],
+  "results": [
+    {
+      "name": "before-trainers",
+      "ready": true,
+      "report": [
+        {
+          "id": "trainer_lower",
+          "version": "before",
+          "lod": 0,
+          "triangles": 14237,
+          "bones": 53,
+          "clips": [
+            "idle",
+            "walk",
+            "wave"
+          ]
+        },
+        {
+          "id": "trainer_upper",
+          "version": "before",
+          "lod": 0,
+          "triangles": 14229,
+          "bones": 53,
+          "clips": [
+            "idle",
+            "walk",
+            "wave"
+          ]
+        },
+        {
+          "id": "trainer_free",
+          "version": "before",
+          "lod": 0,
+          "triangles": 14242,
+          "bones": 53,
+          "clips": [
+            "idle",
+            "walk",
+            "wave"
+          ]
+        }
+      ],
+      "drawCalls": 42,
+      "triangles": 40414,
+      "programs": 3
+    },
+    {
+      "name": "before-visitors-yoga",
+      "ready": true,
+      "report": [
+        {
+          "id": "trainer_yoga",
+          "version": "before",
+          "lod": 0,
+          "triangles": 14240,
+          "bones": 53,
+          "clips": [
+            "idle",
+            "walk",
+            "wave"
+          ]
+        },
+        {
+          "id": "visitor_male",
+          "version": "before",
+          "lod": 0,
+          "triangles": 14232,
+          "bones": 53,
+          "clips": [
+            "idle",
+            "walk",
+            "wave",
+            "growth_demo"
+          ]
+        },
+        {
+          "id": "visitor_female",
+          "version": "before",
+          "lod": 0,
+          "triangles": 14239,
+          "bones": 53,
+          "clips": [
+            "idle",
+            "walk",
+            "wave",
+            "growth_demo"
+          ]
+        }
+      ],
+      "drawCalls": 39,
+      "triangles": 42711,
+      "programs": 5
+    }
+  ]
+}

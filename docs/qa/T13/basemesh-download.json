@@ -1,0 +1,119 @@
+{
+  "url": "https://download.blender.org/demo/asset-bundles/human-base-meshes/human-base-meshes-bundle-v1.4.1.zip",
+  "licenseSource": "https://www.blender.org/download/demo-files/",
+  "license": "CC0",
+  "sha256": "811f43accbb31a88266d932f8f5563b2d13586fca0ba2693aad1f5fe582b3515",
+  "archiveBytes": 50643039,
+  "directory": "C:\\Users\\dohwa\\AppData\\Local\\MIND_GYM\\downloads\\blender-human-base-v1.4.1-20261104-T13",
+  "files": [
+    {
+      "name": "human-base-meshes-bundle-v1.4.1/blender_assets.cats.txt",
+      "bytes": 713
+    },
+    {
+      "name": "human-base-meshes-bundle-v1.4.1/human_base_meshes_bundle.blend",
+      "bytes": 49420489
+    },
+    {
+      "name": "human-base-meshes-bundle-v1.4.1/thumbnails/planar_head.png",
+      "bytes": 76111
+    },
+    {
+      "name": "human-base-meshes-bundle-v1.4.1/thumbnails/planar_skull.png",
+      "bytes": 72481
+    },
+    {
+      "name": "human-base-meshes-bundle-v1.4.1/thumbnails/primitive_body_female_realistic.png",
+      "bytes": 64344
+    },
+    {
+      "name": "human-base-meshes-bundle-v1.4.1/thumbnails/primitive_body_female_stylized.png",
+      "bytes": 61869
+    },
+    {
+      "name": "human-base-meshes-bundle-v1.4.1/thumbnails/primitive_body_male_realistic.png",
+      "bytes": 65643
+    },
+    {
+      "name": "human-base-meshes-bundle-v1.4.1/thumbnails/primitive_body_male_stylized.png",
+      "bytes": 65756
+    },
+    {
+      "name": "human-base-meshes-bundle-v1.4.1/thumbnails/primitive_head_generic.png",
+      "bytes": 69019
+    },
+    {
+      "name": "human-base-meshes-bundle-v1.4.1/thumbnails/primitive_head_realistic.png",
+      "bytes": 84386
+    },
+    {
+      "name": "human-base-meshes-bundle-v1.4.1/thumbnails/realistic_body_female.png",
+      "bytes": 32548
+    },
+    {
+      "name": "human-base-meshes-bundle-v1.4.1/thumbnails/realistic_body_male.png",
+      "bytes": 66179
+    },
+    {
+      "name": "human-base-meshes-bundle-v1.4.1/thumbnails/realistic_eye.png",
+      "bytes": 37504
+    },
+    {
+      "name": "human-base-meshes-bundle-v1.4.1/thumbnails/realistic_foot.png",
+      "bytes": 44861
+    },
+    {
+      "name": "human-base-meshes-bundle-v1.4.1/thumbnails/realistic_hand.png",
+      "bytes": 36889
+    },
+    {
+      "name": "human-base-meshes-bundle-v1.4.1/thumbnails/realistic_head_anim.png",
+      "bytes": 57406
+    },
+    {
+      "name": "human-base-meshes-bundle-v1.4.1/thumbnails/realistic_head_sculpt.png",
+      "bytes": 56695
+    },
+    {
+      "name": "human-base-meshes-bundle-v1.4.1/thumbnails/realistic_jaw.png",
+      "bytes": 52225
+    },
+    {
+      "name": "human-base-meshes-bundle-v1.4.1/thumbnails/realistic_skeleton.png",
+      "bytes": 46098
+    },
+    {
+      "name": "human-base-meshes-bundle-v1.4.1/thumbnails/realistic_skull.png",
+      "bytes": 66590
+    },
+    {
+      "name": "human-base-meshes-bundle-v1.4.1/thumbnails/stylized_body_female.png",
+      "bytes": 31134
+    },
+    {
+      "name": "human-base-meshes-bundle-v1.4.1/thumbnails/stylized_body_male.png",
+      "bytes": 33545
+    },
+    {
+      "name": "human-base-meshes-bundle-v1.4.1/thumbnails/stylized_eye.png",
+      "bytes": 50533
+    },
+    {
+      "name": "human-base-meshes-bundle-v1.4.1/thumbnails/stylized_foot.png",
+      "bytes": 49571
+    },
+    {
+      "name": "human-base-meshes-bundle-v1.4.1/thumbnails/stylized_hand.png",
+      "bytes": 40899
+    },
+    {
+      "name": "human-base-meshes-bundle-v1.4.1/thumbnails/stylized_head.png",
+      "bytes": 64317
+    },
+    {
+      "name": "human-base-meshes-bundle-v1.4.1/thumbnails/stylized_jaw.png",
+      "bytes": 57671
+    }
+  ],
+  "sourceScriptsExecuted": false
+}
