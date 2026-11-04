@@ -5,19 +5,19 @@
     "n_verts": 13380,
     "n_tris": 26756,
     "bbox_min": [
-      -0.4070786237716675,
-      -0.37291648983955383,
+      -0.33811813592910767,
+      -0.3729313015937805,
       1.4427777195180624e-08
     ],
     "bbox_max": [
-      0.40707865357398987,
+      0.33811813592910767,
       0.12182649224996567,
       1.7400000095367432
     ]
   },
   "stature_m": 1.739999995108966,
   "z_floor": 1.4427777195180624e-08,
-  "u_center": 1.4901161193847656e-08,
+  "u_center": 0.0,
   "landmark_method": "bones",
   "bones_found": [
     "Head",
@@ -150,7 +150,7 @@
   },
   "measurements": {
     "shoulder_width": {
-      "value_m": 0.537853344780558,
+      "value_m": 0.5296682430299815,
       "z": 1.3541601705551147,
       "window": [
         1.3541601705551147,
@@ -159,16 +159,16 @@
       "step": 0.002,
       "missing_slices": 0,
       "component": {
-        "umin": -0.2689270084909016,
-        "umax": 0.26892633628965634,
-        "vmin": -0.10882815240720625,
-        "vmax": 0.10056995268634611,
-        "cu": -6.940684007250564e-07,
-        "cv": -0.005643686410495059,
-        "width": 0.537853344780558,
-        "depth": 0.20939810509355236,
-        "perimeter": 1.266130750954739,
-        "n_points": 148,
+        "umin": -0.26483439844219026,
+        "umax": 0.26483384458779125,
+        "vmin": -0.10969927065959598,
+        "vmax": 0.10063188159868407,
+        "cu": -9.266854744255371e-07,
+        "cv": -0.00599122349410176,
+        "width": 0.5296682430299815,
+        "depth": 0.21033115225828003,
+        "perimeter": 1.256309902126568,
+        "n_points": 152,
         "merged_from": 1
       }
     },
@@ -335,18 +335,18 @@
       "value_axis_corrected_m": 0.12605756676482277
     },
     "neck_width": {
-      "value_m": 0.14555435999550637,
+      "value_m": 0.14737670280599058,
       "z": 1.4802823066711426,
       "component": {
-        "umin": -0.07277717999775318,
-        "umax": 0.07277717999775318,
+        "umin": -0.07368835140299529,
+        "umax": 0.07368835140299529,
         "vmin": -0.08670350503921265,
         "vmax": 0.04337886880371814,
-        "cu": 9.60670142590987e-08,
-        "cv": -0.014573527184285682,
-        "width": 0.14555435999550637,
+        "cu": 1.1626484925877272e-07,
+        "cv": -0.0145486985459526,
+        "width": 0.14737670280599058,
         "depth": 0.13008237384293078,
-        "perimeter": 0.426779499222477,
+        "perimeter": 0.427961500834119,
         "n_points": 102,
         "merged_from": 1
       },
@@ -361,7 +361,7 @@
       }
     },
     "chest_depth": {
-      "value_m": 0.24551927569094262,
+      "value_m": 0.2455180324841256,
       "z": 1.256463963508606,
       "window": [
         1.094463963508606,
@@ -370,52 +370,74 @@
       "step": 0.002,
       "missing_slices": 0,
       "component": {
-        "umin": -0.1763180669344873,
-        "umax": 0.1763180669344873,
+        "umin": -0.17325561432950828,
+        "umax": 0.17325561432950828,
         "vmin": -0.1485224451035937,
-        "vmax": 0.09699683058734891,
-        "cu": 1.5962094651184033e-06,
-        "cv": -0.021793114534944237,
-        "width": 0.3526361338689746,
-        "depth": 0.24551927569094262,
-        "perimeter": 1.0048123915012168,
+        "vmax": 0.0969955873805319,
+        "cu": 1.951861191666626e-06,
+        "cv": -0.021968160686380817,
+        "width": 0.34651122865901657,
+        "depth": 0.2455180324841256,
+        "perimeter": 0.9999512950513978,
         "n_points": 156,
         "merged_from": 1
       }
     },
     "forearm_circumference": {
-      "value_m": 0.2556026298390982,
+      "value_m": 0.255602626656448,
       "side": "left",
       "left": {
-        "value_m": 0.2556026298390982,
+        "value_m": 0.255602626656448,
         "t": 0.12,
-        "bone_length": 0.2628015035778123
+        "bone_length": 0.2628015218124811,
+        "max_width": 0.08385770356632571
       },
       "right": {
-        "value_m": 0.2556026288764058,
+        "value_m": 0.255602623481957,
         "t": 0.12,
-        "bone_length": 0.2628015035778123
+        "bone_length": 0.2628015218124811,
+        "max_width": 0.08385770287287417
       },
       "method": "bone-axis perpendicular slices (LeftForeArm/RightForeArm)"
+    },
+    "forearm_width": {
+      "value_m": 0.08385770356632571,
+      "side": "left",
+      "left": 0.08385770356632571,
+      "right": 0.08385770287287417,
+      "method": "max diameter (max of width/depth) of bone-axis perpendicular slices"
+    },
+    "volume_m3": {
+      "value_m3": 0.07327524136227212,
+      "watertight": true,
+      "boundary_edges": 0,
+      "nonmanifold_edges": 0,
+      "n_islands": 1,
+      "island_volumes_m3": [
+        0.07327524136227212
+      ],
+      "n_verts_welded": 0,
+      "method": "divergence theorem per edge-connected island (welded mesh)"
     }
   },
   "ratios": {
-    "shoulder_to_waist": 1.8170668842406272,
+    "shoulder_to_waist": 1.7894145929990795,
+    "shoulder_to_hip": 1.517417306821921,
     "thigh_to_waist": 0.589978912059452,
     "hip_to_waist": 1.1792501541628186,
     "calf_to_thigh": 0.7275260476087854,
-    "neck_to_waist": 0.49173628828613297,
-    "shoulder_width_norm": 0.3091111185588684,
+    "neck_to_waist": 0.4978928341267391,
+    "shoulder_width_norm": 0.30440703707979694,
     "calf_width_norm": 0.0730178008693861,
-    "chest_depth_norm": 0.14110303240292088
+    "chest_depth_norm": 0.14110231791624245
   },
   "pose_check": {
     "z": 1.1176732120513917,
     "n_components": 3,
     "n_non_central": 2,
     "arm_abduction_deg": {
-      "arm_left": 19.999986511869114,
-      "arm_right": 19.999986511869114,
+      "arm_left": 11.999996071342544,
+      "arm_right": 11.999996071342544,
       "leg_left": 7.16960932068554,
       "leg_right": 7.16960932068554
     },
@@ -908,19 +930,19 @@
       "z": 0.8050000144277772,
       "central_width": null,
       "central_depth": null,
-      "n_components": 2
+      "n_components": 4
     },
     {
       "z": 0.8150000144277773,
       "central_width": null,
       "central_depth": null,
-      "n_components": 2
+      "n_components": 8
     },
     {
       "z": 0.8250000144277773,
       "central_width": null,
       "central_depth": null,
-      "n_components": 4
+      "n_components": 8
     },
     {
       "z": 0.8350000144277773,
@@ -938,7 +960,7 @@
       "z": 0.8550000144277772,
       "central_width": 0.36864008354592775,
       "central_depth": 0.21169391056800324,
-      "n_components": 7
+      "n_components": 9
     },
     {
       "z": 0.8650000144277772,
@@ -950,25 +972,25 @@
       "z": 0.8750000144277772,
       "central_width": 0.3609767213300131,
       "central_depth": 0.2339340230904029,
-      "n_components": 9
+      "n_components": 5
     },
     {
       "z": 0.8850000144277772,
       "central_width": 0.35675456672482403,
       "central_depth": 0.24294229243089377,
-      "n_components": 7
+      "n_components": 5
     },
     {
       "z": 0.8950000144277772,
       "central_width": 0.35112076827307603,
       "central_depth": 0.24676028188655152,
-      "n_components": 5
+      "n_components": 3
     },
     {
       "z": 0.9050000144277772,
       "central_width": 0.3456478418574903,
       "central_depth": 0.25017561916522313,
-      "n_components": 5
+      "n_components": 3
     },
     {
       "z": 0.9150000144277772,
@@ -992,7 +1014,7 @@
       "z": 0.9450000144277773,
       "central_width": 0.3300068383111562,
       "central_depth": 0.2518312327244068,
-      "n_components": 5
+      "n_components": 3
     },
     {
       "z": 0.9550000144277773,
@@ -1140,7 +1162,7 @@
     },
     {
       "z": 1.195000014427777,
-      "central_width": 0.32127276421315965,
+      "central_width": 0.32125966017058205,
       "central_depth": 0.24013930837639952,
       "n_components": 3
     },
@@ -1152,163 +1174,163 @@
     },
     {
       "z": 1.215000014427777,
-      "central_width": 0.3330697257048105,
+      "central_width": 0.33270818319599094,
       "central_depth": 0.24190495941971885,
       "n_components": 3
     },
     {
       "z": 1.225000014427777,
-      "central_width": 0.33909133337194136,
+      "central_width": 0.3380371380989968,
       "central_depth": 0.24189465899491736,
       "n_components": 3
     },
     {
       "z": 1.235000014427777,
-      "central_width": 0.34504225514513115,
+      "central_width": 0.3429209408446569,
       "central_depth": 0.24332796591693456,
       "n_components": 3
     },
     {
       "z": 1.245000014427777,
-      "central_width": 0.350155263571901,
-      "central_depth": 0.24461922210211873,
+      "central_width": 0.3468951373986382,
+      "central_depth": 0.24461896058663707,
       "n_components": 3
     },
     {
       "z": 1.255000014427777,
-      "central_width": 0.35238264357389837,
-      "central_depth": 0.2454206021753594,
+      "central_width": 0.34653412144762696,
+      "central_depth": 0.24541948433076427,
       "n_components": 3
     },
     {
       "z": 1.265000014427777,
-      "central_width": 0.3541141948853189,
-      "central_depth": 0.24453351042212534,
+      "central_width": 0.34637774450180137,
+      "central_depth": 0.24453153624841673,
       "n_components": 3
     },
     {
       "z": 1.275000014427777,
-      "central_width": 0.35707996042193957,
-      "central_depth": 0.24379756385849435,
+      "central_width": 0.34791504249815464,
+      "central_depth": 0.2437237343079136,
       "n_components": 3
     },
     {
       "z": 1.2850000144277771,
-      "central_width": 0.3602955354819112,
-      "central_depth": 0.24313979459531837,
+      "central_width": 0.35077051124053193,
+      "central_depth": 0.2430895376075069,
       "n_components": 3
     },
     {
       "z": 1.2950000144277771,
-      "central_width": 0.5600036680866141,
-      "central_depth": 0.2403754825079416,
+      "central_width": 0.5342868951747123,
+      "central_depth": 0.24032640151206974,
       "n_components": 1
     },
     {
       "z": 1.3050000144277771,
-      "central_width": 0.5548091531319417,
-      "central_depth": 0.23727993196528646,
+      "central_width": 0.5330630970798109,
+      "central_depth": 0.23728231922158377,
       "n_components": 1
     },
     {
       "z": 1.3150000144277771,
-      "central_width": 0.5507297522789892,
-      "central_depth": 0.2330357142692861,
+      "central_width": 0.5324809934714272,
+      "central_depth": 0.23315728791936136,
       "n_components": 1
     },
     {
       "z": 1.3250000144277772,
-      "central_width": 0.5474111401161822,
-      "central_depth": 0.22728840103994297,
+      "central_width": 0.5321726208417924,
+      "central_depth": 0.22765600181185436,
       "n_components": 1
     },
     {
       "z": 1.3350000144277772,
-      "central_width": 0.5442658246976351,
-      "central_depth": 0.22105243477171027,
+      "central_width": 0.5317521226832336,
+      "central_depth": 0.22224586492882337,
       "n_components": 1
     },
     {
       "z": 1.3450000144277772,
-      "central_width": 0.5410054913985148,
-      "central_depth": 0.21495918999886687,
+      "central_width": 0.5311191781590345,
+      "central_depth": 0.21615638592694042,
       "n_components": 1
     },
     {
       "z": 1.3550000144277772,
-      "central_width": 0.5375351818962255,
-      "central_depth": 0.20889540247794286,
+      "central_width": 0.5295207481033162,
+      "central_depth": 0.2096876071701878,
       "n_components": 1
     },
     {
       "z": 1.3650000144277772,
-      "central_width": 0.5330015018360008,
-      "central_depth": 0.20250049184746952,
+      "central_width": 0.5277645296981281,
+      "central_depth": 0.20270883442003307,
       "n_components": 1
     },
     {
       "z": 1.3750000144277772,
-      "central_width": 0.5281608907392307,
-      "central_depth": 0.19509574747644765,
+      "central_width": 0.5230556683861957,
+      "central_depth": 0.19545561537249406,
       "n_components": 1
     },
     {
       "z": 1.3850000144277772,
-      "central_width": 0.5202916960019426,
-      "central_depth": 0.187210254427901,
+      "central_width": 0.5179162803804686,
+      "central_depth": 0.18736933329473293,
       "n_components": 1
     },
     {
       "z": 1.3950000144277772,
-      "central_width": 0.511442018755293,
-      "central_depth": 0.1784601893776862,
+      "central_width": 0.5070132701497382,
+      "central_depth": 0.1787984960699579,
       "n_components": 1
     },
     {
       "z": 1.4050000144277772,
-      "central_width": 0.4955511152609215,
-      "central_depth": 0.17024843861526015,
+      "central_width": 0.4943525610689464,
+      "central_depth": 0.17057825650880645,
       "n_components": 1
     },
     {
       "z": 1.415000014427777,
-      "central_width": 0.47892297859830346,
-      "central_depth": 0.16274651653724115,
+      "central_width": 0.4778100531819989,
+      "central_depth": 0.16307818830301835,
       "n_components": 1
     },
     {
       "z": 1.425000014427777,
-      "central_width": 0.44719198448029257,
-      "central_depth": 0.1548551037678106,
+      "central_width": 0.4479048190700333,
+      "central_depth": 0.1551699471755228,
       "n_components": 1
     },
     {
       "z": 1.435000014427777,
-      "central_width": 0.4095528972947823,
-      "central_depth": 0.14643992972590084,
+      "central_width": 0.4154901019255792,
+      "central_depth": 0.14691001751162197,
       "n_components": 1
     },
     {
       "z": 1.445000014427777,
-      "central_width": 0.3696422237536794,
-      "central_depth": 0.13706112075453344,
+      "central_width": 0.38024785502933633,
+      "central_depth": 0.13754624054129042,
       "n_components": 1
     },
     {
       "z": 1.455000014427777,
-      "central_width": 0.3155822493735364,
+      "central_width": 0.3306745053146881,
       "central_depth": 0.13124368386968005,
       "n_components": 1
     },
     {
       "z": 1.465000014427777,
-      "central_width": 0.24006731451208524,
+      "central_width": 0.2565144239094202,
       "central_depth": 0.12959720078792464,
       "n_components": 1
     },
     {
       "z": 1.475000014427777,
-      "central_width": 0.16554884297207267,
+      "central_width": 0.17001807382318468,
       "central_depth": 0.12933437317128693,
       "n_components": 1
     },
@@ -1537,28 +1559,28 @@
       "ARMATURE"
     ],
     "arm_angle_normalization": {
-      "target_deg": "20.0",
+      "target_deg": "12.0",
       "applied": {
         "left": {
           "before_deg": 41.11612179582116,
-          "after_deg": 19.999980754083722,
+          "after_deg": 11.99999305838016,
           "changed": true
         },
         "right": {
           "before_deg": 41.11612179582116,
-          "after_deg": 19.999980754083722,
+          "after_deg": 11.99999305838016,
           "changed": true
         }
       }
     }
   },
   "blender": "4.5.15 LTS",
-  "timestamp": "2026-11-04T12:36:22+0900",
+  "timestamp": "2026-11-04T13:05:39+0900",
   "character": "visitor_male",
   "variant": null,
   "subject": "visitor_male",
   "constraints_file": "C:\\Users\\dohwa\\Desktop\\MIND GYM\\assets-src\\scripts\\measure\\constraints.json",
-  "constraints_version": "0.1.0-draft",
+  "constraints_version": "0.2.0-d5",
   "checks": [
     {
       "id": "H",
@@ -1574,29 +1596,16 @@
       ]
     },
     {
-      "id": "N:shoulder_to_waist",
-      "level": "nominal",
-      "status": "info",
-      "metric": "shoulder_to_waist",
-      "desc": "어깨/허리 명목 1.25 (판정은 B6a 가 대체)",
-      "actual": 1.8170668842406272,
-      "target": 1.25,
+      "id": "VOL",
+      "level": "constraint",
+      "status": "pass",
+      "metric": "volume_m3",
+      "desc": "체적 0.069 m³ ±10% (체중/1.05 g/cm³)",
+      "actual": 0.07327524136227212,
+      "target": 0.069,
       "range": [
-        1.125,
-        1.375
-      ]
-    },
-    {
-      "id": "N:thigh_to_waist",
-      "level": "nominal",
-      "status": "fail",
-      "metric": "thigh_to_waist",
-      "desc": "허벅지/허리 명목 0.5 ±10%",
-      "actual": 0.589978912059452,
-      "target": 0.5,
-      "range": [
-        0.45,
-        0.55
+        0.06210000000000001,
+        0.07590000000000001
       ]
     },
     {
@@ -1604,18 +1613,30 @@
       "level": "constraint",
       "status": "fail",
       "metric": "shoulder_to_waist",
-      "desc": "방문자 남 Lv1 어깨/허리 1.35~1.5",
-      "actual": 1.8170668842406272,
+      "desc": "방문자 남 Lv1 어깨/허리 1.35~1.50",
+      "actual": 1.7894145929990795,
       "range": [
         1.35,
         1.5
       ]
+    },
+    {
+      "id": "B6b",
+      "level": "constraint",
+      "status": "fail",
+      "metric": "thigh_to_waist",
+      "desc": "방문자 남 Lv1 허벅지/허리 0.50~0.58",
+      "actual": 0.589978912059452,
+      "range": [
+        0.5,
+        0.58
+      ]
     }
   ],
   "checks_summary": {
-    "pass": 1,
+    "pass": 2,
     "fail": 2,
     "skip": 0,
-    "info": 1
+    "info": 0
   }
 }

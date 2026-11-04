@@ -167,8 +167,12 @@ def load_input_file(path: str, reset: bool = True):
     return ext.lstrip("."), after
 
 
-def mesh_objects(names=None):
+def mesh_objects(names=None, scene_only: bool = True):
+    """씬에 연결된 메시 객체. (glTF 임포터가 만드는 본 표시용 'Icosphere' 처럼 씬 밖 객체는 제외)"""
     objs = [o for o in bpy.data.objects if o.type == "MESH"]
+    if scene_only:
+        in_scene = [o for o in objs if o.name in bpy.context.scene.objects]
+        objs = in_scene or objs
     if names:
         objs = [o for o in objs if o.name in names]
     return objs

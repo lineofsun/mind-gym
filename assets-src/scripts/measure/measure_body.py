@@ -39,7 +39,7 @@ import mgqa_common as C  # noqa: E402
 
 MEASURE_VERSION = "0.2.0"
 ACROMION_ABOVE_JOINT = 0.03      # 견봉 높이 = 어깨 관절(Arm.head) + 3cm
-DEFAULT_ARM_ANGLE_DEG = 20.0     # 계측 전 팔 벌림 정규화 각도 (A포즈). 'none' 으로 끌 수 있다.
+DEFAULT_ARM_ANGLE_DEG = 12.0     # 계측 전 팔 벌림 정규화 각도 (A포즈, D8: 실루엣과 같은 팔 12°). 'none' 으로 끌 수 있다.
 ARM_ANGLE_WARN_DEG = 30.0        # 이보다 벌어진 팔은 어깨 창 아래쪽에서 몸통과 합쳐져 폭을 부풀린다
 
 # 키 비율 폴백 (Drillis & Contini 1966, NASA-STD-3000 성인 남성 근사). 리포트에 기록된다.
@@ -64,7 +64,10 @@ METRIC_LABELS = {
     "neck_width": "목 폭(C7)",
     "chest_depth": "몸통 두께(측면 가슴)",
     "forearm_circumference": "전완 둘레(최대)",
+    "forearm_width": "전완 최대폭",
+    "volume_m3": "체적(m³)",
     "shoulder_to_waist": "어깨/허리",
+    "shoulder_to_hip": "어깨/엉덩이",
     "thigh_to_waist": "허벅지/허리",
     "hip_to_waist": "엉덩이/허리",
     "calf_to_thigh": "종아리/허벅지",
@@ -225,13 +228,27 @@ def measure_mesh(verts: np.ndarray, tris: np.ndarray, bones: dict | None = None,
             continue
         res = bm.max_perimeter_along_bone(mesh, b["head"], b["tail"])
         if res is not None:
-            fa[side.lower()] = {"value_m": res["value"], "t": res["t"], "bone_length": res["bone_length"]}
+            fa[side.lower()] = {"value_m": res["value"], "t": res["t"], "bone_length": res["bone_length"],
+                                "max_width": res.get("max_width")}
     if fa:
         best = max(fa, key=lambda s: fa[s]["value_m"] or 0.0)
         M["forearm_circumference"] = {"value_m": fa[best]["value_m"], "side": best, "left": fa.get("left"),
                                       "right": fa.get("right"), "method": "bone-axis perpendicular slices (LeftForeArm/RightForeArm)"}
+        bw = max(fa, key=lambda s: fa[s]["max_width"] or 0.0)
+        M["forearm_width"] = {"value_m": fa[bw]["max_width"], "side": bw,
+                              "left": fa.get("left", {}).get("max_width"), "right": fa.get("right", {}).get("max_width"),
+                              "method": "max diameter (max of width/depth) of bone-axis perpendicular slices"}
     else:
         M["forearm_circumference"] = {"value_m": None, "method": "skipped: ForeArm bone not found"}
+        M["forearm_width"] = {"value_m": None, "method": "skipped: ForeArm bone not found"}
+    # 체적 (D8): 아일랜드별 |부호 부피| 합. 워터타이트가 아니면 참고용.
+    vol = mesh.volume_by_islands()
+    M["volume_m3"] = {"value_m3": vol["volume_m3"], "watertight": vol["watertight"], "boundary_edges": vol["boundary_edges"],
+                      "nonmanifold_edges": vol["nonmanifold_edges"], "n_islands": vol["n_islands"],
+                      "island_volumes_m3": vol["island_volumes_m3"], "n_verts_welded": mesh.n_welded,
+                      "method": "divergence theorem per edge-connected island (welded mesh)"}
+    if not vol["watertight"]:
+        warnings.append(f"메시가 워터타이트가 아님(경계 edge {vol['boundary_edges']}개) → 체적 {vol['volume_m3']:.4f} m³ 는 참고용")
 
     # 포즈 점검: 허리 높이에서 몸통 외 성분(팔) 개수 + 본으로 잰 팔·다리 벌림 각도
     zw = M["waist_width"]["z"] if M["waist_width"]["z"] is not None else (win["waist"]["lo"] + win["waist"]["hi"]) * 0.5
@@ -270,6 +287,7 @@ def measure_mesh(verts: np.ndarray, tris: np.ndarray, bones: dict | None = None,
 
     ratios = {
         "shoulder_to_waist": ratio("shoulder_width", "waist_width"),
+        "shoulder_to_hip": ratio("shoulder_width", "hip_width"),
         "thigh_to_waist": ratio("thigh_width", "waist_width"),
         "hip_to_waist": ratio("hip_width", "waist_width"),
         "calf_to_thigh": ratio("calf_width", "thigh_width"),
@@ -315,7 +333,8 @@ def get_metric(report: dict, name: str):
     m = report.get("measurements", {}).get(name)
     if m is None:
         return None
-    return m.get("value_m")
+    v = m.get("value_m")
+    return m.get("value_m3") if v is None else v
 
 
 def subject_key(character: str | None, variant: str | None) -> str | None:
@@ -354,6 +373,22 @@ def judge_single(report: dict, constraints: dict, character: str | None, variant
         checks.append({"id": "H", "level": "nominal", "status": "pass" if ok else "fail", "metric": "stature",
                        "desc": f"키 {target:.2f} m ±{htol*100:.0f}%", "actual": actual, "target": target,
                        "range": [target * (1 - htol), target * (1 + htol)]})
+    # 체적 (D8): 체중/1.05 g/cm³ 목표 ±10%
+    if spec.get("volume_m3"):
+        vtol = float(tol.get("volume_pct", 10)) / 100.0
+        vm = report.get("measurements", {}).get("volume_m3", {})
+        actual = vm.get("value_m3")
+        target = float(spec["volume_m3"])
+        if actual is None:
+            status = "skip"
+        else:
+            status = "pass" if abs(actual - target) / target <= vtol else "fail"
+        entry = {"id": "VOL", "level": "constraint", "status": status, "metric": "volume_m3",
+                 "desc": f"체적 {target:.3f} m³ ±{vtol*100:.0f}% (체중/1.05 g/cm³)" + ("" if vm.get("watertight", True) else " — 비워터타이트(참고용)"),
+                 "actual": actual, "target": target, "range": [target * (1 - vtol), target * (1 + vtol)]}
+        if actual is not None and not vm.get("watertight", True):
+            entry["status"] = "info"
+        checks.append(entry)
     # 명목 비율
     for metric, target in (spec.get("nominal") or {}).items():
         overridden = (spec.get("nominal_overridden_by") or {}).get(metric)
@@ -418,9 +453,12 @@ def format_report_table(report: dict) -> str:
     lines.append("|---|---:|---:|---|---|")
     lines.append(f"| 키 | {report['stature_m']:.4f} | | | 메시 Z 범위 |")
     for k in ("shoulder_width", "waist_width", "hip_width", "thigh_width", "calf_width", "neck_width", "chest_depth",
-              "forearm_circumference"):
+              "forearm_width", "forearm_circumference", "volume_m3"):
         m = M.get(k, {})
-        v = m.get("value_m")
+        v = m.get("value_m", m.get("value_m3"))
+        if k == "volume_m3" and v is not None:
+            m = dict(m, side=None)
+            m["window"] = None
         z = m.get("z")
         w = m.get("window")
         note = ""
@@ -428,8 +466,10 @@ def format_report_table(report: dict) -> str:
             note = f"{m['side']}"
             if m.get("asymmetry") is not None:
                 note += f", 비대칭 {m['asymmetry']*100:.1f}%"
-        if k == "forearm_circumference" and v is None:
+        if k in ("forearm_circumference", "forearm_width") and v is None:
             note = m.get("method", "")
+        if k == "volume_m3":
+            note = ("워터타이트" if m.get("watertight") else f"비워터타이트(경계 edge {m.get('boundary_edges')})") + f", 아일랜드 {m.get('n_islands')}"
         lines.append(f"| {METRIC_LABELS[k]} | {'—' if v is None else f'{v:.4f}'} | {'' if z is None else f'{z:.3f}'} | "
                      f"{'' if not w else f'{w[0]:.3f}~{w[1]:.3f}'} | {note} |")
     lines.append("")

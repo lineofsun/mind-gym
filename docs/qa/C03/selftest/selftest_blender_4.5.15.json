@@ -1,7 +1,7 @@
 {
   "tool": "selftest_synthetic.py",
   "toolkit_version": "0.2.0",
-  "timestamp": "2026-11-04T12:36:08+0900",
+  "timestamp": "2026-11-04T13:14:33+0900",
   "env": "blender 4.5.15 LTS",
   "numpy": "1.26.4",
   "tol_pct": 2.0,
@@ -86,7 +86,7 @@
       "landmark_method": "proportions",
       "warnings": [],
       "n_tris": 18432,
-      "elapsed_s": 1.8779265880584717
+      "elapsed_s": 3.429013729095459
     },
     {
       "case": "B numpy/bones(Mixamo 본 랜드마크)",
@@ -166,7 +166,7 @@
       "landmark_method": "bones",
       "warnings": [],
       "n_tris": 18432,
-      "elapsed_s": 2.5061261653900146
+      "elapsed_s": 2.804941177368164
     },
     {
       "case": "A3 numpy/split-vertices(삼각형별 정점 복제 → 용접)",
@@ -246,8 +246,39 @@
       "landmark_method": "bones",
       "warnings": [],
       "n_tris": 18432,
-      "elapsed_s": 2.3371639251708984,
+      "elapsed_s": 2.8109548091888428,
       "n_verts_raw": 55296
+    },
+    {
+      "case": "A4 numpy/volume(닫힌 구 r=0.25, 128x64)",
+      "pass": true,
+      "landmark_method": "n/a",
+      "n_tris": 16128,
+      "elapsed_s": null,
+      "warnings": [],
+      "rows": [
+        {
+          "metric": "volume_m3",
+          "truth": 0.06544984694978735,
+          "measured": 0.06538416299479897,
+          "err_pct": -0.10035769073496724,
+          "status": "PASS"
+        },
+        {
+          "metric": "watertight",
+          "truth": 1.0,
+          "measured": 1.0,
+          "err_pct": 0.0,
+          "status": "PASS"
+        },
+        {
+          "metric": "n_islands",
+          "truth": 1.0,
+          "measured": 1.0,
+          "err_pct": 0.0,
+          "status": "PASS"
+        }
+      ]
     },
     {
       "case": "A2 numpy/proportions 키 1.62",
@@ -327,7 +358,7 @@
       "landmark_method": "proportions",
       "warnings": [],
       "n_tris": 18432,
-      "elapsed_s": 1.7621676921844482
+      "elapsed_s": 3.302008628845215
     },
     {
       "case": "C blender/objects(아마추어 모디파이어·이동·10배 스케일·--scale 0.1)",
@@ -405,15 +436,13 @@
         }
       ],
       "landmark_method": "bones",
-      "warnings": [
-        "팔 벌림 각도 30.0° > 30.0°: 어깨 창 아래쪽에서 윗팔이 삼각근 밖으로 나와 어깨 폭이 부풀 수 있다 (--arm-angle 로 정규화 권장)"
-      ],
+      "warnings": [],
       "n_tris": 18432,
-      "elapsed_s": 2.507713556289673,
+      "elapsed_s": 4.032471418380737,
       "bones_found": 22
     },
     {
-      "case": "D blender/glb-roundtrip(내보내기→--file 임포트, 본 이름 보존, 팔 각도 30°→20° 정규화)",
+      "case": "D blender/glb-roundtrip(내보내기→--file 임포트, 본 이름 보존, 팔 각도 30°→12° 정규화)",
       "pass": true,
       "rows": [
         {
@@ -482,33 +511,51 @@
         {
           "metric": "forearm_circumference",
           "truth": 0.25132741228718347,
-          "measured": 0.25128253268929374,
-          "err_pct": -0.017857024620319954,
+          "measured": 0.251282539017516,
+          "err_pct": -0.017854506700678025,
           "status": "PASS"
         }
       ],
       "landmark_method": "bones",
       "warnings": [],
       "n_tris": 18432,
-      "elapsed_s": 2.8668947219848633,
+      "elapsed_s": 5.3601603507995605,
       "glb": "C:\\Users\\dohwa\\AppData\\Local\\Temp\\claude\\38fab8ca4d56512e\\c0b63213-a417-4d37-93ab-c89856f74b0f\\scratchpad\\selftest45\\synthetic_body.glb",
       "object_selected_by": "custom-prop:qa_role=unclothed_base",
       "armature": "synth_Rig",
       "bones_found": 22,
       "arm_angle_normalization": {
-        "target_deg": "20.0",
+        "target_deg": "12.0",
         "applied": {
           "left": {
             "before_deg": 30.000001781168113,
-            "after_deg": 20.00000072422974,
+            "after_deg": 12.000009484076163,
             "changed": true
           },
           "right": {
             "before_deg": 30.000008611356208,
-            "after_deg": 20.00000072422974,
+            "after_deg": 12.000009484076163,
             "changed": true
           }
         }
+      },
+      "volume": {
+        "value_m3": 0.08172887601821126,
+        "watertight": true,
+        "boundary_edges": 0,
+        "nonmanifold_edges": 0,
+        "n_islands": 7,
+        "island_volumes_m3": [
+          0.04519420232165035,
+          0.011911871089250573,
+          0.011911871089250571,
+          0.004181319789372661,
+          0.0032649233110138656,
+          0.0032649225306131745,
+          0.001999765887060062
+        ],
+        "n_verts_welded": 35182,
+        "method": "divergence theorem per edge-connected island (welded mesh)"
       }
     }
   ]

@@ -109,6 +109,22 @@ def run_numpy_cases(tol: float, step: float) -> list:
     res = compare("A3 numpy/split-vertices(삼각형별 정점 복제 → 용접)", rep, spec["truth"], tol, expect_forearm=True)
     res["n_verts_raw"] = int(len(sv))
     results.append(res)
+    # 체적(D8): 닫힌 구의 부피가 4/3·π·r³ 과 맞는지 (폴리곤 근사라 조금 작다)
+    import math as _m
+    r = 0.25
+    sv2, st2 = bm.sphere_mesh((0.1, -0.2, 0.3), r, segments=128, rings=64)
+    stats = bm.SliceMesh(sv2, st2).volume_by_islands()
+    truth_v = 4.0 / 3.0 * _m.pi * r ** 3
+    err_v = (stats["volume_m3"] - truth_v) / truth_v * 100.0
+    ok_v = abs(err_v) <= tol and stats["watertight"] and stats["n_islands"] == 1
+    results.append({"case": "A4 numpy/volume(닫힌 구 r=0.25, 128x64)", "pass": ok_v, "landmark_method": "n/a",
+                    "n_tris": int(len(st2)), "elapsed_s": None, "warnings": [],
+                    "rows": [{"metric": "volume_m3", "truth": truth_v, "measured": stats["volume_m3"], "err_pct": err_v,
+                              "status": "PASS" if abs(err_v) <= tol else "FAIL"},
+                             {"metric": "watertight", "truth": 1.0, "measured": 1.0 if stats["watertight"] else 0.0,
+                              "err_pct": 0.0 if stats["watertight"] else -100.0, "status": "PASS" if stats["watertight"] else "FAIL"},
+                             {"metric": "n_islands", "truth": 1.0, "measured": float(stats["n_islands"]),
+                              "err_pct": (stats["n_islands"] - 1) * 100.0, "status": "PASS" if stats["n_islands"] == 1 else "FAIL"}]})
     # 키가 다른 바디(1.62)도 폴백이 잡는지
     spec2 = bm.synthetic_body_spec(1.62)
     v2, t2 = bm.build_synthetic_body(spec2, segments=96)
@@ -214,14 +230,16 @@ def run_blender_cases(tol: float, step: float, keep_dir: str | None) -> list:
     t0 = time.time()
     rep = MB.run_blender(args)
     rep["elapsed_s"] = time.time() - t0
-    res = compare("D blender/glb-roundtrip(내보내기→--file 임포트, 본 이름 보존, 팔 각도 30°→20° 정규화)", rep, spec["truth"], tol, expect_forearm=True)
+    target_deg = MB.DEFAULT_ARM_ANGLE_DEG
+    res = compare(f"D blender/glb-roundtrip(내보내기→--file 임포트, 본 이름 보존, 팔 각도 30°→{target_deg:g}° 정규화)", rep, spec["truth"], tol, expect_forearm=True)
     res["glb"] = glb
     res["object_selected_by"] = rep["input"]["object_selected_by"]
     res["armature"] = rep["input"]["armature"]
     res["bones_found"] = len(rep["bones_found"])
     res["arm_angle_normalization"] = rep["input"]["arm_angle_normalization"]
+    res["volume"] = rep["measurements"].get("volume_m3")
     norm = rep["input"]["arm_angle_normalization"]["applied"]
-    if not norm or any(abs(v["after_deg"] - 20.0) > 0.5 for v in norm.values()):
+    if not norm or any(abs(v["after_deg"] - target_deg) > 0.5 for v in norm.values()):
         res["pass"] = False
         res["warnings"] = list(res["warnings"]) + [f"팔 각도 정규화 실패: {norm}"]
     results.append(res)

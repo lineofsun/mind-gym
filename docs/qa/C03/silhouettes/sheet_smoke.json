@@ -1,0 +1,120 @@
+{
+  "tool": "render_silhouettes.py",
+  "toolkit_version": "0.2.0",
+  "blender": "4.5.15 LTS",
+  "timestamp": "2026-11-04T13:13:16+0900",
+  "sheet": "C:\\Users\\dohwa\\AppData\\Local\\Temp\\claude\\38fab8ca4d56512e\\c0b63213-a417-4d37-93ab-c89856f74b0f\\scratchpad\\sil\\sheet.png",
+  "px_per_m": 400.0,
+  "labels": {
+    "A": "trainer_lower",
+    "B": "synthetic",
+    "C": "visitor_male"
+  },
+  "characters": {
+    "trainer_lower": {
+      "path": "C:\\Users\\dohwa\\AppData\\Local\\Temp\\claude\\38fab8ca4d56512e\\c0b63213-a417-4d37-93ab-c89856f74b0f\\scratchpad\\t06copy\\visitor-male-growth.blend",
+      "objects": [
+        "Body"
+      ],
+      "armature": "visitor_male_Rig",
+      "stature_m": 1.739999995108966,
+      "width_m": 0.6762362718582153,
+      "arm_angle_normalization": {
+        "left": {
+          "before_deg": 41.11612179582116,
+          "after_deg": 11.99999305838016,
+          "changed": true
+        },
+        "right": {
+          "before_deg": 41.11612179582116,
+          "after_deg": 11.99999305838016,
+          "changed": true
+        }
+      },
+      "single": "C:\\Users\\dohwa\\AppData\\Local\\Temp\\claude\\38fab8ca4d56512e\\c0b63213-a417-4d37-93ab-c89856f74b0f\\scratchpad\\sil\\sheet_trainer_lower.png"
+    },
+    "synthetic": {
+      "path": "C:\\Users\\dohwa\\AppData\\Local\\Temp\\claude\\38fab8ca4d56512e\\c0b63213-a417-4d37-93ab-c89856f74b0f\\scratchpad\\selftest52\\synthetic_body.glb",
+      "objects": [
+        "Body.001"
+      ],
+      "armature": "synth_Rig",
+      "stature_m": 1.7999999523162842,
+      "width_m": 0.6560624241828918,
+      "arm_angle_normalization": {
+        "left": {
+          "before_deg": 30.000001781168113,
+          "after_deg": 12.000009484076163,
+          "changed": true
+        },
+        "right": {
+          "before_deg": 30.000008611356208,
+          "after_deg": 12.000009484076163,
+          "changed": true
+        }
+      },
+      "single": "C:\\Users\\dohwa\\AppData\\Local\\Temp\\claude\\38fab8ca4d56512e\\c0b63213-a417-4d37-93ab-c89856f74b0f\\scratchpad\\sil\\sheet_synthetic.png"
+    },
+    "visitor_male": {
+      "path": "C:\\Users\\dohwa\\AppData\\Local\\Temp\\claude\\38fab8ca4d56512e\\c0b63213-a417-4d37-93ab-c89856f74b0f\\scratchpad\\t06copy\\visitor-male-growth.blend",
+      "objects": [
+        "Shoe_Right",
+        "Shoe_Left",
+        "Pupil_r",
+        "Pupil_l",
+        "Member_Socks",
+        "Member_Shorts",
+        "Member_Shirt",
+        "Iris_r",
+        "Iris_l",
+        "Hair_Cards",
+        "Eye_r",
+        "Eye_l",
+        "Body.002"
+      ],
+      "armature": "visitor_male_Rig.001",
+      "stature_m": 1.7783662960864604,
+      "width_m": 0.6762362718582153,
+      "arm_angle_normalization": {
+        "left": {
+          "before_deg": 41.11612179582116,
+          "after_deg": 11.99999305838016,
+          "changed": true
+        },
+        "right": {
+          "before_deg": 41.11612179582116,
+          "after_deg": 11.99999305838016,
+          "changed": true
+        }
+      },
+      "single": "C:\\Users\\dohwa\\AppData\\Local\\Temp\\claude\\38fab8ca4d56512e\\c0b63213-a417-4d37-93ab-c89856f74b0f\\scratchpad\\sil\\sheet_visitor_male.png"
+    }
+  },
+  "iou": {
+    "trainer_lower": {
+      "status": "fail",
+      "iou": 0.7311723550849938,
+      "iou_min": 0.85,
+      "concept": "C:\\Users\\dohwa\\Desktop\\MIND GYM\\assets-src\\characters\\trainer_lower\\concept\\front-silhouette.png",
+      "overlay": "C:\\Users\\dohwa\\AppData\\Local\\Temp\\claude\\38fab8ca4d56512e\\c0b63213-a417-4d37-93ab-c89856f74b0f\\scratchpad\\sil\\sheet_trainer_lower_iou.png",
+      "height_px": 800,
+      "width_px": 364,
+      "concept_px": 146654,
+      "render_px": 113652,
+      "intersection_px": 109942,
+      "union_px": 150364,
+      "concept_width_norm": 0.4548611111111111,
+      "render_width_norm": 0.38769230769230767,
+      "exclusions": []
+    },
+    "synthetic": {
+      "status": "skip",
+      "detail": "컨셉 실루엣 없음: C:\\Users\\dohwa\\Desktop\\MIND GYM\\assets-src\\characters\\synthetic\\concept\\front-silhouette.png"
+    },
+    "visitor_male": {
+      "status": "skip",
+      "detail": "컨셉 실루엣 없음: C:\\Users\\dohwa\\Desktop\\MIND GYM\\assets-src\\characters\\visitor_male\\concept\\front-silhouette.png"
+    }
+  },
+  "warnings": []
+}

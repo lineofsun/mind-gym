@@ -1,0 +1,40 @@
+{
+  "tool": "render_closeup.py",
+  "toolkit_version": "0.2.0",
+  "blender": "4.5.15 LTS",
+  "timestamp": "2026-11-04T13:13:42+0900",
+  "character": "visitor_male",
+  "input": "C:\\Users\\dohwa\\AppData\\Local\\Temp\\claude\\38fab8ca4d56512e\\c0b63213-a417-4d37-93ab-c89856f74b0f\\scratchpad\\t06copy\\visitor-male-growth.blend",
+  "objects": [
+    "Body"
+  ],
+  "object_selected_by": "arg:--object",
+  "armature": "visitor_male_Rig",
+  "engine": "BLENDER_EEVEE_NEXT",
+  "focus": "torso",
+  "focal_mm": 85.0,
+  "resolution": [
+    1200,
+    1200
+  ],
+  "samples": 32,
+  "distances_m": [
+    3.0,
+    6.0
+  ],
+  "outputs": [
+    {
+      "distance_m": 3.0,
+      "path": "C:\\Users\\dohwa\\AppData\\Local\\Temp\\claude\\38fab8ca4d56512e\\c0b63213-a417-4d37-93ab-c89856f74b0f\\scratchpad\\closeup\\visitor_male_lv10_closeup_3m.png"
+    },
+    {
+      "distance_m": 6.0,
+      "path": "C:\\Users\\dohwa\\AppData\\Local\\Temp\\claude\\38fab8ca4d56512e\\c0b63213-a417-4d37-93ab-c89856f74b0f\\scratchpad\\closeup\\visitor_male_lv10_closeup_6m.png"
+    }
+  ],
+  "combined": "C:\\Users\\dohwa\\AppData\\Local\\Temp\\claude\\38fab8ca4d56512e\\c0b63213-a417-4d37-93ab-c89856f74b0f\\scratchpad\\closeup\\visitor_male_lv10_closeup.png",
+  "cavity": "C:\\Users\\dohwa\\AppData\\Local\\Temp\\claude\\38fab8ca4d56512e\\c0b63213-a417-4d37-93ab-c89856f74b0f\\scratchpad\\closeup\\visitor_male_lv10_closeup_cavity_3m.png",
+  "lighting": "Posing Room: top key(warm) + 2 side rims(cool, behind) + weak fill, dark world/floor",
+  "stature_m": 1.739999995108966,
+  "warnings": []
+}

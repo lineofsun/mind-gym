@@ -1,0 +1,364 @@
+{
+  "tool": "check_glb.py",
+  "timestamp": "2026-11-04T13:07:29+0900",
+  "constraints": "C:\\Users\\dohwa\\Desktop\\MIND GYM\\assets-src\\scripts\\measure\\constraints.json",
+  "n_files": 2,
+  "n_fail": 2,
+  "files": [
+    {
+      "file": "C:\\Users\\dohwa\\AppData\\Local\\Temp\\claude\\38fab8ca4d56512e\\c0b63213-a417-4d37-93ab-c89856f74b0f\\scratchpad\\selftest52\\synthetic_body.glb",
+      "size_bytes": 2071192,
+      "asset": {
+        "generator": "Khronos glTF Blender I/O v5.2.41",
+        "version": "2.0"
+      },
+      "extensions_used": [],
+      "lod": 0,
+      "triangles": {
+        "status": "pass",
+        "budget": 45000,
+        "instanced": 18432,
+        "unique": 18432,
+        "meshes": [
+          {
+            "index": 0,
+            "name": "BodyMesh",
+            "tris": 18432,
+            "primitives": [
+              {
+                "mode": "TRIANGLES",
+                "count": 55296,
+                "tris": 18432,
+                "targets": 0,
+                "compressed": []
+              }
+            ]
+          }
+        ],
+        "detail": "18432 tris ≤ 45000"
+      },
+      "textures": [],
+      "bones": {
+        "status": "fail",
+        "n_joints": 22,
+        "n_recognized": 22,
+        "missing_core": [],
+        "missing_fingers": [
+          "LeftHandThumb1",
+          "LeftHandThumb2",
+          "LeftHandThumb3",
+          "LeftHandIndex1",
+          "LeftHandIndex2",
+          "LeftHandIndex3",
+          "LeftHandMiddle1",
+          "LeftHandMiddle2",
+          "LeftHandMiddle3",
+          "LeftHandRing1",
+          "LeftHandRing2",
+          "LeftHandRing3",
+          "LeftHandPinky1",
+          "LeftHandPinky2",
+          "LeftHandPinky3",
+          "RightHandThumb1",
+          "RightHandThumb2",
+          "RightHandThumb3",
+          "RightHandIndex1",
+          "RightHandIndex2",
+          "RightHandIndex3",
+          "RightHandMiddle1",
+          "RightHandMiddle2",
+          "RightHandMiddle3",
+          "RightHandRing1",
+          "RightHandRing2",
+          "RightHandRing3",
+          "RightHandPinky1",
+          "RightHandPinky2",
+          "RightHandPinky3"
+        ],
+        "unknown": [],
+        "non_mixamo_names": {},
+        "detail": "손가락 본 누락 30: ['LeftHandThumb1', 'LeftHandThumb2', 'LeftHandThumb3', 'LeftHandIndex1', 'LeftHandIndex2', 'LeftHandIndex3']…"
+      },
+      "blendshapes": {
+        "status": "fail",
+        "n_targets_named": 0,
+        "found": {},
+        "missing": [
+          "blink",
+          "smile",
+          "surprise",
+          "viseme_A",
+          "viseme_I",
+          "viseme_U",
+          "viseme_E",
+          "viseme_O"
+        ],
+        "per_mesh": {},
+        "detail": "누락 ['blink', 'smile', 'surprise', 'viseme_A', 'viseme_I', 'viseme_U', 'viseme_E', 'viseme_O'] (morph target 이름 없음 — Blender 내보내기 시 export_morph=True, extras 포함)"
+      },
+      "nodes": 24,
+      "animations": [],
+      "status": "fail",
+      "failed_sections": [
+        "bones",
+        "blendshapes"
+      ]
+    },
+    {
+      "file": "C:\\Users\\dohwa\\AppData\\Local\\Temp\\claude\\38fab8ca4d56512e\\c0b63213-a417-4d37-93ab-c89856f74b0f\\scratchpad\\t06copy\\visitor-male-growth.glb",
+      "size_bytes": 1992584,
+      "asset": {
+        "generator": "Khronos glTF Blender I/O v4.5.51",
+        "version": "2.0"
+      },
+      "extensions_used": [],
+      "lod": 0,
+      "triangles": {
+        "status": "pass",
+        "budget": 45000,
+        "instanced": 39116,
+        "unique": 39116,
+        "meshes": [
+          {
+            "index": 0,
+            "name": "BodyMesh",
+            "tris": 26756,
+            "primitives": [
+              {
+                "mode": "TRIANGLES",
+                "count": 80268,
+                "tris": 26756,
+                "targets": 1,
+                "compressed": []
+              }
+            ]
+          },
+          {
+            "index": 1,
+            "name": "Sphere",
+            "tris": 224,
+            "primitives": [
+              {
+                "mode": "TRIANGLES",
+                "count": 672,
+                "tris": 224,
+                "targets": 0,
+                "compressed": []
+              }
+            ]
+          },
+          {
+            "index": 2,
+            "name": "Sphere.003",
+            "tris": 224,
+            "primitives": [
+              {
+                "mode": "TRIANGLES",
+                "count": 672,
+                "tris": 224,
+                "targets": 0,
+                "compressed": []
+              }
+            ]
+          },
+          {
+            "index": 3,
+            "name": "HairCardsMesh",
+            "tris": 1152,
+            "primitives": [
+              {
+                "mode": "TRIANGLES",
+                "count": 3456,
+                "tris": 1152,
+                "targets": 0,
+                "compressed": []
+              }
+            ]
+          },
+          {
+            "index": 4,
+            "name": "Sphere.001",
+            "tris": 224,
+            "primitives": [
+              {
+                "mode": "TRIANGLES",
+                "count": 672,
+                "tris": 224,
+                "targets": 0,
+                "compressed": []
+              }
+            ]
+          },
+          {
+            "index": 5,
+            "name": "Sphere.004",
+            "tris": 224,
+            "primitives": [
+              {
+                "mode": "TRIANGLES",
+                "count": 672,
+                "tris": 224,
+                "targets": 0,
+                "compressed": []
+              }
+            ]
+          },
+          {
+            "index": 6,
+            "name": "Member_ShirtMesh",
+            "tris": 3468,
+            "primitives": [
+              {
+                "mode": "TRIANGLES",
+                "count": 10404,
+                "tris": 3468,
+                "targets": 1,
+                "compressed": []
+              }
+            ]
+          },
+          {
+            "index": 7,
+            "name": "Member_ShortsMesh",
+            "tris": 1340,
+            "primitives": [
+              {
+                "mode": "TRIANGLES",
+                "count": 4020,
+                "tris": 1340,
+                "targets": 1,
+                "compressed": []
+              }
+            ]
+          },
+          {
+            "index": 8,
+            "name": "Member_SocksMesh",
+            "tris": 4608,
+            "primitives": [
+              {
+                "mode": "TRIANGLES",
+                "count": 13824,
+                "tris": 4608,
+                "targets": 1,
+                "compressed": []
+              }
+            ]
+          },
+          {
+            "index": 9,
+            "name": "Sphere.002",
+            "tris": 224,
+            "primitives": [
+              {
+                "mode": "TRIANGLES",
+                "count": 672,
+                "tris": 224,
+                "targets": 0,
+                "compressed": []
+              }
+            ]
+          },
+          {
+            "index": 10,
+            "name": "Sphere.005",
+            "tris": 224,
+            "primitives": [
+              {
+                "mode": "TRIANGLES",
+                "count": 672,
+                "tris": 224,
+                "targets": 0,
+                "compressed": []
+              }
+            ]
+          },
+          {
+            "index": 11,
+            "name": "Sphere.006",
+            "tris": 224,
+            "primitives": [
+              {
+                "mode": "TRIANGLES",
+                "count": 672,
+                "tris": 224,
+                "targets": 0,
+                "compressed": []
+              }
+            ]
+          },
+          {
+            "index": 12,
+            "name": "Sphere.007",
+            "tris": 224,
+            "primitives": [
+              {
+                "mode": "TRIANGLES",
+                "count": 672,
+                "tris": 224,
+                "targets": 0,
+                "compressed": []
+              }
+            ]
+          }
+        ],
+        "detail": "39116 tris ≤ 45000"
+      },
+      "textures": [],
+      "bones": {
+        "status": "pass",
+        "n_joints": 53,
+        "n_recognized": 52,
+        "missing_core": [],
+        "missing_fingers": [],
+        "unknown": [
+          "Root"
+        ],
+        "non_mixamo_names": {},
+        "detail": "미인식 본 1: ['Root']"
+      },
+      "blendshapes": {
+        "status": "fail",
+        "n_targets_named": 4,
+        "found": {},
+        "missing": [
+          "blink",
+          "smile",
+          "surprise",
+          "viseme_A",
+          "viseme_I",
+          "viseme_U",
+          "viseme_E",
+          "viseme_O"
+        ],
+        "per_mesh": {
+          "BodyMesh": [
+            "Growth"
+          ],
+          "Member_ShirtMesh": [
+            "Growth"
+          ],
+          "Member_ShortsMesh": [
+            "Growth"
+          ],
+          "Member_SocksMesh": [
+            "Growth"
+          ]
+        },
+        "detail": "누락 ['blink', 'smile', 'surprise', 'viseme_A', 'viseme_I', 'viseme_U', 'viseme_E', 'viseme_O']"
+      },
+      "nodes": 67,
+      "animations": [
+        "visitor_male_Rig",
+        "Body",
+        "Member_Shirt",
+        "Member_Shorts",
+        "Member_Socks"
+      ],
+      "status": "fail",
+      "failed_sections": [
+        "blendshapes"
+      ]
+    }
+  ]
+}

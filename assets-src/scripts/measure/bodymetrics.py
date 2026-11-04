@@ -193,6 +193,45 @@ class SliceMesh:
         self.bbox_min = self.v.min(axis=0)
         self.bbox_max = self.v.max(axis=0)
 
+    def topology_stats(self) -> dict:
+        """edge 당 삼각형 수로 경계(1)·비매니폴드(>2) edge 를 센다. 용접 후 기준."""
+        counts = np.bincount(self.tri_edges.ravel(), minlength=len(self.edges))
+        return {"n_edges": int(len(self.edges)), "boundary_edges": int((counts == 1).sum()),
+                "nonmanifold_edges": int((counts > 2).sum()), "watertight": bool((counts == 1).sum() == 0)}
+
+    def volume_by_islands(self) -> dict:
+        """아일랜드(edge 로 연결된 삼각형 묶음)별 |부호 부피|(발산 정리)의 합. 닫힌 메시에서 정확하다."""
+        v0 = self.v[self.t[:, 0]]
+        v1 = self.v[self.t[:, 1]]
+        v2 = self.v[self.t[:, 2]]
+        signed = np.einsum("ij,ij->i", v0, np.cross(v1, v2)) / 6.0
+        n = len(self.t)
+        parent = list(range(n))
+
+        def find(i):
+            while parent[i] != i:
+                parent[i] = parent[parent[i]]
+                i = parent[i]
+            return i
+
+        # edge → 삼각형 목록 (2개짜리만 union)
+        order = np.argsort(self.tri_edges.ravel(), kind="stable")
+        eid = self.tri_edges.ravel()[order]
+        tid = (np.arange(n * 3) // 3)[order]
+        same = eid[1:] == eid[:-1]
+        for a, b in zip(tid[:-1][same].tolist(), tid[1:][same].tolist()):
+            ra, rb = find(a), find(b)
+            if ra != rb:
+                parent[ra] = rb
+        labels = np.fromiter((find(i) for i in range(n)), dtype=np.int64, count=n)
+        uniq, inv = np.unique(labels, return_inverse=True)
+        per_island = np.bincount(inv, weights=signed, minlength=len(uniq))
+        stats = self.topology_stats()
+        stats.update({"n_islands": int(len(uniq)), "volume_m3": float(np.abs(per_island).sum()),
+                      "volume_signed_total_m3": float(signed.sum()),
+                      "island_volumes_m3": [float(abs(x)) for x in np.sort(np.abs(per_island))[::-1][:10]]})
+        return stats
+
     @property
     def n_tris(self) -> int:
         return int(len(self.t))
@@ -392,8 +431,9 @@ def max_perimeter_along_bone(mesh: SliceMesh, head, tail, fractions=None, radius
         samples.append({"t": float(f), "perimeter": c.perimeter, "width": c.width, "depth": c.depth})
         if best is None or c.perimeter > best[0]:
             best = (c.perimeter, float(f))
+    widths = [max(s["width"], s["depth"]) for s in samples if s.get("perimeter") is not None]
     return {"value": None if best is None else best[0], "t": None if best is None else best[1], "samples": samples,
-            "bone_length": length}
+            "bone_length": length, "max_width": (max(widths) if widths else None)}
 
 
 # ---------------------------------------------------------------------------

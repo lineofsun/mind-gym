@@ -1,7 +1,7 @@
 {
   "tool": "selftest_synthetic.py",
   "toolkit_version": "0.2.0",
-  "timestamp": "2026-11-04T12:34:54+0900",
+  "timestamp": "2026-11-04T12:55:24+0900",
   "env": "python 3.14.5",
   "numpy": "2.5.2",
   "tol_pct": 2.0,
@@ -86,7 +86,7 @@
       "landmark_method": "proportions",
       "warnings": [],
       "n_tris": 18432,
-      "elapsed_s": 3.890612840652466
+      "elapsed_s": 4.475110769271851
     },
     {
       "case": "B numpy/bones(Mixamo 본 랜드마크)",
@@ -166,7 +166,7 @@
       "landmark_method": "bones",
       "warnings": [],
       "n_tris": 18432,
-      "elapsed_s": 3.2898175716400146
+      "elapsed_s": 3.784451484680176
     },
     {
       "case": "A3 numpy/split-vertices(삼각형별 정점 복제 → 용접)",
@@ -246,7 +246,7 @@
       "landmark_method": "bones",
       "warnings": [],
       "n_tris": 18432,
-      "elapsed_s": 1.1835787296295166,
+      "elapsed_s": 3.827735662460327,
       "n_verts_raw": 55296
     },
     {
@@ -327,7 +327,7 @@
       "landmark_method": "proportions",
       "warnings": [],
       "n_tris": 18432,
-      "elapsed_s": 1.1096436977386475
+      "elapsed_s": 2.5519590377807617
     }
   ]
 }

@@ -75,7 +75,20 @@ def judge_rules(constraints: dict, reports: dict) -> list:
             entry.update(status="skip", detail=f"{subj} 리포트에 {metric} 없음")
             out.append(entry)
             continue
-        if op in (">=", "<=") and "ref" in rule:
+        if rule.get("ordering"):
+            entry["ordering"] = True
+        if op == "between_ref":
+            rr = reports.get(rule["ref"])
+            refv = None if rr is None else get_metric(rr, metric)
+            if refv is None:
+                entry.update(status="skip", detail=f"비교 대상 {rule['ref']} 리포트/값 없음")
+                out.append(entry)
+                continue
+            lo, hi = float(rule["lo_factor"]) * refv, float(rule["hi_factor"]) * refv
+            ok = lo <= actual <= hi
+            entry.update(status="pass" if ok else "fail", range=[lo, hi], ref=rule["ref"], ref_value=refv,
+                         detail=f"{label} {fmt(actual)} in [{rule['lo_factor']}, {rule['hi_factor']}] × {rule['ref']}({fmt(refv)}) = [{fmt(lo)}, {fmt(hi)}]")
+        elif op in (">=", "<=") and "ref" in rule:
             rr = reports.get(rule["ref"])
             if rr is None:
                 entry.update(status="skip", detail=f"비교 대상 {rule['ref']} 리포트 없음")
@@ -142,7 +155,7 @@ def render_markdown(constraints, reports, rule_results, per_char) -> str:
     lines.append("## 지표 요약")
     lines.append("")
     cols = ["stature", "shoulder_width", "waist_width", "hip_width", "thigh_width", "calf_width", "neck_width",
-            "chest_depth", "forearm_circumference", "shoulder_to_waist", "thigh_to_waist"]
+            "chest_depth", "forearm_width", "volume_m3", "shoulder_to_waist", "shoulder_to_hip", "thigh_to_waist"]
     lines.append("| subject | " + " | ".join(METRIC_LABELS.get(c, c) for c in cols) + " | 랜드마크 |")
     lines.append("|---|" + "---:|" * len(cols) + "---|")
     for k in sorted(reports):
@@ -155,10 +168,14 @@ def render_markdown(constraints, reports, rule_results, per_char) -> str:
     lines.append("|---|---|---|---|---|")
     for e in rule_results:
         px = " (대용)" if e.get("proxy") else ""
-        lines.append(f"| {e['id']} | {e['status'].upper()} | {e.get('subject') or ''} | {e['desc']}{px} | {e.get('detail', '')} |")
+        st = e["status"].upper()
+        if e.get("ordering") and e["status"] == "fail":
+            st = "**FAIL(순서)**"
+        lines.append(f"| {e['id']} | {st} | {e.get('subject') or ''} | {e['desc']}{px} | {e.get('detail', '')} |")
     s = summarize(rule_results)
+    n_order_fail = sum(1 for e in rule_results if e.get("ordering") and e["status"] == "fail")
     lines.append("")
-    lines.append("요약: " + " · ".join(f"{k} {v}" for k, v in s.items()))
+    lines.append("요약: " + " · ".join(f"{k} {v}" for k, v in s.items()) + f" · 순서 제약 위반 {n_order_fail}")
     lines.append("")
     lines.append("## 캐릭터별 키·명목 비율·절대값 규칙")
     lines.append("")
@@ -224,7 +241,10 @@ def main():
         with open(args.md, "w", encoding="utf-8") as fh:
             fh.write(md + "\n")
         print(f"Markdown 저장: {os.path.abspath(args.md)}")
-    n_fail = result["rules_summary"].get("fail", 0) + sum(s.get("fail", 0) for s in result["per_character_summary"].values())
+    rule_ids = {r["id"] for r in constraints.get("rules", [])}
+    n_fail = result["rules_summary"].get("fail", 0) + sum(
+        1 for checks in per_char.values() for c in checks if c["status"] == "fail" and c["id"] not in rule_ids)
+    result["n_fail"] = n_fail
     print(f"\nJUDGE_RESULT {'FAIL' if n_fail else 'OK'} (fail {n_fail})")
     if n_fail and not args.no_strict:
         sys.exit(1)
