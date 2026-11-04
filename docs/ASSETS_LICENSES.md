@@ -27,3 +27,23 @@ UAL Standard ZIP SHA256: `18ff1a7215f4852b320203e8aaf02a1578b5c8eef9027fbaedfced
 베타 추가 피팅 대상은 시스템 CC0 팩의 `male_casualsuit02`, `male_casualsuit06`, `female_sportsuit01`, `shoes04`, `eyebrow001`, `short02`, `short03`, `short04`, `bob02`, `ponytail01`이다. 의상·헤어 원본 텍스처와 로고는 출력에 포함하지 않고 단색 재질을 쓴다. 눈·원형 안경·피팅 언더레이어는 프로젝트에서 생성한다.
 
 외부의 완성 캐릭터, 유료 에셋, 타사 로고·상표·실존 인물 사진은 사용하지 않았다. Mixamo 클립은 가져오지 않았다. KTX-Software 설치는 자동 승인 검토에서 거부됐으며 ADR-007 베타 범위에서 KTX2 요구가 제외됐다.
+
+## T13 공개 베이스 조사 (2026-11-04)
+
+| 항목 | 출처·저작자 | 라이선스·표기 문구 | 사용 상태 |
+|---|---|---|---|
+| Human Base Meshes v1.4.1, Body Male / Female – Realistic | [Blender 공식](https://www.blender.org/download/demo-files/), [공식 ZIP](https://download.blender.org/demo/asset-bundles/human-base-meshes/human-base-meshes-bundle-v1.4.1.zip), Dan Ulrich | CC0. `.blend` 컬렉션 메타데이터에서도 확인. 권장 출처 표기: “Body Male/Female – Realistic by Dan Ulrich, Blender Human Base Meshes v1.4.1, CC0; modified for MIND GYM.” | 사용자 승인으로 로컬 다운로드·회색 비교 렌더까지 수행. **웹 GLB에는 아직 적용 안 함** |
+
+ZIP SHA256: `811f43accbb31a88266d932f8f5563b2d13586fca0ba2693aad1f5fe582b3515` (50,643,039 bytes). 원본은 `%LOCALAPPDATA%/MIND_GYM/downloads/blender-human-base-v1.4.1-20261104-T13/`에 두며 저장소에 커밋하지 않는다. 세부 검증은 `docs/qa/T13/BASE_MESH_CANDIDATES.md`, `basemesh-download.json`, `official-base-inventory.json`, `official-base-credits.json` 참조.
+
+## T14 실내 재질·그래픽 (2026-11-04)
+
+| 항목 | 출처·저작자 | 라이선스·표기 문구 | 적용 |
+|---|---|---|---|
+| Rubber Tiles | [Poly Haven 원본](https://polyhaven.com/a/rubber_tiles), Amal Kumar | [CC0-1.0](https://polyhaven.com/license). 권장 표기: “Rubber Tiles by Amal Kumar / Poly Haven, CC0; modified for MIND GYM.” | 공식 1K Diffuse/Roughness/Normal(GL)을 MD5 대조 후 WebP 변환. 색상 맵 밝기 2.2배 조정, 고무 구역 바닥에 사용 |
+| Wooden Floor 01 | [Poly Haven 원본](https://polyhaven.com/a/wooden_floor_01), Charlotte Baglioni(스캔), Rico Cilliers(처리) | [CC0-1.0](https://polyhaven.com/license). 권장 표기: “Wooden Floor 01 by Charlotte Baglioni and Rico Cilliers / Poly Haven, CC0; modified for MIND GYM.” | 공식 1K Diffuse/Roughness/Normal(GL)을 MD5 대조 후 WebP 변환. 채도 0.72배·밝기 1.12배 조정. 요가 바닥·프리웨이트 플랫폼·카운터 상판 |
+| Beige Wall 001 | [Poly Haven 원본](https://polyhaven.com/a/beige_wall_001), Dimitrios Savva(촬영), Rico Cilliers(처리) | [CC0-1.0](https://polyhaven.com/license). 권장 표기: “Beige Wall 001 by Dimitrios Savva and Rico Cilliers / Poly Haven, CC0; modified for MIND GYM.” | 공식 1K Diffuse/Normal(GL)을 MD5 대조 후 WebP 변환. 색상 채도 0.15배·밝기 1.55배, 3m 타일링으로 도장 벽에 사용 |
+| 인조잔디 타일·1차 고무/목재 타일 | `docs/qa/T14/generate-textures.py`, `generate-turf.py` | 프로젝트에서 직접 생성한 절차적 이미지 | 1K WebP. 1차 고무/목재는 비교용 기록이며 최종 런타임에는 위 CC0 재질 사용 |
+| 구역 사인·아이콘·포인트 월·정적 안내 화면·창밖 풍경 | `web/components/world/interior/` | 프로젝트에서 직접 작성한 1K CanvasTexture 아틀라스·그래픽 | MIND GYM 전용 한글 표기와 직접 그린 기하 아이콘. 외부 레퍼런스 이미지·상표·로고 복사 없음 |
+
+다운로드 원본은 `%LOCALAPPDATA%/MIND_GYM/downloads/polyhaven-T14-20261104-1850/`와 `polyhaven-T14-wall-20261104-1858/`에 격리 보관하며 커밋하지 않는다. 다운로드한 스크립트·실행파일·`.blend`는 사용하지 않았다. 처리 스크립트는 `docs/qa/T14/process-public-textures.py`, 원본·출력 SHA256/크기는 `docs/qa/T14/public-textures.json`에 기록했다. 최종 외부 재질은 1024×1024 WebP 8장, 합계 1,066,304바이트다. Low에서는 색상만 GPU에 적용하고 Medium부터 노멀·거칠기 맵을 쓴다.
