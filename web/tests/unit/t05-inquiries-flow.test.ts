@@ -33,7 +33,7 @@ beforeAll(async () => {
   await db.query("insert into profiles(id,nickname,gender) values($1,'통합방문자','male'),($2,'다른방문자','female')", [visitor, other]);
   await db.query("insert into trainer_recipients(id,trainer_id,is_admin,display_name,telegram_user_id,telegram_chat_id) values($1,'ai_honeyram',true,'관리자A',123,123),($2,'ai_honeyram',true,'관리자B',456,456)", [adminA, adminB]);
   const repository: InquiryRepository = {
-    async nickname(userId) { return (await db.query<{ nickname: string }>("select nickname from profiles where id=$1", [userId])).rows[0].nickname; },
+    async profile(userId) { return (await db.query<{ nickname: string; gender: "male" | "female" }>("select nickname,gender from profiles where id=$1", [userId])).rows[0]; },
     async recipients(trainerId) { return (await db.query<Recipient>("select id,trainer_id from trainer_recipients where trainer_id=$1 and active and ($1<>'ai_honeyram' or is_admin)", [trainerId])).rows; },
     async create(userId, data, items) { return requireDatabaseResult(await rpc("mg_create_inquiry", [userId, data, items])); },
     async mine(userId) { return (await db.query<InquiryRow>("select * from inquiries where user_id=$1 order by created_at", [userId])).rows; },
@@ -77,6 +77,7 @@ describe("T05 §6.5 PGlite + 실제 암호화 + 텔레그램 목 통합", () => 
     expect(messages.map((message) => Number(message.chat_id)).sort()).toEqual([123, 456]);
     for (const message of messages) {
       expect(message.text).toContain("<tg-spoiler>8351</tg-spoiler>");
+      expect(message.text).toContain("성별: 남성");
       expect(message.text).not.toContain(content);
       expect(message.reply_markup?.inline_keyboard[0][0].web_app.url).toBe(`https://mindgym.test/trainer/inquiries/${created.code}`);
     }
@@ -88,7 +89,7 @@ describe("T05 §6.5 PGlite + 실제 암호화 + 텔레그램 목 통합", () => 
     await expect(service.openVisitor(visitor, created.code, "0000")).rejects.toMatchObject({ code: "PIN_LOCKED" });
     await expect(service.openVisitor(visitor, created.code, "8351")).rejects.toMatchObject({ code: "PIN_LOCKED" });
     // 방문자의 실패는 트레이너의 별도 PIN 검증을 잠그지 않는다.
-    expect((await service.openTrainer(adminA, created.code, "8351")).content).toBe(content);
+    expect(await service.openTrainer(adminA, created.code, "8351")).toMatchObject({ content, gender: "male" });
     await expect(service.openTrainer(adminB, created.code, "8351")).rejects.toMatchObject({ code: "CLAIMED" });
     // 30분 무응답에 해당하는 DB 시각 상태를 만들어 다른 관리자가 맡을 수 있는지 검증한다.
     await db.query("update inquiries set claim_expires_at=now()-interval '1 second' where id=$1", [stored.id]);

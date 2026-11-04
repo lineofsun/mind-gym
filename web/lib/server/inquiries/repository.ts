@@ -1,5 +1,5 @@
 import type { SupabaseClient } from "@supabase/supabase-js";
-import type { CreateInquiryData, DatabaseResult, InquiryRepository, InquiryRow, Recipient, ReplyReviewer } from "./types.ts";
+import type { CreateInquiryData, DatabaseResult, InquiryRepository, InquiryRow, Recipient, ReplyReviewer, InquiryProfile } from "./types.ts";
 import { InquiryError } from "./types.ts";
 import { requireDatabaseResult } from "./service.ts";
 
@@ -8,10 +8,10 @@ export class SupabaseInquiryRepository implements InquiryRepository {
   private readonly db: SupabaseClient;
   constructor(db: SupabaseClient) { this.db = db; }
 
-  async nickname(userId: string): Promise<string> {
-    const { data, error } = await this.db.from("profiles").select("nickname").eq("id", userId).single();
+  async profile(userId: string): Promise<InquiryProfile> {
+    const { data, error } = await this.db.from("profiles").select("nickname,gender").eq("id", userId).single();
     if (error || !data) throw new InquiryError("UNAUTHENTICATED", "로그인한 사용자를 확인할 수 없습니다.", 401);
-    return String(data.nickname);
+    return { nickname: String(data.nickname), ...(data.gender === "male" || data.gender === "female" ? { gender: data.gender } : {}) };
   }
 
   async recipients(trainerId: string): Promise<Recipient[]> {

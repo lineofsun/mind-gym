@@ -2,7 +2,7 @@ import { randomBytes, randomUUID } from "node:crypto";
 import type { Encryption } from "../security/crypto.ts";
 import { hashPin, verifyPin } from "../security/password.ts";
 import { InquiryError } from "./types.ts";
-import type { DatabaseResult, InquiryDetail, InquiryInput, InquiryMeta, InquiryRepository, InquiryRow, InquirySummary, OutboxPayload, ReplyInput, ReplyRow } from "./types.ts";
+import type { DatabaseResult, InquiryDetail, InquiryInput, InquiryMeta, InquiryGender, InquiryRepository, InquiryRow, InquirySummary, OutboxPayload, ReplyInput, ReplyRow } from "./types.ts";
 import { parseInquiryInput, parseReplyInput, recipientTrainer, resolveTrainer } from "./validation.ts";
 import { botContext, eligibleForBot, privateBotPayload } from "../bot/privacy.ts";
 import { BOT_GUIDE_VERSION, BOT_SCHEMA_VERSION } from "../bot/schema.ts";
@@ -64,10 +64,12 @@ export class InquiryService {
   async create(userId: string, value: unknown): Promise<InquirySummary> {
     const input: InquiryInput = parseInquiryInput(value);
     const trainer = resolveTrainer(input);
-    const [nickname, recipients] = await Promise.all([this.repository.nickname(userId), this.repository.recipients(recipientTrainer(trainer))]);
+    const [profile, recipients] = await Promise.all([this.repository.profile(userId), this.repository.recipients(recipientTrainer(trainer))]);
     if (recipients.length === 0 || (!trainer.startsWith("ai_honeyram") && recipients.length !== 1)) {
       throw new InquiryError("NO_RECIPIENT", "담당자 등록 상태를 확인한 뒤 다시 접수해 주세요.", 503);
     }
+    const { nickname, gender } = profile;
+    const storedMeta = { ...input.meta, ...(gender ? { gender } : {}) };
     const createdAt = this.now().toISOString();
     const kst = new Date(this.now().getTime() + 9 * 3_600_000);
     const code = `MG-${String(kst.getUTCFullYear()).slice(-2)}${String(kst.getUTCMonth() + 1).padStart(2, "0")}-${randomBytes(10).toString("hex").toUpperCase()}`;
@@ -75,12 +77,12 @@ export class InquiryService {
     const data = {
       public_code: code, trainer_id: trainer, category: input.category, request_type: input.meta?.requestType ?? null,
       content_enc: this.crypto.encrypt(input.content, inquiryContext(code, "content")),
-      meta_enc: input.meta ? this.crypto.encrypt(input.meta, inquiryContext(code, "meta")) : null,
+      meta_enc: Object.keys(storedMeta).length ? this.crypto.encrypt(storedMeta, inquiryContext(code, "meta")) : null,
       pin_hash: await hashPin(input.pin),
       ai_consent: input.aiConsent === true,
-      ...(jobId ? { bot_job_id: jobId, bot_payload_enc: this.crypto.encrypt(privateBotPayload(input, nickname), botContext(jobId, "payload")), guide_version: BOT_GUIDE_VERSION, answer_schema_version: BOT_SCHEMA_VERSION } : {}),
+      ...(jobId ? { bot_job_id: jobId, bot_payload_enc: this.crypto.encrypt(privateBotPayload(input, nickname, gender), botContext(jobId, "payload")), guide_version: BOT_GUIDE_VERSION, answer_schema_version: BOT_SCHEMA_VERSION } : {}),
     };
-    const payload: OutboxPayload = { code, pin: input.pin, nickname, category: input.category, trainerId: trainer, createdAt };
+    const payload: OutboxPayload = { code, pin: input.pin, nickname, ...(gender ? { gender } : {}), category: input.category, trainerId: trainer, createdAt };
     const outbox = recipients.map((recipient) => ({ recipient_id: recipient.id, payload_enc: this.crypto.encrypt(payload, outboxContext(code, recipient.id)) }));
     // Limits, recipient snapshot and encrypted outbox insertion are one database transaction.
     return inquirySummary(await this.repository.create(userId, data, outbox));
@@ -106,7 +108,7 @@ export class InquiryService {
     const valid = await verifyPin(pin, authorized.pin_hash);
     const attempt = await this.repository.attempt(authorized.id, actor, actorId, valid);
     const row = requireDatabaseResult(attempt);
-    return this.detail(row, attempt.replies ?? []);
+    return this.detail(row, attempt.replies ?? [], actor === "trainer");
   }
 
   async reply(recipientId: string, code: string, value: unknown): Promise<InquirySummary> {
@@ -120,11 +122,14 @@ export class InquiryService {
     return inquirySummary(requireDatabaseResult(result));
   }
 
-  private detail(row: InquiryRow, replies: ReplyRow[]): InquiryDetail {
+  private detail(row: InquiryRow, replies: ReplyRow[], forTrainer: boolean): InquiryDetail {
+    const stored = row.meta_enc ? this.crypto.decrypt<InquiryMeta & { gender?: InquiryGender }>(row.meta_enc, inquiryContext(row.public_code, "meta")) : {};
+    const { gender, ...meta } = stored;
     const reply = replies.length ? this.crypto.decrypt<ReplyInput>(replies[replies.length - 1].body_enc, inquiryContext(row.public_code, "reply")) : undefined;
     return {
       ...inquirySummary(row), content: this.crypto.decrypt<string>(row.content_enc, inquiryContext(row.public_code, "content")),
-      ...(row.meta_enc ? { meta: this.crypto.decrypt<InquiryMeta>(row.meta_enc, inquiryContext(row.public_code, "meta")) } : {}),
+      ...(Object.keys(meta).length ? { meta } : {}),
+      ...(forTrainer && (gender === "male" || gender === "female") ? { gender } : {}),
       ...(reply ? { answer: reply.body, ...(reply.attachments ? { attachments: reply.attachments } : {}) } : {}),
       ...(reply && row.answer_source === "ai" ? { disclaimer: AI_DISCLAIMER } : {}),
     };

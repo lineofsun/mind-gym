@@ -46,6 +46,22 @@ describe("GLB 포징 본 축 보정", () => {
       .applyEuler(model.rotation);
     expect(actualForearm.distanceTo(expectedForearm)).toBeLessThan(1e-6);
   });
+  it("T16 치비 리그는 관절을 추가하지 않고 네 팔다리 방향을 6포즈에 매핑한다", () => {
+    const model = new Group();
+    const nodes = ["arm-left", "arm-right", "leg-left", "leg-right"].map((name) => {
+      const bone = new Bone(); bone.name = name; model.add(bone); return bone;
+    });
+    const rig = createPoseRig(model);
+    expect(rig.jointCount).toBe(4);
+    for (const id of ["front_double_biceps", "back_double_biceps", "front_lat_spread", "back_lat_spread", "side_chest", "abs_and_thighs"]) {
+      const preset = getPosePreset(id); rig.apply(preset);
+      const actual = new Vector3(1, 0, 0).applyQuaternion(nodes[0].quaternion);
+      const expected = new Vector3(0, -1, 0).applyEuler(new Euler(...preset.leftArm));
+      expect(actual.distanceTo(expected)).toBeLessThan(1e-6);
+      expect(model.children).toHaveLength(4);
+    }
+    expect(getPosePreset("wave")).toEqual(getPosePreset(null));
+  });
   it("미지원 리그는 다른 노드를 회전시키지 않는다", () => {
     const model = new Group(),
       rig = createPoseRig(model);

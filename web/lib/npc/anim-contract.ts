@@ -4,7 +4,7 @@ export const COMMON_CLIPS: Record<NpcState, string[]> = {
   Idle: ["idle", "idle_1"],
   Wander: ["walk"],
   Demonstrate: ["point"],
-  Attend: ["wave"],
+  Attend: ["idle", "idle_1"],
   Talk: ["talk", "talk_1", "nod"],
   Class: ["class_cue", "seated_meditation"],
   PosingTime: ["front_double_biceps"],

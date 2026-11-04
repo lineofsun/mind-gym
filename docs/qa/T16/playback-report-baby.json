@@ -1,0 +1,141 @@
+{
+  "ready": true,
+  "results": [
+    {
+      "lod": 0,
+      "clips": [
+        {
+          "name": "idle",
+          "duration": 1.3333333730697632,
+          "invalid": 0,
+          "bounds": {
+            "min": [
+              -0.5684453122141915,
+              -2.2096675711402725e-8,
+              -0.4934395008253057
+            ],
+            "max": [
+              0.5684453214342389,
+              1.7435264969860007,
+              0.5419177884413556
+            ]
+          }
+        },
+        {
+          "name": "walk",
+          "duration": 0.6666666865348816,
+          "invalid": 0,
+          "bounds": {
+            "min": [
+              -0.5847061306573171,
+              -0.018182002890613332,
+              -0.4393451875679395
+            ],
+            "max": [
+              0.5847061397505616,
+              1.8662392047478136,
+              0.47906080393968997
+            ]
+          }
+        }
+      ],
+      "jointCount": 4,
+      "poses": [
+        {
+          "id": "front_double_biceps",
+          "invalid": 0
+        },
+        {
+          "id": "back_double_biceps",
+          "invalid": 0
+        },
+        {
+          "id": "front_lat_spread",
+          "invalid": 0
+        },
+        {
+          "id": "back_lat_spread",
+          "invalid": 0
+        },
+        {
+          "id": "side_chest",
+          "invalid": 0
+        },
+        {
+          "id": "abs_and_thighs",
+          "invalid": 0
+        }
+      ],
+      "passed": true
+    },
+    {
+      "lod": 1,
+      "clips": [
+        {
+          "name": "idle",
+          "duration": 1.3333333730697632,
+          "invalid": 0,
+          "bounds": {
+            "min": [
+              -0.5684453122141915,
+              -2.2096675711402725e-8,
+              -0.4931248267947128
+            ],
+            "max": [
+              0.5684453214342389,
+              1.7435264969860007,
+              0.5419177884413556
+            ]
+          }
+        },
+        {
+          "name": "walk",
+          "duration": 0.6666666865348816,
+          "invalid": 0,
+          "bounds": {
+            "min": [
+              -0.5847061306573171,
+              -0.018182002890613332,
+              -0.4393451875679395
+            ],
+            "max": [
+              0.5847061397505616,
+              1.8662392047478136,
+              0.47906080393968997
+            ]
+          }
+        }
+      ],
+      "jointCount": 4,
+      "poses": [
+        {
+          "id": "front_double_biceps",
+          "invalid": 0
+        },
+        {
+          "id": "back_double_biceps",
+          "invalid": 0
+        },
+        {
+          "id": "front_lat_spread",
+          "invalid": 0
+        },
+        {
+          "id": "back_lat_spread",
+          "invalid": 0
+        },
+        {
+          "id": "side_chest",
+          "invalid": 0
+        },
+        {
+          "id": "abs_and_thighs",
+          "invalid": 0
+        }
+      ],
+      "passed": true
+    }
+  ],
+  "passed": true,
+  "errors": []
+}

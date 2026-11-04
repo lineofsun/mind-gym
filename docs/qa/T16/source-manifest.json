@@ -1,0 +1,48 @@
+{
+  "author": "Kenney",
+  "license": "CC0-1.0",
+  "officialPage": "https://kenney.nl/assets/mini-characters",
+  "authorUploadPage": "https://opengameart.org/node/165679",
+  "download": "https://opengameart.org/sites/default/files/kenney_mini-characters.zip",
+  "downloadDate": "2026-11-04",
+  "selection": "CC0 rig and idle/walk; original rounded infant replacement geometry, no original glasses/hair/body mesh",
+  "files": [
+    {
+      "path": "C:\\Users\\dohwa\\AppData\\Local\\MIND_GYM\\downloads\\T16-20261104-210336\\kenney.zip",
+      "bytes": 2403165,
+      "sha256": "a95a02b556735246570549d0c4a1fcd13ea46ede18187c63d463575a56fd6e1d"
+    },
+    {
+      "path": "C:\\Users\\dohwa\\AppData\\Local\\MIND_GYM\\downloads\\T16-20261104-210336\\kenney\\Models\\GLB format\\character-male-a.glb",
+      "bytes": 246916,
+      "sha256": "77572792bfe2773b715b8cd8e18644b52b3e1f155fe10450254b50f9c364382a"
+    },
+    {
+      "path": "docs\\qa\\T16\\candidate-baby\\lod0.glb",
+      "bytes": 126176,
+      "sha256": "46885f91fabaf9586858eb36b24ed3ba6b187fb1f789b0aef65d31b8c9013973"
+    },
+    {
+      "path": "docs\\qa\\T16\\candidate-baby\\lod1.glb",
+      "bytes": 128788,
+      "sha256": "886709dff32f9fb297672286953df336e28d10d3e82feeda9bd9886913dcf317"
+    }
+  ],
+  "approval": {
+    "message": "msg_2bdc6ee16557",
+    "decision": "사용자가 b3 아기 시안을 승인: 좋아 바로 배포해",
+    "at": "2026-11-04T21:24:40+09:00"
+  },
+  "publishedModelFiles": [
+    {
+      "path": "web\\public\\models\\characters\\visitor_base\\lod0.glb",
+      "bytes": 126176,
+      "sha256": "46885f91fabaf9586858eb36b24ed3ba6b187fb1f789b0aef65d31b8c9013973"
+    },
+    {
+      "path": "web\\public\\models\\characters\\visitor_base\\lod1.glb",
+      "bytes": 128788,
+      "sha256": "886709dff32f9fb297672286953df336e28d10d3e82feeda9bd9886913dcf317"
+    }
+  ]
+}

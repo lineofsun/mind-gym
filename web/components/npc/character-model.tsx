@@ -3,7 +3,6 @@ import { useEffect, useRef, useState } from "react";
 import { useFrame } from "@react-three/fiber";
 import {
   AnimationMixer,
-  LoopOnce,
   LoopRepeat,
   Vector3,
   type Group,
@@ -39,10 +38,7 @@ function LoadedCharacter({
     mixer.stopAllAction();
     const action = clip ? mixer.clipAction(clip).reset() : null;
     if (action) {
-      action.setLoop(
-        clip!.name === "wave" ? LoopOnce : LoopRepeat,
-        clip!.name === "wave" ? 1 : Infinity,
-      );
+      action.setLoop(LoopRepeat, Infinity);
       action.clampWhenFinished = true;
       action.fadeIn(0.2).play();
     }

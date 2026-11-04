@@ -1,0 +1,29 @@
+<!doctype html><html lang="ko"><meta charset="utf-8"><title>회원 기본 모델 검토</title>
+<style>body{margin:0;background:#edf0f3;color:#263342;font-family:Arial,sans-serif}h1{margin:24px 32px 8px;font-size:25px}p{margin:0 32px 20px}#views{display:flex}figure{margin:0;text-align:center}figcaption{font-size:18px;padding:12px}canvas{display:block}</style>
+<h1>회원 공통 기본 인간 모형 · Quaternius CC0</h1><p>성별에 관계없이 동일한 회색 마네킹 · 원본 idle / walk 애니메이션 유지</p><div id="views"></div><div id="poses" style="display:grid;grid-template-columns:repeat(3,350px);width:1050px"></div>
+<script type="importmap">{"imports":{"three":"/three/build/three.module.js","three/addons/":"/three/examples/jsm/"}}</script>
+<script type="module">
+import * as T from 'three';import {GLTFLoader} from 'three/addons/loaders/GLTFLoader.js';import {MeshoptDecoder} from 'three/addons/libs/meshopt_decoder.module.js';import {applyCharacterToonMaterials} from '/material.js';import {createPoseRig} from '/rig.js';import {getPosePreset} from '/presets.ts';
+const renderer=new T.WebGLRenderer({antialias:true,preserveDrawingBuffer:true});renderer.setSize(350,560);renderer.setPixelRatio(1);
+const scene=new T.Scene();scene.background=new T.Color('#edf0f3');scene.add(new T.HemisphereLight(0xffffff,0x647287,2));const light=new T.DirectionalLight(0xffffff,2);light.position.set(3,4,5);scene.add(light);
+const camera=new T.PerspectiveCamera(30,350/560,.01,50),loader=new GLTFLoader().setMeshoptDecoder(MeshoptDecoder);
+const variant=new URLSearchParams(location.search).get('variant');if(variant==='b'){document.querySelector('h1').textContent='회원 공통 기본 인간 모형 · Kenney CC0';document.querySelector('p').textContent='성별에 관계없이 동일한 미니 캐릭터 · 원본 idle / walk 유지 · 짧은 팔과 다리의 치비 비율';}
+if(variant==='baby'){document.querySelector('h1').textContent='회원 공통 아기 캐릭터 · 수정 시안';document.querySelector('p').textContent='밝은 피부 · 안경 없음 · 둥근 큰 머리와 짧은 팔다리 · Kenney CC0 리그/보행 + 새로 만든 외형';}
+const results=[];
+try{
+ for(const lod of [0,1]){
+  const gltf=await loader.loadAsync(`/model/lod${lod}.glb`);applyCharacterToonMaterials(gltf.scene);scene.add(gltf.scene);const mixer=new T.AnimationMixer(gltf.scene),meshes=[];gltf.scene.traverse(n=>{if(n.isMesh)meshes.push(n)});
+  const point=new T.Vector3(),clips=[];
+  for(const clip of gltf.animations){mixer.stopAllAction();mixer.clipAction(clip).play();let invalid=0;const bounds=new T.Box3();
+   for(let t=0;t<=clip.duration;t+=1/30){mixer.setTime(t);scene.updateMatrixWorld(true);for(const mesh of meshes){mesh.skeleton?.update();for(let v=0;v<mesh.geometry.attributes.position.count;v++){mesh.getVertexPosition(v,point).applyMatrix4(mesh.matrixWorld);if(!point.toArray().every(Number.isFinite))invalid++;else bounds.expandByPoint(point);}}}
+   clips.push({name:clip.name,duration:clip.duration,invalid,bounds:{min:bounds.min.toArray(),max:bounds.max.toArray()}});
+  }
+  const capture=(clipName,time,angle,label)=>{mixer.stopAllAction();mixer.clipAction(gltf.animations.find(c=>c.name===clipName)).play();mixer.setTime(time);scene.updateMatrixWorld(true);camera.position.set(Math.sin(angle)*(variant==='baby'?5:variant==='b'?6.5:4),1.0,Math.cos(angle)*(variant==='baby'?5:variant==='b'?6.5:4));camera.lookAt(0,.88,0);renderer.render(scene,camera);const figure=document.createElement('figure'),img=document.createElement('img');img.src=renderer.domElement.toDataURL();img.width=350;img.height=560;figure.append(img);const caption=document.createElement('figcaption');caption.textContent=label;figure.append(caption);document.querySelector('#views').append(figure);};
+  if(lod===0){const walk=gltf.animations.find(c=>c.name==='walk');capture('idle',.4,0,'정면 · idle');capture('idle',.4,Math.PI/2,'측면 · idle');capture('walk',walk.duration*.1,Math.PI/5,'보행 · 첫 번째 지지 발');capture('walk',walk.duration*.6,Math.PI/5,'보행 · 반대쪽 지지 발');}
+  mixer.stopAllAction();scene.updateMatrixWorld(true);const rig=createPoseRig(gltf.scene);const poses=[];
+  for(const id of ['front_double_biceps','back_double_biceps','front_lat_spread','back_lat_spread','side_chest','abs_and_thighs']){rig.apply(getPosePreset(id));scene.updateMatrixWorld(true);let invalid=0;for(const m of meshes){m.skeleton?.update();for(let i=0;i<m.geometry.attributes.position.count;i++){m.getVertexPosition(i,point);if(!point.toArray().every(Number.isFinite))invalid++;}}poses.push({id,invalid});if(lod===0){gltf.scene.rotation.y=getPosePreset(id).yaw;camera.position.set(0,1,variant==='baby'?5:variant==='b'?6.5:4);camera.lookAt(0,.88,0);renderer.render(scene,camera);const figure=document.createElement('figure'),img=document.createElement('img');img.src=renderer.domElement.toDataURL();figure.append(img);const caption=document.createElement('figcaption');caption.textContent=id;figure.append(caption);document.querySelector('#poses').append(figure);gltf.scene.rotation.y=0;}}
+  results.push({lod,clips,jointCount:rig.jointCount,poses,passed:(rig.jointCount===(variant!=='a'?4:6))&&poses.every(p=>p.invalid===0)&&clips.every(c=>c.invalid===0&&c.bounds.max[1]<2.5&&c.bounds.min[1]>-.3)});scene.remove(gltf.scene);
+ }
+ window.result={ready:true,results,passed:results.every(r=>r.passed)};
+}catch(error){window.result={ready:true,passed:false,error:String(error)}}
+</script></html>

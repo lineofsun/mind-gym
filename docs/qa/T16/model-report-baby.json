@@ -1,0 +1,62 @@
+[
+  {
+    "lod": 0,
+    "babyReport": {
+      "geometry": "original rounded infant",
+      "sourceRig": "Kenney Mini Characters",
+      "accessories": "none",
+      "armLengthSourceUnits": 0.12
+    },
+    "waistVertices": 0,
+    "triangles": 7588,
+    "bytes": 126176,
+    "sourceBounds": {
+      "min": [
+        -0.22499999403953552,
+        0.0010000000474974513,
+        -0.16899999976158142
+      ],
+      "max": [
+        0.22499999403953552,
+        0.6899999976158142,
+        0.18967406451702118
+      ]
+    },
+    "scale": 2.525399138085589,
+    "clips": [
+      "idle",
+      "walk"
+    ],
+    "textures": 0
+  },
+  {
+    "lod": 1,
+    "babyReport": {
+      "geometry": "original rounded infant",
+      "sourceRig": "Kenney Mini Characters",
+      "accessories": "none",
+      "armLengthSourceUnits": 0.12
+    },
+    "waistVertices": 0,
+    "triangles": 5668,
+    "bytes": 128788,
+    "sourceBounds": {
+      "min": [
+        -0.22499999403953552,
+        0.0010000000474974513,
+        -0.16899999976158142
+      ],
+      "max": [
+        0.22499999403953552,
+        0.6899999976158142,
+        0.18967406451702118
+      ]
+    },
+    "scale": 2.525399138085589,
+    "clips": [
+      "idle",
+      "walk"
+    ],
+    "textures": 0
+  }
+]

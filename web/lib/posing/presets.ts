@@ -60,7 +60,7 @@ const presets: Record<string, Partial<PosePreset>> = {
   vacuum: arms(160, 120),
   lat_spread: arms(48, 112),
   quad_flex: { ...arms(28, 8), leftThigh: [-0.22, 0, 0.13] },
-  wave: { rightArm: [0, 0, -2.5], rightForeArm: [0, 0, -0.6] },
+  wave: {}, // Legacy routine cue: neutral stance, no raised-hand greeting.
   nod: {},
 };
 /** 시각적 학습용 본 회전 프리셋이며 근육·관절 정밀 시뮬레이션은 아닙니다. */

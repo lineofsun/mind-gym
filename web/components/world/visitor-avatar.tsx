@@ -18,25 +18,21 @@ function dispose(model: GLTF) {
 
 export function VisitorAvatar({
   nickname = "방문자",
-  gender = "male",
 }: WorldCanvasProps) {
   const low = useWorldValue((s) => s.quality === "low");
   return (
     <VisitorModel
-      key={`${gender}:${low}`}
+      key={String(low)}
       nickname={nickname}
-      gender={gender}
       low={low}
     />
   );
 }
 function VisitorModel({
   nickname,
-  gender,
   low,
 }: {
   nickname: string;
-  gender: string;
   low: boolean;
 }) {
   const root = useRef<Group>(null);
@@ -67,7 +63,7 @@ function VisitorModel({
     let loaded: GLTF | null = null;
     const loader = new GLTFLoader().setMeshoptDecoder(MeshoptDecoder);
     void loader
-      .loadAsync(`/models/characters/visitor_${gender}/lod${low ? 1 : 0}.glb`)
+      .loadAsync(`/models/characters/visitor_base/lod${low ? 1 : 0}.glb`)
       .then((asset) => {
         if (!active) return dispose(asset);
         loaded = asset;
@@ -81,7 +77,7 @@ function VisitorModel({
       active = false;
       if (loaded) dispose(loaded);
     };
-  }, [gender, low]);
+  }, [low]);
   useEffect(() => {
     root.current?.traverse((node) => node.layers.set(1));
     if (!model) return;

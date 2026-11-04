@@ -1,0 +1,50 @@
+[
+  {
+    "file": "web/public/models/characters/trainer_free/lod0.glb",
+    "head": "aaa0fabd46f8828735ccdd6684b67a6329ea29f1",
+    "current": "aaa0fabd46f8828735ccdd6684b67a6329ea29f1",
+    "unchanged": true
+  },
+  {
+    "file": "web/public/models/characters/trainer_free/lod1.glb",
+    "head": "d287c2994b6077c39840e4a996528f63776bbf69",
+    "current": "d287c2994b6077c39840e4a996528f63776bbf69",
+    "unchanged": true
+  },
+  {
+    "file": "web/public/models/characters/trainer_lower/lod0.glb",
+    "head": "0334651147184b1e74fb2ecf1e44113830d69c03",
+    "current": "0334651147184b1e74fb2ecf1e44113830d69c03",
+    "unchanged": true
+  },
+  {
+    "file": "web/public/models/characters/trainer_lower/lod1.glb",
+    "head": "d64483e7c910dd8f2840d12982752f850895cdfc",
+    "current": "d64483e7c910dd8f2840d12982752f850895cdfc",
+    "unchanged": true
+  },
+  {
+    "file": "web/public/models/characters/trainer_upper/lod0.glb",
+    "head": "abcd68ec15afbea4b2c4d538e8d61d0941f46680",
+    "current": "abcd68ec15afbea4b2c4d538e8d61d0941f46680",
+    "unchanged": true
+  },
+  {
+    "file": "web/public/models/characters/trainer_upper/lod1.glb",
+    "head": "03e8ae086b11025a675b10e8df7506ca92d0f8c0",
+    "current": "03e8ae086b11025a675b10e8df7506ca92d0f8c0",
+    "unchanged": true
+  },
+  {
+    "file": "web/public/models/characters/trainer_yoga/lod0.glb",
+    "head": "ba20d675e91bf500e021cb55382a719c5ca2025f",
+    "current": "ba20d675e91bf500e021cb55382a719c5ca2025f",
+    "unchanged": true
+  },
+  {
+    "file": "web/public/models/characters/trainer_yoga/lod1.glb",
+    "head": "38cba5924eee76c9bb1baa379926a324778fee7d",
+    "current": "38cba5924eee76c9bb1baa379926a324778fee7d",
+    "unchanged": true
+  }
+]

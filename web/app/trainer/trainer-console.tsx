@@ -9,7 +9,7 @@ import type { InquiryAttachment, InquiryDetail, InquirySummary, Meal } from "../
 
 type TrainerSession = { authenticated: boolean; trainerId?: string; displayName?: string; isAdmin?: boolean };
 type Exercise = { id: string; name: string };
-type TrainerDetail = InquiryDetail & { answerSource?: "ai" | "human"; answerVersion?: number;
+type TrainerDetail = InquiryDetail & { gender?: "male" | "female"; answerSource?: "ai" | "human"; answerVersion?: number;
   reviewStatus?: "unreviewed" | "reviewed" | "edited" | "retracted" };
 type DietEntry = { meal: Meal; foodName: string; kcal: number; carbG: number; proteinG: number; fatG: number };
 type RoutineEntry = { day: string; exerciseId: string; sets: number; reps: string; restSec: number };
@@ -190,6 +190,7 @@ export function TrainerConsole({ initialCode = "" }: { initialCode?: string }) {
         {detail && <section className="mt-8" aria-labelledby="inquiry-detail-title">
           <div className="border-b border-white/15 pb-6"><h2 id="inquiry-detail-title" className="text-xl font-semibold">{categoryLabels[detail.category]} 문의</h2>
             {detail.answerSource === "ai" && <p className="mt-4 rounded-lg border border-[var(--mg-violet)] p-3 text-sm" role="status">AI 작성 답변 · v{detail.answerVersion ?? 1} · {detail.reviewStatus === "reviewed" ? "관리자 검토됨" : detail.reviewStatus === "edited" ? "관리자 수정됨" : detail.reviewStatus === "retracted" ? "철회 후 검토 중" : "관리자 미검토"}{session.isAdmin && <Link className="ml-3 underline underline-offset-4" href="/admin">AI 초안 수정·철회</Link>}</p>}
+            {detail.gender && <p className="mt-4 text-sm">성별: {detail.gender === "male" ? "남성" : "여성"}</p>}
             <p className="mt-4 whitespace-pre-wrap break-words leading-8">{detail.content}</p>
             {detail.meta && <dl className="mt-5 grid grid-cols-[auto_minmax(0,1fr)] gap-x-4 gap-y-2 text-sm">
               {Object.entries(detail.meta).filter(([key]) => key !== "trainerId").map(([key, value]) => <InfoField key={key} name={key} value={value} />)}

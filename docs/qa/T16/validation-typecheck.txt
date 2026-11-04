@@ -1,0 +1,3 @@
+$ pnpm -C web typecheck  [2026-11-04T21:28:44]
+$ tsc --noEmit
+exit=0 seconds=11.2 freeMB=1720

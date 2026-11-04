@@ -93,8 +93,7 @@ function useCharacterModel(id: string | undefined, color: string) {
       trainer_upper: 1.79,
       trainer_free: 1.76,
       trainer_yoga: 1.65,
-      visitor_male: 1.74,
-      visitor_female: 1.62,
+      visitor_base: 1.74,
     };
     const factor = size.y > 0 ? (heights[id ?? ""] ?? 1.78) / size.y : 1;
     object.scale.multiplyScalar(factor);
@@ -170,7 +169,6 @@ function useCharacterModel(id: string | undefined, color: string) {
 export function PosingAvatar({
   poseId = null,
   color = "#4bb9ca",
-  gender = "male",
   npcId,
   hideHead = false,
   instant = false,
@@ -178,7 +176,7 @@ export function PosingAvatar({
   mirror = false,
 }: PosingAvatarProps) {
   const root = useRef<Group>(null);
-  const model = useCharacterModel(npcId ?? `visitor_${gender}`, color);
+  const model = useCharacterModel(npcId ?? "visitor_base", color);
   const rig = useMemo(() => (model ? createPoseRig(model) : null), [model]);
   const preset = useMemo(
     () => getPosePreset(poseId, { facing, mirror }),
@@ -218,7 +216,7 @@ export function PosingAvatar({
     rig?.apply(preset, speed);
   }, -0.6);
   const shoulder =
-    gender === "female" ? 0.22 : npcId === "trainer_free" ? 0.3 : 0.26;
+    npcId === "trainer_free" ? 0.3 : 0.26;
   return (
     <group ref={root} name="posing-avatar-rig">
       {model ? (
@@ -237,7 +235,7 @@ export function PosingAvatar({
             color="#263f55"
           />
           <group name="posing-head" visible={!hideHead}>
-            <PosingHeadBatch female={gender === "female"} />
+            <PosingHeadBatch female={false} />
           </group>
           {([1, -1] as const).map((side) => (
             <group key={side}>

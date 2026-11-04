@@ -8,7 +8,7 @@ type Job = { id: string; code: string; status: string; stage: string; createdAt:
   validation?: unknown; reviewStatus?: string; answerVersion?: number };
 type Queue = { settings: { autoPublish: boolean; dailyCap: number };
   bridge: { online: boolean; lastHeartbeat: string | null }; jobs: Job[] };
-type OpenedAnswer = { code: string; answer: Record<string, unknown> | null; validation: unknown };
+type OpenedAnswer = { gender?: "male" | "female"; code: string; answer: Record<string, unknown> | null; validation: unknown };
 type Action = "approve" | "edit" | "retract" | "retry";
 type Nutrition = { weightKg: number; tdeeKcal: number; tdeeRationale: string; dailyKcal: number; proteinG: number };
 const statusLabels: Record<string, string> = { queued: "대기열", claimed: "답변 작성 중", answered: "검사 중", held: "승인 대기",
@@ -138,6 +138,7 @@ export function BotAdminPanel() {
                 <Button type="submit" disabled={busy}>AI 초안 열기</Button>
               </form>
               {opened && <div className="mt-6 grid gap-5">
+                {opened.gender && <p className="text-sm">성별: {opened.gender === "male" ? "남성" : "여성"}</p>}
                 <ValidationSummary validation={opened.validation} />
                 {opened.answer ? <>
                   <label className="grid gap-2">AI 답변 내용<textarea className="mg-input min-h-48" value={answerText} maxLength={10000} onChange={(event) => setAnswerText(event.target.value)} /></label>

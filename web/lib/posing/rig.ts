@@ -3,12 +3,12 @@ import type { Object3D } from "three";
 import type { PosePreset } from "./presets.ts";
 
 const aliases = {
-  leftArm: ["LeftArm", "upper_arm.L"],
-  rightArm: ["RightArm", "upper_arm.R"],
+  leftArm: ["LeftArm", "upper_arm.L", "arm-left"],
+  rightArm: ["RightArm", "upper_arm.R", "arm-right"],
   leftForeArm: ["LeftForeArm", "forearm.L"],
   rightForeArm: ["RightForeArm", "forearm.R"],
-  leftThigh: ["LeftUpLeg", "thigh.L"],
-  rightThigh: ["RightUpLeg", "thigh.R"],
+  leftThigh: ["LeftUpLeg", "thigh.L", "leg-left"],
+  rightThigh: ["RightUpLeg", "thigh.R", "leg-right"],
 } as const;
 type JointName = keyof typeof aliases;
 const children: Record<JointName, readonly string[]> = {
@@ -43,9 +43,14 @@ export function createPoseRig(model: Object3D) {
   for (const name of names) {
     const bone = nodes.find((node) => matches(node.name, aliases[name]));
     const child = nodes.find((node) => matches(node.name, children[name]));
-    if (!bone || !child || !bone.parent) continue;
+    if (!bone || !bone.parent) continue;
+    // Kenney Mini has rigid limbs without elbows/knees. Preserve that topology;
+    // the approved beta poses rotate the four limbs without inventing joints.
+    const rigidDirection = bone.name === "arm-left" ? [1, 0, 0] : bone.name === "arm-right" ? [-1, 0, 0] : /^leg-(left|right)$/.test(bone.name) ? [0, -1, 0] : null;
+    if (!child && !rigidDirection) continue;
     bone.getWorldPosition(origin);
-    child.getWorldPosition(tip);
+    if (child) child.getWorldPosition(tip);
+    else bone.localToWorld(tip.set(rigidDirection![0], rigidDirection![1], rigidDirection![2]));
     if (tip.distanceToSquared(origin) < 1e-8) continue;
     bindings.push({
       name,

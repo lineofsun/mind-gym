@@ -37,7 +37,8 @@ class MockRepository implements InquiryRepository {
   claimed: string | undefined;
   createdData: CreateInquiryData | undefined;
   requestedTrainer = "";
-  async nickname() { return "근손실방지"; }
+  gender: "male" | "female" | undefined = "male";
+  async profile() { return { nickname: "근손실방지", gender: this.gender }; }
   async recipients(trainerId: string) {
     this.requestedTrainer = trainerId;
     return trainerId === "ai_honeyram" ? [{ id: admin, trainer_id: trainerId }, { id: "admin-two", trainer_id: trainerId }] : [{ id: "free-trainer", trainer_id: trainerId }];
@@ -135,6 +136,38 @@ describe("T05 inquiry service integration with mocked persistence and notificati
   beforeEach(() => {
     repository = new MockRepository();
     service = new InquiryService(repository, { crypto, now, exerciseIds: new Set(["back-squat"]) });
+  });
+
+  it.each(["male", "female", undefined] as const)("T16 profile gender %s stays inside authorized inquiry paths", async (gender) => {
+    repository.gender = gender;
+    const result = await service.create(visitor, { ...inquiry, aiConsent: true });
+    expect(result).not.toHaveProperty("gender");
+    expect((await service.mine(visitor))[0]).not.toHaveProperty("gender");
+    const notification = crypto.decrypt<OutboxPayload>(repository.outbox[0].payload_enc, outboxContext(result.code, admin));
+    expect(notification.gender).toBe(gender);
+    const message = inquiryMessage(101, notification, "https://mindgym.test").text;
+    if (gender) expect(message).toContain(`성별: ${gender === "male" ? "남성" : "여성"}`);
+    else expect(message).not.toContain("성별:");
+    const opened = await service.openTrainer(admin, result.code, inquiry.pin);
+    expect(opened.gender).toBe(gender);
+    expect(opened.meta).not.toHaveProperty("gender");
+    const visitorDetail = await service.openVisitor(visitor, result.code, inquiry.pin);
+    expect(visitorDetail).not.toHaveProperty("gender");
+    expect(visitorDetail.meta).not.toHaveProperty("gender");
+    const data = repository.createdData!;
+    const payload = crypto.decrypt<Record<string, unknown>>(data.bot_payload_enc!, botContext(data.bot_job_id!, "payload"));
+    expect(payload.gender).toBe(gender === "male" ? "남성" : gender === "female" ? "여성" : undefined);
+    expect(payload).not.toHaveProperty("nickname");
+    expect(() => parseInquiryInput({ ...inquiry, meta: { ...inquiry.meta, gender: "female" } })).toThrow();
+  });
+
+  it("T16 old encrypted meta without gender remains readable", async () => {
+    repository.gender = undefined;
+    const result = await service.create(visitor, { ...inquiry, meta: undefined });
+    expect(repository.rows[0].meta_enc).toBeNull();
+    const opened = await service.openTrainer("free-trainer", result.code, inquiry.pin);
+    expect(opened).not.toHaveProperty("gender");
+    expect(opened).not.toHaveProperty("meta");
   });
 
   it("creates encrypted records/outbox, opens with PIN, claims once, replies and opens visitor answer", async () => {

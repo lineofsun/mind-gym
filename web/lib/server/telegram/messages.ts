@@ -5,7 +5,7 @@ export interface TelegramMessage {
   protect_content: true;
   reply_markup?: { inline_keyboard: Array<Array<{ text: string; web_app: { url: string } }>> };
 }
-export interface InquiryNotification { code: string; pin: string; nickname: string; category: string; trainerId: string; createdAt: string }
+export interface InquiryNotification { gender?: "male" | "female"; code: string; pin: string; nickname: string; category: string; trainerId: string; createdAt: string }
 export function escapeHtml(text: string) { return text.replaceAll("&", "&amp;").replaceAll("<", "&lt;").replaceAll(">", "&gt;").replaceAll('"', "&quot;"); }
 export function inquiryMessage(chatId: number | string, data: InquiryNotification, origin: string): TelegramMessage {
   if (!/^\d{4,6}$/.test(data.pin)) throw new Error("INVALID_PIN_PAYLOAD");
@@ -13,7 +13,7 @@ export function inquiryMessage(chatId: number | string, data: InquiryNotificatio
   if (url.protocol !== "https:") throw new Error("TELEGRAM_HTTPS_REQUIRED");
   const labels: Record<string,string> = { exercise: "운동법", diet: "식단", pain: "통증/부상", other: "기타", cardio: "유산소" };
   return { chat_id: chatId, parse_mode: "HTML", protect_content: true,
-    text: `🏋️ [MIND GYM] 새 고민이 접수됐어요\n담당: ${escapeHtml(data.trainerId)}\n접수번호: ${escapeHtml(data.code)}\n닉네임: ${escapeHtml(data.nickname)} · 분류: ${escapeHtml(labels[data.category] ?? data.category)}\n접수: ${escapeHtml(new Date(data.createdAt).toLocaleString("ko-KR", { timeZone: "Asia/Seoul" }))}\n열람 비밀번호: <tg-spoiler>${data.pin}</tg-spoiler>`,
+    text: `🏋️ [MIND GYM] 새 고민이 접수됐어요\n담당: ${escapeHtml(data.trainerId)}\n접수번호: ${escapeHtml(data.code)}\n닉네임: ${escapeHtml(data.nickname)} · 분류: ${escapeHtml(labels[data.category] ?? data.category)}${data.gender === "male" ? "\n성별: 남성" : data.gender === "female" ? "\n성별: 여성" : ""}\n접수: ${escapeHtml(new Date(data.createdAt).toLocaleString("ko-KR", { timeZone: "Asia/Seoul" }))}\n열람 비밀번호: <tg-spoiler>${data.pin}</tg-spoiler>`,
     reply_markup: { inline_keyboard: [[{ text: "🔐 열람·답변하기", web_app: { url: url.href } }]] },
   };
 }

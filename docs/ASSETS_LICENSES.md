@@ -71,3 +71,14 @@ ZIP SHA256: `811f43accbb31a88266d932f8f5563b2d13586fca0ba2693aad1f5fe582b3515` (
 원본은 `%LOCALAPPDATA%/MIND_GYM/downloads/3dassets/20261104-T15/`와 `kenney/20261104-T15/`에 격리하며 커밋하지 않았다. 외부에서 받은 실행 파일·스크립트·Blender 파일은 실행하지 않았다. Kenney ZIP SHA256: `e67652d0932cee41683f74711c03d3e192a2af9979ef8e6b237711f5482d46b0`. ND·NC·에디토리얼 에셋은 포함하지 않았다.
 
 모델은 정적 인테리어용이다. 일부 길이·두께를 일반적인 치수로 보정하고 로잉머신의 레일 받침 간극에 12삼각형 지지대를 추가했다. 실제 제조사 실측 치수·운동 동작·충돌체는 제공하지 않는다. 최종 앞뒤 GLB 렌더에서 실존 브랜드 로고·상표 문자는 발견되지 않았다. 원본은 단색 재질이므로 1K 상한보다 작은 256×256 무손실 WebP 팔레트 두 장으로 색·금속·거칠기를 표현하며, 필수 저작자 표기 의무가 없는 CC0에도 출처 문구를 남긴다.
+
+
+## T16 회원 단일 아기 캐릭터 (2026-11-04)
+
+- 공개 기반: **Kenney Mini Characters 1 (1.0)**, Kenney, [공식 페이지](https://kenney.nl/assets/mini-characters), [저자 OpenGameArt 배포 페이지](https://opengameart.org/node/165679), [직접 ZIP](https://opengameart.org/sites/default/files/kenney_mini-characters.zip).
+- 라이선스: **CC0 1.0**. 공식 페이지와 ZIP의 License.txt를 대조했으며 사본은 `docs/qa/T16/LICENSE-Kenney.txt`, 원본/출력 해시는 `docs/qa/T16/source-manifest.json`이다. 로그인·결제·계정 생성 없이 다운로드했다.
+- 사용: `character-male-a.glb`의 7관절 리그와 원본 `idle`, `walk` 클립만 공통 회원 캐릭터에 사용. 파일의 원래 성별 이름은 회원 성별과 연결하지 않는다.
+- 외형: 안경 있는 Kenney 초기 후보는 사용자 거절로 폐기. `docs/qa/T16/baby-mesh.cjs`가 밝은 피부, 둥근 머리, 짧은 팔다리, 민트색 옷의 오리지널 아기 메시를 생성하며 원본 외형 메시·안경은 사용하지 않는다. 참고 게임의 캐릭터나 로고를 복사하지 않았다.
+- 변환: 미사용 클립 제거, 1.74m 기준 정규화, meshopt 압축. 최종 아기 후보는 단색 재질이라 이미지 텍스처가 없으며 WebP 변환할 이미지도 없다. 포징은 원본에 팔꿈치/무릎이 없는 구조를 유지한 4개 팔다리 방향 표현(사용자/코디네이터 승인 베타 단순화)이다.
+- 원본 격리: `%LOCALAPPDATA%/MIND_GYM/downloads/T16-20261104-210336/`. ZIP의 실행파일·스크립트·Blender 파일은 실행하지 않았으며 원본은 커밋하지 않는다. 기존 회원 GLB 4개는 같은 폴더의 `previous-visitors/`에 백업했다.
+- Quaternius Universal Animation Library(CC0) 회색 마네킹은 비교만 했으며 최종 배포에 포함하지 않는다. NPC 원본 GLB·재질은 변경하지 않는다.

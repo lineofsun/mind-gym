@@ -1,7 +1,8 @@
-import type { InquiryInput, InquiryMeta } from "../inquiries/types.ts";
+import type { InquiryInput, InquiryMeta, InquiryGender } from "../inquiries/types.ts";
 import { BOT_GUIDE_VERSION, BOT_SCHEMA_VERSION } from "./schema.ts";
 
 export interface BotPayload {
+  gender?: "남성" | "여성";
   category: string;
   content: string;
   meta: Omit<InquiryMeta, "trainerId">;
@@ -34,7 +35,7 @@ export function experienceLevel(value?: string): "beginner" | "intermediate" {
   return /중급|intermediate/i.test(value) ? "intermediate" : "beginner";
 }
 
-export function privateBotPayload(input: InquiryInput, nickname?: string): BotPayload {
+export function privateBotPayload(input: InquiryInput, nickname?: string, gender?: InquiryGender): BotPayload {
   const source = input.meta ?? {};
   const redact = (value: string) => {
     const masked = maskContact(value);
@@ -46,5 +47,5 @@ export function privateBotPayload(input: InquiryInput, nickname?: string): BotPa
   for (const key of numeric) if (source[key] !== undefined) meta[key] = source[key];
   for (const key of strings) if (source[key] !== undefined) meta[key] = redact(source[key]);
   if (source.requestType) meta.requestType = source.requestType;
-  return { category: input.category, content: redact(input.content), meta, level: experienceLevel(source.experience), guideVersion: BOT_GUIDE_VERSION, schemaVersion: BOT_SCHEMA_VERSION };
+  return { ...(gender === "male" ? { gender: "남성" as const } : gender === "female" ? { gender: "여성" as const } : {}), category: input.category, content: redact(input.content), meta, level: experienceLevel(source.experience), guideVersion: BOT_GUIDE_VERSION, schemaVersion: BOT_SCHEMA_VERSION };
 }

@@ -53,6 +53,14 @@ describe("봇·관리자 API 연결",()=>{
     const failure={leaseToken:lease,engine:"agy",reason:"network",transient:true};
     await handleApiRequest(request(`/api/bot/jobs/${jobId}/fail`,failure));expect(mocks.fail).toHaveBeenCalledWith(jobId,failure);
   });
+  it.each(["male", "female", undefined])("T16 PIN 확인 뒤 관리자 초안에 gender %s만 추가한다",async(gender)=>{
+    mocks.openTrainer.mockResolvedValue({gender,content:"상담 원문",meta:{weightKg:70}});
+    const result=await (await handleApiRequest(request(`/api/admin/bot/jobs/${jobId}/open`,{pin:"1234"}))).json();
+    expect(result.gender).toBe(gender);
+    expect(result).not.toHaveProperty("content");
+    expect(result).not.toHaveProperty("meta");
+    if(!gender)expect(result).not.toHaveProperty("gender");
+  });
   it("관리자 아닌 트레이너는 AI 초안을 열 수 없다",async()=>{
     mocks.requireTrainer.mockResolvedValue({recipientId:"trainer",isAdmin:false});
     expect((await handleApiRequest(request(`/api/admin/bot/jobs/${jobId}/open`,{pin:"1234"}))).status).toBe(403);expect(mocks.adminOpen).not.toHaveBeenCalled();

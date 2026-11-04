@@ -13,7 +13,7 @@ import {
   Eye,
   EyeOff,
   MoveUpRight,
-  UserRound,
+  Baby,
 } from "lucide-react";
 import {
   createAuthClient,
@@ -268,16 +268,16 @@ export default function LandingClient() {
               {mode === "signup" && (
                 <>
                   <div className="mg-avatar-preview">
-                    <div className={"mg-avatar mg-avatar-" + gender}>
-                      <UserRound size={48} strokeWidth={1.2} aria-hidden />
+                    <div className="mg-avatar">
+                      <Baby size={48} strokeWidth={1.2} aria-hidden />
                     </div>
                     <div>
-                      <strong>나의 첫 모습</strong>
-                      <span>기본 아바타 미리보기</span>
+                      <strong>회원 공통 캐릭터</strong>
+                      <span>성별과 관계없이 같은 아기 캐릭터</span>
                     </div>
                   </div>
                   <SegmentedControl
-                    label="캐릭터 성별"
+                    label="성별 (트레이너 답변 참고용)"
                     value={gender}
                     onValueChange={(v) => setGender(v as Gender)}
                     options={[

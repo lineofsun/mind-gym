@@ -1,3 +1,5 @@
+export type InquiryGender = "male" | "female";
+export interface InquiryProfile { nickname: string; gender?: InquiryGender }
 export type InquiryCategory = "exercise" | "diet" | "pain" | "other" | "cardio";
 export type TrainerId = "trainer_lower" | "trainer_upper" | "trainer_free" | "trainer_yoga" | "ai_honeyram" | "ai_honeyram_holo";
 export interface InquiryMeta {
@@ -37,6 +39,7 @@ export type InquiryAttachment =
   | { type: "diet"; card: { title: string; rationale: string; meals: Array<{ meal: "breakfast" | "lunch" | "dinner" | "snack"; foodName: string; kcal: number; carbG: number; proteinG: number; fatG: number }>; note: string; demo: boolean } }
   | { type: "routine"; card: { title: string; days: Array<{ label: string; exercises: Array<{ exerciseId: string; name: string; sets: number; reps: string; restSec: number }> }>; note: string; demo: boolean } };
 export interface InquiryDetail extends InquirySummary {
+  gender?: InquiryGender;
   content: string;
   meta?: InquiryMeta;
   answer?: string;
@@ -72,6 +75,7 @@ export interface InquiryRow {
 export interface ReplyRow { body_enc: string; created_at: string }
 export interface Recipient { id: string; trainer_id: string }
 export interface OutboxPayload {
+  gender?: InquiryGender;
   code: string;
   pin: string;
   nickname: string;
@@ -104,7 +108,7 @@ export interface DatabaseResult {
   bot_reason?: string;
 }
 export interface InquiryRepository {
-  nickname(userId: string): Promise<string>;
+  profile(userId: string): Promise<InquiryProfile>;
   recipients(trainerId: string): Promise<Recipient[]>;
   create(userId: string, data: CreateInquiryData, outbox: Array<{ recipient_id: string; payload_enc: string }>): Promise<InquiryRow>;
   mine(userId: string): Promise<InquiryRow[]>;

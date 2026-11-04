@@ -50,10 +50,7 @@ export function NpcMannequin({
     }
     if (right) {
       right.rotation.x = walking ? -Math.sin(t * 7) * 0.35 : -0.05;
-      right.rotation.z =
-        state === "Attend" || state === "Talk"
-          ? -2 + Math.sin(t * 5) * 0.15
-          : -0.12;
+      right.rotation.z = -0.12;
     }
     if (ll) {
       ll.rotation.x = walking ? -Math.sin(t * 7) * 0.35 : seated ? -1.3 : 0;

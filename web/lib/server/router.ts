@@ -175,9 +175,9 @@ export async function handleApiRequest(request: Request): Promise<Response> {
         if (error) throw new Error("BOT_READ_FAILED");
         if (!job) throw new ApiError("NOT_FOUND","작업을 찾을 수 없습니다.",404);
         const code = (job.inquiries as unknown as {public_code:string}).public_code;
-        await (await inquiryService()).openTrainer(session.recipientId,code,input.pin);
+        const detail = await (await inquiryService()).openTrainer(session.recipientId,code,input.pin);
         const service = await botService();
-        if (jobPath[2] === "open") return service.adminOpen(session.recipientId,jobPath[1]);
+        if (jobPath[2] === "open") return { ...await service.adminOpen(session.recipientId,jobPath[1]), ...(detail.gender ? { gender: detail.gender } : {}) };
         if (!input.action) throw new ApiError("VALIDATION","검토 동작을 선택해 주세요.");
         return service.adminReview(session.recipientId,jobPath[1],{action:input.action,answer:input.answer,note:input.note});
       }
