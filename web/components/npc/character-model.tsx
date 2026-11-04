@@ -1,20 +1,18 @@
 "use client";
-import { useEffect, useState } from "react";
+import { useEffect, useRef, useState } from "react";
 import { useFrame } from "@react-three/fiber";
 import {
   AnimationMixer,
-  DataTexture,
   LoopOnce,
   LoopRepeat,
   Mesh,
-  MeshToonMaterial,
-  NearestFilter,
-  RGBAFormat,
-  type MeshStandardMaterial,
+  Vector3,
+  type Group,
 } from "three";
 import { GLTFLoader, type GLTF } from "three/addons/loaders/GLTFLoader.js";
 import { MeshoptDecoder } from "three/addons/libs/meshopt_decoder.module.js";
 import { animationFor } from "@/lib/npc/anim-contract";
+import { applyCharacterToonMaterials } from "@/lib/characters/toon-material";
 import type { NpcId, NpcState } from "@/lib/npc/types";
 import { NpcMannequin } from "./mannequin";
 import { useWorldValue } from "../world/world-context";
@@ -49,8 +47,16 @@ function LoadedCharacter({
     model.scene.traverse((node) => {
       if (node.name === "Zipup" || node.userData.wardrobe_role === "zipup")
         node.visible = state !== "Class";
-      if (node.name === "Basic_Top") node.visible = true;
-      if (node.name === "Posing_Top") node.visible = false;
+      if (
+        node.name === "Basic_Top" ||
+        node.userData.wardrobe_role === "basic_top"
+      )
+        node.visible = true;
+      if (
+        node.name === "Posing_Top" ||
+        node.userData.wardrobe_role === "posing_top"
+      )
+        node.visible = false;
     });
     return () => {
       action?.stop();
@@ -68,8 +74,34 @@ function LoadedCharacter({
 }
 export function NpcCharacter({ id, state }: { id: NpcId; state: NpcState }) {
   const low = useWorldValue((s) => s.quality === "low");
+  const root = useRef<Group>(null);
+  const [distant, setDistant] = useState(false);
+  const sample = useRef({
+    elapsed: 0,
+    npc: new Vector3(),
+    camera: new Vector3(),
+  });
+  useFrame(({ camera }, delta) => {
+    sample.current.elapsed += delta;
+    if (low || !root.current || sample.current.elapsed < 0.5) return;
+    sample.current.elapsed = 0;
+    root.current.getWorldPosition(sample.current.npc);
+    camera.getWorldPosition(sample.current.camera);
+    const distance = sample.current.npc.distanceTo(sample.current.camera);
+    // Hysteresis avoids repeated GLB downloads at the transition boundary.
+    const next = distant ? distance > 4 : distance > 6;
+    if (next !== distant) setDistant(next);
+  });
+  const useLowLod = low || distant;
   return (
-    <CharacterAsset key={`${id}:${low}`} id={id} state={state} low={low} />
+    <group ref={root}>
+      <CharacterAsset
+        key={`${id}:${useLowLod}`}
+        id={id}
+        state={state}
+        low={useLowLod}
+      />
+    </group>
   );
 }
 function disposeModel(model: GLTF) {
@@ -98,15 +130,6 @@ function CharacterAsset({
     let live = true;
     const abort = new AbortController();
     let loaded: GLTF | null = null;
-    const gradient = new DataTexture(
-      new Uint8Array([90, 90, 90, 255, 170, 170, 170, 255, 255, 255, 255, 255]),
-      3,
-      1,
-      RGBAFormat,
-    );
-    gradient.minFilter = NearestFilter;
-    gradient.magFilter = NearestFilter;
-    gradient.needsUpdate = true;
     const load = async () => {
       const lods = low ? [1, 0] : [0];
       for (const lod of lods) {
@@ -124,29 +147,7 @@ function CharacterAsset({
           return;
         }
         loaded = gltf;
-        gltf.scene.traverse((node) => {
-          if (node instanceof Mesh) {
-            const originals = Array.isArray(node.material)
-              ? node.material
-              : [node.material];
-            const materials = originals.map(
-              (original: MeshStandardMaterial) => {
-                const toon = new MeshToonMaterial({
-                  color: original.color,
-                  gradientMap: gradient,
-                  side: original.side,
-                });
-                original.dispose();
-                return toon;
-              },
-            );
-            node.material = Array.isArray(node.material)
-              ? materials
-              : materials[0];
-            node.castShadow = false;
-            node.receiveShadow = false;
-          }
-        });
+        applyCharacterToonMaterials(gltf.scene);
         if (live) setModel(gltf);
         return;
       }
@@ -157,7 +158,6 @@ function CharacterAsset({
     return () => {
       live = false;
       abort.abort();
-      gradient.dispose();
       if (loaded) disposeModel(loaded);
     };
   }, [id, low]);
