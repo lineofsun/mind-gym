@@ -1,0 +1,319 @@
+{
+  "date": "2026-11-04T02:59:06.144Z",
+  "pass": true,
+  "sampleCount": 101,
+  "note": "코드 생성 플레이스홀더의 도달성/유한값/명명 규약 검증이며 실제 인체 생체역학 검증은 아님.",
+  "results": [
+    {
+      "id": "back_squat",
+      "specSource": "audit fixture",
+      "finite": true,
+      "maxIkErrorM": 0,
+      "meshesWithGhost": 64,
+      "missingNodes": [],
+      "missingAnchors": [],
+      "bones": 22
+    },
+    {
+      "id": "bench_press",
+      "specSource": "audit fixture",
+      "finite": true,
+      "maxIkErrorM": 0,
+      "meshesWithGhost": 67,
+      "missingNodes": [],
+      "missingAnchors": [],
+      "bones": 22
+    },
+    {
+      "id": "conventional_deadlift",
+      "specSource": "audit fixture",
+      "finite": true,
+      "maxIkErrorM": 0,
+      "meshesWithGhost": 55,
+      "missingNodes": [],
+      "missingAnchors": [],
+      "bones": 22
+    },
+    {
+      "id": "goblet_squat",
+      "specSource": "audit fixture",
+      "finite": true,
+      "maxIkErrorM": 0,
+      "meshesWithGhost": 51,
+      "missingNodes": [],
+      "missingAnchors": [],
+      "bones": 22
+    },
+    {
+      "id": "dumbbell_bench_press",
+      "specSource": "audit fixture",
+      "finite": true,
+      "maxIkErrorM": 0,
+      "meshesWithGhost": 59,
+      "missingNodes": [],
+      "missingAnchors": [],
+      "bones": 22
+    },
+    {
+      "id": "romanian_deadlift",
+      "specSource": "audit fixture",
+      "finite": true,
+      "maxIkErrorM": 0,
+      "meshesWithGhost": 55,
+      "missingNodes": [],
+      "missingAnchors": [],
+      "bones": 22
+    },
+    {
+      "id": "leg_press",
+      "specSource": "audit fixture",
+      "finite": true,
+      "maxIkErrorM": 0,
+      "meshesWithGhost": 55,
+      "missingNodes": [],
+      "missingAnchors": [],
+      "bones": 22
+    },
+    {
+      "id": "leg_extension",
+      "specSource": "audit fixture",
+      "finite": true,
+      "maxIkErrorM": 0,
+      "meshesWithGhost": 67,
+      "missingNodes": [],
+      "missingAnchors": [],
+      "bones": 22
+    },
+    {
+      "id": "leg_curl",
+      "specSource": "audit fixture",
+      "finite": true,
+      "maxIkErrorM": 0,
+      "meshesWithGhost": 68,
+      "missingNodes": [],
+      "missingAnchors": [],
+      "bones": 22
+    },
+    {
+      "id": "lat_pulldown",
+      "specSource": "audit fixture",
+      "finite": true,
+      "maxIkErrorM": 0,
+      "meshesWithGhost": 69,
+      "missingNodes": [],
+      "missingAnchors": [],
+      "bones": 22
+    },
+    {
+      "id": "seated_row",
+      "specSource": "audit fixture",
+      "finite": true,
+      "maxIkErrorM": 0,
+      "meshesWithGhost": 68,
+      "missingNodes": [],
+      "missingAnchors": [],
+      "bones": 22
+    },
+    {
+      "id": "chest_press",
+      "specSource": "audit fixture",
+      "finite": true,
+      "maxIkErrorM": 0,
+      "meshesWithGhost": 69,
+      "missingNodes": [],
+      "missingAnchors": [],
+      "bones": 22
+    },
+    {
+      "id": "shoulder_press",
+      "specSource": "audit fixture",
+      "finite": true,
+      "maxIkErrorM": 0,
+      "meshesWithGhost": 69,
+      "missingNodes": [],
+      "missingAnchors": [],
+      "bones": 22
+    },
+    {
+      "id": "pec_deck",
+      "specSource": "audit fixture",
+      "finite": true,
+      "maxIkErrorM": 0,
+      "meshesWithGhost": 69,
+      "missingNodes": [],
+      "missingAnchors": [],
+      "bones": 22
+    },
+    {
+      "id": "treadmill",
+      "specSource": "audit fixture",
+      "finite": true,
+      "maxIkErrorM": 0,
+      "meshesWithGhost": 64,
+      "missingNodes": [],
+      "missingAnchors": [],
+      "bones": 22
+    },
+    {
+      "id": "smith_squat",
+      "specSource": "audit fixture",
+      "finite": true,
+      "maxIkErrorM": 0,
+      "meshesWithGhost": 66,
+      "missingNodes": [],
+      "missingAnchors": [],
+      "bones": 22
+    },
+    {
+      "id": "glute_machine",
+      "specSource": "audit fixture",
+      "finite": true,
+      "maxIkErrorM": 0,
+      "meshesWithGhost": 65,
+      "missingNodes": [],
+      "missingAnchors": [],
+      "bones": 22
+    },
+    {
+      "id": "hip_abduction",
+      "specSource": "audit fixture",
+      "finite": true,
+      "maxIkErrorM": 0,
+      "meshesWithGhost": 69,
+      "missingNodes": [],
+      "missingAnchors": [],
+      "bones": 22
+    },
+    {
+      "id": "hip_adduction",
+      "specSource": "audit fixture",
+      "finite": true,
+      "maxIkErrorM": 0,
+      "meshesWithGhost": 69,
+      "missingNodes": [],
+      "missingAnchors": [],
+      "bones": 22
+    },
+    {
+      "id": "calf_raise",
+      "specSource": "audit fixture",
+      "finite": true,
+      "maxIkErrorM": 0,
+      "meshesWithGhost": 64,
+      "missingNodes": [],
+      "missingAnchors": [],
+      "bones": 22
+    },
+    {
+      "id": "hack_squat",
+      "specSource": "audit fixture",
+      "finite": true,
+      "maxIkErrorM": 0,
+      "meshesWithGhost": 73,
+      "missingNodes": [],
+      "missingAnchors": [],
+      "bones": 22
+    },
+    {
+      "id": "incline_chest_press",
+      "specSource": "audit fixture",
+      "finite": true,
+      "maxIkErrorM": 0,
+      "meshesWithGhost": 69,
+      "missingNodes": [],
+      "missingAnchors": [],
+      "bones": 22
+    },
+    {
+      "id": "biceps_curl_machine",
+      "specSource": "audit fixture",
+      "finite": true,
+      "maxIkErrorM": 0,
+      "meshesWithGhost": 67,
+      "missingNodes": [],
+      "missingAnchors": [],
+      "bones": 22
+    },
+    {
+      "id": "triceps_extension_machine",
+      "specSource": "audit fixture",
+      "finite": true,
+      "maxIkErrorM": 0,
+      "meshesWithGhost": 67,
+      "missingNodes": [],
+      "missingAnchors": [],
+      "bones": 22
+    },
+    {
+      "id": "cable_crossover",
+      "specSource": "audit fixture",
+      "finite": true,
+      "maxIkErrorM": 0,
+      "meshesWithGhost": 57,
+      "missingNodes": [],
+      "missingAnchors": [],
+      "bones": 22
+    },
+    {
+      "id": "elliptical",
+      "specSource": "audit fixture",
+      "finite": true,
+      "maxIkErrorM": 0,
+      "meshesWithGhost": 59,
+      "missingNodes": [],
+      "missingAnchors": [],
+      "bones": 22
+    },
+    {
+      "id": "upright_bike",
+      "specSource": "audit fixture",
+      "finite": true,
+      "maxIkErrorM": 0,
+      "meshesWithGhost": 58,
+      "missingNodes": [],
+      "missingAnchors": [],
+      "bones": 22
+    },
+    {
+      "id": "recumbent_bike",
+      "specSource": "audit fixture",
+      "finite": true,
+      "maxIkErrorM": 0,
+      "meshesWithGhost": 59,
+      "missingNodes": [],
+      "missingAnchors": [],
+      "bones": 22
+    },
+    {
+      "id": "stair_climber",
+      "specSource": "audit fixture",
+      "finite": true,
+      "maxIkErrorM": 0,
+      "meshesWithGhost": 59,
+      "missingNodes": [],
+      "missingAnchors": [],
+      "bones": 22
+    },
+    {
+      "id": "rowing_machine",
+      "specSource": "audit fixture",
+      "finite": true,
+      "maxIkErrorM": 0,
+      "meshesWithGhost": 55,
+      "missingNodes": [],
+      "missingAnchors": [],
+      "bones": 22
+    },
+    {
+      "id": "spin_bike",
+      "specSource": "audit fixture",
+      "finite": true,
+      "maxIkErrorM": 0,
+      "meshesWithGhost": 58,
+      "missingNodes": [],
+      "missingAnchors": [],
+      "bones": 22
+    }
+  ],
+  "ikDegenerateCasesFinite": true
+}
