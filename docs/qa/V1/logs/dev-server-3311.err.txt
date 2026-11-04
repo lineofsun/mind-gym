@@ -1,7 +1,1 @@
 $ next dev "--hostname" "127.0.0.1" "--port" "3311"
-⨯ Failed to start server
-Error: listen EADDRINUSE: address already in use 127.0.0.1:33[browser] THREE.Clock: This module has been deprecated. Please use THREE.Timer instead.
-n',
-  address: '127.0.0.1',
-  port: 3311
-}

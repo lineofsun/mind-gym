@@ -1,0 +1,22 @@
+$ node docs/qa/V1/capture-screens.cjs --url http://127.0.0.1:3311 [2026-11-04T15:39:37]
+saved C:\Users\dohwa\orca\workspaces\MIND GYM\mg-verify\docs\qa\V1\screens\landing-375.png
+saved C:\Users\dohwa\orca\workspaces\MIND GYM\mg-verify\docs\qa\V1\screens\world-dollhouse-375.png
+saved C:\Users\dohwa\orca\workspaces\MIND GYM\mg-verify\docs\qa\V1\screens\world-first-375.png
+saved C:\Users\dohwa\orca\workspaces\MIND GYM\mg-verify\docs\qa\V1\screens\sim-demo-375.png
+saved C:\Users\dohwa\orca\workspaces\MIND GYM\mg-verify\docs\qa\V1\screens\sim-experience-375.png
+saved C:\Users\dohwa\orca\workspaces\MIND GYM\mg-verify\docs\qa\V1\screens\landing-768.png
+saved C:\Users\dohwa\orca\workspaces\MIND GYM\mg-verify\docs\qa\V1\screens\world-dollhouse-768.png
+saved C:\Users\dohwa\orca\workspaces\MIND GYM\mg-verify\docs\qa\V1\screens\world-first-768.png
+saved C:\Users\dohwa\orca\workspaces\MIND GYM\mg-verify\docs\qa\V1\screens\sim-demo-768.png
+saved C:\Users\dohwa\orca\workspaces\MIND GYM\mg-verify\docs\qa\V1\screens\sim-experience-768.png
+saved C:\Users\dohwa\orca\workspaces\MIND GYM\mg-verify\docs\qa\V1\screens\landing-1024.png
+saved C:\Users\dohwa\orca\workspaces\MIND GYM\mg-verify\docs\qa\V1\screens\world-dollhouse-1024.png
+saved C:\Users\dohwa\orca\workspaces\MIND GYM\mg-verify\docs\qa\V1\screens\world-first-1024.png
+saved C:\Users\dohwa\orca\workspaces\MIND GYM\mg-verify\docs\qa\V1\screens\sim-demo-1024.png
+saved C:\Users\dohwa\orca\workspaces\MIND GYM\mg-verify\docs\qa\V1\screens\sim-experience-1024.png
+saved C:\Users\dohwa\orca\workspaces\MIND GYM\mg-verify\docs\qa\V1\screens\landing-1440.png
+saved C:\Users\dohwa\orca\workspaces\MIND GYM\mg-verify\docs\qa\V1\screens\world-dollhouse-1440.png
+saved C:\Users\dohwa\orca\workspaces\MIND GYM\mg-verify\docs\qa\V1\screens\world-first-1440.png
+saved C:\Users\dohwa\orca\workspaces\MIND GYM\mg-verify\docs\qa\V1\screens\sim-demo-1440.png
+saved C:\Users\dohwa\orca\workspaces\MIND GYM\mg-verify\docs\qa\V1\screens\sim-experience-1440.png
+exit=0

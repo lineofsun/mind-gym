@@ -1,0 +1,138 @@
+[
+  {
+    "name": "landing",
+    "width": 375,
+    "height": 812,
+    "file": "V1/screens/landing-375.png"
+  },
+  {
+    "name": "world-dollhouse",
+    "width": 375,
+    "height": 812,
+    "file": "V1/screens/world-dollhouse-375.png"
+  },
+  {
+    "name": "world-first",
+    "width": 375,
+    "height": 812,
+    "file": "V1/screens/world-first-375.png"
+  },
+  {
+    "name": "sim-demo",
+    "width": 375,
+    "height": 812,
+    "file": "V1/screens/sim-demo-375.png"
+  },
+  {
+    "name": "sim-experience",
+    "width": 375,
+    "height": 812,
+    "file": "V1/screens/sim-experience-375.png"
+  },
+  {
+    "width": 375,
+    "pageErrors": []
+  },
+  {
+    "name": "landing",
+    "width": 768,
+    "height": 1024,
+    "file": "V1/screens/landing-768.png"
+  },
+  {
+    "name": "world-dollhouse",
+    "width": 768,
+    "height": 1024,
+    "file": "V1/screens/world-dollhouse-768.png"
+  },
+  {
+    "name": "world-first",
+    "width": 768,
+    "height": 1024,
+    "file": "V1/screens/world-first-768.png"
+  },
+  {
+    "name": "sim-demo",
+    "width": 768,
+    "height": 1024,
+    "file": "V1/screens/sim-demo-768.png"
+  },
+  {
+    "name": "sim-experience",
+    "width": 768,
+    "height": 1024,
+    "file": "V1/screens/sim-experience-768.png"
+  },
+  {
+    "width": 768,
+    "pageErrors": []
+  },
+  {
+    "name": "landing",
+    "width": 1024,
+    "height": 1024,
+    "file": "V1/screens/landing-1024.png"
+  },
+  {
+    "name": "world-dollhouse",
+    "width": 1024,
+    "height": 1024,
+    "file": "V1/screens/world-dollhouse-1024.png"
+  },
+  {
+    "name": "world-first",
+    "width": 1024,
+    "height": 1024,
+    "file": "V1/screens/world-first-1024.png"
+  },
+  {
+    "name": "sim-demo",
+    "width": 1024,
+    "height": 1024,
+    "file": "V1/screens/sim-demo-1024.png"
+  },
+  {
+    "name": "sim-experience",
+    "width": 1024,
+    "height": 1024,
+    "file": "V1/screens/sim-experience-1024.png"
+  },
+  {
+    "width": 1024,
+    "pageErrors": []
+  },
+  {
+    "name": "landing",
+    "width": 1440,
+    "height": 900,
+    "file": "V1/screens/landing-1440.png"
+  },
+  {
+    "name": "world-dollhouse",
+    "width": 1440,
+    "height": 900,
+    "file": "V1/screens/world-dollhouse-1440.png"
+  },
+  {
+    "name": "world-first",
+    "width": 1440,
+    "height": 900,
+    "file": "V1/screens/world-first-1440.png"
+  },
+  {
+    "name": "sim-demo",
+    "width": 1440,
+    "height": 900,
+    "file": "V1/screens/sim-demo-1440.png"
+  },
+  {
+    "name": "sim-experience",
+    "width": 1440,
+    "height": 900,
+    "file": "V1/screens/sim-experience-1440.png"
+  },
+  {
+    "width": 1440,
+    "pageErrors": []
+  }
+]

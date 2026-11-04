@@ -1,9 +1,19 @@
 {
-  "mode": "headed (hardware GPU)",
+  "mode": "headed (hardware GPU) — 측정 불가",
   "device": "desktop 1920x1080",
-  "error": "browserType.launch: spawn UNKNOWN — 이 비대화형 작업자 세션에서는 헤디드 Chromium을 띄울 수 없음(T02도 동일 현상). 실제 GPU 수치는 사용자 Chrome(확장) 측정으로 보완 예정/별도 기록.",
+  "attempts": [
+    {
+      "method": "Playwright headed Chromium(chromium-1248) from the Orca worker session",
+      "result": "browserType.launch: spawn UNKNOWN (비대화형 세션에서 헤디드 브라우저 생성 불가; T02 보고와 동일)"
+    },
+    {
+      "method": "사용자 Chrome(Claude in Chrome 확장) → http://127.0.0.1:3311 및 http://localhost:3311",
+      "result": "ERR_CONNECTION_REFUSED ×3 (같은 순간 PowerShell Invoke-WebRequest는 200 — 확장이 연결된 Chrome이 이 PC의 루프백에 닿지 않는 환경으로 판단)"
+    }
+  ],
   "gpuOnThisPc": [
     "NVIDIA RTX A1000 Laptop GPU (4GB, driver 32.0.15.9595)",
-    "Intel UHD Graphics (12th Gen i7-12700H)"
-  ]
+    "Intel UHD Graphics (12th Gen i7-12700H, driver 32.0.101.7088)"
+  ],
+  "howToMeasure": "대화형 터미널에서: pnpm -C web dev --port 3311 실행 후 node docs/qa/V1/measure-fps.cjs --url http://127.0.0.1:3311 --out docs/qa/V1/fps-desktop-gpu.json --headed --tiers low,medium,high --seconds 10 --sim (10초×3티어, 결과 JSON에 렌더러 문자열 포함)"
 }
