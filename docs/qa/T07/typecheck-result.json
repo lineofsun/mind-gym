@@ -1,0 +1,6 @@
+{
+  "stage": "typecheck",
+  "exitCode": 0,
+  "command": "pnpm -C web exec tsc --noEmit",
+  "finished": "2026-11-04T15:55:14.0005534+09:00"
+}

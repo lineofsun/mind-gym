@@ -1,0 +1,6 @@
+{
+  "stage": "careers",
+  "exitCode": 0,
+  "command": "node web/scripts/check-npc-careers.ts",
+  "finished": "2026-11-04T15:42:10.6864342+09:00"
+}

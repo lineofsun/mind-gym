@@ -1,0 +1,6 @@
+{
+  "stage": "build",
+  "exitCode": 0,
+  "command": "pnpm -C web build",
+  "finished": "2026-11-04T15:55:34.4068890+09:00"
+}

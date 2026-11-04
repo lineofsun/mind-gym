@@ -1,0 +1,40 @@
+{
+  "head": {
+    "x": 720,
+    "y": 437.98744935183595
+  },
+  "skinPixels": 392,
+  "snapshot": {
+    "open": false,
+    "poseId": null,
+    "practiceStartedAt": 8240.5,
+    "remaining": 0,
+    "gender": "female",
+    "show": null,
+    "stencil": true,
+    "mainHeadVisible": false,
+    "reflections": [
+      {
+        "side": "west",
+        "visible": true,
+        "count": 1,
+        "updateFrames": 138,
+        "updateMs": 0.19999998807907104
+      },
+      {
+        "side": "north",
+        "visible": true,
+        "count": 1,
+        "updateFrames": 138,
+        "updateMs": 0.19999998807907104
+      },
+      {
+        "side": "east",
+        "visible": true,
+        "count": 1,
+        "updateFrames": 138,
+        "updateMs": 0.10000002384185791
+      }
+    ]
+  }
+}

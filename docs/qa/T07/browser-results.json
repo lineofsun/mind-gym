@@ -1,0 +1,159 @@
+{
+  "config": {
+    "argv": [
+      "C:\\Users\\dohwa\\.cache\\codex-runtimes\\codex-primary-runtime\\dependencies\\node\\bin\\node.exe",
+      "C:\\Users\\dohwa\\orca\\workspaces\\MIND GYM\\mg-npc\\web\\node_modules\\@playwright\\test\\cli.js",
+      "test",
+      "--config",
+      "../docs/qa/T07/playwright.config.ts",
+      "--grep",
+      "upper trainer gag"
+    ],
+    "configFile": "C:\\Users\\dohwa\\orca\\workspaces\\MIND GYM\\mg-npc\\docs\\qa\\T07\\playwright.config.ts",
+    "rootDir": "C:/Users/dohwa/orca/workspaces/MIND GYM/mg-npc/web/tests/e2e",
+    "failOnFlakyTests": false,
+    "forbidOnly": false,
+    "fullyParallel": false,
+    "globalSetup": null,
+    "globalTeardown": null,
+    "globalTimeout": 0,
+    "grep": {},
+    "grepInvert": null,
+    "maxFailures": 0,
+    "metadata": {
+      "actualWorkers": 1
+    },
+    "preserveOutput": "always",
+    "projects": [
+      {
+        "outputDir": "C:/Users/dohwa/orca/workspaces/MIND GYM/mg-npc/docs/qa/T07/test-results",
+        "repeatEach": 1,
+        "retries": 0,
+        "metadata": {
+          "actualWorkers": 1
+        },
+        "id": "",
+        "name": "",
+        "testDir": "C:/Users/dohwa/orca/workspaces/MIND GYM/mg-npc/web/tests/e2e",
+        "testIgnore": [],
+        "testMatch": [
+          "npc-*.spec.ts"
+        ],
+        "timeout": 120000
+      }
+    ],
+    "filteredProjects": [
+      {
+        "grep": {},
+        "grepInvert": null,
+        "outputDir": "C:\\Users\\dohwa\\orca\\workspaces\\MIND GYM\\mg-npc\\docs\\qa\\T07\\test-results",
+        "repeatEach": 1,
+        "retries": 0,
+        "metadata": {
+          "actualWorkers": 1
+        },
+        "name": "",
+        "testDir": "C:\\Users\\dohwa\\orca\\workspaces\\MIND GYM\\mg-npc\\web\\tests\\e2e",
+        "snapshotDir": "C:\\Users\\dohwa\\orca\\workspaces\\MIND GYM\\mg-npc\\web\\tests\\e2e",
+        "testIgnore": [],
+        "testMatch": "npc-*.spec.ts",
+        "timeout": 120000,
+        "use": {
+          "baseURL": "http://localhost:3407",
+          "viewport": {
+            "width": 1440,
+            "height": 900
+          },
+          "launchOptions": {
+            "args": [
+              "--use-angle=swiftshader",
+              "--enable-unsafe-swiftshader"
+            ]
+          },
+          "trace": "retain-on-failure",
+          "screenshot": "only-on-failure"
+        },
+        "dependencies": [],
+        "ignoreSnapshots": false,
+        "__projectId": ""
+      }
+    ],
+    "quiet": false,
+    "reporter": [
+      [
+        "list",
+        null
+      ],
+      [
+        "json",
+        {
+          "outputFile": "C:\\Users\\dohwa\\orca\\workspaces\\MIND GYM\\mg-npc\\docs\\qa\\T07\\browser-results.json"
+        }
+      ]
+    ],
+    "reportSlowTests": {
+      "max": 5,
+      "threshold": 300000
+    },
+    "shard": null,
+    "tags": [],
+    "updateSnapshots": "default",
+    "updateSourceMethod": "patch",
+    "version": "1.64.1",
+    "workers": 1,
+    "webServer": null
+  },
+  "suites": [
+    {
+      "title": "npc-beta.spec.ts",
+      "file": "npc-beta.spec.ts",
+      "column": 0,
+      "line": 0,
+      "specs": [
+        {
+          "title": "upper trainer gag and posing arrival use visible state machine",
+          "ok": true,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 120000,
+              "annotations": [],
+              "expectedStatus": "passed",
+              "projectId": "",
+              "projectName": "",
+              "results": [
+                {
+                  "workerIndex": 0,
+                  "parallelIndex": 0,
+                  "status": "passed",
+                  "duration": 69356,
+                  "errors": [],
+                  "stdout": [],
+                  "stderr": [],
+                  "retry": 0,
+                  "startTime": "2026-11-04T06:49:19.334Z",
+                  "annotations": [],
+                  "attachments": []
+                }
+              ],
+              "status": "expected"
+            }
+          ],
+          "id": "394c43648dca94b79509-ed4176dd51206681354f",
+          "file": "npc-beta.spec.ts",
+          "line": 143,
+          "column": 5
+        }
+      ]
+    }
+  ],
+  "errors": [],
+  "stats": {
+    "startTime": "2026-11-04T06:49:18.241Z",
+    "duration": 77648.083,
+    "expected": 1,
+    "skipped": 0,
+    "unexpected": 0,
+    "flaky": 0
+  }
+}

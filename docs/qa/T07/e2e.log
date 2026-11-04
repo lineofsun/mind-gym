@@ -1,0 +1,8 @@
+
+Running 1 test using 1 worker
+
+(node:55436) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+(Use `node --trace-warnings ...` to show where the warning was created)
+  ok 1 tests\e2e\npc-beta.spec.ts:143:5 › upper trainer gag and posing arrival use visible state machine (1.2m)
+
+  1 passed (1.3m)

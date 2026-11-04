@@ -1,0 +1,6 @@
+{
+  "stage": "e2e",
+  "exitCode": 0,
+  "command": "pnpm -C web exec playwright test --config ../docs/qa/T07/playwright.config.ts --grep upper trainer gag",
+  "finished": "2026-11-04T15:50:36.1924224+09:00"
+}

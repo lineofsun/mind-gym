@@ -1,0 +1,6 @@
+{
+  "stage": "lint",
+  "exitCode": 0,
+  "command": "pnpm -C web exec eslint components/npc lib/npc app/dev/npc tests/unit/npc tests/e2e/npc-beta.spec.ts scripts/check-npc-careers.ts components/world/world-scene.tsx --max-warnings=0",
+  "finished": "2026-11-04T15:57:49.4198420+09:00"
+}
