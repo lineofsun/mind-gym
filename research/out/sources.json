@@ -76,6 +76,20 @@
     "accessed": "2026-11-04",
     "tier": "Tier 1"
   },
+  "src_schoenfeld_2010_squat_kinematics": {
+    "title": "Squatting kinematics and kinetics and their application to exercise performance",
+    "publisher": "Journal of Strength and Conditioning Research (PubMed)",
+    "url": "https://pubmed.ncbi.nlm.nih.gov/20182386/",
+    "accessed": "2026-11-04",
+    "tier": "Tier 1"
+  },
+  "src_myer_2014_squat_assessment": {
+    "title": "The back squat: A proposed assessment of functional deficits and technical factors that limit performance (Myer, Schoenfeld, McGill et al.)",
+    "publisher": "Strength and Conditioning Journal (PubMed)",
+    "url": "https://pubmed.ncbi.nlm.nih.gov/25506270/",
+    "accessed": "2026-11-04",
+    "tier": "Tier 1"
+  },
   "src_stastny_2017_bench": {
     "title": "A systematic review of surface electromyography analyses of the bench press movement task",
     "publisher": "PLOS ONE (PubMed)",
@@ -83,10 +97,31 @@
     "accessed": "2026-11-04",
     "tier": "Tier 1"
   },
+  "src_green_comfort_2007_bench_grip": {
+    "title": "The affect of grip width on bench press performance and risk of injury",
+    "publisher": "Strength and Conditioning Journal (NSCA)",
+    "url": "https://journals.lww.com/nsca-scj/Abstract/2007/10000/The_Affect_of_Grip_Width_on_Bench_Press.1.aspx",
+    "accessed": "2026-11-04",
+    "tier": "Tier 1"
+  },
   "src_martinfuentes_2020_deadlift": {
     "title": "Electromyographic activity in deadlift exercise and its variants: A systematic review",
     "publisher": "PLOS ONE (PubMed)",
     "url": "https://pubmed.ncbi.nlm.nih.gov/32106216/",
+    "accessed": "2026-11-04",
+    "tier": "Tier 1"
+  },
+  "src_hales_2010_deadlift": {
+    "title": "Improving the deadlift: Understanding biomechanical constraints and physiological adaptations to resistance exercise",
+    "publisher": "Strength and Conditioning Journal (NSCA)",
+    "url": "https://journals.lww.com/nsca-scj/Fulltext/2010/08000/Improving_the_Deadlift__Understanding.6.aspx",
+    "accessed": "2026-11-04",
+    "tier": "Tier 1"
+  },
+  "src_cholewicki_mcgill_1991_lumbar": {
+    "title": "Lumbar spine loads during the lifting of extremely heavy weights (Cholewicki, McGill, & Norman)",
+    "publisher": "Medicine & Science in Sports & Exercise (PubMed)",
+    "url": "https://pubmed.ncbi.nlm.nih.gov/1758295/",
     "accessed": "2026-11-04",
     "tier": "Tier 1"
   },

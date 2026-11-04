@@ -5,9 +5,9 @@
 - **최종 갱신**: 2026-11-04 (전 우선순위 1~5 100% 완료)
 
 ## 1. 완료 항목 (Completed — 100%)
-- [x] **출처 레지스트리 (`research/out/sources.json`)**: Tier 1(ACSM, NSCA, WHO, KSPO 국민체력100, 대한스포츠의학회 KSSM, PubMed 체계적 리뷰·메타분석 6종) 15종 + Tier 2(ACE, NASM, ISSN, Life Fitness, Technogym, Hammer Strength, Concept2) 7종 = **총 22개 검증 출처** 구축 완료
-- [x] **우선순위 1 완료 (P0 기구 + 3대 운동 + 초보 대안 16종)**:
-  - 3대 운동(3종, `levels`·`checkpoints`·`stance`·`grip` 포함): `back_squat`, `bench_press`, `conventional_deadlift`
+- [x] **출처 레지스트리 (`research/out/sources.json`)**: Tier 1(ACSM, NSCA, WHO, KSPO 국민체력100, 대한스포츠의학회 KSSM, PubMed 생체역학·체계적 리뷰 11종: Schoenfeld 2010/2017/2019, Escamilla 2001, Myer & McGill 2014, Stastny 2017, Green & Comfort 2007, Martín-Fuentes 2020, Hales 2010, Cholewicki & McGill 1991, Schwanbeck 2009, Wiewelhove 2019) 20종 + Tier 2(ACE, NASM, ISSN, Life Fitness, Technogym, Hammer Strength, Concept2) 7종 = **총 27개 검증 출처** 구축 완료
+- [x] **우선순위 1 완료 (P0 기구 + 3대 운동 심층 보강 + 초보 대안 16종)**:
+  - **3대 운동 심층 생체역학·안전 기준 강화(사용자 직접 지시 반영)**: `back_squat`, `bench_press`, `conventional_deadlift` (항목당 Tier 1·2 출처 6개 교차 검증, 정량적 관절 각도·체크포인트 4개, `biomechanics` 역학 분석, 4대 치명적 보상작용 및 교정 큐, 세이프티 핀·풀그립·데드스톱·임상 적신호 안전 수칙 및 `R1_비교리포트.md` §2-1 심층 비교표 추가)
   - 초보 대안(3종): `goblet_squat`, `dumbbell_bench_press`, `romanian_deadlift`
   - P0 기구(10종): `leg_press`, `leg_extension`, `leg_curl`, `lat_pulldown`, `seated_row`, `chest_press`, `shoulder_press`, `pec_deck`, `treadmill`, `smith_squat`
 - [x] **우선순위 2 완료 (입문·초급 루틴 16종)**:
