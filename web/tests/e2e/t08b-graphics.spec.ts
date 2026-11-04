@@ -89,6 +89,7 @@ test("WebGL이 없어도 가입·자동 출석·문의 패널을 사용할 수 �
   await page.addInitScript(() => {
     const original = HTMLCanvasElement.prototype.getContext;
     HTMLCanvasElement.prototype.getContext = function (
+      this: HTMLCanvasElement,
       kind: string,
       ...args: unknown[]
     ) {
