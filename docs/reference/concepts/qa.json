@@ -1,0 +1,253 @@
+{
+  "taskId": "task_aff2bc623b03",
+  "dispatchId": "ctx_9bee60e53db2",
+  "generationTool": "image_gen (built-in)",
+  "inputReferenceImages": [],
+  "conceptSets": 7,
+  "npcSilhouettes": 5,
+  "assembly": "원본 생성 시트 정면 추출, 등방 확대·축소, 배열, 외곽 마스크",
+  "qa": {
+    "pngDecoded": true,
+    "completeSets": true,
+    "sourceArtUnmodified": true,
+    "ratioToleranceCertified": false,
+    "independentBlindReview": false,
+    "approvalG1": "대기"
+  },
+  "characters": [
+    {
+      "id": "trainer_lower",
+      "conceptSize": [
+        1536,
+        1024
+      ],
+      "crop": [
+        8,
+        55,
+        418,
+        934
+      ],
+      "frontSize": [
+        406,
+        881
+      ],
+      "bodyPixelHeight": 865,
+      "contentBoundsWithinCrop": [
+        14,
+        10,
+        404,
+        875
+      ],
+      "silhouetteAreaPixels": 150006,
+      "silhouetteAreaPerHeightSquared": 0.20048,
+      "excludedBaselineRows": [
+        875,
+        876
+      ],
+      "conceptSha256": "008aee7ff6cee3a92bf23b9aab600e9533dded5fb3b7eceb891f09c680103426",
+      "frontSha256": "6cf1daf5b5f5b09c231c524b0b7bd4a47f17cd8ef8c306e4685259b0a1a94c43",
+      "aspectRatioPreserved": true,
+      "bodyRatiosMeasured": false
+    },
+    {
+      "id": "trainer_upper",
+      "conceptSize": [
+        1536,
+        1024
+      ],
+      "crop": [
+        8,
+        68,
+        416,
+        941
+      ],
+      "frontSize": [
+        407,
+        879
+      ],
+      "bodyPixelHeight": 863,
+      "contentBoundsWithinCrop": [
+        12,
+        4,
+        403,
+        867
+      ],
+      "silhouetteAreaPixels": 140073,
+      "silhouetteAreaPerHeightSquared": 0.18808,
+      "excludedBaselineRows": [],
+      "conceptSha256": "ce6ef1af9c91dd18a3375dff565cc7bcfea048412c10e65581c0c002bd531464",
+      "frontSha256": "af8042fc4094d03538a2c5c95580a9c1f294551b81fb385ec43654d171e0e8fa",
+      "aspectRatioPreserved": true,
+      "bodyRatiosMeasured": false
+    },
+    {
+      "id": "trainer_free",
+      "conceptSize": [
+        1536,
+        1024
+      ],
+      "crop": [
+        5,
+        103,
+        400,
+        936
+      ],
+      "frontSize": [
+        387,
+        837
+      ],
+      "bodyPixelHeight": 821,
+      "contentBoundsWithinCrop": [
+        9,
+        6,
+        380,
+        827
+      ],
+      "silhouetteAreaPixels": 163532,
+      "silhouetteAreaPerHeightSquared": 0.24261,
+      "excludedBaselineRows": [],
+      "conceptSha256": "b3df9aae0aca1a5ea62ecd1c8c2f9cf7f6325b33a2ecfefd65dcc6ec8d1ccd64",
+      "frontSha256": "ac97ef3d2bbd2d944f65d69d97f6227f6166f493d0d633b9e8e0387afd2f1f03",
+      "aspectRatioPreserved": true,
+      "bodyRatiosMeasured": false
+    },
+    {
+      "id": "trainer_yoga",
+      "conceptSize": [
+        1536,
+        1024
+      ],
+      "crop": [
+        0,
+        52,
+        369,
+        919
+      ],
+      "frontSize": [
+        370,
+        869
+      ],
+      "bodyPixelHeight": 853,
+      "contentBoundsWithinCrop": [
+        4,
+        7,
+        358,
+        860
+      ],
+      "silhouetteAreaPixels": 115981,
+      "silhouetteAreaPerHeightSquared": 0.1594,
+      "excludedBaselineRows": [],
+      "conceptSha256": "09b32d383d0e87b3af781aec4eb9b18ba69e41695e4b59040d11cbf32bfc52d6",
+      "frontSha256": "fe0ce7c9f0f74e9a1aa02c4febadd9323cfd19814bf5d6434d57d4151f939afb",
+      "aspectRatioPreserved": true,
+      "bodyRatiosMeasured": false
+    },
+    {
+      "id": "ai_honeyram",
+      "conceptSize": [
+        1536,
+        1024
+      ],
+      "crop": [
+        10,
+        85,
+        420,
+        966
+      ],
+      "frontSize": [
+        413,
+        873
+      ],
+      "bodyPixelHeight": 820,
+      "contentBoundsWithinCrop": [
+        10,
+        7,
+        407,
+        864
+      ],
+      "silhouetteAreaPixels": 111439,
+      "silhouetteAreaPerHeightSquared": 0.16573,
+      "excludedBaselineRows": [],
+      "conceptSha256": "c60622fa5be9a57aa175bf0620ecab0e5a00aaa8a68a5d117f75e0e97ef49a94",
+      "frontSha256": "4a445e8fa16458956e5813c70f891ab6f627d2a1ccbbd012f69b22620dccdeac",
+      "aspectRatioPreserved": true,
+      "bodyRatiosMeasured": false
+    },
+    {
+      "id": "visitor_male",
+      "conceptSize": [
+        1536,
+        1024
+      ],
+      "crop": [
+        8,
+        77,
+        409,
+        955
+      ],
+      "frontSize": [
+        402,
+        885
+      ],
+      "bodyPixelHeight": 869,
+      "contentBoundsWithinCrop": [
+        9,
+        3,
+        395,
+        872
+      ],
+      "silhouetteAreaPixels": 136541,
+      "silhouetteAreaPerHeightSquared": 0.18081,
+      "excludedBaselineRows": [],
+      "conceptSha256": "8ef95734dd2e087103e30ed364d6c07f74f8b2f42a008c15314ea2823ef2e1f1",
+      "frontSha256": "aefff18eb903bc9920c978b8d0c7dc7daf995702da6500ee46db1693b765e489",
+      "aspectRatioPreserved": true,
+      "bodyRatiosMeasured": false
+    },
+    {
+      "id": "visitor_female",
+      "conceptSize": [
+        1536,
+        1024
+      ],
+      "crop": [
+        8,
+        58,
+        389,
+        933
+      ],
+      "frontSize": [
+        381,
+        879
+      ],
+      "bodyPixelHeight": 863,
+      "contentBoundsWithinCrop": [
+        9,
+        4,
+        374,
+        867
+      ],
+      "silhouetteAreaPixels": 122766,
+      "silhouetteAreaPerHeightSquared": 0.16484,
+      "excludedBaselineRows": [],
+      "conceptSha256": "f00aecccb29077d6c24d33cce06b18838aebd5076b98d092bc8bc5136c5f8d6b",
+      "frontSha256": "4742fa767225a3be8ffcaa90850690759b6480fa4c54de254f302aaba50aa4b9",
+      "aspectRatioPreserved": true,
+      "bodyRatiosMeasured": false
+    }
+  ],
+  "contact-sheet": {
+    "size": [
+      3500,
+      1400
+    ],
+    "sha256": "783124ed9cca78165472469c97a3339a6bc13d46916151afed84b4fd8ffd02b2"
+  },
+  "silhouettes": {
+    "size": [
+      2600,
+      1400
+    ],
+    "sha256": "cff684a68220ecdc6fb7aaf5dd30be93a1000a5293ec33c00be273370469ab94"
+  }
+}

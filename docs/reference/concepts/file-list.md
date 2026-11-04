@@ -1,0 +1,43 @@
+# T04 전체 산출물 목록
+
+총 35개 파일. 모든 경로는 저장소 루트 기준.
+
+```text
+assets-src/characters/ai_honeyram/concept/concept-sheet.png
+assets-src/characters/ai_honeyram/concept/front-silhouette.png
+assets-src/characters/ai_honeyram/concept/front.png
+assets-src/characters/ai_honeyram/concept/prompts.md
+assets-src/characters/trainer_free/concept/concept-sheet.png
+assets-src/characters/trainer_free/concept/front-silhouette.png
+assets-src/characters/trainer_free/concept/front.png
+assets-src/characters/trainer_free/concept/prompts.md
+assets-src/characters/trainer_lower/concept/concept-sheet.png
+assets-src/characters/trainer_lower/concept/front-silhouette.png
+assets-src/characters/trainer_lower/concept/front.png
+assets-src/characters/trainer_lower/concept/prompts.md
+assets-src/characters/trainer_upper/concept/concept-sheet.png
+assets-src/characters/trainer_upper/concept/front-silhouette.png
+assets-src/characters/trainer_upper/concept/front.png
+assets-src/characters/trainer_upper/concept/prompts.md
+assets-src/characters/trainer_yoga/concept/concept-sheet.png
+assets-src/characters/trainer_yoga/concept/front-silhouette.png
+assets-src/characters/trainer_yoga/concept/front.png
+assets-src/characters/trainer_yoga/concept/prompts.md
+assets-src/characters/visitor_female/concept/concept-sheet.png
+assets-src/characters/visitor_female/concept/front.png
+assets-src/characters/visitor_female/concept/prompts.md
+assets-src/characters/visitor_male/concept/concept-sheet.png
+assets-src/characters/visitor_male/concept/front.png
+assets-src/characters/visitor_male/concept/prompts.md
+docs/reference/concepts/build_review_sheets.py
+docs/reference/concepts/characters.json
+docs/reference/concepts/contact-sheet.png
+docs/reference/concepts/file-list.md
+docs/reference/concepts/manifest.json
+docs/reference/concepts/progress.md
+docs/reference/concepts/qa.json
+docs/reference/concepts/silhouettes.png
+docs/reference/concepts/summary.md
+```
+
+각 파일의 크기와 SHA-256은 manifest.json에 기록했다. manifest.json 자체는 해시 대상에서 제외한다.
