@@ -164,7 +164,9 @@ test.describe("시연·체험 샌드박스", () => {
     // ⑥ 요약 카드 + 완료 콜백(샌드박스는 실제 운동기록에 저장하지 않음)
     const summary = page.getByTestId("sim-summary");
     await expect(summary).toBeVisible();
-    await expect(summary).toContainText(/템포 정확도/);
+    await expect(summary).toContainText(/템포/);
+    await expect(summary).toContainText(/반복/);
+    await expect(summary).toContainText(/입력 연습 점수/);
     await expect(page.getByTestId("sandbox-completion")).toBeVisible();
     await expect(sim).toHaveAttribute("data-completed", "true");
 

@@ -23,7 +23,7 @@ $stream = $null
 $waited = $false
 while ($true) {
   try {
-    $stream = [System.IO.File]::Open($lockPath, [System.IO.FileMode]::CreateNew, [System.IO.FileAccess]::ReadWrite, [System.IO.FileShare]::Read, 4096, [System.IO.FileOptions]::DeleteOnClose)
+    $stream = New-Object System.IO.FileStream($lockPath, [System.IO.FileMode]::CreateNew, [System.IO.FileAccess]::ReadWrite, [System.IO.FileShare]::Read, 4096, [System.IO.FileOptions]::DeleteOnClose)
     break
   } catch {
     if ((Get-Date) -gt $deadline) { Write-Error "heavy.lock 대기 시간 초과($WaitMinutes 분)"; exit 3 }
