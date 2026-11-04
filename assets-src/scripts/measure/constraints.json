@@ -1,0 +1,178 @@
+{
+  "version": "0.1.0-draft",
+  "status": "DRAFT_PENDING_D5",
+  "updated": "2026-11-04",
+  "source": [
+    "docs/handoff/tasks/T06.md — G1 판정 메모 A(계측 프로토콜)·B(대비 제약 6개)",
+    "docs/decisions/ADR-003-g1-concept-approval.md — 확정 수치(방문자 Lv1), 'summary.md 폭 비율은 명목값'",
+    "docs/reference/concepts/summary.md — 캐릭터별 제작 목표(명목값)",
+    "00.명령프롬프트/MIND_GYM_마스터_명령프롬프트.md §5.1·§5.2·§5.3 — 키·체중·체지방, 상체 어깨:허리 1.6, 수용 테스트 ±10%"
+  ],
+  "notes": [
+    "이 파일의 숫자는 D5(Fable)에서 하체 허벅지/허리 등 수치가 재확정될 예정이다. 코디네이터가 확정값을 보내면 여기만 갱신한다.",
+    "판정 우선순위(ADR-003): B 대비 제약(rules) > 마스터 절대값(키·체중·체지방, 상체 어깨:허리 1.6) > summary.md 명목값(nominal ±10%).",
+    "nominal 과 B 가 충돌하는 항목은 characters.<id>.nominal_overridden_by 로 표시했고 measure_body 는 그 명목 항목을 info 로만 보고한다: 하체 허벅지/허리 0.72 vs B2a ≥0.80, 방문자 남 어깨/허리 1.25 vs B6a 1.35~1.50, 방문자 여 1.20 vs B6b 1.25~1.40.",
+    "폭 정의: 정면 직교, 높이별 수평 단면의 중앙 연결 성분 X-폭(미터). 어깨=삼각근 최대폭(견봉±5cm), 허리=최하위 늑골~장골능 최소폭, 엉덩이=대전자 높이 최대폭, 허벅지=가랑이 아래 8~15cm 한쪽 최대폭, 종아리=한쪽 최대폭, 목=C7 높이 폭, 몸통 두께=측면 가슴 깊이.",
+    "cross-character 규칙(ref/among)은 judge_constraints.py 가 여러 리포트를 모아 판정한다. 단일 캐릭터 절대값 규칙은 measure_body.py 에서도 바로 판정한다.",
+    "subject 키 형식: '<character_id>' 또는 '<character_id>:<variant>' (예: visitor_male:lv10)."
+  ],
+  "tolerance": {
+    "nominal_ratio_pct": 10,
+    "height_pct": 2
+  },
+  "metrics": {
+    "stature": "키(메시 Z 범위, m)",
+    "shoulder_width": "어깨 폭 — 삼각근 최대폭, 견봉 ±5cm 창의 중앙 성분 최대 X-폭 (m)",
+    "waist_width": "허리 폭 — 최하위 늑골~장골능 창의 중앙 성분 최소 X-폭 (m)",
+    "hip_width": "엉덩이 폭 — 대전자 높이 ±4cm 창의 중앙 성분 최대 X-폭 (m)",
+    "thigh_width": "허벅지 한쪽 최대폭 — 가랑이 아래 8~15cm 창, 한쪽 성분 최대 X-폭, 좌우 중 큰 값 (m)",
+    "calf_width": "종아리 한쪽 최대폭 — 발목+5cm ~ 무릎-2cm 창, 좌우 중 큰 값 (m)",
+    "neck_width": "목 폭 — C7 높이 중앙 성분 X-폭 (m)",
+    "chest_depth": "몸통 두께 — 가슴 창의 중앙 성분 최대 Y-범위 (m)",
+    "forearm_circumference": "전완 둘레 — ForeArm 본 축에 수직인 단면 둘레의 최대 (m, 본 필요)",
+    "shoulder_to_waist": "shoulder_width / waist_width",
+    "thigh_to_waist": "thigh_width / waist_width",
+    "hip_to_waist": "hip_width / waist_width",
+    "calf_to_thigh": "calf_width / thigh_width",
+    "shoulder_width_norm": "shoulder_width / stature",
+    "calf_width_norm": "calf_width / stature",
+    "chest_depth_norm": "chest_depth / stature"
+  },
+  "characters": {
+    "trainer_lower": {
+      "label": "하체 트레이너",
+      "height_m": 1.78, "weight_kg": 90, "bodyfat_pct": 8,
+      "nominal": {"shoulder_to_waist": 1.55, "thigh_to_waist": 0.72},
+      "nominal_source": "summary.md (사용자 요청으로 0.80→0.72 완화한 명목값)",
+      "nominal_overridden_by": {"thigh_to_waist": "B2a"},
+      "silhouette": "굵은 기둥 다리의 X자"
+    },
+    "trainer_upper": {
+      "label": "상체 트레이너",
+      "height_m": 1.79, "weight_kg": 80, "bodyfat_pct": 7,
+      "nominal": {"shoulder_to_waist": 1.60, "thigh_to_waist": 0.55},
+      "nominal_source": "마스터 §5.2 (어깨:허리 1.6 은 마스터 절대값), summary.md",
+      "silhouette": "역삼각형 V자"
+    },
+    "trainer_free": {
+      "label": "프리웨이트 트레이너",
+      "height_m": 1.76, "weight_kg": 95, "bodyfat_pct": 9,
+      "nominal": {"shoulder_to_waist": 1.50, "thigh_to_waist": 0.72},
+      "nominal_source": "summary.md",
+      "silhouette": "넓고 두꺼운 사각 덩어리"
+    },
+    "trainer_yoga": {
+      "label": "요가·명상 트레이너(헐크호건)",
+      "height_m": 1.65, "weight_kg": 54, "bodyfat_pct": 17,
+      "nominal": {"shoulder_to_waist": 1.30, "thigh_to_waist": 0.50},
+      "nominal_source": "summary.md (B5 범위 1.3~1.45 / 0.5~0.6 과 양립)",
+      "silhouette": "길고 단단한 I자"
+    },
+    "ai_honeyram": {
+      "label": "하니램봇",
+      "height_m": 1.70,
+      "nominal": {"shoulder_to_waist": 1.40, "thigh_to_waist": 0.50},
+      "nominal_source": "summary.md (외장 패널 폭 기준)",
+      "silhouette": "넓은 어깨·직선형 코어·분절 관절"
+    },
+    "visitor_male": {
+      "label": "방문자 남성",
+      "height_m": 1.74, "weight_kg": 72, "bodyfat_pct": 22,
+      "nominal": {"shoulder_to_waist": 1.25, "thigh_to_waist": 0.50},
+      "nominal_source": "summary.md (ADR-003 확정: 174cm·72kg·22%)",
+      "nominal_overridden_by": {"shoulder_to_waist": "B6a"},
+      "variants": {
+        "lv10": {"label": "Lv10", "nominal": {}, "note": "B6c 참고: 하체 트레이너 근육 매크로의 85% 이하"}
+      },
+      "silhouette": "평균 입문자"
+    },
+    "visitor_female": {
+      "label": "방문자 여성",
+      "height_m": 1.62, "weight_kg": 56, "bodyfat_pct": 27,
+      "nominal": {"shoulder_to_waist": 1.20, "thigh_to_waist": 0.52},
+      "nominal_source": "summary.md (ADR-003 확정: 162cm·56kg·27%)",
+      "nominal_overridden_by": {"shoulder_to_waist": "B6b"},
+      "variants": {
+        "lv10": {"label": "Lv10", "nominal": {}, "note": "B6d/B6e 참고: 요가 트레이너를 넘지 않음"}
+      },
+      "silhouette": "평균 입문자"
+    }
+  },
+  "rules": [
+    {"id": "B1a", "group": "B1 어깨/허리", "subject": "trainer_upper", "metric": "shoulder_to_waist", "op": ">=", "value": 1.60,
+     "desc": "상체 어깨/허리 ≥ 1.6 (마스터 절대값)"},
+    {"id": "B1b", "group": "B1 어깨/허리", "subject": "trainer_upper", "metric": "shoulder_to_waist", "op": ">=", "ref": "trainer_lower", "factor": 1.15,
+     "desc": "상체 어깨/허리 ≥ 1.15 × 하체"},
+    {"id": "B1c", "group": "B1 어깨/허리", "subject": "trainer_free", "metric": "shoulder_to_waist", "op": "between_refs", "lo_ref": "trainer_lower", "hi_ref": "trainer_upper",
+     "desc": "프리웨이트(맨몸) 어깨/허리는 하체와 상체 사이"},
+
+    {"id": "B2a", "group": "B2 허벅지/허리", "subject": "trainer_lower", "metric": "thigh_to_waist", "op": ">=", "value": 0.80,
+     "desc": "하체 허벅지/허리 ≥ 0.80 (D5 재확정 예정)"},
+    {"id": "B2b", "group": "B2 허벅지/허리", "subject": "trainer_lower", "metric": "thigh_to_waist", "op": ">=", "ref": "trainer_upper", "factor": 1.35,
+     "desc": "하체 허벅지/허리 ≥ 1.35 × 상체"},
+    {"id": "B2c", "group": "B2 허벅지/허리", "subject": "trainer_upper", "metric": "thigh_to_waist", "op": "<=", "value": 0.60,
+     "desc": "상체 허벅지/허리 ≤ 0.60"},
+
+    {"id": "B3", "group": "B3 종아리", "subject": "trainer_upper", "metric": "calf_width", "op": "<=", "ref": "trainer_lower", "factor": 0.75,
+     "desc": "상체 종아리 최대폭 ≤ 0.75 × 하체"},
+
+    {"id": "B4a", "group": "B4 프리웨이트", "subject": "trainer_free", "metric": "neck_width", "op": ">=", "ref": "trainer_lower", "factor": 1.15,
+     "desc": "프리 목 폭 ≥ 1.15 × 하체"},
+    {"id": "B4b", "group": "B4 프리웨이트", "subject": "trainer_free", "metric": "shoulder_width", "op": ">=", "ref": "trainer_lower", "factor": 1.0,
+     "desc": "프리 삼각근 폭 ≥ 하체"},
+    {"id": "B4c", "group": "B4 프리웨이트", "subject": "trainer_free", "metric": "chest_depth", "op": "max_among",
+     "among": ["trainer_lower", "trainer_upper", "trainer_free", "trainer_yoga", "ai_honeyram", "visitor_male", "visitor_female"],
+     "desc": "프리 측면 몸통 두께가 7명 중 최대"},
+    {"id": "B4d", "group": "B4 프리웨이트", "subject": "trainer_free", "metric": "forearm_circumference", "op": "max_among",
+     "among": ["trainer_lower", "trainer_upper", "trainer_free", "trainer_yoga", "ai_honeyram", "visitor_male", "visitor_female"],
+     "desc": "프리 전완 둘레가 7명 중 최대"},
+    {"id": "B4e", "group": "B4 프리웨이트", "subject": "trainer_free", "metric": "waist_width", "op": "manual",
+     "desc": "허리는 클래식피지크답게 정돈 (수치 미정 — 육안·프로파일 확인)"},
+
+    {"id": "B5a", "group": "B5 요가", "subject": "trainer_yoga", "metric": "shoulder_to_waist", "op": "between", "lo": 1.30, "hi": 1.45,
+     "desc": "요가 어깨/허리 1.3~1.45"},
+    {"id": "B5b", "group": "B5 요가", "subject": "trainer_yoga", "metric": "thigh_to_waist", "op": "between", "lo": 0.50, "hi": 0.60,
+     "desc": "요가 허벅지/허리 0.5~0.6"},
+    {"id": "B5c", "group": "B5 요가", "subject": "trainer_yoga", "op": "manual",
+     "desc": "복직근·삼각근 분리선은 노멀맵으로 (render_closeup.py 3m 렌더로 육안 확인)"},
+
+    {"id": "B6a", "group": "B6 방문자", "subject": "visitor_male", "metric": "shoulder_to_waist", "op": "between", "lo": 1.35, "hi": 1.50,
+     "desc": "방문자 남 Lv1 어깨/허리 1.35~1.5"},
+    {"id": "B6b", "group": "B6 방문자", "subject": "visitor_female", "metric": "shoulder_to_waist", "op": "between", "lo": 1.25, "hi": 1.40,
+     "desc": "방문자 여 Lv1 어깨/허리 1.25~1.4"},
+    {"id": "B6c", "group": "B6 방문자", "subject": "visitor_male:lv10", "op": "manual",
+     "desc": "Lv10 남 = 하체 트레이너 근육 매크로의 85% 이하 (MPFB 매크로값으로 판정: T06 checkpoint-qa.json macros.lv10.muscle ≤ 0.85 × 하체 muscle)"},
+    {"id": "B6d", "group": "B6 방문자", "subject": "visitor_female:lv10", "metric": "shoulder_to_waist", "op": "<=", "ref": "trainer_yoga", "factor": 1.0, "proxy": true,
+     "desc": "Lv10 여 토닝 슬림 애슬레틱 — 요가 트레이너를 넘지 않음 (대용 지표: 어깨/허리)"},
+    {"id": "B6e", "group": "B6 방문자", "subject": "visitor_female:lv10", "metric": "thigh_to_waist", "op": "<=", "ref": "trainer_yoga", "factor": 1.0, "proxy": true,
+     "desc": "Lv10 여 — 요가 트레이너를 넘지 않음 (대용 지표: 허벅지/허리)"}
+  ],
+  "glb": {
+    "lod_budgets_tris": {"lod0": 45000, "lod1": 18000, "lod2": 6000},
+    "texture_max_size": 2048,
+    "texture_formats": {
+      "normal": "UASTC",
+      "baseColor": "ETC1S",
+      "emissive": "ETC1S",
+      "metallicRoughness": "any",
+      "occlusion": "any",
+      "other": "any"
+    },
+    "allow_png_fallback": false,
+    "bones": {
+      "require_core": true,
+      "require_fingers": true,
+      "allow_prefix": "mixamorig\\d*[:_]"
+    },
+    "blendshapes": {
+      "blink": ["^(eye)?blink(_?[lr]|left|right)?$", "eyes?_?closed?", "eyeBlink(Left|Right)"],
+      "smile": ["smile", "mouthSmile", "happy"],
+      "surprise": ["surpris", "shock", "astonish"],
+      "viseme_A": ["^(viseme_?|vis_?|mouth_?|vowel_?)?(aa|a|ah)$", "viseme_aa"],
+      "viseme_I": ["^(viseme_?|vis_?|mouth_?|vowel_?)?(ih|i|ee)$", "viseme_I"],
+      "viseme_U": ["^(viseme_?|vis_?|mouth_?|vowel_?)?(ou|u|oo|w)$", "viseme_U"],
+      "viseme_E": ["^(viseme_?|vis_?|mouth_?|vowel_?)?(e|eh|ei)$", "viseme_E"],
+      "viseme_O": ["^(viseme_?|vis_?|mouth_?|vowel_?)?(oh|o)$", "viseme_O"]
+    }
+  }
+}

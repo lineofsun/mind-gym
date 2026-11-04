@@ -1,0 +1,333 @@
+{
+  "tool": "selftest_synthetic.py",
+  "toolkit_version": "0.2.0",
+  "timestamp": "2026-11-04T12:34:54+0900",
+  "env": "python 3.14.5",
+  "numpy": "2.5.2",
+  "tol_pct": 2.0,
+  "step_m": 0.002,
+  "all_pass": true,
+  "cases": [
+    {
+      "case": "A numpy/proportions(본 없음, 키 비율 폴백)",
+      "pass": true,
+      "rows": [
+        {
+          "metric": "stature",
+          "truth": 1.8,
+          "measured": 1.8,
+          "err_pct": 0.0,
+          "status": "PASS"
+        },
+        {
+          "metric": "shoulder_width",
+          "truth": 0.5,
+          "measured": 0.5,
+          "err_pct": 0.0,
+          "status": "PASS"
+        },
+        {
+          "metric": "waist_width",
+          "truth": 0.29,
+          "measured": 0.29,
+          "err_pct": 0.0,
+          "status": "PASS"
+        },
+        {
+          "metric": "hip_width",
+          "truth": 0.39,
+          "measured": 0.39,
+          "err_pct": 0.0,
+          "status": "PASS"
+        },
+        {
+          "metric": "thigh_width",
+          "truth": 0.18,
+          "measured": 0.18,
+          "err_pct": 0.0,
+          "status": "PASS"
+        },
+        {
+          "metric": "calf_width",
+          "truth": 0.13,
+          "measured": 0.13,
+          "err_pct": 0.0,
+          "status": "PASS"
+        },
+        {
+          "metric": "neck_width",
+          "truth": 0.14,
+          "measured": 0.14,
+          "err_pct": 0.0,
+          "status": "PASS"
+        },
+        {
+          "metric": "chest_depth",
+          "truth": 0.25,
+          "measured": 0.25,
+          "err_pct": 0.0,
+          "status": "PASS"
+        },
+        {
+          "metric": "crotch_above_floor",
+          "truth": 0.8,
+          "measured": 0.80022,
+          "err_pct": 0.027499999999999747,
+          "status": "PASS"
+        },
+        {
+          "metric": "forearm_circumference",
+          "truth": 0.25132741228718347,
+          "measured": null,
+          "err_pct": null,
+          "status": "n/a (본 없음)"
+        }
+      ],
+      "landmark_method": "proportions",
+      "warnings": [],
+      "n_tris": 18432,
+      "elapsed_s": 3.890612840652466
+    },
+    {
+      "case": "B numpy/bones(Mixamo 본 랜드마크)",
+      "pass": true,
+      "rows": [
+        {
+          "metric": "stature",
+          "truth": 1.8,
+          "measured": 1.8,
+          "err_pct": 0.0,
+          "status": "PASS"
+        },
+        {
+          "metric": "shoulder_width",
+          "truth": 0.5,
+          "measured": 0.5,
+          "err_pct": 0.0,
+          "status": "PASS"
+        },
+        {
+          "metric": "waist_width",
+          "truth": 0.29,
+          "measured": 0.29,
+          "err_pct": 0.0,
+          "status": "PASS"
+        },
+        {
+          "metric": "hip_width",
+          "truth": 0.39,
+          "measured": 0.39,
+          "err_pct": 0.0,
+          "status": "PASS"
+        },
+        {
+          "metric": "thigh_width",
+          "truth": 0.18,
+          "measured": 0.18,
+          "err_pct": 0.0,
+          "status": "PASS"
+        },
+        {
+          "metric": "calf_width",
+          "truth": 0.13,
+          "measured": 0.13,
+          "err_pct": 0.0,
+          "status": "PASS"
+        },
+        {
+          "metric": "neck_width",
+          "truth": 0.14,
+          "measured": 0.14,
+          "err_pct": 0.0,
+          "status": "PASS"
+        },
+        {
+          "metric": "chest_depth",
+          "truth": 0.25,
+          "measured": 0.25,
+          "err_pct": 0.0,
+          "status": "PASS"
+        },
+        {
+          "metric": "crotch_above_floor",
+          "truth": 0.8,
+          "measured": 0.80022,
+          "err_pct": 0.027499999999999747,
+          "status": "PASS"
+        },
+        {
+          "metric": "forearm_circumference",
+          "truth": 0.25132741228718347,
+          "measured": 0.25128255607124084,
+          "err_pct": -0.017847721239169473,
+          "status": "PASS"
+        }
+      ],
+      "landmark_method": "bones",
+      "warnings": [],
+      "n_tris": 18432,
+      "elapsed_s": 3.2898175716400146
+    },
+    {
+      "case": "A3 numpy/split-vertices(삼각형별 정점 복제 → 용접)",
+      "pass": true,
+      "rows": [
+        {
+          "metric": "stature",
+          "truth": 1.8,
+          "measured": 1.8,
+          "err_pct": 0.0,
+          "status": "PASS"
+        },
+        {
+          "metric": "shoulder_width",
+          "truth": 0.5,
+          "measured": 0.5,
+          "err_pct": 0.0,
+          "status": "PASS"
+        },
+        {
+          "metric": "waist_width",
+          "truth": 0.29,
+          "measured": 0.29,
+          "err_pct": 0.0,
+          "status": "PASS"
+        },
+        {
+          "metric": "hip_width",
+          "truth": 0.39,
+          "measured": 0.39,
+          "err_pct": 0.0,
+          "status": "PASS"
+        },
+        {
+          "metric": "thigh_width",
+          "truth": 0.18,
+          "measured": 0.18,
+          "err_pct": 0.0,
+          "status": "PASS"
+        },
+        {
+          "metric": "calf_width",
+          "truth": 0.13,
+          "measured": 0.13,
+          "err_pct": 0.0,
+          "status": "PASS"
+        },
+        {
+          "metric": "neck_width",
+          "truth": 0.14,
+          "measured": 0.14,
+          "err_pct": 0.0,
+          "status": "PASS"
+        },
+        {
+          "metric": "chest_depth",
+          "truth": 0.25,
+          "measured": 0.25,
+          "err_pct": 0.0,
+          "status": "PASS"
+        },
+        {
+          "metric": "crotch_above_floor",
+          "truth": 0.8,
+          "measured": 0.80022,
+          "err_pct": 0.027499999999999747,
+          "status": "PASS"
+        },
+        {
+          "metric": "forearm_circumference",
+          "truth": 0.25132741228718347,
+          "measured": 0.25128255607124084,
+          "err_pct": -0.017847721239169473,
+          "status": "PASS"
+        }
+      ],
+      "landmark_method": "bones",
+      "warnings": [],
+      "n_tris": 18432,
+      "elapsed_s": 1.1835787296295166,
+      "n_verts_raw": 55296
+    },
+    {
+      "case": "A2 numpy/proportions 키 1.62",
+      "pass": true,
+      "rows": [
+        {
+          "metric": "stature",
+          "truth": 1.62,
+          "measured": 1.62,
+          "err_pct": 0.0,
+          "status": "PASS"
+        },
+        {
+          "metric": "shoulder_width",
+          "truth": 0.45,
+          "measured": 0.45,
+          "err_pct": 0.0,
+          "status": "PASS"
+        },
+        {
+          "metric": "waist_width",
+          "truth": 0.261,
+          "measured": 0.261,
+          "err_pct": 0.0,
+          "status": "PASS"
+        },
+        {
+          "metric": "hip_width",
+          "truth": 0.35100000000000003,
+          "measured": 0.35100000000000003,
+          "err_pct": 0.0,
+          "status": "PASS"
+        },
+        {
+          "metric": "thigh_width",
+          "truth": 0.162,
+          "measured": 0.16199999999999998,
+          "err_pct": -1.713307136767217e-14,
+          "status": "PASS"
+        },
+        {
+          "metric": "calf_width",
+          "truth": 0.117,
+          "measured": 0.11699999999999999,
+          "err_pct": -1.1861357100696117e-14,
+          "status": "PASS"
+        },
+        {
+          "metric": "neck_width",
+          "truth": 0.12600000000000003,
+          "measured": 0.12600000000000003,
+          "err_pct": 0.0,
+          "status": "PASS"
+        },
+        {
+          "metric": "chest_depth",
+          "truth": 0.225,
+          "measured": 0.225,
+          "err_pct": 0.0,
+          "status": "PASS"
+        },
+        {
+          "metric": "crotch_above_floor",
+          "truth": 0.7200000000000001,
+          "measured": 0.72022,
+          "err_pct": 0.030555555555539852,
+          "status": "PASS"
+        },
+        {
+          "metric": "forearm_circumference",
+          "truth": 0.22619467105846514,
+          "measured": null,
+          "err_pct": null,
+          "status": "n/a (본 없음)"
+        }
+      ],
+      "landmark_method": "proportions",
+      "warnings": [],
+      "n_tris": 18432,
+      "elapsed_s": 1.1096436977386475
+    }
+  ]
+}
