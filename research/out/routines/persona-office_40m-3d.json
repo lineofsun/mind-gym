@@ -1,0 +1,717 @@
+{
+  "id": "persona-office_40m-3d",
+  "nameKo": "상체 트레이너 추천: 바쁜 직장인 40분 고효율 V-테이퍼 주 3일 루틴",
+  "nameEn": "Upper-Body Trainer Persona: 40-Minute Office Worker V-Taper 3-Day Routine",
+  "trainerId": "trainer_upper",
+  "level": "beginner",
+  "levelKo": "입문~초급 (직장인 40분)",
+  "goal": "hypertrophy",
+  "goalKo": "어깨·등 V라인 & 라운드숄더 교정",
+  "daysPerWeek": 3,
+  "sessionMinutes": 40,
+  "weeks": [
+    {
+      "week": 1,
+      "focusKo": "1주 차: 호흡과 정확한 자세 정렬 익히기",
+      "sessions": [
+        {
+          "day": "Day 1 (월) — V-테이퍼 A (넓은 등 · 윗가슴 · 측면 어깨 + 필수 하체 1종)",
+          "exercises": [
+            {
+              "exerciseId": "lat_pulldown",
+              "sets": "3",
+              "reps": "10-12",
+              "restSec": [
+                60,
+                75
+              ],
+              "rir": 2
+            },
+            {
+              "exerciseId": "incline_chest_press",
+              "sets": "3",
+              "reps": "10-12",
+              "restSec": [
+                60,
+                75
+              ],
+              "rir": 2
+            },
+            {
+              "exerciseId": "dumbbell_lateral_raise",
+              "sets": "4",
+              "reps": "12-15",
+              "restSec": [
+                45,
+                60
+              ],
+              "rir": 2
+            },
+            {
+              "exerciseId": "functional_trainer",
+              "sets": "3",
+              "reps": "15-20",
+              "restSec": [
+                45,
+                60
+              ],
+              "rir": 2
+            },
+            {
+              "exerciseId": "leg_press",
+              "sets": "3",
+              "reps": "12-15",
+              "restSec": [
+                60,
+                90
+              ],
+              "rir": 2
+            }
+          ]
+        },
+        {
+          "day": "Day 2 (수) — V-테이퍼 B (어깨 프레임 · 등 두께 · 팔 볼륨)",
+          "exercises": [
+            {
+              "exerciseId": "shoulder_press",
+              "sets": "3",
+              "reps": "10-12",
+              "restSec": [
+                60,
+                75
+              ],
+              "rir": 2
+            },
+            {
+              "exerciseId": "seated_row",
+              "sets": "3",
+              "reps": "10-12",
+              "restSec": [
+                60,
+                75
+              ],
+              "rir": 2
+            },
+            {
+              "exerciseId": "chest_press",
+              "sets": "3",
+              "reps": "10-12",
+              "restSec": [
+                60,
+                75
+              ],
+              "rir": 2
+            },
+            {
+              "exerciseId": "biceps_curl_machine",
+              "sets": "3",
+              "reps": "12-15",
+              "restSec": [
+                45,
+                60
+              ],
+              "rir": 2
+            },
+            {
+              "exerciseId": "triceps_extension_machine",
+              "sets": "3",
+              "reps": "12-15",
+              "restSec": [
+                45,
+                60
+              ],
+              "rir": 2
+            }
+          ]
+        },
+        {
+          "day": "Day 3 (금) — V-테이퍼 C (상체 총정리 · 자세 교정 · 하체 기본기)",
+          "exercises": [
+            {
+              "exerciseId": "dumbbell_bench_press",
+              "sets": "3",
+              "reps": "10-12",
+              "restSec": [
+                60,
+                75
+              ],
+              "rir": 2
+            },
+            {
+              "exerciseId": "lat_pulldown",
+              "sets": "3",
+              "reps": "10-12",
+              "restSec": [
+                60,
+                75
+              ],
+              "rir": 2
+            },
+            {
+              "exerciseId": "pec_deck",
+              "sets": "3",
+              "reps": "12-15",
+              "restSec": [
+                45,
+                60
+              ],
+              "rir": 2
+            },
+            {
+              "exerciseId": "dumbbell_lateral_raise",
+              "sets": "3",
+              "reps": "15",
+              "restSec": [
+                45,
+                60
+              ],
+              "rir": 2
+            },
+            {
+              "exerciseId": "goblet_squat",
+              "sets": "3",
+              "reps": "12",
+              "restSec": [
+                60,
+                75
+              ],
+              "rir": 2
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "week": 2,
+      "focusKo": "2주 차: 가동범위와 목표 반복수 안정적 유지",
+      "sessions": [
+        {
+          "day": "Day 1 (월) — V-테이퍼 A (넓은 등 · 윗가슴 · 측면 어깨 + 필수 하체 1종)",
+          "exercises": [
+            {
+              "exerciseId": "lat_pulldown",
+              "sets": "3",
+              "reps": "10-12",
+              "restSec": [
+                60,
+                75
+              ],
+              "rir": 2
+            },
+            {
+              "exerciseId": "incline_chest_press",
+              "sets": "3",
+              "reps": "10-12",
+              "restSec": [
+                60,
+                75
+              ],
+              "rir": 2
+            },
+            {
+              "exerciseId": "dumbbell_lateral_raise",
+              "sets": "4",
+              "reps": "12-15",
+              "restSec": [
+                45,
+                60
+              ],
+              "rir": 2
+            },
+            {
+              "exerciseId": "functional_trainer",
+              "sets": "3",
+              "reps": "15-20",
+              "restSec": [
+                45,
+                60
+              ],
+              "rir": 2
+            },
+            {
+              "exerciseId": "leg_press",
+              "sets": "3",
+              "reps": "12-15",
+              "restSec": [
+                60,
+                90
+              ],
+              "rir": 2
+            }
+          ]
+        },
+        {
+          "day": "Day 2 (수) — V-테이퍼 B (어깨 프레임 · 등 두께 · 팔 볼륨)",
+          "exercises": [
+            {
+              "exerciseId": "shoulder_press",
+              "sets": "3",
+              "reps": "10-12",
+              "restSec": [
+                60,
+                75
+              ],
+              "rir": 2
+            },
+            {
+              "exerciseId": "seated_row",
+              "sets": "3",
+              "reps": "10-12",
+              "restSec": [
+                60,
+                75
+              ],
+              "rir": 2
+            },
+            {
+              "exerciseId": "chest_press",
+              "sets": "3",
+              "reps": "10-12",
+              "restSec": [
+                60,
+                75
+              ],
+              "rir": 2
+            },
+            {
+              "exerciseId": "biceps_curl_machine",
+              "sets": "3",
+              "reps": "12-15",
+              "restSec": [
+                45,
+                60
+              ],
+              "rir": 2
+            },
+            {
+              "exerciseId": "triceps_extension_machine",
+              "sets": "3",
+              "reps": "12-15",
+              "restSec": [
+                45,
+                60
+              ],
+              "rir": 2
+            }
+          ]
+        },
+        {
+          "day": "Day 3 (금) — V-테이퍼 C (상체 총정리 · 자세 교정 · 하체 기본기)",
+          "exercises": [
+            {
+              "exerciseId": "dumbbell_bench_press",
+              "sets": "3",
+              "reps": "10-12",
+              "restSec": [
+                60,
+                75
+              ],
+              "rir": 2
+            },
+            {
+              "exerciseId": "lat_pulldown",
+              "sets": "3",
+              "reps": "10-12",
+              "restSec": [
+                60,
+                75
+              ],
+              "rir": 2
+            },
+            {
+              "exerciseId": "pec_deck",
+              "sets": "3",
+              "reps": "12-15",
+              "restSec": [
+                45,
+                60
+              ],
+              "rir": 2
+            },
+            {
+              "exerciseId": "dumbbell_lateral_raise",
+              "sets": "3",
+              "reps": "15",
+              "restSec": [
+                45,
+                60
+              ],
+              "rir": 2
+            },
+            {
+              "exerciseId": "goblet_squat",
+              "sets": "3",
+              "reps": "12",
+              "restSec": [
+                60,
+                75
+              ],
+              "rir": 2
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "week": 3,
+      "focusKo": "3주 차: 볼륨 또는 중량 소폭 향상 (+1~2회 또는 +2.5kg)",
+      "sessions": [
+        {
+          "day": "Day 1 (월) — V-테이퍼 A (넓은 등 · 윗가슴 · 측면 어깨 + 필수 하체 1종)",
+          "exercises": [
+            {
+              "exerciseId": "lat_pulldown",
+              "sets": "3",
+              "reps": "10-12",
+              "restSec": [
+                60,
+                75
+              ],
+              "rir": 2
+            },
+            {
+              "exerciseId": "incline_chest_press",
+              "sets": "3",
+              "reps": "10-12",
+              "restSec": [
+                60,
+                75
+              ],
+              "rir": 2
+            },
+            {
+              "exerciseId": "dumbbell_lateral_raise",
+              "sets": "4",
+              "reps": "12-15",
+              "restSec": [
+                45,
+                60
+              ],
+              "rir": 2
+            },
+            {
+              "exerciseId": "functional_trainer",
+              "sets": "3",
+              "reps": "15-20",
+              "restSec": [
+                45,
+                60
+              ],
+              "rir": 2
+            },
+            {
+              "exerciseId": "leg_press",
+              "sets": "3",
+              "reps": "12-15",
+              "restSec": [
+                60,
+                90
+              ],
+              "rir": 2
+            }
+          ]
+        },
+        {
+          "day": "Day 2 (수) — V-테이퍼 B (어깨 프레임 · 등 두께 · 팔 볼륨)",
+          "exercises": [
+            {
+              "exerciseId": "shoulder_press",
+              "sets": "3",
+              "reps": "10-12",
+              "restSec": [
+                60,
+                75
+              ],
+              "rir": 2
+            },
+            {
+              "exerciseId": "seated_row",
+              "sets": "3",
+              "reps": "10-12",
+              "restSec": [
+                60,
+                75
+              ],
+              "rir": 2
+            },
+            {
+              "exerciseId": "chest_press",
+              "sets": "3",
+              "reps": "10-12",
+              "restSec": [
+                60,
+                75
+              ],
+              "rir": 2
+            },
+            {
+              "exerciseId": "biceps_curl_machine",
+              "sets": "3",
+              "reps": "12-15",
+              "restSec": [
+                45,
+                60
+              ],
+              "rir": 2
+            },
+            {
+              "exerciseId": "triceps_extension_machine",
+              "sets": "3",
+              "reps": "12-15",
+              "restSec": [
+                45,
+                60
+              ],
+              "rir": 2
+            }
+          ]
+        },
+        {
+          "day": "Day 3 (금) — V-테이퍼 C (상체 총정리 · 자세 교정 · 하체 기본기)",
+          "exercises": [
+            {
+              "exerciseId": "dumbbell_bench_press",
+              "sets": "3",
+              "reps": "10-12",
+              "restSec": [
+                60,
+                75
+              ],
+              "rir": 2
+            },
+            {
+              "exerciseId": "lat_pulldown",
+              "sets": "3",
+              "reps": "10-12",
+              "restSec": [
+                60,
+                75
+              ],
+              "rir": 2
+            },
+            {
+              "exerciseId": "pec_deck",
+              "sets": "3",
+              "reps": "12-15",
+              "restSec": [
+                45,
+                60
+              ],
+              "rir": 2
+            },
+            {
+              "exerciseId": "dumbbell_lateral_raise",
+              "sets": "3",
+              "reps": "15",
+              "restSec": [
+                45,
+                60
+              ],
+              "rir": 2
+            },
+            {
+              "exerciseId": "goblet_squat",
+              "sets": "3",
+              "reps": "12",
+              "restSec": [
+                60,
+                75
+              ],
+              "rir": 2
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "week": 4,
+      "focusKo": "4주 차: 디로드 및 컨디션 회복 주간",
+      "sessions": [
+        {
+          "day": "Day 1 (월) — V-테이퍼 A (넓은 등 · 윗가슴 · 측면 어깨 + 필수 하체 1종)",
+          "exercises": [
+            {
+              "exerciseId": "lat_pulldown",
+              "sets": "3",
+              "reps": "10-12",
+              "restSec": [
+                60,
+                75
+              ],
+              "rir": 2
+            },
+            {
+              "exerciseId": "incline_chest_press",
+              "sets": "3",
+              "reps": "10-12",
+              "restSec": [
+                60,
+                75
+              ],
+              "rir": 2
+            },
+            {
+              "exerciseId": "dumbbell_lateral_raise",
+              "sets": "4",
+              "reps": "12-15",
+              "restSec": [
+                45,
+                60
+              ],
+              "rir": 2
+            },
+            {
+              "exerciseId": "functional_trainer",
+              "sets": "3",
+              "reps": "15-20",
+              "restSec": [
+                45,
+                60
+              ],
+              "rir": 2
+            },
+            {
+              "exerciseId": "leg_press",
+              "sets": "3",
+              "reps": "12-15",
+              "restSec": [
+                60,
+                90
+              ],
+              "rir": 2
+            }
+          ]
+        },
+        {
+          "day": "Day 2 (수) — V-테이퍼 B (어깨 프레임 · 등 두께 · 팔 볼륨)",
+          "exercises": [
+            {
+              "exerciseId": "shoulder_press",
+              "sets": "3",
+              "reps": "10-12",
+              "restSec": [
+                60,
+                75
+              ],
+              "rir": 2
+            },
+            {
+              "exerciseId": "seated_row",
+              "sets": "3",
+              "reps": "10-12",
+              "restSec": [
+                60,
+                75
+              ],
+              "rir": 2
+            },
+            {
+              "exerciseId": "chest_press",
+              "sets": "3",
+              "reps": "10-12",
+              "restSec": [
+                60,
+                75
+              ],
+              "rir": 2
+            },
+            {
+              "exerciseId": "biceps_curl_machine",
+              "sets": "3",
+              "reps": "12-15",
+              "restSec": [
+                45,
+                60
+              ],
+              "rir": 2
+            },
+            {
+              "exerciseId": "triceps_extension_machine",
+              "sets": "3",
+              "reps": "12-15",
+              "restSec": [
+                45,
+                60
+              ],
+              "rir": 2
+            }
+          ]
+        },
+        {
+          "day": "Day 3 (금) — V-테이퍼 C (상체 총정리 · 자세 교정 · 하체 기본기)",
+          "exercises": [
+            {
+              "exerciseId": "dumbbell_bench_press",
+              "sets": "3",
+              "reps": "10-12",
+              "restSec": [
+                60,
+                75
+              ],
+              "rir": 2
+            },
+            {
+              "exerciseId": "lat_pulldown",
+              "sets": "3",
+              "reps": "10-12",
+              "restSec": [
+                60,
+                75
+              ],
+              "rir": 2
+            },
+            {
+              "exerciseId": "pec_deck",
+              "sets": "3",
+              "reps": "12-15",
+              "restSec": [
+                45,
+                60
+              ],
+              "rir": 2
+            },
+            {
+              "exerciseId": "dumbbell_lateral_raise",
+              "sets": "3",
+              "reps": "15",
+              "restSec": [
+                45,
+                60
+              ],
+              "rir": 2
+            },
+            {
+              "exerciseId": "goblet_squat",
+              "sets": "3",
+              "reps": "12",
+              "restSec": [
+                60,
+                75
+              ],
+              "rir": 2
+            }
+          ]
+        }
+      ]
+    }
+  ],
+  "progression": "자세와 호흡이 흔들리지 않는 범위에서 매주 반복수를 1~2회 늘리거나 중량을 소폭(1~2.5kg) 높인다.",
+  "deload": "4주 차에는 세트 수를 1세트씩 줄이고 스트레칭·폼롤링 비중을 높여 피로를 회복한다.",
+  "warmup": [
+    "가벼운 유산소 걷기 또는 폼롤링 5분",
+    "어깨·고관절 동적 가동성 스트레칭 5분"
+  ],
+  "cooldown": [
+    "주요 사용 근육 정적 스트레칭 20~30초 × 2회",
+    "복식 호흡 이완 2분"
+  ],
+  "notesKo": "점심시간이나 퇴근 후 40분 안에 끝낼 수 있도록 세팅 시간이 짧은 머신·덤벨 위주로 구성하고, 상체 트레이너의 솔직한 조언(\"저처럼 하체 거르시면 안 돼요!\")에 따라 핵심 하체 1종목을 포함한 루틴입니다.",
+  "sources": [
+    "src_acsm_2026_rt",
+    "src_schoenfeld_2019_freq",
+    "src_nasm_opt_guide",
+    "src_ace_exercise_lib"
+  ],
+  "consensusNotes": "길항근 교대 배치와 머신 중심 구성으로 세션 시간을 40분 이내로 단축하면서 주 3회 상체 V-테이퍼 및 라운드숄더 교정(페이스풀·시티드로우) 볼륨을 확보.",
+  "reviewStatus": "draft"
+}

@@ -1,0 +1,937 @@
+{
+  "id": "persona-lower_lover-4d",
+  "nameKo": "하체 트레이너 추천: 하체 덕후 과학적 근비대 주 4일 루틴 (하체 2 · 상체 2)",
+  "nameEn": "Lower-Body Trainer Persona: Quad & Glute Science 4-Day Split",
+  "trainerId": "trainer_lower",
+  "level": "intermediate",
+  "levelKo": "초~중급 (하체 집중)",
+  "goal": "hypertrophy",
+  "goalKo": "하체 특화 근비대 (X-프레임)",
+  "daysPerWeek": 4,
+  "sessionMinutes": 60,
+  "weeks": [
+    {
+      "week": 1,
+      "focusKo": "1주 차: 호흡과 정확한 자세 정렬 익히기",
+      "sessions": [
+        {
+          "day": "Day 1 (월) — 하체 축제 A (대퇴사두 전면·내측광근 집중)",
+          "exercises": [
+            {
+              "exerciseId": "back_squat",
+              "sets": "4",
+              "reps": "8-10",
+              "restSec": [
+                120,
+                150
+              ],
+              "rir": 2
+            },
+            {
+              "exerciseId": "hack_squat",
+              "sets": "3",
+              "reps": "10-12",
+              "restSec": [
+                90,
+                120
+              ],
+              "rir": 2
+            },
+            {
+              "exerciseId": "leg_press",
+              "sets": "3",
+              "reps": "12-15",
+              "restSec": [
+                90,
+                120
+              ],
+              "rir": 2
+            },
+            {
+              "exerciseId": "leg_extension",
+              "sets": "4",
+              "reps": "12-15",
+              "restSec": [
+                60,
+                75
+              ],
+              "rir": 1
+            },
+            {
+              "exerciseId": "calf_raise",
+              "sets": "4",
+              "reps": "15-20",
+              "restSec": [
+                45,
+                60
+              ],
+              "rir": 2
+            }
+          ]
+        },
+        {
+          "day": "Day 2 (화) — 상체 밸런스 A (가슴·등·측면 어깨)",
+          "exercises": [
+            {
+              "exerciseId": "bench_press",
+              "sets": "3",
+              "reps": "8-10",
+              "restSec": [
+                90,
+                120
+              ],
+              "rir": 2
+            },
+            {
+              "exerciseId": "lat_pulldown",
+              "sets": "3",
+              "reps": "10-12",
+              "restSec": [
+                75,
+                90
+              ],
+              "rir": 2
+            },
+            {
+              "exerciseId": "incline_chest_press",
+              "sets": "3",
+              "reps": "10-12",
+              "restSec": [
+                75,
+                90
+              ],
+              "rir": 2
+            },
+            {
+              "exerciseId": "seated_row",
+              "sets": "3",
+              "reps": "10-12",
+              "restSec": [
+                75,
+                90
+              ],
+              "rir": 2
+            },
+            {
+              "exerciseId": "dumbbell_lateral_raise",
+              "sets": "3",
+              "reps": "12-15",
+              "restSec": [
+                45,
+                60
+              ],
+              "rir": 2
+            }
+          ]
+        },
+        {
+          "day": "Day 3 (목) — 하체 축제 B (햄스트링·둔근 후면 사슬 집중)",
+          "exercises": [
+            {
+              "exerciseId": "romanian_deadlift",
+              "sets": "4",
+              "reps": "8-10",
+              "restSec": [
+                120,
+                150
+              ],
+              "rir": 2
+            },
+            {
+              "exerciseId": "leg_curl",
+              "sets": "4",
+              "reps": "12-15",
+              "restSec": [
+                60,
+                75
+              ],
+              "rir": 1
+            },
+            {
+              "exerciseId": "glute_machine",
+              "sets": "3",
+              "reps": "12-15",
+              "restSec": [
+                60,
+                75
+              ],
+              "rir": 2
+            },
+            {
+              "exerciseId": "hip_abduction",
+              "sets": "3",
+              "reps": "15-20",
+              "restSec": [
+                45,
+                60
+              ],
+              "rir": 2
+            },
+            {
+              "exerciseId": "hip_adduction",
+              "sets": "3",
+              "reps": "15-20",
+              "restSec": [
+                45,
+                60
+              ],
+              "rir": 2
+            }
+          ]
+        },
+        {
+          "day": "Day 4 (금) — 상체 밸런스 B (어깨·팔·등 디테일)",
+          "exercises": [
+            {
+              "exerciseId": "shoulder_press",
+              "sets": "3",
+              "reps": "10-12",
+              "restSec": [
+                75,
+                90
+              ],
+              "rir": 2
+            },
+            {
+              "exerciseId": "adjustable_bench_dumbbell_row",
+              "sets": "3",
+              "reps": "10-12",
+              "restSec": [
+                75,
+                90
+              ],
+              "rir": 2
+            },
+            {
+              "exerciseId": "pec_deck",
+              "sets": "3",
+              "reps": "12-15",
+              "restSec": [
+                60,
+                75
+              ],
+              "rir": 2
+            },
+            {
+              "exerciseId": "biceps_curl_machine",
+              "sets": "3",
+              "reps": "12-15",
+              "restSec": [
+                45,
+                60
+              ],
+              "rir": 2
+            },
+            {
+              "exerciseId": "triceps_extension_machine",
+              "sets": "3",
+              "reps": "12-15",
+              "restSec": [
+                45,
+                60
+              ],
+              "rir": 2
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "week": 2,
+      "focusKo": "2주 차: 가동범위와 목표 반복수 안정적 유지",
+      "sessions": [
+        {
+          "day": "Day 1 (월) — 하체 축제 A (대퇴사두 전면·내측광근 집중)",
+          "exercises": [
+            {
+              "exerciseId": "back_squat",
+              "sets": "4",
+              "reps": "8-10",
+              "restSec": [
+                120,
+                150
+              ],
+              "rir": 2
+            },
+            {
+              "exerciseId": "hack_squat",
+              "sets": "3",
+              "reps": "10-12",
+              "restSec": [
+                90,
+                120
+              ],
+              "rir": 2
+            },
+            {
+              "exerciseId": "leg_press",
+              "sets": "3",
+              "reps": "12-15",
+              "restSec": [
+                90,
+                120
+              ],
+              "rir": 2
+            },
+            {
+              "exerciseId": "leg_extension",
+              "sets": "4",
+              "reps": "12-15",
+              "restSec": [
+                60,
+                75
+              ],
+              "rir": 1
+            },
+            {
+              "exerciseId": "calf_raise",
+              "sets": "4",
+              "reps": "15-20",
+              "restSec": [
+                45,
+                60
+              ],
+              "rir": 2
+            }
+          ]
+        },
+        {
+          "day": "Day 2 (화) — 상체 밸런스 A (가슴·등·측면 어깨)",
+          "exercises": [
+            {
+              "exerciseId": "bench_press",
+              "sets": "3",
+              "reps": "8-10",
+              "restSec": [
+                90,
+                120
+              ],
+              "rir": 2
+            },
+            {
+              "exerciseId": "lat_pulldown",
+              "sets": "3",
+              "reps": "10-12",
+              "restSec": [
+                75,
+                90
+              ],
+              "rir": 2
+            },
+            {
+              "exerciseId": "incline_chest_press",
+              "sets": "3",
+              "reps": "10-12",
+              "restSec": [
+                75,
+                90
+              ],
+              "rir": 2
+            },
+            {
+              "exerciseId": "seated_row",
+              "sets": "3",
+              "reps": "10-12",
+              "restSec": [
+                75,
+                90
+              ],
+              "rir": 2
+            },
+            {
+              "exerciseId": "dumbbell_lateral_raise",
+              "sets": "3",
+              "reps": "12-15",
+              "restSec": [
+                45,
+                60
+              ],
+              "rir": 2
+            }
+          ]
+        },
+        {
+          "day": "Day 3 (목) — 하체 축제 B (햄스트링·둔근 후면 사슬 집중)",
+          "exercises": [
+            {
+              "exerciseId": "romanian_deadlift",
+              "sets": "4",
+              "reps": "8-10",
+              "restSec": [
+                120,
+                150
+              ],
+              "rir": 2
+            },
+            {
+              "exerciseId": "leg_curl",
+              "sets": "4",
+              "reps": "12-15",
+              "restSec": [
+                60,
+                75
+              ],
+              "rir": 1
+            },
+            {
+              "exerciseId": "glute_machine",
+              "sets": "3",
+              "reps": "12-15",
+              "restSec": [
+                60,
+                75
+              ],
+              "rir": 2
+            },
+            {
+              "exerciseId": "hip_abduction",
+              "sets": "3",
+              "reps": "15-20",
+              "restSec": [
+                45,
+                60
+              ],
+              "rir": 2
+            },
+            {
+              "exerciseId": "hip_adduction",
+              "sets": "3",
+              "reps": "15-20",
+              "restSec": [
+                45,
+                60
+              ],
+              "rir": 2
+            }
+          ]
+        },
+        {
+          "day": "Day 4 (금) — 상체 밸런스 B (어깨·팔·등 디테일)",
+          "exercises": [
+            {
+              "exerciseId": "shoulder_press",
+              "sets": "3",
+              "reps": "10-12",
+              "restSec": [
+                75,
+                90
+              ],
+              "rir": 2
+            },
+            {
+              "exerciseId": "adjustable_bench_dumbbell_row",
+              "sets": "3",
+              "reps": "10-12",
+              "restSec": [
+                75,
+                90
+              ],
+              "rir": 2
+            },
+            {
+              "exerciseId": "pec_deck",
+              "sets": "3",
+              "reps": "12-15",
+              "restSec": [
+                60,
+                75
+              ],
+              "rir": 2
+            },
+            {
+              "exerciseId": "biceps_curl_machine",
+              "sets": "3",
+              "reps": "12-15",
+              "restSec": [
+                45,
+                60
+              ],
+              "rir": 2
+            },
+            {
+              "exerciseId": "triceps_extension_machine",
+              "sets": "3",
+              "reps": "12-15",
+              "restSec": [
+                45,
+                60
+              ],
+              "rir": 2
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "week": 3,
+      "focusKo": "3주 차: 볼륨 또는 중량 소폭 향상 (+1~2회 또는 +2.5kg)",
+      "sessions": [
+        {
+          "day": "Day 1 (월) — 하체 축제 A (대퇴사두 전면·내측광근 집중)",
+          "exercises": [
+            {
+              "exerciseId": "back_squat",
+              "sets": "4",
+              "reps": "8-10",
+              "restSec": [
+                120,
+                150
+              ],
+              "rir": 2
+            },
+            {
+              "exerciseId": "hack_squat",
+              "sets": "3",
+              "reps": "10-12",
+              "restSec": [
+                90,
+                120
+              ],
+              "rir": 2
+            },
+            {
+              "exerciseId": "leg_press",
+              "sets": "3",
+              "reps": "12-15",
+              "restSec": [
+                90,
+                120
+              ],
+              "rir": 2
+            },
+            {
+              "exerciseId": "leg_extension",
+              "sets": "4",
+              "reps": "12-15",
+              "restSec": [
+                60,
+                75
+              ],
+              "rir": 1
+            },
+            {
+              "exerciseId": "calf_raise",
+              "sets": "4",
+              "reps": "15-20",
+              "restSec": [
+                45,
+                60
+              ],
+              "rir": 2
+            }
+          ]
+        },
+        {
+          "day": "Day 2 (화) — 상체 밸런스 A (가슴·등·측면 어깨)",
+          "exercises": [
+            {
+              "exerciseId": "bench_press",
+              "sets": "3",
+              "reps": "8-10",
+              "restSec": [
+                90,
+                120
+              ],
+              "rir": 2
+            },
+            {
+              "exerciseId": "lat_pulldown",
+              "sets": "3",
+              "reps": "10-12",
+              "restSec": [
+                75,
+                90
+              ],
+              "rir": 2
+            },
+            {
+              "exerciseId": "incline_chest_press",
+              "sets": "3",
+              "reps": "10-12",
+              "restSec": [
+                75,
+                90
+              ],
+              "rir": 2
+            },
+            {
+              "exerciseId": "seated_row",
+              "sets": "3",
+              "reps": "10-12",
+              "restSec": [
+                75,
+                90
+              ],
+              "rir": 2
+            },
+            {
+              "exerciseId": "dumbbell_lateral_raise",
+              "sets": "3",
+              "reps": "12-15",
+              "restSec": [
+                45,
+                60
+              ],
+              "rir": 2
+            }
+          ]
+        },
+        {
+          "day": "Day 3 (목) — 하체 축제 B (햄스트링·둔근 후면 사슬 집중)",
+          "exercises": [
+            {
+              "exerciseId": "romanian_deadlift",
+              "sets": "4",
+              "reps": "8-10",
+              "restSec": [
+                120,
+                150
+              ],
+              "rir": 2
+            },
+            {
+              "exerciseId": "leg_curl",
+              "sets": "4",
+              "reps": "12-15",
+              "restSec": [
+                60,
+                75
+              ],
+              "rir": 1
+            },
+            {
+              "exerciseId": "glute_machine",
+              "sets": "3",
+              "reps": "12-15",
+              "restSec": [
+                60,
+                75
+              ],
+              "rir": 2
+            },
+            {
+              "exerciseId": "hip_abduction",
+              "sets": "3",
+              "reps": "15-20",
+              "restSec": [
+                45,
+                60
+              ],
+              "rir": 2
+            },
+            {
+              "exerciseId": "hip_adduction",
+              "sets": "3",
+              "reps": "15-20",
+              "restSec": [
+                45,
+                60
+              ],
+              "rir": 2
+            }
+          ]
+        },
+        {
+          "day": "Day 4 (금) — 상체 밸런스 B (어깨·팔·등 디테일)",
+          "exercises": [
+            {
+              "exerciseId": "shoulder_press",
+              "sets": "3",
+              "reps": "10-12",
+              "restSec": [
+                75,
+                90
+              ],
+              "rir": 2
+            },
+            {
+              "exerciseId": "adjustable_bench_dumbbell_row",
+              "sets": "3",
+              "reps": "10-12",
+              "restSec": [
+                75,
+                90
+              ],
+              "rir": 2
+            },
+            {
+              "exerciseId": "pec_deck",
+              "sets": "3",
+              "reps": "12-15",
+              "restSec": [
+                60,
+                75
+              ],
+              "rir": 2
+            },
+            {
+              "exerciseId": "biceps_curl_machine",
+              "sets": "3",
+              "reps": "12-15",
+              "restSec": [
+                45,
+                60
+              ],
+              "rir": 2
+            },
+            {
+              "exerciseId": "triceps_extension_machine",
+              "sets": "3",
+              "reps": "12-15",
+              "restSec": [
+                45,
+                60
+              ],
+              "rir": 2
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "week": 4,
+      "focusKo": "4주 차: 디로드 및 컨디션 회복 주간",
+      "sessions": [
+        {
+          "day": "Day 1 (월) — 하체 축제 A (대퇴사두 전면·내측광근 집중)",
+          "exercises": [
+            {
+              "exerciseId": "back_squat",
+              "sets": "4",
+              "reps": "8-10",
+              "restSec": [
+                120,
+                150
+              ],
+              "rir": 2
+            },
+            {
+              "exerciseId": "hack_squat",
+              "sets": "3",
+              "reps": "10-12",
+              "restSec": [
+                90,
+                120
+              ],
+              "rir": 2
+            },
+            {
+              "exerciseId": "leg_press",
+              "sets": "3",
+              "reps": "12-15",
+              "restSec": [
+                90,
+                120
+              ],
+              "rir": 2
+            },
+            {
+              "exerciseId": "leg_extension",
+              "sets": "4",
+              "reps": "12-15",
+              "restSec": [
+                60,
+                75
+              ],
+              "rir": 1
+            },
+            {
+              "exerciseId": "calf_raise",
+              "sets": "4",
+              "reps": "15-20",
+              "restSec": [
+                45,
+                60
+              ],
+              "rir": 2
+            }
+          ]
+        },
+        {
+          "day": "Day 2 (화) — 상체 밸런스 A (가슴·등·측면 어깨)",
+          "exercises": [
+            {
+              "exerciseId": "bench_press",
+              "sets": "3",
+              "reps": "8-10",
+              "restSec": [
+                90,
+                120
+              ],
+              "rir": 2
+            },
+            {
+              "exerciseId": "lat_pulldown",
+              "sets": "3",
+              "reps": "10-12",
+              "restSec": [
+                75,
+                90
+              ],
+              "rir": 2
+            },
+            {
+              "exerciseId": "incline_chest_press",
+              "sets": "3",
+              "reps": "10-12",
+              "restSec": [
+                75,
+                90
+              ],
+              "rir": 2
+            },
+            {
+              "exerciseId": "seated_row",
+              "sets": "3",
+              "reps": "10-12",
+              "restSec": [
+                75,
+                90
+              ],
+              "rir": 2
+            },
+            {
+              "exerciseId": "dumbbell_lateral_raise",
+              "sets": "3",
+              "reps": "12-15",
+              "restSec": [
+                45,
+                60
+              ],
+              "rir": 2
+            }
+          ]
+        },
+        {
+          "day": "Day 3 (목) — 하체 축제 B (햄스트링·둔근 후면 사슬 집중)",
+          "exercises": [
+            {
+              "exerciseId": "romanian_deadlift",
+              "sets": "4",
+              "reps": "8-10",
+              "restSec": [
+                120,
+                150
+              ],
+              "rir": 2
+            },
+            {
+              "exerciseId": "leg_curl",
+              "sets": "4",
+              "reps": "12-15",
+              "restSec": [
+                60,
+                75
+              ],
+              "rir": 1
+            },
+            {
+              "exerciseId": "glute_machine",
+              "sets": "3",
+              "reps": "12-15",
+              "restSec": [
+                60,
+                75
+              ],
+              "rir": 2
+            },
+            {
+              "exerciseId": "hip_abduction",
+              "sets": "3",
+              "reps": "15-20",
+              "restSec": [
+                45,
+                60
+              ],
+              "rir": 2
+            },
+            {
+              "exerciseId": "hip_adduction",
+              "sets": "3",
+              "reps": "15-20",
+              "restSec": [
+                45,
+                60
+              ],
+              "rir": 2
+            }
+          ]
+        },
+        {
+          "day": "Day 4 (금) — 상체 밸런스 B (어깨·팔·등 디테일)",
+          "exercises": [
+            {
+              "exerciseId": "shoulder_press",
+              "sets": "3",
+              "reps": "10-12",
+              "restSec": [
+                75,
+                90
+              ],
+              "rir": 2
+            },
+            {
+              "exerciseId": "adjustable_bench_dumbbell_row",
+              "sets": "3",
+              "reps": "10-12",
+              "restSec": [
+                75,
+                90
+              ],
+              "rir": 2
+            },
+            {
+              "exerciseId": "pec_deck",
+              "sets": "3",
+              "reps": "12-15",
+              "restSec": [
+                60,
+                75
+              ],
+              "rir": 2
+            },
+            {
+              "exerciseId": "biceps_curl_machine",
+              "sets": "3",
+              "reps": "12-15",
+              "restSec": [
+                45,
+                60
+              ],
+              "rir": 2
+            },
+            {
+              "exerciseId": "triceps_extension_machine",
+              "sets": "3",
+              "reps": "12-15",
+              "restSec": [
+                45,
+                60
+              ],
+              "rir": 2
+            }
+          ]
+        }
+      ]
+    }
+  ],
+  "progression": "자세와 호흡이 흔들리지 않는 범위에서 매주 반복수를 1~2회 늘리거나 중량을 소폭(1~2.5kg) 높인다.",
+  "deload": "4주 차에는 세트 수를 1세트씩 줄이고 스트레칭·폼롤링 비중을 높여 피로를 회복한다.",
+  "warmup": [
+    "가벼운 유산소 걷기 또는 폼롤링 5분",
+    "어깨·고관절 동적 가동성 스트레칭 5분"
+  ],
+  "cooldown": [
+    "주요 사용 근육 정적 스트레칭 20~30초 × 2회",
+    "복식 호흡 이완 2분"
+  ],
+  "notesKo": "하체 Zone 연구원 트레이너의 시그니처 프로그램으로, 하체 세션을 무릎 우세(대퇴사두)와 고관절 우세(햄스트링·둔근)로 이원화해 주당 하체 18세트의 과학적 근단백질 합성을 유도합니다.",
+  "sources": [
+    "src_schoenfeld_2017_volume",
+    "src_schoenfeld_2019_freq",
+    "src_escamilla_2001_squat",
+    "src_iusca_2021_hypertrophy"
+  ],
+  "consensusNotes": "Schoenfeld 등(2017, 2019)의 주 2회 빈도·고볼륨 근비대 근거와 Escamilla(2001)의 슬관절/고관절 우세 생체역학 분리를 결합한 하체 특화 루틴.",
+  "reviewStatus": "draft"
+}

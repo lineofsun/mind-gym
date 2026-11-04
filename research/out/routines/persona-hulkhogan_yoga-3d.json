@@ -1,0 +1,597 @@
+{
+  "id": "persona-hulkhogan_yoga-3d",
+  "nameKo": "헐크호건 트레이너 추천: 요가·명상 & 코어·유연성 회복 주 3일 루틴",
+  "nameEn": "Hulk Hogan Trainer Persona: Mindful Yoga, Core & Mobility 3-Day Routine",
+  "trainerId": "trainer_yoga",
+  "level": "novice",
+  "levelKo": "전 수준 (입문자 환영)",
+  "goal": "health",
+  "goalKo": "유연성 · 코어 밸런스 · 스트레스 해소",
+  "daysPerWeek": 3,
+  "sessionMinutes": 35,
+  "weeks": [
+    {
+      "week": 1,
+      "focusKo": "1주 차: 호흡과 정확한 자세 정렬 익히기",
+      "sessions": [
+        {
+          "day": "Day 1 (월) — 호흡 정렬 & 하체 뒷선(햄스트링·고관절) 열기",
+          "exercises": [
+            {
+              "exerciseId": "yoga_flow",
+              "sets": "2",
+              "reps": "3분 정시 플로우 (다운독·전사2·나무·아기·좌선)",
+              "restSec": [
+                30,
+                60
+              ],
+              "rir": 4
+            },
+            {
+              "exerciseId": "foam_roller",
+              "sets": "2",
+              "reps": "종아리·햄스트링·둔근 각 60초",
+              "restSec": [
+                15,
+                30
+              ],
+              "rir": 4
+            },
+            {
+              "exerciseId": "stretch_station",
+              "sets": "2",
+              "reps": "전굴 및 고관절 스트레칭 30초",
+              "restSec": [
+                15,
+                30
+              ],
+              "rir": 4
+            },
+            {
+              "exerciseId": "recumbent_bike",
+              "sets": "1",
+              "reps": "15분 (가벼운 리커버리 페달링)",
+              "restSec": [
+                0,
+                0
+              ],
+              "rir": 4
+            }
+          ]
+        },
+        {
+          "day": "Day 2 (수) — 코어 안정성 & 굽은 등·어깨(흉추) 펴기",
+          "exercises": [
+            {
+              "exerciseId": "yoga_flow",
+              "sets": "2",
+              "reps": "3분 정시 플로우 (전사2·나무 자세 균형 집중)",
+              "restSec": [
+                30,
+                60
+              ],
+              "rir": 4
+            },
+            {
+              "exerciseId": "suspension_trainer",
+              "sets": "3",
+              "reps": "10-12 (플랭크 정렬 인버티드 로우)",
+              "restSec": [
+                60,
+                75
+              ],
+              "rir": 3
+            },
+            {
+              "exerciseId": "functional_trainer",
+              "sets": "3",
+              "reps": "15 (가벼운 페이스풀 교정)",
+              "restSec": [
+                45,
+                60
+              ],
+              "rir": 3
+            },
+            {
+              "exerciseId": "foam_roller",
+              "sets": "2",
+              "reps": "흉추 신전 및 광배근 이완 각 60초",
+              "restSec": [
+                15,
+                30
+              ],
+              "rir": 4
+            }
+          ]
+        },
+        {
+          "day": "Day 3 (금) — 전신 밸런스 플로우 & 싱잉볼 마인드풀 이완",
+          "exercises": [
+            {
+              "exerciseId": "yoga_flow",
+              "sets": "3",
+              "reps": "3분 정시 플로우 + 좌선 명상 호흡",
+              "restSec": [
+                30,
+                60
+              ],
+              "rir": 4
+            },
+            {
+              "exerciseId": "goblet_squat",
+              "sets": "2",
+              "reps": "10 (하단 가동성 유지 스쿼트)",
+              "restSec": [
+                60,
+                75
+              ],
+              "rir": 3
+            },
+            {
+              "exerciseId": "stretch_station",
+              "sets": "2",
+              "reps": "전신 이완 스트레칭 30초",
+              "restSec": [
+                15,
+                30
+              ],
+              "rir": 4
+            },
+            {
+              "exerciseId": "treadmill",
+              "sets": "1",
+              "reps": "15분 (명상 워킹 시속 4.5-5.0km)",
+              "restSec": [
+                0,
+                0
+              ],
+              "rir": 4
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "week": 2,
+      "focusKo": "2주 차: 가동범위와 목표 반복수 안정적 유지",
+      "sessions": [
+        {
+          "day": "Day 1 (월) — 호흡 정렬 & 하체 뒷선(햄스트링·고관절) 열기",
+          "exercises": [
+            {
+              "exerciseId": "yoga_flow",
+              "sets": "2",
+              "reps": "3분 정시 플로우 (다운독·전사2·나무·아기·좌선)",
+              "restSec": [
+                30,
+                60
+              ],
+              "rir": 4
+            },
+            {
+              "exerciseId": "foam_roller",
+              "sets": "2",
+              "reps": "종아리·햄스트링·둔근 각 60초",
+              "restSec": [
+                15,
+                30
+              ],
+              "rir": 4
+            },
+            {
+              "exerciseId": "stretch_station",
+              "sets": "2",
+              "reps": "전굴 및 고관절 스트레칭 30초",
+              "restSec": [
+                15,
+                30
+              ],
+              "rir": 4
+            },
+            {
+              "exerciseId": "recumbent_bike",
+              "sets": "1",
+              "reps": "15분 (가벼운 리커버리 페달링)",
+              "restSec": [
+                0,
+                0
+              ],
+              "rir": 4
+            }
+          ]
+        },
+        {
+          "day": "Day 2 (수) — 코어 안정성 & 굽은 등·어깨(흉추) 펴기",
+          "exercises": [
+            {
+              "exerciseId": "yoga_flow",
+              "sets": "2",
+              "reps": "3분 정시 플로우 (전사2·나무 자세 균형 집중)",
+              "restSec": [
+                30,
+                60
+              ],
+              "rir": 4
+            },
+            {
+              "exerciseId": "suspension_trainer",
+              "sets": "3",
+              "reps": "10-12 (플랭크 정렬 인버티드 로우)",
+              "restSec": [
+                60,
+                75
+              ],
+              "rir": 3
+            },
+            {
+              "exerciseId": "functional_trainer",
+              "sets": "3",
+              "reps": "15 (가벼운 페이스풀 교정)",
+              "restSec": [
+                45,
+                60
+              ],
+              "rir": 3
+            },
+            {
+              "exerciseId": "foam_roller",
+              "sets": "2",
+              "reps": "흉추 신전 및 광배근 이완 각 60초",
+              "restSec": [
+                15,
+                30
+              ],
+              "rir": 4
+            }
+          ]
+        },
+        {
+          "day": "Day 3 (금) — 전신 밸런스 플로우 & 싱잉볼 마인드풀 이완",
+          "exercises": [
+            {
+              "exerciseId": "yoga_flow",
+              "sets": "3",
+              "reps": "3분 정시 플로우 + 좌선 명상 호흡",
+              "restSec": [
+                30,
+                60
+              ],
+              "rir": 4
+            },
+            {
+              "exerciseId": "goblet_squat",
+              "sets": "2",
+              "reps": "10 (하단 가동성 유지 스쿼트)",
+              "restSec": [
+                60,
+                75
+              ],
+              "rir": 3
+            },
+            {
+              "exerciseId": "stretch_station",
+              "sets": "2",
+              "reps": "전신 이완 스트레칭 30초",
+              "restSec": [
+                15,
+                30
+              ],
+              "rir": 4
+            },
+            {
+              "exerciseId": "treadmill",
+              "sets": "1",
+              "reps": "15분 (명상 워킹 시속 4.5-5.0km)",
+              "restSec": [
+                0,
+                0
+              ],
+              "rir": 4
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "week": 3,
+      "focusKo": "3주 차: 볼륨 또는 중량 소폭 향상 (+1~2회 또는 +2.5kg)",
+      "sessions": [
+        {
+          "day": "Day 1 (월) — 호흡 정렬 & 하체 뒷선(햄스트링·고관절) 열기",
+          "exercises": [
+            {
+              "exerciseId": "yoga_flow",
+              "sets": "2",
+              "reps": "3분 정시 플로우 (다운독·전사2·나무·아기·좌선)",
+              "restSec": [
+                30,
+                60
+              ],
+              "rir": 4
+            },
+            {
+              "exerciseId": "foam_roller",
+              "sets": "2",
+              "reps": "종아리·햄스트링·둔근 각 60초",
+              "restSec": [
+                15,
+                30
+              ],
+              "rir": 4
+            },
+            {
+              "exerciseId": "stretch_station",
+              "sets": "2",
+              "reps": "전굴 및 고관절 스트레칭 30초",
+              "restSec": [
+                15,
+                30
+              ],
+              "rir": 4
+            },
+            {
+              "exerciseId": "recumbent_bike",
+              "sets": "1",
+              "reps": "15분 (가벼운 리커버리 페달링)",
+              "restSec": [
+                0,
+                0
+              ],
+              "rir": 4
+            }
+          ]
+        },
+        {
+          "day": "Day 2 (수) — 코어 안정성 & 굽은 등·어깨(흉추) 펴기",
+          "exercises": [
+            {
+              "exerciseId": "yoga_flow",
+              "sets": "2",
+              "reps": "3분 정시 플로우 (전사2·나무 자세 균형 집중)",
+              "restSec": [
+                30,
+                60
+              ],
+              "rir": 4
+            },
+            {
+              "exerciseId": "suspension_trainer",
+              "sets": "3",
+              "reps": "10-12 (플랭크 정렬 인버티드 로우)",
+              "restSec": [
+                60,
+                75
+              ],
+              "rir": 3
+            },
+            {
+              "exerciseId": "functional_trainer",
+              "sets": "3",
+              "reps": "15 (가벼운 페이스풀 교정)",
+              "restSec": [
+                45,
+                60
+              ],
+              "rir": 3
+            },
+            {
+              "exerciseId": "foam_roller",
+              "sets": "2",
+              "reps": "흉추 신전 및 광배근 이완 각 60초",
+              "restSec": [
+                15,
+                30
+              ],
+              "rir": 4
+            }
+          ]
+        },
+        {
+          "day": "Day 3 (금) — 전신 밸런스 플로우 & 싱잉볼 마인드풀 이완",
+          "exercises": [
+            {
+              "exerciseId": "yoga_flow",
+              "sets": "3",
+              "reps": "3분 정시 플로우 + 좌선 명상 호흡",
+              "restSec": [
+                30,
+                60
+              ],
+              "rir": 4
+            },
+            {
+              "exerciseId": "goblet_squat",
+              "sets": "2",
+              "reps": "10 (하단 가동성 유지 스쿼트)",
+              "restSec": [
+                60,
+                75
+              ],
+              "rir": 3
+            },
+            {
+              "exerciseId": "stretch_station",
+              "sets": "2",
+              "reps": "전신 이완 스트레칭 30초",
+              "restSec": [
+                15,
+                30
+              ],
+              "rir": 4
+            },
+            {
+              "exerciseId": "treadmill",
+              "sets": "1",
+              "reps": "15분 (명상 워킹 시속 4.5-5.0km)",
+              "restSec": [
+                0,
+                0
+              ],
+              "rir": 4
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "week": 4,
+      "focusKo": "4주 차: 디로드 및 컨디션 회복 주간",
+      "sessions": [
+        {
+          "day": "Day 1 (월) — 호흡 정렬 & 하체 뒷선(햄스트링·고관절) 열기",
+          "exercises": [
+            {
+              "exerciseId": "yoga_flow",
+              "sets": "2",
+              "reps": "3분 정시 플로우 (다운독·전사2·나무·아기·좌선)",
+              "restSec": [
+                30,
+                60
+              ],
+              "rir": 4
+            },
+            {
+              "exerciseId": "foam_roller",
+              "sets": "2",
+              "reps": "종아리·햄스트링·둔근 각 60초",
+              "restSec": [
+                15,
+                30
+              ],
+              "rir": 4
+            },
+            {
+              "exerciseId": "stretch_station",
+              "sets": "2",
+              "reps": "전굴 및 고관절 스트레칭 30초",
+              "restSec": [
+                15,
+                30
+              ],
+              "rir": 4
+            },
+            {
+              "exerciseId": "recumbent_bike",
+              "sets": "1",
+              "reps": "15분 (가벼운 리커버리 페달링)",
+              "restSec": [
+                0,
+                0
+              ],
+              "rir": 4
+            }
+          ]
+        },
+        {
+          "day": "Day 2 (수) — 코어 안정성 & 굽은 등·어깨(흉추) 펴기",
+          "exercises": [
+            {
+              "exerciseId": "yoga_flow",
+              "sets": "2",
+              "reps": "3분 정시 플로우 (전사2·나무 자세 균형 집중)",
+              "restSec": [
+                30,
+                60
+              ],
+              "rir": 4
+            },
+            {
+              "exerciseId": "suspension_trainer",
+              "sets": "3",
+              "reps": "10-12 (플랭크 정렬 인버티드 로우)",
+              "restSec": [
+                60,
+                75
+              ],
+              "rir": 3
+            },
+            {
+              "exerciseId": "functional_trainer",
+              "sets": "3",
+              "reps": "15 (가벼운 페이스풀 교정)",
+              "restSec": [
+                45,
+                60
+              ],
+              "rir": 3
+            },
+            {
+              "exerciseId": "foam_roller",
+              "sets": "2",
+              "reps": "흉추 신전 및 광배근 이완 각 60초",
+              "restSec": [
+                15,
+                30
+              ],
+              "rir": 4
+            }
+          ]
+        },
+        {
+          "day": "Day 3 (금) — 전신 밸런스 플로우 & 싱잉볼 마인드풀 이완",
+          "exercises": [
+            {
+              "exerciseId": "yoga_flow",
+              "sets": "3",
+              "reps": "3분 정시 플로우 + 좌선 명상 호흡",
+              "restSec": [
+                30,
+                60
+              ],
+              "rir": 4
+            },
+            {
+              "exerciseId": "goblet_squat",
+              "sets": "2",
+              "reps": "10 (하단 가동성 유지 스쿼트)",
+              "restSec": [
+                60,
+                75
+              ],
+              "rir": 3
+            },
+            {
+              "exerciseId": "stretch_station",
+              "sets": "2",
+              "reps": "전신 이완 스트레칭 30초",
+              "restSec": [
+                15,
+                30
+              ],
+              "rir": 4
+            },
+            {
+              "exerciseId": "treadmill",
+              "sets": "1",
+              "reps": "15분 (명상 워킹 시속 4.5-5.0km)",
+              "restSec": [
+                0,
+                0
+              ],
+              "rir": 4
+            }
+          ]
+        }
+      ]
+    }
+  ],
+  "progression": "자세와 호흡이 흔들리지 않는 범위에서 매주 반복수를 1~2회 늘리거나 중량을 소폭(1~2.5kg) 높인다.",
+  "deload": "4주 차에는 세트 수를 1세트씩 줄이고 스트레칭·폼롤링 비중을 높여 피로를 회복한다.",
+  "warmup": [
+    "가벼운 유산소 걷기 또는 폼롤링 5분",
+    "어깨·고관절 동적 가동성 스트레칭 5분"
+  ],
+  "cooldown": [
+    "주요 사용 근육 정적 스트레칭 20~30초 × 2회",
+    "복식 호흡 이완 2분"
+  ],
+  "notesKo": "요가·명상 Zone 전담 트레이너 헐크호건의 루틴으로, 헬스장이 낯설고 긴장되는 입문자나 웨이트 트레이닝으로 몸이 뻣뻣해진 회원에게 호흡·유연성·코어 힘을 동시에 길러줍니다.",
+  "sources": [
+    "src_who_2020_pa",
+    "src_acsm_2026_rt",
+    "src_kspo_nfa100",
+    "src_wiewelhove_2019_foam"
+  ],
+  "consensusNotes": "WHO(2020)·ACSM(2026)·KSPO의 유연성·평형성·저강도 회복 운동 가이드라인을 반영한 마인드바디 통합 루틴.",
+  "reviewStatus": "draft"
+}

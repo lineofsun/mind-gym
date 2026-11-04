@@ -1,0 +1,797 @@
+{
+  "id": "persona-rehab_conditioning-3d",
+  "nameKo": "프리웨이트 트레이너 추천: 안전 제1 3대 운동 입문 & 컨디셔닝·재활 주 3일 루틴",
+  "nameEn": "Free-Weight Trainer Persona: Safe Big-3 Progression & Conditioning 3-Day Routine",
+  "trainerId": "trainer_free",
+  "level": "beginner",
+  "levelKo": "입문~초급 (부상 예방·3대 운동)",
+  "goal": "strength",
+  "goalKo": "3대 운동 자세 확립 & 코어·관절 안정화",
+  "daysPerWeek": 3,
+  "sessionMinutes": 55,
+  "weeks": [
+    {
+      "week": 1,
+      "focusKo": "1주 차: 호흡과 정확한 자세 정렬 익히기",
+      "sessions": [
+        {
+          "day": "Day 1 (월) — 스쿼트 패턴 & 견관절 안정화",
+          "exercises": [
+            {
+              "exerciseId": "foam_roller",
+              "sets": "1",
+              "reps": "대퇴사두·흉추 각 60초",
+              "restSec": [
+                15,
+                30
+              ],
+              "rir": 4
+            },
+            {
+              "exerciseId": "goblet_squat",
+              "sets": "2",
+              "reps": "10 (가동성 워밍업)",
+              "restSec": [
+                60,
+                60
+              ],
+              "rir": 3
+            },
+            {
+              "exerciseId": "back_squat",
+              "sets": "3",
+              "reps": "8",
+              "restSec": [
+                120,
+                150
+              ],
+              "rir": 3
+            },
+            {
+              "exerciseId": "dumbbell_bench_press",
+              "sets": "3",
+              "reps": "10",
+              "restSec": [
+                90,
+                120
+              ],
+              "rir": 3
+            },
+            {
+              "exerciseId": "functional_trainer",
+              "sets": "3",
+              "reps": "15",
+              "restSec": [
+                60,
+                75
+              ],
+              "rir": 3
+            },
+            {
+              "exerciseId": "sled_push",
+              "sets": "3",
+              "reps": "왕복 15m",
+              "restSec": [
+                60,
+                90
+              ],
+              "rir": 2
+            }
+          ]
+        },
+        {
+          "day": "Day 2 (수) — 벤치프레스 패턴 & 힙 힌지 기초",
+          "exercises": [
+            {
+              "exerciseId": "foam_roller",
+              "sets": "1",
+              "reps": "광배근·둔근 각 60초",
+              "restSec": [
+                15,
+                30
+              ],
+              "rir": 4
+            },
+            {
+              "exerciseId": "bench_press",
+              "sets": "3",
+              "reps": "8",
+              "restSec": [
+                120,
+                150
+              ],
+              "rir": 3
+            },
+            {
+              "exerciseId": "romanian_deadlift",
+              "sets": "3",
+              "reps": "10",
+              "restSec": [
+                90,
+                120
+              ],
+              "rir": 3
+            },
+            {
+              "exerciseId": "suspension_trainer",
+              "sets": "3",
+              "reps": "12",
+              "restSec": [
+                60,
+                90
+              ],
+              "rir": 3
+            },
+            {
+              "exerciseId": "hip_abduction",
+              "sets": "3",
+              "reps": "15",
+              "restSec": [
+                45,
+                60
+              ],
+              "rir": 3
+            }
+          ]
+        },
+        {
+          "day": "Day 3 (금) — 데드리프트 패턴 & 전신 컨디셔닝",
+          "exercises": [
+            {
+              "exerciseId": "foam_roller",
+              "sets": "1",
+              "reps": "햄스트링·흉추 각 60초",
+              "restSec": [
+                15,
+                30
+              ],
+              "rir": 4
+            },
+            {
+              "exerciseId": "conventional_deadlift",
+              "sets": "3",
+              "reps": "6",
+              "restSec": [
+                120,
+                180
+              ],
+              "rir": 3
+            },
+            {
+              "exerciseId": "power_rack_overhead_press",
+              "sets": "3",
+              "reps": "8-10",
+              "restSec": [
+                90,
+                120
+              ],
+              "rir": 3
+            },
+            {
+              "exerciseId": "seated_row",
+              "sets": "3",
+              "reps": "10-12",
+              "restSec": [
+                60,
+                90
+              ],
+              "rir": 3
+            },
+            {
+              "exerciseId": "plyo_box",
+              "sets": "3",
+              "reps": "좌우 각 10회 (스텝업)",
+              "restSec": [
+                60,
+                75
+              ],
+              "rir": 3
+            },
+            {
+              "exerciseId": "stretch_station",
+              "sets": "2",
+              "reps": "전신 30초 유지",
+              "restSec": [
+                15,
+                30
+              ],
+              "rir": 4
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "week": 2,
+      "focusKo": "2주 차: 가동범위와 목표 반복수 안정적 유지",
+      "sessions": [
+        {
+          "day": "Day 1 (월) — 스쿼트 패턴 & 견관절 안정화",
+          "exercises": [
+            {
+              "exerciseId": "foam_roller",
+              "sets": "1",
+              "reps": "대퇴사두·흉추 각 60초",
+              "restSec": [
+                15,
+                30
+              ],
+              "rir": 4
+            },
+            {
+              "exerciseId": "goblet_squat",
+              "sets": "2",
+              "reps": "10 (가동성 워밍업)",
+              "restSec": [
+                60,
+                60
+              ],
+              "rir": 3
+            },
+            {
+              "exerciseId": "back_squat",
+              "sets": "3",
+              "reps": "8",
+              "restSec": [
+                120,
+                150
+              ],
+              "rir": 3
+            },
+            {
+              "exerciseId": "dumbbell_bench_press",
+              "sets": "3",
+              "reps": "10",
+              "restSec": [
+                90,
+                120
+              ],
+              "rir": 3
+            },
+            {
+              "exerciseId": "functional_trainer",
+              "sets": "3",
+              "reps": "15",
+              "restSec": [
+                60,
+                75
+              ],
+              "rir": 3
+            },
+            {
+              "exerciseId": "sled_push",
+              "sets": "3",
+              "reps": "왕복 15m",
+              "restSec": [
+                60,
+                90
+              ],
+              "rir": 2
+            }
+          ]
+        },
+        {
+          "day": "Day 2 (수) — 벤치프레스 패턴 & 힙 힌지 기초",
+          "exercises": [
+            {
+              "exerciseId": "foam_roller",
+              "sets": "1",
+              "reps": "광배근·둔근 각 60초",
+              "restSec": [
+                15,
+                30
+              ],
+              "rir": 4
+            },
+            {
+              "exerciseId": "bench_press",
+              "sets": "3",
+              "reps": "8",
+              "restSec": [
+                120,
+                150
+              ],
+              "rir": 3
+            },
+            {
+              "exerciseId": "romanian_deadlift",
+              "sets": "3",
+              "reps": "10",
+              "restSec": [
+                90,
+                120
+              ],
+              "rir": 3
+            },
+            {
+              "exerciseId": "suspension_trainer",
+              "sets": "3",
+              "reps": "12",
+              "restSec": [
+                60,
+                90
+              ],
+              "rir": 3
+            },
+            {
+              "exerciseId": "hip_abduction",
+              "sets": "3",
+              "reps": "15",
+              "restSec": [
+                45,
+                60
+              ],
+              "rir": 3
+            }
+          ]
+        },
+        {
+          "day": "Day 3 (금) — 데드리프트 패턴 & 전신 컨디셔닝",
+          "exercises": [
+            {
+              "exerciseId": "foam_roller",
+              "sets": "1",
+              "reps": "햄스트링·흉추 각 60초",
+              "restSec": [
+                15,
+                30
+              ],
+              "rir": 4
+            },
+            {
+              "exerciseId": "conventional_deadlift",
+              "sets": "3",
+              "reps": "6",
+              "restSec": [
+                120,
+                180
+              ],
+              "rir": 3
+            },
+            {
+              "exerciseId": "power_rack_overhead_press",
+              "sets": "3",
+              "reps": "8-10",
+              "restSec": [
+                90,
+                120
+              ],
+              "rir": 3
+            },
+            {
+              "exerciseId": "seated_row",
+              "sets": "3",
+              "reps": "10-12",
+              "restSec": [
+                60,
+                90
+              ],
+              "rir": 3
+            },
+            {
+              "exerciseId": "plyo_box",
+              "sets": "3",
+              "reps": "좌우 각 10회 (스텝업)",
+              "restSec": [
+                60,
+                75
+              ],
+              "rir": 3
+            },
+            {
+              "exerciseId": "stretch_station",
+              "sets": "2",
+              "reps": "전신 30초 유지",
+              "restSec": [
+                15,
+                30
+              ],
+              "rir": 4
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "week": 3,
+      "focusKo": "3주 차: 볼륨 또는 중량 소폭 향상 (+1~2회 또는 +2.5kg)",
+      "sessions": [
+        {
+          "day": "Day 1 (월) — 스쿼트 패턴 & 견관절 안정화",
+          "exercises": [
+            {
+              "exerciseId": "foam_roller",
+              "sets": "1",
+              "reps": "대퇴사두·흉추 각 60초",
+              "restSec": [
+                15,
+                30
+              ],
+              "rir": 4
+            },
+            {
+              "exerciseId": "goblet_squat",
+              "sets": "2",
+              "reps": "10 (가동성 워밍업)",
+              "restSec": [
+                60,
+                60
+              ],
+              "rir": 3
+            },
+            {
+              "exerciseId": "back_squat",
+              "sets": "3",
+              "reps": "8",
+              "restSec": [
+                120,
+                150
+              ],
+              "rir": 3
+            },
+            {
+              "exerciseId": "dumbbell_bench_press",
+              "sets": "3",
+              "reps": "10",
+              "restSec": [
+                90,
+                120
+              ],
+              "rir": 3
+            },
+            {
+              "exerciseId": "functional_trainer",
+              "sets": "3",
+              "reps": "15",
+              "restSec": [
+                60,
+                75
+              ],
+              "rir": 3
+            },
+            {
+              "exerciseId": "sled_push",
+              "sets": "3",
+              "reps": "왕복 15m",
+              "restSec": [
+                60,
+                90
+              ],
+              "rir": 2
+            }
+          ]
+        },
+        {
+          "day": "Day 2 (수) — 벤치프레스 패턴 & 힙 힌지 기초",
+          "exercises": [
+            {
+              "exerciseId": "foam_roller",
+              "sets": "1",
+              "reps": "광배근·둔근 각 60초",
+              "restSec": [
+                15,
+                30
+              ],
+              "rir": 4
+            },
+            {
+              "exerciseId": "bench_press",
+              "sets": "3",
+              "reps": "8",
+              "restSec": [
+                120,
+                150
+              ],
+              "rir": 3
+            },
+            {
+              "exerciseId": "romanian_deadlift",
+              "sets": "3",
+              "reps": "10",
+              "restSec": [
+                90,
+                120
+              ],
+              "rir": 3
+            },
+            {
+              "exerciseId": "suspension_trainer",
+              "sets": "3",
+              "reps": "12",
+              "restSec": [
+                60,
+                90
+              ],
+              "rir": 3
+            },
+            {
+              "exerciseId": "hip_abduction",
+              "sets": "3",
+              "reps": "15",
+              "restSec": [
+                45,
+                60
+              ],
+              "rir": 3
+            }
+          ]
+        },
+        {
+          "day": "Day 3 (금) — 데드리프트 패턴 & 전신 컨디셔닝",
+          "exercises": [
+            {
+              "exerciseId": "foam_roller",
+              "sets": "1",
+              "reps": "햄스트링·흉추 각 60초",
+              "restSec": [
+                15,
+                30
+              ],
+              "rir": 4
+            },
+            {
+              "exerciseId": "conventional_deadlift",
+              "sets": "3",
+              "reps": "6",
+              "restSec": [
+                120,
+                180
+              ],
+              "rir": 3
+            },
+            {
+              "exerciseId": "power_rack_overhead_press",
+              "sets": "3",
+              "reps": "8-10",
+              "restSec": [
+                90,
+                120
+              ],
+              "rir": 3
+            },
+            {
+              "exerciseId": "seated_row",
+              "sets": "3",
+              "reps": "10-12",
+              "restSec": [
+                60,
+                90
+              ],
+              "rir": 3
+            },
+            {
+              "exerciseId": "plyo_box",
+              "sets": "3",
+              "reps": "좌우 각 10회 (스텝업)",
+              "restSec": [
+                60,
+                75
+              ],
+              "rir": 3
+            },
+            {
+              "exerciseId": "stretch_station",
+              "sets": "2",
+              "reps": "전신 30초 유지",
+              "restSec": [
+                15,
+                30
+              ],
+              "rir": 4
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "week": 4,
+      "focusKo": "4주 차: 디로드 및 컨디션 회복 주간",
+      "sessions": [
+        {
+          "day": "Day 1 (월) — 스쿼트 패턴 & 견관절 안정화",
+          "exercises": [
+            {
+              "exerciseId": "foam_roller",
+              "sets": "1",
+              "reps": "대퇴사두·흉추 각 60초",
+              "restSec": [
+                15,
+                30
+              ],
+              "rir": 4
+            },
+            {
+              "exerciseId": "goblet_squat",
+              "sets": "2",
+              "reps": "10 (가동성 워밍업)",
+              "restSec": [
+                60,
+                60
+              ],
+              "rir": 3
+            },
+            {
+              "exerciseId": "back_squat",
+              "sets": "3",
+              "reps": "8",
+              "restSec": [
+                120,
+                150
+              ],
+              "rir": 3
+            },
+            {
+              "exerciseId": "dumbbell_bench_press",
+              "sets": "3",
+              "reps": "10",
+              "restSec": [
+                90,
+                120
+              ],
+              "rir": 3
+            },
+            {
+              "exerciseId": "functional_trainer",
+              "sets": "3",
+              "reps": "15",
+              "restSec": [
+                60,
+                75
+              ],
+              "rir": 3
+            },
+            {
+              "exerciseId": "sled_push",
+              "sets": "3",
+              "reps": "왕복 15m",
+              "restSec": [
+                60,
+                90
+              ],
+              "rir": 2
+            }
+          ]
+        },
+        {
+          "day": "Day 2 (수) — 벤치프레스 패턴 & 힙 힌지 기초",
+          "exercises": [
+            {
+              "exerciseId": "foam_roller",
+              "sets": "1",
+              "reps": "광배근·둔근 각 60초",
+              "restSec": [
+                15,
+                30
+              ],
+              "rir": 4
+            },
+            {
+              "exerciseId": "bench_press",
+              "sets": "3",
+              "reps": "8",
+              "restSec": [
+                120,
+                150
+              ],
+              "rir": 3
+            },
+            {
+              "exerciseId": "romanian_deadlift",
+              "sets": "3",
+              "reps": "10",
+              "restSec": [
+                90,
+                120
+              ],
+              "rir": 3
+            },
+            {
+              "exerciseId": "suspension_trainer",
+              "sets": "3",
+              "reps": "12",
+              "restSec": [
+                60,
+                90
+              ],
+              "rir": 3
+            },
+            {
+              "exerciseId": "hip_abduction",
+              "sets": "3",
+              "reps": "15",
+              "restSec": [
+                45,
+                60
+              ],
+              "rir": 3
+            }
+          ]
+        },
+        {
+          "day": "Day 3 (금) — 데드리프트 패턴 & 전신 컨디셔닝",
+          "exercises": [
+            {
+              "exerciseId": "foam_roller",
+              "sets": "1",
+              "reps": "햄스트링·흉추 각 60초",
+              "restSec": [
+                15,
+                30
+              ],
+              "rir": 4
+            },
+            {
+              "exerciseId": "conventional_deadlift",
+              "sets": "3",
+              "reps": "6",
+              "restSec": [
+                120,
+                180
+              ],
+              "rir": 3
+            },
+            {
+              "exerciseId": "power_rack_overhead_press",
+              "sets": "3",
+              "reps": "8-10",
+              "restSec": [
+                90,
+                120
+              ],
+              "rir": 3
+            },
+            {
+              "exerciseId": "seated_row",
+              "sets": "3",
+              "reps": "10-12",
+              "restSec": [
+                60,
+                90
+              ],
+              "rir": 3
+            },
+            {
+              "exerciseId": "plyo_box",
+              "sets": "3",
+              "reps": "좌우 각 10회 (스텝업)",
+              "restSec": [
+                60,
+                75
+              ],
+              "rir": 3
+            },
+            {
+              "exerciseId": "stretch_station",
+              "sets": "2",
+              "reps": "전신 30초 유지",
+              "restSec": [
+                15,
+                30
+              ],
+              "rir": 4
+            }
+          ]
+        }
+      ]
+    }
+  ],
+  "progression": "자세와 호흡이 흔들리지 않는 범위에서 매주 반복수를 1~2회 늘리거나 중량을 소폭(1~2.5kg) 높인다.",
+  "deload": "4주 차에는 세트 수를 1세트씩 줄이고 스트레칭·폼롤링 비중을 높여 피로를 회복한다.",
+  "warmup": [
+    "가벼운 유산소 걷기 또는 폼롤링 5분",
+    "어깨·고관절 동적 가동성 스트레칭 5분"
+  ],
+  "cooldown": [
+    "주요 사용 근육 정적 스트레칭 20~30초 × 2회",
+    "복식 호흡 이완 2분"
+  ],
+  "notesKo": "물리치료사 출신 프리웨이트 트레이너가 설계한 루틴으로, 매 세션 폼롤링 가동성 확보 → 3대 운동 중 1종목 정석 코칭 → 회전근개·중둔근 안정화 → 무충격 컨디셔닝(슬레드·스텝업) 순서로 진행합니다.",
+  "sources": [
+    "src_nsca_2016_essentials",
+    "src_wiewelhove_2019_foam",
+    "src_nasm_opt_guide",
+    "src_kdca_kssm_2023"
+  ],
+  "consensusNotes": "Wiewelhove 등(2019)의 사전 폼롤링 가동성 프로토콜과 NSCA·NASM의 교정운동(SMR → 활성화 → 통합 다관절 → 컨디셔닝) 단계를 결합.",
+  "reviewStatus": "draft"
+}
