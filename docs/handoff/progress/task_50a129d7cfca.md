@@ -18,4 +18,6 @@
 - `docs/ASSETS_LICENSES.md`의 T13/T14 선커밋 `1dffc0e` 확인 후 T15 13줄만 추가. world·layout·다른 에이전트 파일을 수정하지 않음.
 - 공용 heavy.lock을 변환/브라우저 검사 단계마다 획득·반환했다. 정적 3815 서버와 브라우저 종료 확인. 추가 설치·외부 배포 없음.
 - 코디네이터 19:20 지시: 첫 커밋 후 모델 ID·파일명·materialKey 고정. 이후 에셋 변경은 T14와 협의.
-- 다음: 경로 지정 커밋과 manifest/해시 status → worker_done. 장면 통합·FPS·충돌 검증은 T14 소유.
+- 공급 커밋: `db882be039754d7a8f3d548db5be34d83000b3d9` (`feat(assets): supply 34 optimized CC0 gym interior models [codex]`). 코디네이터와 T14 Dispatch 양쪽에 manifest/해시를 status로 전달했다.
+- 고정 재질 키: `interior-palette-ee89e18377fd`. 이후 모델·manifest는 수정하지 않았다. 단일 재질을 공유하는 병합/인스턴싱에서 양자화 복원용 mesh.matrixWorld 적용을 T14에 전달했다.
+- 다음: 검증 로그·최종 원장 커밋 후 worker_done. 장면 통합·FPS·충돌 검증은 T14 소유.

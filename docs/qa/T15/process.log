@@ -1,0 +1,103 @@
+prune: Removed types... Accessor (4)
+prune: Removed types... Accessor (2)
+dumbbell-light: 360 -> 360 tris, 6516 bytes
+prune: Removed types... Accessor (4)
+prune: Removed types... Accessor (2)
+dumbbell-medium: 360 -> 360 tris, 6512 bytes
+prune: Removed types... Accessor (4)
+prune: Removed types... Accessor (2)
+dumbbell-heavy: 360 -> 360 tris, 6492 bytes
+prune: Removed types... Accessor (4)
+prune: Removed types... Accessor (2)
+dumbbell-rack: 5728 -> 2880 tris, 34756 bytes
+prune: Removed types... Accessor (4)
+prune: Removed types... Accessor (2)
+barbell-loaded: 2976 -> 2976 tris, 20512 bytes
+prune: Removed types... Accessor (4)
+prune: Removed types... Accessor (2)
+olympic-bar: 384 -> 384 tris, 5204 bytes
+prune: Removed types... Accessor (4)
+prune: Removed types... Accessor (2)
+kettlebell: 376 -> 376 tris, 7316 bytes
+prune: Removed types... Accessor (4)
+prune: Removed types... Accessor (2)
+kettlebell-rack: 3056 -> 2880 tris, 32888 bytes
+prune: Removed types... Accessor (4)
+prune: Removed types... Accessor (2)
+plate-tree: 5352 -> 2880 tris, 26896 bytes
+prune: Removed types... Accessor (4)
+prune: Removed types... Accessor (2)
+plate-stack: 2400 -> 2400 tris, 20048 bytes
+prune: Removed types... Accessor (4)
+prune: Removed types... Accessor (2)
+power-rack: 4760 -> 4760 tris, 40916 bytes
+prune: Removed types... Accessor (4)
+prune: Removed types... Accessor (2)
+flat-bench: 1100 -> 1100 tris, 13748 bytes
+prune: Removed types... Accessor (4)
+prune: Removed types... Accessor (2)
+incline-bench: 1840 -> 1840 tris, 20760 bytes
+prune: Removed types... Accessor (4)
+prune: Removed types... Accessor (2)
+treadmill: 1296 -> 1296 tris, 15960 bytes
+prune: Removed types... Accessor (4)
+prune: Removed types... Accessor (2)
+rowing-machine: 2460 -> 2460 tris, 23900 bytes
+prune: Removed types... Accessor (4)
+prune: Removed types... Accessor (2)
+exercise-bike: 2100 -> 2100 tris, 22216 bytes
+prune: Removed types... Accessor (4)
+prune: Removed types... Accessor (2)
+spin-bike: 2036 -> 2036 tris, 22024 bytes
+prune: Removed types... Accessor (4)
+prune: Removed types... Accessor (2)
+lat-pulldown: 3256 -> 3256 tris, 31844 bytes
+prune: Removed types... Accessor (4)
+prune: Removed types... Accessor (2)
+leg-press: 3944 -> 3944 tris, 34632 bytes
+prune: Removed types... Accessor (4)
+prune: Removed types... Accessor (2)
+cable-crossover: 3192 -> 3192 tris, 28976 bytes
+prune: Removed types... Accessor (4)
+prune: Removed types... Accessor (2)
+yoga-mat-rolled: 368 -> 368 tris, 6112 bytes
+prune: Removed types... Accessor (4)
+prune: Removed types... Accessor (2)
+yoga-mat: 208 -> 208 tris, 4736 bytes
+prune: Removed types... Accessor (4)
+prune: Removed types... Accessor (2)
+foam-roller: 1736 -> 1736 tris, 21692 bytes
+prune: Removed types... Accessor (4)
+prune: Removed types... Accessor (2)
+rubber-tile: 1680 -> 1680 tris, 19476 bytes
+prune: Removed types... Accessor (4)
+prune: Removed types... Accessor (2)
+locker-bank: 2876 -> 2876 tris, 30468 bytes
+prune: Removed types... Accessor (4)
+prune: Removed types... Accessor (2)
+changing-bench: 1216 -> 1216 tris, 15164 bytes
+prune: Removed types... Accessor (4)
+prune: Removed types... Accessor (2)
+water-cooler: 824 -> 824 tris, 10428 bytes
+prune: Removed types... Accessor (4)
+prune: Removed types... Accessor (2)
+towel-rack: 2880 -> 2880 tris, 24656 bytes
+prune: Removed types... Accessor (4)
+prune: Removed types... Accessor (2)
+folded-towel: 288 -> 288 tris, 6144 bytes
+prune: Removed types... Accessor (4)
+prune: Removed types... Accessor (2)
+medicine-ball-rack: 3048 -> 2956 tris, 40536 bytes
+prune: Removed types... Accessor (4)
+prune: Removed types... Accessor (2)
+plyo-box: 832 -> 832 tris, 11920 bytes
+prune: Removed types... Accessor (4)
+prune: Removed types... Accessor (2)
+potted-plant: 60 -> 60 tris, 4008 bytes
+prune: Removed types... Accessor (4)
+prune: Removed types... Accessor (2)
+lounge-sofa: 128 -> 128 tris, 4484 bytes
+prune: Removed types... Accessor (4)
+prune: Removed types... Accessor (2)
+ceiling-light: 60 -> 60 tris, 3800 bytes
+READY 34 models / 625740 bytes / 57952 triangles
