@@ -20,6 +20,22 @@ import { createNavigation } from "@/lib/world/navigation";
 import { percentile, sampledTier } from "@/lib/world/quality";
 import { useWorld } from "./world-context";
 import type { Vec3 } from "@/lib/world/types";
+const KEY_CODES: Record<string, string> = {
+  KeyW: "w",
+  KeyA: "a",
+  KeyS: "s",
+  KeyD: "d",
+  ArrowUp: "arrowup",
+  ArrowDown: "arrowdown",
+  ArrowLeft: "arrowleft",
+  ArrowRight: "arrowright",
+  ShiftLeft: "shift",
+  ShiftRight: "shift",
+  KeyV: "v",
+  KeyM: "m",
+  KeyE: "e",
+  Escape: "escape",
+};
 
 export function PlayerController() {
   const { camera, gl, scene, size } = useThree();
@@ -72,23 +88,24 @@ export function PlayerController() {
     );
     store.setState({ renderer });
     // 패키지와 같은 버전의 로컬 벤치마크를 사용하고 실제 프레임 표본으로 보정한다.
+    // V1 리뷰(H1): three의 라이브 GL 컨텍스트를 넘기면 iOS에서 detect-gpu가 핑거프린트 드로우로
+    // viewport/clearColor 상태를 바꿔 흰 화면이 남을 수 있다. 이미 읽은 렌더러 문자열만 넘긴다.
     getGPUTier({
-      glContext: context,
+      override: { renderer },
       benchmarksURL: "/models/env/gpu-benchmarks",
     })
       .then((result) => {
         if (!cancelled && store.getState().qualityMode === "auto")
           store.setState({
+            // ADR-007(베타): 자동 판별 상한은 PC Medium·모바일 Low(그림자·후처리 없음).
+            // "높음"은 설정에서 수동으로만 고른다.
             quality:
-              result.type === "BLOCKLISTED" || result.tier === 0
+              result.type === "BLOCKLISTED" ||
+              result.tier === 0 ||
+              mobile ||
+              (result.type === "BENCHMARK" && result.tier < 2)
                 ? "low"
-                : result.type === "BENCHMARK"
-                  ? result.tier >= 3 && !mobile
-                    ? "high"
-                    : result.tier >= 2
-                      ? "medium"
-                      : "low"
-                  : "medium",
+                : "medium",
           });
       })
       .catch(() => {});
@@ -253,6 +270,9 @@ export function PlayerController() {
           Math.min(6, runtime.zoom + event.deltaY * 0.005),
         );
     };
+    // V1 리뷰(M4): 한글 IME에서는 event.key가 "ㅈ" 등으로 오므로 물리 키(code)로 먼저 판정한다.
+    const keyOf = (event: KeyboardEvent) =>
+      KEY_CODES[event.code] ?? event.key.toLowerCase();
     const keydown = (event: KeyboardEvent) => {
       if (
         editable(event.target) ||
@@ -262,7 +282,7 @@ export function PlayerController() {
         )
       )
         return;
-      const key = event.key.toLowerCase();
+      const key = keyOf(event);
       if (
         [
           "w",
@@ -307,8 +327,7 @@ export function PlayerController() {
           canvas.getBoundingClientRect().top + canvas.clientHeight / 2,
         );
     };
-    const keyup = (event: KeyboardEvent) =>
-      runtime.keys.delete(event.key.toLowerCase());
+    const keyup = (event: KeyboardEvent) => runtime.keys.delete(keyOf(event));
     const visibility = () => {
       if (document.hidden) {
         clear();
@@ -364,6 +383,12 @@ export function PlayerController() {
         navigateTo: (id: string) => {
           const p = layout.waypoints[id];
           return !!p && runtime.requestMove(p, store);
+        },
+        // V1 E2E: 기구 선택 → 호스트 onEquipmentSelect(기구 패널) 경로를 결정적으로 검사한다.
+        selectEquipment: (id: string) => {
+          if (!layout.equipment.some((e) => e.id === id)) return false;
+          store.setState({ selected: id });
+          return true;
         },
         project: (point: Vec3) => {
           const p = new Vector3(...point).project(camera);
@@ -547,7 +572,8 @@ export function PlayerController() {
     t.ui += delta;
     t.sample += rawDelta;
     if (rawDelta > 0) {
-      t.frames.push(rawDelta * 1000);
+      // V1 리뷰(M1): 탭 전환·셰이더 컴파일 같은 250ms 초과 정지는 자동 품질 판정 표본에서 제외한다.
+      if (rawDelta < 0.25) t.frames.push(rawDelta * 1000);
       runtime.frames.push(rawDelta * 1000);
       if (runtime.frames.length > 3600) runtime.frames.shift();
     }

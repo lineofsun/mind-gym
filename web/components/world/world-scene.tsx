@@ -102,10 +102,15 @@ function SceneSurface({
       runtime.flyRequested = true;
     }
   }, [entered, ready, runtime]);
+  // V1 리뷰(H2): 인라인 콜백이 부모 재렌더마다 effect를 다시 실행하지 않도록 ref로 보관한다.
+  const selectRef = useRef(onEquipmentSelect);
+  useEffect(() => {
+    selectRef.current = onEquipmentSelect;
+  }, [onEquipmentSelect]);
   useEffect(() => {
     if (selected)
-      onEquipmentSelect?.(layout.equipment.find((e) => e.id === selected)!);
-  }, [onEquipmentSelect, selected]);
+      selectRef.current?.(layout.equipment.find((e) => e.id === selected)!);
+  }, [selected]);
   return (
     <div
       className={`${styles.world} ${className ?? ""}`}

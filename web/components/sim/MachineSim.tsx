@@ -159,6 +159,7 @@ function Session({ exerciseId, mode, onComplete }: MachineSimProps) {
     }
   });
   const cancelInput = useEffectEvent(() => {
+    shortcutHeld.current = false; // V1 리뷰(L1): blur 중 keyup 유실 시 다음 Space가 삼켜지지 않게
     setHeld(false);
     input.holdEnd();
     controls.pause();
@@ -571,8 +572,12 @@ function Session({ exerciseId, mode, onComplete }: MachineSimProps) {
                     aria-pressed={held}
                     data-testid="hold-button"
                     onPointerDown={(e) => {
-                      if (!canInput) return;
-                      e.currentTarget.setPointerCapture(e.pointerId);
+                      if (!canInput || e.button !== 0) return; // V1 리뷰(L3): 우클릭·휠클릭은 홀드 아님
+                      try {
+                        e.currentTarget.setPointerCapture(e.pointerId);
+                      } catch {
+                        // V1 리뷰(L2): 합성 pointerdown(테스트)이나 비활성 포인터는 캡처 없이 진행
+                      }
                       startHold();
                     }}
                     onPointerUp={release}
