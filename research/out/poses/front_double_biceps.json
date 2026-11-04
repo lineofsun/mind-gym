@@ -1,0 +1,51 @@
+{
+  "id": "front_double_biceps",
+  "nameKo": "프론트 더블 바이셉스",
+  "nameEn": "Front Double Biceps",
+  "divisions": ["bodybuilding", "classic_physique"],
+  "descriptionKo": [
+    "거울을 정면으로 보고 서서, 한 발을 앞쪽 옆으로 반걸음(약 40~50cm) 내디뎌요.",
+    "두 팔을 옆으로 어깨 높이까지 들고 팔꿈치를 굽혀 주먹이 귀 높이에 오게 해요.",
+    "주먹을 꽉 쥐고 손목을 살짝 안으로 말아 이두와 전완을 조여요.",
+    "광배를 옆으로 펼치고 복근과 앞 허벅지에도 힘을 줘 온몸을 함께 보여 줘요.",
+    "그대로 5초 유지! 얼굴은 편안하게요."
+  ],
+  "keyTipsKo": [
+    "팔꿈치는 어깨 높이, 주먹은 귀 높이 이상으로 올려요. 팔이 처지면 이두가 작아 보여요.",
+    "팔만 접지 말고 광배를 옆으로 펼쳐 X자 실루엣을 만들어요.",
+    "무릎을 살짝 굽히고 발끝을 바깥으로 돌려 앞 허벅지까지 보여 줘요."
+  ],
+  "commonMistakesKo": [
+    "팔꿈치가 어깨보다 아래로 처진다 → 팔꿈치를 어깨선까지 들어 올려요.",
+    "팔에만 힘을 주고 배와 다리가 풀린다 → 심사위원은 머리부터 발끝까지 보니 복근·허벅지·종아리도 함께 조여요.",
+    "두 발을 붙이고 무릎을 쭉 편다 → 한 발을 앞옆으로 내딛고 무릎은 살짝 굽혀요."
+  ],
+  "holdSec": 5,
+  "demoBy": "trainer_free",
+  "animationClip": "front_double_biceps",
+  "sources": [
+    "src_ifbb_bb_2026",
+    "src_ifbb_cp_2019",
+    "src_wnbf_2026",
+    "src_npc_bb",
+    "src_ifbbprokorea_bb",
+    "src_unmo_bb"
+  ],
+  "set": "basic",
+  "order": 1,
+  "facing": "front",
+  "aliasesKo": ["프런트 더블 바이셉스", "프론트 더블 바이셉"],
+  "judgingFocusKo": "이두의 크기·피크와 앞뒤 분리를 먼저 보고, 전완·삼각근·가슴·복근·허벅지·종아리까지 머리부터 발끝 순서로 살펴요.",
+  "variantsKo": [
+    "클래식피지크(WNBF)에서는 한 손을 펴거나 한 다리를 옆으로 빼는 '비대칭' 프론트 더블 바이셉스를 써요."
+  ],
+  "sourceLocators": {
+    "src_ifbb_bb_2026": "Appendix 1, 1.1-1 Front Double Biceps (다리 40~50cm, 팔 어깨 높이, 주먹을 쥐고 아래로); Art. 8-5 규정 포즈 1번",
+    "src_ifbb_cp_2019": "Art. 8-6(e); Appendix 1, 1.1-1 Front Double Biceps",
+    "src_wnbf_2026": "2.2.1 Men's Bodybuilding – Muscularity Round: Front Double Biceps (주먹 귀 높이 이상, 무릎 살짝 굽힘 팁); 2.2.2 Asymmetrical Front Double Biceps",
+    "src_npc_bb": "Judging – 규정 포즈 8종 중 1번",
+    "src_ifbbprokorea_bb": "규정 포즈 1. 프론트 더블 바이셉스",
+    "src_unmo_bb": "보디빌딩 규정포즈 이미지 1번째(프론트 더블 바이셉스)"
+  },
+  "reviewStatus": "draft"
+}

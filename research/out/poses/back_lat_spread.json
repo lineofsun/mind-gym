@@ -1,0 +1,50 @@
+{
+  "id": "back_lat_spread",
+  "nameKo": "백 랫 스프레드",
+  "nameEn": "Back Lat Spread",
+  "divisions": ["bodybuilding"],
+  "descriptionKo": [
+    "거울을 등지고 두 발을 15cm 정도 벌려 나란히 서요.",
+    "두 주먹(또는 편 손)을 허리 옆구리에 대고 팔꿈치를 넓게 벌려요.",
+    "팔꿈치를 앞으로 밀어내며 광배를 양옆으로 최대한 넓게 펼쳐요.",
+    "백 더블 바이셉스 때와 반대쪽 발을 살짝 뒤로 빼고 앞꿈치로 바닥을 눌러 종아리를 세워요.",
+    "어깨는 내린 채로 5초 유지해요."
+  ],
+  "keyTipsKo": [
+    "등 넓이가 주인공이에요. 팔꿈치를 바깥·앞으로 밀수록 광배가 넓어져요.",
+    "백 더블 바이셉스와 반대쪽 종아리를 보여 주면 양쪽 종아리를 고르게 평가받아요."
+  ],
+  "commonMistakesKo": [
+    "트렁크를 끌어올려 엉덩이를 드러낸다 → 대회에서 금지된 동작이에요.",
+    "어깨를 귀 쪽으로 올린다 → 어깨는 내리고 광배만 펼쳐요.",
+    "백 더블 바이셉스와 같은 쪽 종아리만 보여 준다 → 반대쪽 다리로 바꿔요."
+  ],
+  "holdSec": 5,
+  "demoBy": "trainer_free",
+  "animationClip": "back_lat_spread",
+  "sources": [
+    "src_ifbb_bb_2026",
+    "src_ifbb_cbb_2026",
+    "src_wnbf_2026",
+    "src_npc_bb",
+    "src_ifbbprokorea_bb",
+    "src_unmo_bb"
+  ],
+  "set": "extended",
+  "order": 7,
+  "facing": "back",
+  "aliasesKo": ["리어 랫 스프레드", "백 랫스프레드"],
+  "judgingFocusKo": "광배가 얼마나 넓게 펼쳐지는지와 등의 근육 밀도를 보고, 머리부터 발끝까지 확인해요.",
+  "variantsKo": [
+    "보디빌딩 전용 포즈예요. 클래식피지크(WNBF)에서는 랫 스프레드를 자유 포즈로도 쓸 수 없어요."
+  ],
+  "sourceLocators": {
+    "src_ifbb_bb_2026": "Appendix 1, 1.1-5 Back Lat Spread (팔꿈치 넓게, 발 15cm 이내, 반대쪽 종아리, 트렁크 당기기 금지); Art. 8-5 규정 포즈 5번",
+    "src_ifbb_cbb_2026": "Appendix 1, 5. Back Lat Spread (뒷발 앞꿈치로 종아리 수축)",
+    "src_wnbf_2026": "2.2.1 Men's Bodybuilding – Rear Lat Spread (어깨 으쓱 금지, 앞꿈치로 누르기 팁); 2.2.2 Note(클래식 자유 포즈에 랫 스프레드 불가)",
+    "src_npc_bb": "Judging – 규정 포즈 8종 중 5번",
+    "src_ifbbprokorea_bb": "규정 포즈 5. 백 랫 스프레드",
+    "src_unmo_bb": "보디빌딩 규정포즈 이미지 5번째(백 랫 스프레드)"
+  },
+  "reviewStatus": "draft"
+}
