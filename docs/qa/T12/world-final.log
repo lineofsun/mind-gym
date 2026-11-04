@@ -1,0 +1,14 @@
+﻿$ pnpm -C web exec vitest run --config lib/world/vitest.config.mts --no-file-parallelism --maxWorkers=1  [2026-11-04T17:36:52]
+
+ RUN  v5.1.0 C:/Users/dohwa/Desktop/MIND GYM/web
+
+
+ Test Files  2 passed (2)
+      Tests  4 passed (4)
+   Start at  17:36:54
+   Duration  2.43s (import 52%, tests 25%, transform 21%, worker 2%)
+
+    Isolate  2 workers spawned · ~445ms startup each (spawn + environment, per file)
+             at least ~445ms faster with isolate: false — reuses workers across files instead of one per file
+
+exit=0 seconds=5.5 freeMB=526

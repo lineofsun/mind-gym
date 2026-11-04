@@ -8,6 +8,7 @@
 - 사용자 시점 승인: `msg_454d3bf80001`(17:37 KST). 추가 조명 수정은 T14 담당이므로 더 변경하지 않는다.
 - 완료: 모바일 실제 두 손가락 핀치와 T13 공용 재질 연결 후 Chromium desktop/mobile 2/2·production build 재검증. 1440·375 랜딩/입장/first/줌 min·max 및 아바타 등 캡처 갱신.
 - 최종 ESLint: 공용 잠금 해제 후 T12 변경 TS/TSX 전부 통과(`integration-lint.log`). 3512 리스너 없음 확인.
+- 구현 커밋: `1b5417d` — T12 경로만 지정하여 커밋했고 T13·T14 작업 파일은 포함하지 않았다.
 - 통합: 코디네이터가 visitor-avatar 연결 소유권을 T12에 이관하여 applyCharacterToonMaterials를 직접 연결했다. 공용 모듈은 T13 별도 커밋에 의존하며 T12 경로 커밋에는 포함하지 않는다.
 - 남은 타 작업: 의복 표면 품질 T13, 추가 실내 조명·인테리어 T14. T12 시점/조작 검증은 완료했고 경로 지정 커밋·worker_done으로 인계한다.
 - 소유 수정: marketing/landing-client, hud/functional-hud, world 카메라·컨트롤, lib/world/entry-camera, content/layout, styles/design-system, 관련 T12 QA.

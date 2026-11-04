@@ -1,0 +1,117 @@
+﻿$ pnpm -C web exec playwright test -c playwright.t12.config.ts  [2026-11-04T17:10:23]
+[WebServer] (node:4572) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+[WebServer] (Use `node --trace-warnings ...` to show where the warning was created)
+[WebServer] $ next dev "--hostname" "127.0.0.1" "--port" "3512"
+[WebServer] (node:35972) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+[WebServer] (Use `node --trace-warnings ...` to show where the warning was created)
+[WebServer] (node:27396) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+[WebServer] (Use `node --trace-warnings ...` to show where the warning was created)
+[WebServer] (node:39724) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+[WebServer] (Use `node --trace-warnings ...` to show where the warning was created)
+[WebServer] (node:13476) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+[WebServer] (Use `node --trace-warnings ...` to show where the warning was created)
+[WebServer] (node:44376) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+[WebServer] (Use `node --trace-warnings ...` to show where the warning was created)
+[WebServer] (node:45820) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+[WebServer] (Use `node --trace-warnings ...` to show where the warning was created)
+
+Running 2 tests using 1 worker
+
+(node:56356) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+(Use `node --trace-warnings ...` to show where the warning was created)
+[WebServer] [browser] THREE.Clock: This module has been deprecated. Please use THREE.Timer instead.
+[WebServer] [browser] Attempted to synchronously unmount a root while React was already rendering. React cannot finish unmounting the root until the current render has completed, which may lead to a race condition. 
+[WebServer] [browser] Uncaught NotFoundError: Failed to execute 'removeChild' on 'Node': The node to be removed is not a child of this node.
+[WebServer]     at div (<anonymous>)
+[WebServer] [browser] An error occurred in the <div> component.
+[WebServer] 
+[WebServer] Consider adding an error boundary to your tree to customize error handling behavior.
+[WebServer] Visit https://react.dev/link/error-boundaries to learn more about error boundaries.
+[WebServer] 
+[WebServer] [browser] THREE.Clock: This module has been deprecated. Please use THREE.Timer instead.
+[WebServer] [browser] Attempted to synchronously unmount a root while React was already rendering. React cannot finish unmounting the root until the current render has completed, which may lead to a race condition. 
+  x  1 [desktop-chromium] › tests\e2e\t12-gameview.spec.ts:4:5 › 입구 근접 시점·랜딩 크기·WASD 및 터치 조작 (37.9s)
+(node:55536) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+(Use `node --trace-warnings ...` to show where the warning was created)
+[WebServer] [browser] THREE.Clock: This module has been deprecated. Please use THREE.Timer instead.
+[WebServer] [browser] Attempted to synchronously unmount a root while React was already rendering. React cannot finish unmounting the root until the current render has completed, which may lead to a race condition. 
+[WebServer] [browser] Uncaught NotFoundError: Failed to execute 'removeChild' on 'Node': The node to be removed is not a child of this node.
+[WebServer]     at div (<anonymous>)
+[WebServer] [browser] An error occurred in the <div> component.
+[WebServer] 
+[WebServer] Consider adding an error boundary to your tree to customize error handling behavior.
+[WebServer] Visit https://react.dev/link/error-boundaries to learn more about error boundaries.
+[WebServer] 
+[WebServer] [browser] THREE.Clock: This module has been deprecated. Please use THREE.Timer instead.
+  x  2 [mobile-chromium] › tests\e2e\t12-gameview.spec.ts:4:5 › 입구 근접 시점·랜딩 크기·WASD 및 터치 조작 (3.4m)
+
+
+  1) [desktop-chromium] › tests\e2e\t12-gameview.spec.ts:4:5 › 입구 근접 시점·랜딩 크기·WASD 및 터치 조작 ─────────
+
+    Error: expect(locator).toContainText(expected) failed
+
+    Locator: locator('.mgw-visitor-name')
+    Expected substring: "나 · t12"
+    Timeout: 15000ms
+    Error: element(s) not found
+
+    Call log:
+      - Expect "toContainText" locator('.mgw-visitor-name') with timeout 15000ms
+      - waiting for locator('.mgw-visitor-name')
+
+
+      52 |     return s?.ready && s.view === "third" && !s.flying;
+      53 |   }, null, { timeout: 90_000 });
+    > 54 |   await expect(page.locator(".mgw-visitor-name")).toContainText("나 · t12");
+         |                                                   ^
+      55 |   await page.waitForTimeout(1500);
+      56 |   await capture("entered");
+      57 |   const entered = await page.evaluate(() => window.__MIND_GYM__!.snapshot());
+        at C:\Users\dohwa\Desktop\MIND GYM\web\tests\e2e\t12-gameview.spec.ts:54:51
+
+    attachment #1: screenshot (image/png) ──────────────────────────────────────────────────────────
+    ..\docs\qa\T12\test-results\t12-gameview-입구-근접-시점·랜딩-크기·WASD-및-터치-조작-desktop-chromium\test-failed-1.png
+    ────────────────────────────────────────────────────────────────────────────────────────────────
+
+    Error Context: ..\docs\qa\T12\test-results\t12-gameview-입구-근접-시점·랜딩-크기·WASD-및-터치-조작-desktop-chromium\error-context.md
+
+    attachment #3: trace (application/zip) ─────────────────────────────────────────────────────────
+    ..\docs\qa\T12\test-results\t12-gameview-입구-근접-시점·랜딩-크기·WASD-및-터치-조작-desktop-chromium\trace.zip
+    Usage:
+
+        pnpm exec playwright show-trace ..\docs\qa\T12\test-results\t12-gameview-입구-근접-시점·랜딩-크기·WASD-및-터치-조작-desktop-chromium\trace.zip
+
+    ────────────────────────────────────────────────────────────────────────────────────────────────
+
+  2) [mobile-chromium] › tests\e2e\t12-gameview.spec.ts:4:5 › 입구 근접 시점·랜딩 크기·WASD 및 터치 조작 ──────────
+
+    Test timeout of 180000ms exceeded.
+
+    Error: browserContext._wrapApiCall: file data stream has unexpected number of bytes
+
+    Error: locator.click: Test ended.
+    Call log:
+      - waiting for getByRole('button', { name: '여', exact: true })
+
+
+      41 |   await page.waitForTimeout(700);
+      42 |   await capture("landing", true);
+    > 43 |
+         | ^
+      44 |   if (isMobile) await page.getByRole("button", { name: "여", exact: true }).click();
+      45 |   await page.getByLabel("닉네임", { exact: false }).fill(`t12${isMobile ? "m" : "d"}${Date.now().toString(36).slice(-5)}`);
+      46 |   await page.getByLabel("비밀번호 (필수)", { exact: true }).fill("demo-password-123");
+        at C:\Users\dohwa\Desktop\MIND GYM\web\tests\e2e\t12-gameview.spec.ts:43:76
+
+    Error: End of central directory record signature not found. Either not a zip file, or file is truncated.
+
+    attachment #1: screenshot (image/png) ──────────────────────────────────────────────────────────
+    ..\docs\qa\T12\test-results\t12-gameview-입구-근접-시점·랜딩-크기·WASD-및-터치-조작-mobile-chromium\test-failed-1.png
+    ────────────────────────────────────────────────────────────────────────────────────────────────
+
+    Error Context: ..\docs\qa\T12\test-results\t12-gameview-입구-근접-시점·랜딩-크기·WASD-및-터치-조작-mobile-chromium\error-context.md
+
+  2 failed
+    [desktop-chromium] › tests\e2e\t12-gameview.spec.ts:4:5 › 입구 근접 시점·랜딩 크기·WASD 및 터치 조작 ──────────
+    [mobile-chromium] › tests\e2e\t12-gameview.spec.ts:4:5 › 입구 근접 시점·랜딩 크기·WASD 및 터치 조작 ───────────
+exit=1 seconds=261.9 freeMB=620

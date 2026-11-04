@@ -1,0 +1,3 @@
+﻿$ pnpm -C web lint  [2026-11-04T17:33:40]
+$ eslint . --max-warnings=0
+exit=0 seconds=21 freeMB=1474
