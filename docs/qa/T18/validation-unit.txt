@@ -1,0 +1,16 @@
+﻿$ pnpm -C web test --no-file-parallelism --maxWorkers=1  [2026-11-04T21:55:33]
+$ vitest run "--no-file-parallelism" "--maxWorkers=1"
+
+ RUN  v5.1.0 C:/Users/dohwa/Desktop/MIND GYM/web
+
+
+ Test Files  43 passed (43)
+      Tests  443 passed (443)
+   Start at  21:55:34
+   Duration  70.77s (environment 34%, tests 30%, setup 24%, import 10%, transform 2%)
+
+Environment  jsdom was created 43 times · 21.38s total, 34% of tracked time
+             create it once per worker with pool: 'vmThreads' (keeps per-file isolation) or isolate: false (shares it across files)
+             learn more: https://vitest.dev/guide/improving-performance#test-environments
+
+exit=0 seconds=73 freeMB=1047

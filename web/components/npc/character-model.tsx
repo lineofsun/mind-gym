@@ -138,7 +138,7 @@ function CharacterAsset({
       }
     };
     void load().catch(() => {
-      /* Missing / invalid assets retain the working mannequin. */
+      /* Human trainers wait for their GLB; never replace them with a mannequin. */
     });
     return () => {
       live = false;
@@ -149,7 +149,7 @@ function CharacterAsset({
   // Missing event clips use animationFor's idle fallback on this same model.
   return model ? (
     <LoadedCharacter model={model} id={id} state={state} />
-  ) : (
+  ) : id.startsWith("ai_") ? (
     <NpcMannequin id={id} state={state} seated={state === "Class"} />
-  );
+  ) : null;
 }

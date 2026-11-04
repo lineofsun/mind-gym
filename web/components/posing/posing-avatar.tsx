@@ -228,7 +228,7 @@ export function PosingAvatar({
     <group ref={root} name="posing-avatar-rig">
       {model ? (
         <primitive object={model} />
-      ) : (
+      ) : npcId?.startsWith("trainer_") ? null : (
         <group name="posing-mannequin">
           <PosingBodyBatch root={root} />
           <Part

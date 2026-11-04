@@ -14,6 +14,8 @@ import { NpcCharacter } from "./character-model";
 import { TrainerCard } from "./trainer-card";
 import { NpcMannequin } from "./mannequin";
 import { npcVisualState } from "@/lib/npc/visual-state";
+import { PosingShow } from "../posing/posing-show";
+import { posingRoutines } from "@/lib/posing/catalog";
 
 function Actor({
   actor,
@@ -24,6 +26,10 @@ function Actor({
 }) {
   const group = useRef<Group>(null);
   const snapshot = useNpcValue((s) => s.actors.find((a) => a.id === actor.id)!);
+  const routine =
+    snapshot.posingPhase === "show"
+      ? posingRoutines.find((r) => r.trainerId === actor.id)
+      : undefined;
   useFrame(() => {
     if (group.current) {
       group.current.position.set(...actor.position);
@@ -35,7 +41,7 @@ function Actor({
       <group
         ref={group}
         name={`npc-${actor.id}`}
-        userData={{ npcId: actor.id, posingMirrorActor: true }}
+        userData={{ npcId: actor.id, posingMirrorActor: !routine }}
         onClick={(e) => {
           e.stopPropagation();
           // V-final: 시점 드래그가 NPC 위에서 끝나도 프로필을 열지 않는다(7px 이동 임계).
@@ -43,9 +49,22 @@ function Actor({
           onSelect(actor.id);
         }}
       >
-        <NpcCharacter id={actor.id} state={npcVisualState(snapshot)} />
+        {!routine && (
+          <NpcCharacter id={actor.id} state={npcVisualState(snapshot)} />
+        )}
         <TrainerCard profile={profileById[actor.id]} state={snapshot.state} />
       </group>
+      {routine && (
+        <PosingShow
+          key={snapshot.eventId}
+          npcId={routine.trainerId}
+          routineId={routine.id}
+          onDone={() => {
+            // The actor is the mutable frame runtime, not React state.
+            Object.assign(actor, { posingPhase: "return", path: [] });
+          }}
+        />
+      )}
     </>
   );
 }

@@ -1,7 +1,7 @@
 "use client";
-import { useEffect, useRef, useState } from "react";
+import { useEffect, useMemo, useRef, useState } from "react";
 import { useFrame } from "@react-three/fiber";
-import { getPosingRoutine } from "../../lib/posing/catalog.ts";
+import { getBabyPosingRoutine } from "../../lib/posing/npc-routine.ts";
 import { sampleRoutine } from "../../lib/posing/timeline.ts";
 import { POSING_OUTFIT_COLORS, POSING_STAGE } from "../../lib/posing/types.ts";
 import type { PosingShowProps, PosingStep } from "../../lib/posing/types.ts";
@@ -9,7 +9,10 @@ import { usePosingStore } from "../../lib/posing/store.ts";
 import { PosingAvatar } from "./posing-avatar.tsx";
 
 export function PosingShow({ npcId, routineId, onDone }: PosingShowProps) {
-  const routine = getPosingRoutine(routineId, npcId);
+  const routine = useMemo(
+    () => getBabyPosingRoutine(routineId, npcId),
+    [routineId, npcId],
+  );
   const timer = useRef({
     start: -1,
     done: false,

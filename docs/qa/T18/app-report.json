@@ -1,0 +1,151 @@
+{
+  "errors": [],
+  "models": [
+    {
+      "url": "http://127.0.0.1:3630/models/characters/visitor_base/lod0.glb",
+      "status": 200
+    },
+    {
+      "url": "http://127.0.0.1:3630/models/characters/trainer_lower/lod0.glb",
+      "status": 200
+    },
+    {
+      "url": "http://127.0.0.1:3630/models/characters/trainer_upper/lod0.glb",
+      "status": 200
+    },
+    {
+      "url": "http://127.0.0.1:3630/models/characters/trainer_free/lod0.glb",
+      "status": 200
+    },
+    {
+      "url": "http://127.0.0.1:3630/models/characters/trainer_yoga/lod0.glb",
+      "status": 200
+    },
+    {
+      "url": "http://127.0.0.1:3630/models/characters/trainer_lower/lod0.glb",
+      "status": 200
+    },
+    {
+      "url": "http://127.0.0.1:3630/models/characters/trainer_free/lod0.glb",
+      "status": 200
+    },
+    {
+      "url": "http://127.0.0.1:3630/models/characters/trainer_upper/lod0.glb",
+      "status": 200
+    },
+    {
+      "url": "http://127.0.0.1:3630/models/characters/trainer_yoga/lod0.glb",
+      "status": 200
+    },
+    {
+      "url": "http://127.0.0.1:3630/models/characters/trainer_lower/lod1.glb",
+      "status": 200
+    },
+    {
+      "url": "http://127.0.0.1:3630/models/characters/trainer_upper/lod1.glb",
+      "status": 200
+    },
+    {
+      "url": "http://127.0.0.1:3630/models/characters/trainer_yoga/lod1.glb",
+      "status": 200
+    },
+    {
+      "url": "http://127.0.0.1:3630/models/characters/visitor_base/lod0.glb",
+      "status": 200
+    },
+    {
+      "url": "http://127.0.0.1:3630/models/characters/trainer_upper/lod1.glb",
+      "status": 200
+    },
+    {
+      "url": "http://127.0.0.1:3630/models/characters/trainer_lower/lod1.glb",
+      "status": 200
+    },
+    {
+      "url": "http://127.0.0.1:3630/models/characters/trainer_yoga/lod1.glb",
+      "status": 200
+    },
+    {
+      "url": "http://127.0.0.1:3630/models/characters/visitor_base/lod0.glb",
+      "status": 200
+    },
+    {
+      "url": "http://127.0.0.1:3630/models/characters/trainer_free/lod1.glb",
+      "status": 200
+    },
+    {
+      "url": "http://127.0.0.1:3630/models/characters/trainer_free/lod1.glb",
+      "status": 200
+    },
+    {
+      "url": "http://127.0.0.1:3630/models/characters/trainer_lower/lod0.glb",
+      "status": 200
+    },
+    {
+      "url": "http://127.0.0.1:3630/models/characters/trainer_lower/lod0.glb",
+      "status": 200
+    },
+    {
+      "url": "http://127.0.0.1:3630/models/characters/trainer_lower/lod0.glb",
+      "status": 200
+    },
+    {
+      "url": "http://127.0.0.1:3630/models/characters/trainer_lower/lod0.glb",
+      "status": 200
+    }
+  ],
+  "captions": [
+    "포징 타임\n\n프론트 더블 바이셉스 · 아기 트레이너의 간단 포징\n\n58초 남음",
+    "포징 타임\n\n프론트 랫 스프레드 · 아기 트레이너의 간단 포징\n\n50초 남음",
+    "포징 타임\n\n사이드 체스트 · 아기 트레이너의 간단 포징\n\n40초 남음",
+    "포징 타임\n\n백 더블 바이셉스 · 아기 트레이너의 간단 포징\n\n30초 남음",
+    "포징 타임\n\n앱도미널 앤 사이 · 아기 트레이너의 간단 포징\n\n20초 남음",
+    "포징 타임\n\n피지크 프론트 · 아기 트레이너의 간단 포징\n\n10초 남음"
+  ],
+  "passed": true,
+  "camera": {
+    "position": [
+      29.4,
+      1.65,
+      17.4
+    ],
+    "direction": [
+      2.7949839471695503e-8,
+      -0.4349655341112301,
+      0.9004471023526766
+    ],
+    "fov": 72,
+    "near": 0.05,
+    "far": 160
+  },
+  "afterShow": {
+    "show": null,
+    "actor": {
+      "id": "trainer_lower",
+      "state": "PosingTime",
+      "position": [
+        29.4,
+        0,
+        18.65
+      ],
+      "home": [
+        13.8,
+        0,
+        9.6
+      ],
+      "yaw": 0,
+      "speed": 1.0340704763143291,
+      "until": 1793761623873.0527,
+      "path": [],
+      "lastGagAt": null,
+      "lastPosingId": "posing:1793762100000",
+      "posingPhase": "return",
+      "showStartedAt": 1793762100028,
+      "eventId": "posing:1793762100000",
+      "lastTickAt": 1793762160061,
+      "avoidanceRetryAt": 1793761618511,
+      "demonstrationTarget": null
+    }
+  },
+  "practicePoseCount": 6
+}

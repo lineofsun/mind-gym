@@ -1,6 +1,6 @@
 import type { NpcActor, NpcState } from "./types.ts";
 
-/** The baby's only motions are idle and walk, including timed events. */
+/** Outside the separate bone-driven PosingShow, babies only idle or walk. */
 export function npcVisualState(
   actor: Pick<NpcActor, "id" | "state" | "path" | "posingPhase">,
 ): NpcState {

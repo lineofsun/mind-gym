@@ -1,0 +1,210 @@
+[
+  {
+    "path": "web/components/npc/mannequin.tsx",
+    "sha256": "0ABDFE0CF1EEA84BFB8C8D5161DD0E8A2B33B624AE87C5B94ADA2BB261FA6217"
+  },
+  {
+    "path": "assets-src/characters/ai_honeyram/concept/concept-sheet-v1-original.png",
+    "sha256": "C60622FA5BE9A57AA175BF0620ECAB0E5A00AAA8A68A5D117F75E0E97EF49A94"
+  },
+  {
+    "path": "assets-src/characters/ai_honeyram/concept/concept-sheet.png",
+    "sha256": "C6D6F8E6D311B376762DB689B487AD75AD16D6DB8D31FCD69F9CA1F988BD347A"
+  },
+  {
+    "path": "assets-src/characters/ai_honeyram/concept/front-silhouette.png",
+    "sha256": "87B28615EDC1678543A7B4B6FC54AC288E76C45C5812102232B4F56500D86CA6"
+  },
+  {
+    "path": "assets-src/characters/ai_honeyram/concept/front.png",
+    "sha256": "145835A8B2440D0C95856C480541F947D13A23BAC251AF66A8474E0A1309300D"
+  },
+  {
+    "path": "assets-src/characters/ai_honeyram/concept/prompts.md",
+    "sha256": "5BBC786AD2FB2A990EBC679498CB063DB9570605F55364AAEE5C799DC3E2022F"
+  },
+  {
+    "path": "docs/decisions/ADR-005-honeyram-ai-auto-answer-d10.md",
+    "sha256": "BB89F4074FED29BAEB8176EBC810109F08E04ADF8F0677A7DC47277573A964B6"
+  },
+  {
+    "path": "docs/qa/T08/honeyram-1024-axe.json",
+    "sha256": "9B51084BCA37E14330A98C22F0F2DCE4853A3A72F226E24D1C1AB2BFA9703C9F"
+  },
+  {
+    "path": "docs/qa/T08/honeyram-1024.png",
+    "sha256": "4DEE93772DCE39CD08C80F2FFD5270CFA461445B4C4E95D35DD69CC8885DB253"
+  },
+  {
+    "path": "docs/qa/T08/honeyram-1440-axe.json",
+    "sha256": "90A120B6C8F1B8E5610CC9EBCACA99DACFB2E4D9F201526F477CD3D90DE78797"
+  },
+  {
+    "path": "docs/qa/T08/honeyram-1440.png",
+    "sha256": "942688C7BD600C047896E2E100C676546C25F655843940BAC52A17BD6CCC9862"
+  },
+  {
+    "path": "docs/qa/T08/honeyram-375-axe.json",
+    "sha256": "0CE68E5C6A5B0C91D8219B0F842D65E173862A8503A9302B902EF7B7314E7F52"
+  },
+  {
+    "path": "docs/qa/T08/honeyram-375.png",
+    "sha256": "29F508D49303F719949C74C443976F4D08B3A4A543B9582CBCA3EF28E1AFEB40"
+  },
+  {
+    "path": "docs/qa/T08/honeyram-768-axe.json",
+    "sha256": "8C2BF5CF2402A5785C68D0F8BC561AF91AC5C513E4CCEF04DF7EEDEC7C000A21"
+  },
+  {
+    "path": "docs/qa/T08/honeyram-768.png",
+    "sha256": "9BA8582B914E80868D794F737C2C5D18F33FDEE2AAB9427ED1ED03A3BD1389E4"
+  },
+  {
+    "path": "docs/qa/T08b/npc-honeyram-design-request-axe.json",
+    "sha256": "90A120B6C8F1B8E5610CC9EBCACA99DACFB2E4D9F201526F477CD3D90DE78797"
+  },
+  {
+    "path": "docs/qa/T08b/npc-honeyram-design-request.png",
+    "sha256": "63BC482196C93B0C4C57B8C10CD39F667906CF71BF1B9E1E6CBCE7015280CB52"
+  },
+  {
+    "path": "docs/qa/T08b/npc-honeyram-faq-axe.json",
+    "sha256": "90A120B6C8F1B8E5610CC9EBCACA99DACFB2E4D9F201526F477CD3D90DE78797"
+  },
+  {
+    "path": "docs/qa/T08b/npc-honeyram-faq.png",
+    "sha256": "F12EF7B83EA923B1C067F047146729F835A7F63D6F87B7746DA131A081C4FE45"
+  },
+  {
+    "path": "docs/qa/T08b/npc-honeyram-routines-axe.json",
+    "sha256": "90A120B6C8F1B8E5610CC9EBCACA99DACFB2E4D9F201526F477CD3D90DE78797"
+  },
+  {
+    "path": "docs/qa/T08b/npc-honeyram-routines.png",
+    "sha256": "66853B05DA463B844D9809104B204E1F67800558421692BA48F92207F009EAE2"
+  },
+  {
+    "path": "docs/qa/T17/honeyram-preservation.json",
+    "sha256": "8C91250DE2A71D8D5A7E5A5044C96B66F9E68A72A35F20E78547E4F3DCA2C29F"
+  },
+  {
+    "path": "web/components/panels/honeyram-panel.tsx",
+    "sha256": "494418F5950AD3AFA6B5E86BAFC5F904D9E4BF9B4F93036257959D8184DA5E48"
+  },
+  {
+    "path": "web/content/npc/ai_honeyram.json",
+    "sha256": "77AC61F6ADDFFA19F05C56156D49A2E3BB2F9FA1D1CA6942A87896FDDBC26E1B"
+  },
+  {
+    "path": "web/content/npc/ai_honeyram_holo.json",
+    "sha256": "22FC628E62898386A19B8E2EC0A2305A0A47935D7EFFF6CB23312EAA0E36942B"
+  },
+  {
+    "path": "web/content/poses/.gitkeep",
+    "sha256": "E3B0C44298FC1C149AFBF4C8996FB92427AE41E4649B934CA495991B7852B855"
+  },
+  {
+    "path": "web/content/poses/_routines.json",
+    "sha256": "10F47D1479EC011D3D3A59CC5905C85DA87D25FFE2F265A8B02B76B380A2B21B"
+  },
+  {
+    "path": "web/content/poses/_sources.json",
+    "sha256": "5DC30E9028E9DEA5E60EE016EF8519D68296B9C8865BB08DA7AE182CB62AEE37"
+  },
+  {
+    "path": "web/content/poses/abs_and_thighs.json",
+    "sha256": "EC261BB812C898CA0AAE92E6A76913844DBCDED45509B8C563C429B880933093"
+  },
+  {
+    "path": "web/content/poses/back_double_biceps.json",
+    "sha256": "9B0F1E96C999937427BCCA96651F9F1AF200C9D55972718B9D71441E88C46B8A"
+  },
+  {
+    "path": "web/content/poses/back_lat_spread.json",
+    "sha256": "17DCB61C1316E49AEEA78B3EE714C95575E796F616909F6AD21D6A7F9A22A780"
+  },
+  {
+    "path": "web/content/poses/front_double_biceps.json",
+    "sha256": "5550E44F08669C1173A3F22151E4EE0CF25A961C42FC302E40C529EBDBBC3AA1"
+  },
+  {
+    "path": "web/content/poses/front_lat_spread.json",
+    "sha256": "38E76355017A55C5F3F66A14BF952C63271DD55D989DB810A876FE9E8245B336"
+  },
+  {
+    "path": "web/content/poses/most_muscular.json",
+    "sha256": "300D49EE5AB9E1E3C4E102FE7B12782547FDCAD170B3503AD25DE8239F524E46"
+  },
+  {
+    "path": "web/content/poses/physique_back.json",
+    "sha256": "DE2F4080C5A48AE544A389772B61E951320C160D903969434912BFC8993564D8"
+  },
+  {
+    "path": "web/content/poses/physique_front.json",
+    "sha256": "245864963E413B800F1425FFD9BADA5AE5218DC9F77064560FDFCACB4579054D"
+  },
+  {
+    "path": "web/content/poses/quarter_turn.json",
+    "sha256": "7BCAA4DE177F43F349DEEE743E600583C8DF6CC13CE860A2BF17485E87F17D58"
+  },
+  {
+    "path": "web/content/poses/side_chest.json",
+    "sha256": "72C0744CC89E6AC3E1D5F57D88A8E922D285A2A807A6E3B0D8441E762CA15523"
+  },
+  {
+    "path": "web/content/poses/side_triceps.json",
+    "sha256": "D0059824439BE80DF6F3463C6D0D7152E2A5CB14551DC7D4629EF21EE3CD4676"
+  },
+  {
+    "path": "web/content/poses/vacuum.json",
+    "sha256": "3B68BA7A5BC19E11FEC260D69061F60CDDECD71D508537429AED278C1EDC030E"
+  },
+  {
+    "path": "web/lib/posing/presets.ts",
+    "sha256": "C507E58DDDA76C4F3D6625BE18966F109802577945870A6BE0BB00E40C73350B"
+  },
+  {
+    "path": "web/lib/posing/rig.ts",
+    "sha256": "348A59CB08CAF09721FA0124494742FDA58D5A7BC99F955F25AE71091C310F93"
+  },
+  {
+    "path": "web/public/models/characters/trainer_free/lod0.glb",
+    "sha256": "2446BEF93C741B4EA2E549ABFE9F26D5ED5B69722DEAAAD38C925B2D1835CE2E"
+  },
+  {
+    "path": "web/public/models/characters/trainer_free/lod1.glb",
+    "sha256": "4A6BCA86B6AC39BD285C3A58DCE8EB857800BC29E92F72E6B2F11335196FD3E7"
+  },
+  {
+    "path": "web/public/models/characters/trainer_lower/lod0.glb",
+    "sha256": "E8CCC0368A08E6AF20A1E9930E55A8639E83B22436FF11E7B3F02564AA109830"
+  },
+  {
+    "path": "web/public/models/characters/trainer_lower/lod1.glb",
+    "sha256": "0B5FCD3CD4B4845F5977A9FCF8FD499C2B905FE4A958AAEAA733F7ACBB058040"
+  },
+  {
+    "path": "web/public/models/characters/trainer_upper/lod0.glb",
+    "sha256": "0E57BBD96558CB10AB9431A1C8F8A7BB2912ABE9D11A005A96A085263A862BE6"
+  },
+  {
+    "path": "web/public/models/characters/trainer_upper/lod1.glb",
+    "sha256": "C3F914D3DEDB3289CF661CB2E7D139D848C326D1541754AE3CDA3B85673D4EA6"
+  },
+  {
+    "path": "web/public/models/characters/trainer_yoga/lod0.glb",
+    "sha256": "3EB19FCD375F41493FA332C5AA4EB6233006E0741E47D0BFB97D03110A7B71A6"
+  },
+  {
+    "path": "web/public/models/characters/trainer_yoga/lod1.glb",
+    "sha256": "E17B70F44BC518F037E8087B44300CC1FB3F26380943A530BCFDC8A320D2CF49"
+  },
+  {
+    "path": "web/public/models/characters/visitor_base/lod0.glb",
+    "sha256": "DFD8A5CAC41F284AA56A1D5306371D0F1B59210FDF423C042D158D08C5B3A848"
+  },
+  {
+    "path": "web/public/models/characters/visitor_base/lod1.glb",
+    "sha256": "9216C1FA4FB124DE27D137581969D17F79343A94D00C20A9F99F3A62E441377B"
+  }
+]
