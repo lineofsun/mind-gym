@@ -120,7 +120,7 @@ test("WebGL이 없어도 가입·자동 출석·문의 패널을 사용할 수 �
   await page.getByRole("button", { name: "메뉴 닫기", exact: true }).click();
   await page.getByRole("button", { name: "출석 열기", exact: true }).click();
   await expect(
-    page.getByText("오늘 출석 완료", { exact: false }).first(),
+    page.getByRole("group", { name: /출석 달력$/ }).getByLabel(/일 출석 완료$/),
   ).toBeVisible();
   await page.getByRole("button", { name: "출석 닫기", exact: true }).click();
   await page.getByRole("button", { name: "문의 열기", exact: true }).click();

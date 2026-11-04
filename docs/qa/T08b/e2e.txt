@@ -1,0 +1,67 @@
+$ playwright test "t08b-bridge" "t08b-graphics" "--project" "desktop-chromium"
+[WebServer] (node:1628) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+[WebServer] (Use `node --trace-warnings ...` to show where the warning was created)
+[WebServer] $ next dev "--hostname" "127.0.0.1" "--port" "3100"
+[WebServer] (node:41824) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+[WebServer] (Use `node --trace-warnings ...` to show where the warning was created)
+[WebServer] (node:21732) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+[WebServer] (Use `node --trace-warnings ...` to show where the warning was created)
+[WebServer] (node:62332) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+[WebServer] (Use `node --trace-warnings ...` to show where the warning was created)
+
+Running 7 tests using 1 worker
+
+(node:24188) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+(Use `node --trace-warnings ...` to show where the warning was created)
+  ok 1 [desktop-chromium] › tests\e2e\t08b-bridge.spec.ts:97:5 › T08b NPC 문의는 선택한 담당자·분류의 미제출 초안을 연다 (6.8s)
+  ok 2 [desktop-chromium] › tests\e2e\t08b-bridge.spec.ts:130:5 › T08b 하니램봇 FAQ와 루틴 이벤트는 해당 화면으로 직접 진입한다 (7.2s)
+  ok 3 [desktop-chromium] › tests\e2e\t08b-bridge.spec.ts:162:5 › T08b 식단 설계 이벤트도 별도 동의와 PIN 확인을 생략하지 않는다 (5.8s)
+  ok 4 [desktop-chromium] › tests\e2e\t08b-bridge.spec.ts:200:5 › T08b 클래스 알림은 요가 담당자와 현재 탭의 안내를 연다 (4.1s)
+  ok 5 [desktop-chromium] › tests\e2e\t08b-graphics.spec.ts:44:5 › PC Medium·휴대폰 Low 기본과 간편 보기 설정이 새로고침 후 유지된다 (7.6s)
+  x  6 [desktop-chromium] › tests\e2e\t08b-graphics.spec.ts:87:5 › WebGL이 없어도 가입·자동 출석·문의 패널을 사용할 수 있다 (17.9s)
+(node:62056) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+(Use `node --trace-warnings ...` to show where the warning was created)
+  ok 7 [desktop-chromium] › tests\e2e\t08b-graphics.spec.ts:133:5 › D9 루틴 처방이 기본 초급에서 중급으로 선택한 경력을 따라 바뀐다 (6.4s)
+
+
+  1) [desktop-chromium] › tests\e2e\t08b-graphics.spec.ts:87:5 › WebGL이 없어도 가입·자동 출석·문의 패널을 사용할 수 있다 
+
+    Error: expect(locator).toBeVisible() failed
+
+    Locator: getByText('오늘 출석 완료').first()
+    Expected: visible
+    Timeout: 15000ms
+    Error: element(s) not found
+
+    Call log:
+      - Expect "toBeVisible" getByText('오늘 출석 완료').first() with timeout 15000ms
+      - waiting for getByText('오늘 출석 완료').first()
+
+
+      122 |   await expect(
+      123 |     page.getByText("오늘 출석 완료", { exact: false }).first(),
+    > 124 |   ).toBeVisible();
+          |     ^
+      125 |   await page.getByRole("button", { name: "출석 닫기", exact: true }).click();
+      126 |   await page.getByRole("button", { name: "문의 열기", exact: true }).click();
+      127 |   await expect(
+        at C:\Users\dohwa\Desktop\MIND GYM\web\tests\e2e\t08b-graphics.spec.ts:124:5
+
+    attachment #1: screenshot (image/png) ──────────────────────────────────────────────────────────
+    test-results\t08b-graphics-WebGL이-없어도-가입·자동-출석·문의-패널을-사용할-수-있다-desktop-chromium\test-failed-1.png
+    ────────────────────────────────────────────────────────────────────────────────────────────────
+
+    Error Context: test-results\t08b-graphics-WebGL이-없어도-가입·자동-출석·문의-패널을-사용할-수-있다-desktop-chromium\error-context.md
+
+    attachment #3: trace (application/zip) ─────────────────────────────────────────────────────────
+    test-results\t08b-graphics-WebGL이-없어도-가입·자동-출석·문의-패널을-사용할-수-있다-desktop-chromium\trace.zip
+    Usage:
+
+        pnpm exec playwright show-trace test-results\t08b-graphics-WebGL이-없어도-가입·자동-출석·문의-패널을-사용할-수-있다-desktop-chromium\trace.zip
+
+    ────────────────────────────────────────────────────────────────────────────────────────────────
+
+  1 failed
+    [desktop-chromium] › tests\e2e\t08b-graphics.spec.ts:87:5 › WebGL이 없어도 가입·자동 출석·문의 패널을 사용할 수 있다 
+  6 passed (1.2m)
+[ELIFECYCLE] Command failed with exit code 1.
