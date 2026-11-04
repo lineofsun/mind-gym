@@ -42,11 +42,11 @@ export interface PosingShowProps {
   onDone: () => void;
 }
 export const POSING_STAGE = {
-  position: [29.4, 0.22, 18.65] as PosingVector3,
+  position: [29.4, 0.3, 18.65] as PosingVector3,
   approach: [29.4, 0, 19.45] as PosingVector3,
   /** 모델은 로컬 +Z가 정면, 거울(-Z)을 향하도록 PI 회전합니다. */
   rotationY: Math.PI,
-  cameraPosition: [29.4, 1.65, 19.85] as PosingVector3,
+  cameraPosition: [30.6, 1.9, 19.85] as PosingVector3,
   cameraTarget: [29.4, 1.15, 16.6] as PosingVector3,
   interactionRadius: 2.2,
 } as const;
@@ -56,6 +56,10 @@ export const POSING_OUTFIT_COLORS: Record<PosingNpcId, string> = {
   trainer_free: "#191d24",
 };
 export const BASIC_POSE_IDS = [
-  "front_double_biceps", "front_lat_spread", "side_chest",
-  "back_double_biceps", "abs_and_thighs", "physique_front",
+  "front_double_biceps",
+  "front_lat_spread",
+  "side_chest",
+  "back_double_biceps",
+  "abs_and_thighs",
+  "physique_front",
 ] as const;
