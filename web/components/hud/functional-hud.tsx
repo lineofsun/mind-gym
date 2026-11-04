@@ -260,10 +260,12 @@ export function HudShell({
       )
         return;
       const target = event.target;
+      // V1 배선: 월드 캔버스가 포커스/포인터락을 가진 동안 E는 월드의 기구 선택(마스터 §6.2)이 맡는다.
+      if (document.pointerLockElement) return;
       if (
         target instanceof HTMLElement &&
         (target.isContentEditable ||
-          ["INPUT", "TEXTAREA", "SELECT", "BUTTON", "A"].includes(
+          ["INPUT", "TEXTAREA", "SELECT", "BUTTON", "A", "CANVAS"].includes(
             target.tagName,
           ))
       )
@@ -291,7 +293,7 @@ export function HudShell({
         detail: { exerciseId: id },
       }),
     );
-    setNotice("위치 안내를 요청했어요. 가상 공간 연결 후 길 안내가 표시돼요.");
+    setNotice("위치 안내를 요청했어요. 가상 공간에서 그 기구 쪽으로 걸어갑니다.");
   }
   function requestTrainer(draft: TrainerRequest) {
     setInquiryDraft(draft);

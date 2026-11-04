@@ -4,17 +4,17 @@
   코디네이터 잠금 규칙(2026-11-04): 빌드·전체 테스트·E2E·pnpm install은 heavy.lock 하나를 한 번에 한 작업자만,
   긴 체인은 단계마다 잠금을 풀었다 다시 잡는다. 다른 사람의 잠금 파일은 지우지 않는다(대기만 한다).
 .EXAMPLE
-  powershell -NoProfile -File docs/qa/V1/with-heavy-lock.ps1 -Owner claude-V1 -Log docs/qa/V1/logs/build.txt -- pnpm -C web build
+  powershell -NoProfile -File docs/qa/V1/with-heavy-lock.ps1 -Owner claude-V1 -Log docs/qa/V1/logs/build.txt -Command "pnpm -C web build"
+  (명령은 문자열 하나로 넘기고 cmd /c 로 실행한다 — powershell -File 은 뒤따르는 "-C" 같은 토큰을 매개변수로 오해한다)
 #>
 param(
   [string]$Owner = "claude-V1",
   [string]$Log = "",
   [int]$WaitMinutes = 40,
-  [Parameter(ValueFromRemainingArguments = $true)][string[]]$Command
+  [Parameter(Mandatory = $true)][string]$Command
 )
 $ErrorActionPreference = 'Continue'
-if (-not $Command -or $Command.Count -eq 0) { Write-Error "실행할 명령이 없습니다."; exit 2 }
-if ($Command[0] -eq '--') { $Command = $Command[1..($Command.Count - 1)] }
+if (-not $Command) { Write-Error "실행할 명령이 없습니다."; exit 2 }
 $dir = Join-Path $env:LOCALAPPDATA "MIND_GYM"
 New-Item -ItemType Directory -Force -Path $dir | Out-Null
 $lockPath = Join-Path $dir "heavy.lock"
@@ -32,23 +32,21 @@ while ($true) {
   }
 }
 try {
-  $info = "owner=$Owner`npid=$PID`nstarted=$(Get-Date -Format s)`ncommand=$($Command -join ' ')`n"
+  $info = "owner=$Owner`npid=$PID`nstarted=$(Get-Date -Format s)`ncommand=$Command`n"
   $bytes = [System.Text.Encoding]::UTF8.GetBytes($info)
   $stream.Write($bytes, 0, $bytes.Length); $stream.Flush()
   $started = Get-Date
-  $exe = $Command[0]; $args = @()
-  if ($Command.Count -gt 1) { $args = $Command[1..($Command.Count - 1)] }
   if ($Log) {
-    "`$ $($Command -join ' ')  [$($started.ToString('s'))]" | Out-File $Log -Encoding utf8
-    & $exe @args 2>&1 | ForEach-Object { "$_" } | Out-File $Log -Append -Encoding utf8
+    "`$ $Command  [$($started.ToString('s'))]" | Out-File $Log -Encoding utf8
+    cmd /c $Command 2>&1 | ForEach-Object { "$_" } | Out-File $Log -Append -Encoding utf8
     $code = $LASTEXITCODE
     $os = Get-CimInstance Win32_OperatingSystem
     "exit=$code seconds=$([math]::Round(((Get-Date) - $started).TotalSeconds, 1)) freeMB=$([math]::Round($os.FreePhysicalMemory / 1024))" | Out-File $Log -Append -Encoding utf8
   } else {
-    & $exe @args
+    cmd /c $Command
     $code = $LASTEXITCODE
   }
-  Write-Host "[with-heavy-lock] $($Command -join ' ') -> exit=$code ($([math]::Round(((Get-Date) - $started).TotalSeconds, 1))s)"
+  Write-Host "[with-heavy-lock] $Command -> exit=$code ($([math]::Round(((Get-Date) - $started).TotalSeconds, 1))s)"
   exit $code
 } finally {
   if ($stream) { $stream.Dispose() }  # DeleteOnClose: 잠금 파일 자동 삭제

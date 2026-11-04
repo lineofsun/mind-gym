@@ -18,6 +18,7 @@ import { pointInPolygon } from "@/lib/world/geometry";
 import { CapsuleCollision } from "@/lib/world/physics";
 import { createNavigation } from "@/lib/world/navigation";
 import { percentile, sampledTier } from "@/lib/world/quality";
+import { exerciseIdForEquipment } from "@/lib/world/equipment-exercise";
 import { useWorld } from "./world-context";
 import type { Vec3 } from "@/lib/world/types";
 const KEY_CODES: Record<string, string> = {
@@ -359,6 +360,31 @@ export function PlayerController() {
     canvas.addEventListener("contextmenu", prevent);
     canvas.addEventListener("webglcontextlost", contextLost);
     canvas.addEventListener("webglcontextrestored", contextRestored);
+    // V1 배선: T08 패널의 "이 기구 위치 안내" → 해당 운동의 기구까지 걸어간다(내비메시 최근접점).
+    const navigateToEquipment = (event: Event) => {
+      const id = (event as CustomEvent<{ exerciseId?: string }>).detail
+        ?.exerciseId;
+      if (!id) return;
+      const candidates = layout.equipment.filter(
+        (e) => exerciseIdForEquipment(e) === id,
+      );
+      const target =
+        candidates.find((e) => e.interactive) ?? candidates[0];
+      if (!target) return;
+      const moved = runtime.requestMove(
+        [target.pos[0], 0, target.pos[2]],
+        store,
+      );
+      store.setState({
+        status: moved
+          ? `${layout.catalog[target.type]?.nameKo ?? "기구"} 쪽으로 걸어갑니다.`
+          : "그 기구까지 가는 길을 찾지 못했어요.",
+      });
+    };
+    window.addEventListener(
+      "mind-gym:navigate-to-equipment",
+      navigateToEquipment,
+    );
     window.addEventListener("keydown", keydown);
     window.addEventListener("keyup", keyup);
     window.addEventListener("blur", clear);
@@ -409,6 +435,10 @@ export function PlayerController() {
       canvas.removeEventListener("contextmenu", prevent);
       canvas.removeEventListener("webglcontextlost", contextLost);
       canvas.removeEventListener("webglcontextrestored", contextRestored);
+      window.removeEventListener(
+        "mind-gym:navigate-to-equipment",
+        navigateToEquipment,
+      );
       window.removeEventListener("keydown", keydown);
       window.removeEventListener("keyup", keyup);
       window.removeEventListener("blur", clear);
