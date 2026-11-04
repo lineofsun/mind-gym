@@ -17,7 +17,7 @@
 ```
 
 - 엔진 순서·동시 처리: agy `gemini-3.8-flash-high`(2) → codex `gpt-6-astra` medium(1) → claude `claude-sonnet-5-5` medium(1), 총 진행 ≤ 3, 1회 클레임 ≤ 2. 다음 단계는 **서버가** 정한다(agy→codex→claude→needs_human, 단계 15분·전체 45분).
-- 실패 코드 매핑(서버 허용 목록): 시간 초과 `timeout`, 작업자 실패 `engine_error`, JSON·스키마 불량 `invalid_output`, worker-start 실패·브리지 종료 `dispatch_failed`+`transient:true`(같은 단계 1회 재시도), 처리 대상 아님 `cancelled`.
+- 실패 코드 매핑(서버 허용 목록, T05 `web/lib/server/bot/README.md`): 시간 초과 `timeout`, 작업자 실패 `engine_error`, JSON·스키마 불량 `invalid_output`, worker-start 실패 `dispatch_failed`+`transient:true`(같은 단계 1회 재시도), 브리지 종료·처리 대상 아님·stage/지침 불일치 `cancelled`. 실패 본문은 `{leaseToken, engine, reason, transient?}` 만 보낸다(model·detail 없음).
 - 409(LEASE_CONFLICT: 리스 만료·토큰/stage/지침 버전 불일치)를 받으면 **재제출하지 않는다**. 서버 회수(cron)에 맡긴다.
 - `worker-start` 가 `outcome_unknown`(입력은 수락됐지만 턴 시작 미관측)을 돌려주면 **작업자를 다시 띄우지 않고** 같은 Dispatch 의 완료를 기다린다. 실측(2026-11-04): 메모리 압박 시 Claude TUI 가 긴 붙여넣기를 제출하기까지 1~2분 걸려 Orca 의 관측 창(약 60초)을 넘긴다. 3분(`nudgeDelayMs`)이 지나도 `worker-show` 가 `turn_start_unobserved` 면 Enter 한 번을 보낸다. 리스 안에 답이 없으면 `worker-stop` → `timeout`.
 - 사람 트레이너 NPC 문의·`통증/부상` 분류는 어떤 경우에도 처리하지 않는다(서버가 대기열에 넣지 않고, 브리지도 수신자·분류를 다시 검사해 `cancelled`).

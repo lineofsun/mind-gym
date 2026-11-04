@@ -1,4 +1,4 @@
-# T11 orca-bridge 모의 E2E 결과 (2026-11-04T04:53:39.732Z)
+# T11 orca-bridge 모의 E2E 결과 (2026-11-04T05:10:08.202Z)
 
 - 구성: 모의 서버(T05 계약·게이트 이식) + 실제 Bridge/RunInbox/OrcaAnswerEngine + 가짜 Orca CLI(작업자 행동 스크립트)
 - 타이밍: 폴링 150 ms · 하트비트 200 ms · 브리지 단계 리스 700 ms · 서버 리스 1,500 ms · 오프라인 판정 600 ms
@@ -8,7 +8,7 @@
 | 결과 | 검사 | 상세 |
 |---|---|---|
 | PASS | ④ 사전: 죽은 브리지가 작업 1건을 클레임 | claimed=A |
-| PASS | 사전: 4건이 모두 종결 상태에 도달 | 542cc737=held 05495c59=held 5ece0d21=needs_human 4cf2b9e9=held |
+| PASS | 사전: 4건이 모두 종결 상태에 도달 | bfabfb91=held aaacf1b4=held 624433ff=needs_human 6b57f25b=held |
 | PASS | ① 정상 제출 → held(첫 주 승인 모드) | status=held validation={"valid":true,"reasons":[]} agy:failed(LEASE_TIMEOUT) → codex:answered |
 | PASS | ④ 리스 만료 회수: 죽은 클레임이 LEASE_TIMEOUT 으로 회수되어 다음 단계에서 처리됨 | agy:failed(LEASE_TIMEOUT) → codex:answered reclaimed=1 |
 | PASS | ② agy 시간 초과 → worker-stop → Codex 승계 → held | agy:failed(TIMEOUT) → codex:answered agyStopped=true |

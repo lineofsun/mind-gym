@@ -315,7 +315,7 @@ export function createMockServer(options: MockServerOptions): MockServer {
           bridgeState.lastHeartbeatAt = new Date(current).toISOString();
           bridgeState.status = "online";
           bridgeState.heartbeats += 1;
-          json(response, 200, { bridge: "online" });
+          json(response, 200, { bridge: "online", server_time: new Date(current).toISOString(), offline_after_seconds: Math.round(offlineAfterMs / 1000) });
           return;
         }
         const match = /^\/api\/bot\/jobs\/([a-f0-9-]{36})\/(answer|fail)$/i.exec(path);

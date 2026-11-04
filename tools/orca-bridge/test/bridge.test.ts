@@ -100,7 +100,7 @@ test("checkEligibility / toServerFailure 매핑", () => {
   assert.equal(checkEligibility(makeJob({ payload: { ...DIET_PAYLOAD, recipient: "trainer_lower" } }), ["ai_honeyram"], ["diet"]), "ineligible_recipient");
   assert.deepEqual(toServerFailure("timeout"), { reason: "timeout" });
   assert.deepEqual(toServerFailure("transient"), { reason: "dispatch_failed", transient: true });
-  assert.deepEqual(toServerFailure("bridge_shutdown"), { reason: "dispatch_failed", transient: true });
+  assert.deepEqual(toServerFailure("bridge_shutdown"), { reason: "cancelled" });
   assert.deepEqual(toServerFailure("invalid_output"), { reason: "invalid_output" });
   assert.deepEqual(toServerFailure("ineligible_category"), { reason: "cancelled" });
 });
@@ -124,9 +124,9 @@ test("동시 처리: 엔진 순서대로 agy 2 · codex 1 · claude 1, 총 3 을
   assert.equal(api.claims.length, 2, "여유 슬롯이 없으면 클레임하지 않는다");
   await bridge.stop();
   await bridge.tick();
-  // 종료 시 진행 중 작업은 dispatch_failed/transient 로 반납
+  // 종료 시 진행 중 작업은 cancelled 로 반납(T05 계약: 정리·shutdown = cancelled)
   assert.equal(api.fails.length, 3);
-  assert.ok(api.fails.every((fail) => fail.failure.reason === "dispatch_failed" && fail.failure.transient === true));
+  assert.ok(api.fails.every((fail) => fail.failure.reason === "cancelled" && fail.failure.transient === undefined));
 });
 
 test("정상 제출: leaseToken·엔진·설정 모델·지침 버전·risk 를 담아 answer 를 보낸다", async () => {

@@ -73,12 +73,13 @@ export function toServerFailure(reason: FailReason): { reason: ServerFailReason;
     case "engine_error":
       return { reason: "engine_error" };
     case "transient":
-    case "bridge_shutdown":
       // 디스패치·네트워크 계열 일시 오류: 같은 단계 1회 재시도(서버가 15분·45분 한도 안에서 판단)
       return { reason: "dispatch_failed", transient: true };
+    case "bridge_shutdown":
     case "ineligible_recipient":
     case "ineligible_category":
     case "unsupported_stage":
+      // T05 계약(bot/README.md): 정리·shutdown 은 cancelled
       return { reason: "cancelled" };
     default:
       return { reason: "engine_error" };
@@ -161,7 +162,7 @@ export class Bridge {
     this.heartbeatTimer = setInterval(() => void this.heartbeat(), this.options.heartbeatIntervalMs);
   }
 
-  /** 폴링·하트비트를 멈추고 진행 중 작업을 중단한다(작업자 worker-stop → dispatch_failed/transient 로 반납). */
+  /** 폴링·하트비트를 멈추고 진행 중 작업을 중단한다(작업자 worker-stop → cancelled 로 반납, T05 계약). */
   async stop(): Promise<void> {
     const wasRunning = this.running;
     this.running = false;
