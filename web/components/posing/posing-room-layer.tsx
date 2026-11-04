@@ -217,6 +217,8 @@ export function PosingRoomLayer() {
         rotation={[-Math.PI / 2, 0, 0]}
         onClick={(event) => {
           event.stopPropagation();
+          // V-final: 드래그 종료를 탭으로 오인하지 않는다.
+          if (event.delta > 7) return;
           if (
             insidePosingRoom(
               runtime.position.toArray() as [number, number, number],

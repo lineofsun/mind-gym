@@ -45,6 +45,8 @@ function Actor({
         userData={{ npcId: actor.id, posingMirrorActor: !showing }}
         onClick={(e) => {
           e.stopPropagation();
+          // V-final: 시점 드래그가 NPC 위에서 끝나도 프로필을 열지 않는다(7px 이동 임계).
+          if (e.delta > 7) return;
           onSelect(actor.id);
         }}
       >

@@ -1,0 +1,47 @@
+﻿$ node docs/qa/V-final/vfinal-matrix.cjs --url http://127.0.0.1:3808 --mode prod --devices iphone-390,galaxy-360 --fps-seconds 4 --out docs/qa/V-final/after-fix2   [2026-11-04T20:36:20]
+routes: /dev/ui=404 /dev/smoke=404 /dev/sim=404 /dev/npc=404 /admin=200 /trainer=200 /privacy=200 /terms=200
+
+=== iPhone 390횞844 (iphone-390) 쨌 prod ===
+  [iphone-390] landing ok 3688ms 寃뱀묠 0 ?섏묠 2 ?源?44 0 axe 0 쨌 ?붾뱶 以鍮?2434ms
+  [iphone-390] signup ok 704ms 寃뱀묠 0 ?섏묠 4 ?源?44 0 axe 0 쨌 ?됰꽕??vfiphonjxth 쨌 female
+  [iphone-390] enter ok 3374ms 寃뱀묠 0 ?섏묠 0 ?源?44 0 axe 0 쨌 ?쒖젏 third 쨌 HUD 866ms 쨌 ?붾뱶 1244ms 쨌 ?좎뒪?멥뚯삤??異쒖꽍 ?꾨즺 쨌 +10 P??  [iphone-390] move ok 1972ms 寃뱀묠 0 ?섏묠 0 ?源?44 0 쨌 議곗씠?ㅽ떛 0.8s ??2.06m
+  [iphone-390] look ok 676ms 寃뱀묠 0 ?섏묠 0 ?源?44 0 쨌 ?쒕옒洹?90px ??12.9째
+  [iphone-390] infodesk ok 3840ms 寃뱀묠 0 ?섏묠 0 ?源?44 0 쨌 NPC ?꾨줈???꾨━?⑥씠???몃젅?대꼫
+  [iphone-390] honeyram ok 1559ms 寃뱀묠 4 ?섏묠 0 ?源?44 0 axe 0 쨌 ?섎땲?⑤큸 ?⑤꼸
+  [iphone-390] zone-free ok 6904ms 寃뱀묠 0 ?섏묠 0 ?源?44 0 쨌 ?꾨━?⑥씠??Zone ?꾩갑 2523ms(誘몃땲留??꾨━?⑥씠??Zone) 쨌 NPC ?꾨줈???꾨━?⑥씠???몃젅?대꼫
+  [iphone-390] zone-yoga ok 8665ms 寃뱀묠 0 ?섏묠 0 ?源?44 0 쨌 ?붽?쨌紐낆긽 Zone ?꾩갑 7613ms(誘몃땲留??붽?쨌紐낆긽 Zone) 쨌 洹쇱쿂 ?몃젅?대꼫 移대뱶 ?놁쓬
+  [iphone-390] zone-cardio ok 7075ms 寃뱀묠 0 ?섏묠 0 ?源?44 0 쨌 ?좎궛??Zone ?꾩갑 2271ms(誘몃땲留??좎궛??Zone) 쨌 NPC ?꾨줈???섎땲?⑤큸
+  [iphone-390] zone-posing ok 15606ms 寃뱀묠 0 ?섏묠 0 ?源?44 0 쨌 Posing Room 쨌 ?ъ쭠 猷??꾩갑 10713ms 쨌 ?ъ쫰 ?좏깮쨌?リ린 (tap)
+  [iphone-390] equipment ok 11241ms 寃뱀묠 4 ?섏묠 0 ?源?44 0 axe 0 쨌 湲곌뎄 ?뺣낫 ???쒖뿰 ??泥댄뿕
+  [iphone-390] panel-attendance ok 693ms 寃뱀묠 4 ?섏묠 0 ?源?44 0 axe 0 쨌 ?⑤꼸?뚯텧?앫?  [iphone-390] panel-meals ok 735ms 寃뱀묠 4 ?섏묠 0 ?源?44 0 axe 0 쨌 ?⑤꼸?뚯떇?ⓦ?  [iphone-390] panel-workouts ok 727ms 寃뱀묠 4 ?섏묠 0 ?源?44 0 axe 0 쨌 ?⑤꼸?뚯슫?쇻?  [iphone-390] panel-inquiries ok 697ms 寃뱀묠 4 ?섏묠 0 ?源?44 0 axe 0 쨌 ?⑤꼸?뚮Ц?섅?  [iphone-390] settings-hud ok 6ms 寃뱀묠 0 ?섏묠 0 ?源?44 0 쨌 HUD ?ㅼ젙 吏꾩엯???놁쓬(?붾뱶 ?ㅼ젙?쇰줈 ?듭씪)
+  [iphone-390] settings-world ok 115ms 寃뱀묠 0 ?섏묠 0 ?源?44 0 쨌 ?붾뱶 ?ㅼ젙(?붾㈃ ?덉쭏쨌?쒖빞媛겶룹씠??
+  [iphone-390] minimap ok 5ms 寃뱀묠 0 ?섏묠 0 ?源?44 0 쨌 誘몃땲留?Posing Room 쨌 ?ъ쭠 猷?(29.34, 18.63)
+  [iphone-390] dollhouse ok 5662ms 寃뱀묠 0 ?섏묠 0 ?源?44 0 쨌 ?꾩껜 吏?????ъ엯??third)
+  [iphone-390] fps ok 12397ms 쨌 ?먮룞=?먮룞 (??쓬) 쨌 low 24.6fps(p95 66.7ms) 쨌 medium 14.7fps(p95 133.4ms)
+  [iphone-390] rotate ok 6724ms 寃뱀묠 0 ?섏묠 0 ?源?44 0 쨌 媛濡?844횞390
+  [iphone-390] rotate-back ok 1520ms 寃뱀묠 0 ?섏묠 0 ?源?44 0 쨌 ?몃줈 蹂듦? 390횞844
+
+=== Galaxy 360횞800 (galaxy-360) 쨌 prod ===
+  [galaxy-360] landing ok 3667ms 寃뱀묠 0 ?섏묠 2 ?源?44 0 axe 0 쨌 ?붾뱶 以鍮?2418ms
+  [galaxy-360] signup ok 883ms 寃뱀묠 0 ?섏묠 4 ?源?44 0 axe 0 쨌 ?됰꽕??vfgalaxmrvv 쨌 male
+  [galaxy-360] enter ok 3772ms 寃뱀묠 0 ?섏묠 0 ?源?44 0 axe 0 쨌 ?쒖젏 third 쨌 HUD 970ms 쨌 ?붾뱶 1396ms 쨌 ?좎뒪?멥뚯삤??異쒖꽍 ?꾨즺 쨌 +10 P??  [galaxy-360] move ok 1985ms 寃뱀묠 0 ?섏묠 0 ?源?44 0 쨌 議곗씠?ㅽ떛 0.8s ??2.3m
+  [galaxy-360] look ok 663ms 寃뱀묠 0 ?섏묠 0 ?源?44 0 쨌 ?쒕옒洹?90px ??12.9째
+  [galaxy-360] infodesk ok 3676ms 寃뱀묠 0 ?섏묠 0 ?源?44 0 쨌 NPC ?꾨줈???섎땲?⑤큸
+  [galaxy-360] honeyram ok 1547ms 寃뱀묠 4 ?섏묠 0 ?源?44 0 axe 0 쨌 ?섎땲?⑤큸 ?⑤꼸
+  [galaxy-360] zone-free ok 3668ms 寃뱀묠 0 ?섏묠 0 ?源?44 0 쨌 ?꾨━?⑥씠??Zone ?꾩갑 2509ms(誘몃땲留??꾨━?⑥씠??Zone) 쨌 洹쇱쿂 ?몃젅?대꼫 移대뱶 ?놁쓬
+  [galaxy-360] zone-yoga ok 11325ms 寃뱀묠 0 ?섏묠 0 ?源?44 0 쨌 ?붽?쨌紐낆긽 Zone ?꾩갑 7136ms(誘몃땲留??붽?쨌紐낆긽 Zone) 쨌 NPC ?꾨줈???먰겕?멸굔
+  [galaxy-360] zone-cardio ok 6717ms 寃뱀묠 0 ?섏묠 0 ?源?44 0 쨌 ?좎궛??Zone ?꾩갑 2261ms(誘몃땲留??좎궛??Zone) 쨌 NPC ?꾨줈???먰겕?멸굔
+  [galaxy-360] zone-posing ok 15486ms 寃뱀묠 1 ?섏묠 0 ?源?44 0 쨌 Posing Room 쨌 ?ъ쭠 猷??꾩갑 11204ms 쨌 ?ъ쫰 ?좏깮쨌?リ린 (tap)
+  [galaxy-360] equipment ok 9784ms 寃뱀묠 5 ?섏묠 0 ?源?44 0 axe 0 쨌 湲곌뎄 ?뺣낫 ???쒖뿰 ??泥댄뿕
+  [galaxy-360] panel-attendance ok 706ms 寃뱀묠 5 ?섏묠 0 ?源?44 0 axe 0 쨌 ?⑤꼸?뚯텧?앫?  [galaxy-360] panel-meals ok 709ms 寃뱀묠 5 ?섏묠 0 ?源?44 0 axe 0 쨌 ?⑤꼸?뚯떇?ⓦ?  [galaxy-360] panel-workouts ok 713ms 寃뱀묠 5 ?섏묠 0 ?源?44 0 axe 0 쨌 ?⑤꼸?뚯슫?쇻?  [galaxy-360] panel-inquiries ok 694ms 寃뱀묠 5 ?섏묠 0 ?源?44 0 axe 0 쨌 ?⑤꼸?뚮Ц?섅?  [galaxy-360] settings-hud ok 6ms 寃뱀묠 1 ?섏묠 0 ?源?44 0 쨌 HUD ?ㅼ젙 吏꾩엯???놁쓬(?붾뱶 ?ㅼ젙?쇰줈 ?듭씪)
+  [galaxy-360] settings-world ok 101ms 寃뱀묠 0 ?섏묠 0 ?源?44 0 쨌 ?붾뱶 ?ㅼ젙(?붾㈃ ?덉쭏쨌?쒖빞媛겶룹씠??
+  [galaxy-360] minimap ok 6ms 寃뱀묠 1 ?섏묠 0 ?源?44 0 쨌 誘몃땲留?Posing Room 쨌 ?ъ쭠 猷?(29.33, 18.63)
+  [galaxy-360] dollhouse ok 5580ms 寃뱀묠 0 ?섏묠 0 ?源?44 0 쨌 ?꾩껜 吏?????ъ엯??third)
+  [galaxy-360] fps ok 12392ms 쨌 ?먮룞=?먮룞 (??쓬) 쨌 low 36.7fps(p95 33.4ms) 쨌 medium 19.4fps(p95 83.3ms)
+  [galaxy-360] rotate ok 6621ms 寃뱀묠 1 ?섏묠 0 ?源?44 0 쨌 媛濡?800횞360
+  [galaxy-360] rotate-back ok 1528ms 寃뱀묠 0 ?섏묠 0 ?源?44 0 쨌 ?몃줈 蹂듦? 360횞800
+
+??? C:\Users\dohwa\orca\workspaces\MIND GYM\mg-verify\docs\qa\V-final\after-fix2\results.json
+?붿빟: C:\Users\dohwa\orca\workspaces\MIND GYM\mg-verify\docs\qa\V-final\after-fix2\summary.md
+?ㅽ뙣 ?④퀎 0: ?놁쓬
+exit=0 seconds=261.8 freeMB=842

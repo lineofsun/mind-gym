@@ -503,7 +503,11 @@ export function PlayerController({
       runtime.position.set(...layout.spawn.pos);
       runtime.yaw = entryCamera(layout).yaw;
       runtime.pitch = 0;
-      store.setState({ view: "first", flying: !state.reducedMotion });
+      // V-final: 전체 지도에서 재입장하면 이전 시점(기본 근접 시점)으로 돌아간다.
+      store.setState({
+        view: runtime.lastView ?? "first",
+        flying: !state.reducedMotion,
+      });
       if (state.reducedMotion) runtime.onEntered?.();
     }
     let moving = false;

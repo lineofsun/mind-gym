@@ -14,3 +14,29 @@
 - 제약 확인: `web/.env.local`이 `NEXT_PUBLIC_API_MODE=live` → 매트릭스 빌드는 process env `mock`으로 인라인(헤드리스 가입 가능, 실계정 미생성). Playwright는 chromium-1248만 사용 가능(webkit-2386은 1.64.1 비호환, 설치 금지).
 - 다음: 코디네이터 "실행" 지시 대기 → `run-vfinal.ps1` 실행 → `summary.md` 기반 심각도 표 작성 → 작은 UI 문제 직접 수정·`[claude]` 경로 지정 커밋 → `docs/qa/V-final.md` 완성 → worker_done 1회.
 - 이슈: 없음(대기 중).
+
+## 2026-11-04 19:5x 체크포인트 — 단계 B 착수
+
+- 코디네이터 답변(ask): (1) 매트릭스 빌드 mock 인라인 승인·실계정 생성 금지 (2) ② 3D 카드는 dev에서만, 나머지는 production 승인 (3) T14 `c14bcdb`·T15 `db882be` 커밋 완료, T13 캐릭터 미커밋(예상 21:00). 지시: HEAD 기준 분리 워크트리에서 빌드, lint·typecheck·unit 생략(T14가 c14bcdb에서 통과), heavy.lock 단계마다 해제, 결과는 UI 겹침·불필요 요소·조작 문제 우선으로 스크린샷 경로와 함께 status 전송, T13 커밋 후 캐릭터 관련 단계(NPC 프로필·Posing Room·시연·FPS)만 15분 내 재실행(별도 지시).
+- 실행: `mg-verify` 워크트리(clean, node_modules 보유, lockfile 169e4c2↔c14bcdb 동일)를 `c14bcdb`로 detach → `run-vfinal.ps1 -SkipInstall -SkipLint -SkipTypecheck -SkipUnit -SkipContent` 백그라운드(build mock → prod 3808 매트릭스 → dev 3809 카드). 공유 폴더 git status 스냅샷은 `docs/qa/V-final.md` §0에 기록.
+- 다음: 결과 복사(`mg-verify/docs/qa/V-final/*` → 공유 폴더) → 심각도 표 → status 전송 → 작은 UI 수정·커밋 → T13 커밋 후 재실행 → worker_done.
+
+## 2026-11-04 20:25 체크포인트 — 단계 B-1 완료, B-2 검증 중
+
+- B-1 완료(워크트리 mg-verify, HEAD c14bcdb): mock build 37.9s → production 3808 7기기 매트릭스 27분 → dev 3809 3기기 3D 카드 6분. 결과·스크린샷을 공유 폴더 `docs/qa/V-final/`로 복사(227장은 디스크 보관, 커밋은 `evidence/` 22장).
+- 핵심 결과: 콘솔 오류 0·pageerror 0·네트워크 실패 0·axe serious 0(전 기기). 문제 27건 정리(`docs/qa/V-final.md` §4): 높음 1(폰 월드 설정 패널이 툴바·자기 토글을 덮어 닫을 수 없음), 중간 10(이모트 바·조이스틱·포징 진입 겹침, 가로 폰 넘침, PC 설정/기구 패널/선택 기구 카드/좌측 패널 가림, 드래그 종료 시 NPC 클릭 오인, 전체 지도 재입장 시점), 낮음 12(터치 타깃·키 안내·/dev 노출·fps 수치·동작 없는 버튼·설정 중복·배지), 참고 4.
+- status 전송 msg_ad421c03ee8a. 코디네이터 선제 결정(msg_08daf839fa95): 전부 승인 + /dev 404·소리 버튼/이모트 바 숨김·설정 월드로 통일·'12/30 · 예시' mock만·키 안내 숨김·'8 fps'→'재생 중'. T13 파일(lib/characters, npc/character-model, posing/posing-avatar, world/visitor-avatar, models/characters) 미접촉.
+- B-2: 수정 15파일 적용(공유 폴더, 미커밋) → 워크트리 동기화 → lint 0 · typecheck 0(TS2367 1건 즉시 수정) · unit 0(73.6s) · build 0 → 4기기(after-fix) 재실행 진행 중. 하네스 보강: 남은 다이얼로그 닫기, 드래그 지점 선택, 포징 tap→click 폴백 진단, HUD 설정 단계 조건부.
+- 다음: after-fix 결과 반영 → `[claude]` 경로 지정 커밋(web 15파일 + docs/qa/V-final + 원장) → status → T13 커밋 후 캐릭터 단계 재실행 지시 대기 → worker_done.
+
+## 2026-11-04 20:52 체크포인트 — B-2 검증 완료 직전
+
+- after-fix 재실행 1(4기기): PC1440·iPad768 일반 UI 겹침 0, 폰은 잔여 8~9건(토스트×조이스틱, NPC 토스트×툴바, 설정 열림 중 좌측 UI, 가로 레일×조이스틱) → CSS 추가 수정 후 재실행 2(폰 2기기): iPhone390 23/23·겹침 0·넘침 0·타깃 0, Galaxy360 23/23·잔여 2종(72px² 모서리, 가로 미니맵×근처 목록) → CSS 2줄 수정 후 Galaxy 재실행 3(9단계) 진행 중.
+- 전 재실행에서 콘솔 오류 0·pageerror 0·네트워크 실패 0·axe 0. 포징 체험 탭은 iPhone·Galaxy·iPad 모두 정상(1차 iPhone 실패 재현 안 됨). 전체 지도 → 입장하기 뒤 third 복귀 확인. 드래그 종료 시 다이얼로그 열림 없음.
+- 공유 폴더 상태: web 수정 15파일(+ app/dev/layout.tsx 신규) 미커밋, docs/qa/V-final(.gitignore로 대량 PNG 제외, evidence 30장 11MB) 미커밋. 다음: 재실행 3 확인 → `[claude]` 경로 지정 커밋 → status → T13 재실행 지시 대기.
+
+## 2026-11-04 20:57 체크포인트 — B-2 검증 완료·커밋
+
+- 재실행 2(폰 2기기): iPhone390 23/23·겹침 0·넘침 0·타깃 0, Galaxy360 23/23·잔여 2종 → CSS 수정 → 재실행 3(Galaxy, 3818): 10/10, 세로 겹침 0, 가로 포징룸 3건(미니맵×근처 목록 165px² 등) → CSS 2줄 추가(기하 확인, T13 재실행에서 화면 검증). 전 재실행 콘솔 오류·pageerror·네트워크 실패·axe 0. /dev/* production 404 확인.
+- 사고: 재실행 3 첫 시도가 잔존 next 서버(3808, PID 0 보고) 위로 빌드가 덮여 무효 → 프로세스 정리, 러너 Stop-Server 보강(명령줄로 next 종료 + LISTENING 소멸 대기).
+- 커밋: web 수정 16파일(신규 app/dev/layout.tsx 포함) + docs/qa/V-final(도구·README·.gitignore·summary/results·logs·evidence 30장·after-fix*/summary+results·dev-cards summary+results) + V-final.md + 본 원장 — 경로 지정.

@@ -219,9 +219,11 @@ export default function LandingClient() {
           <span>MIND GYM</span>
         </Link>
         <span className="mg-brandline">운동을 시작하는, 가장 편한 방법</span>
-        <Link href="/dev/ui" className="mg-gallery-link">
-          디자인 둘러보기 <ArrowUpRight size={16} aria-hidden />
-        </Link>
+        {process.env.NODE_ENV === "development" && (
+          <Link href="/dev/ui" className="mg-gallery-link">
+            디자인 둘러보기 <ArrowUpRight size={16} aria-hidden />
+          </Link>
+        )}
       </header>
       <div className="mg-landing-stage">
         <section className="mg-entry mg-glass" aria-labelledby="entry-title">

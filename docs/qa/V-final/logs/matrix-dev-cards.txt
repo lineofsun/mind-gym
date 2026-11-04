@@ -1,0 +1,51 @@
+﻿$ node docs/qa/V-final/vfinal-matrix.cjs --url http://127.0.0.1:3809 --mode dev --devices pc-1440,ipad-768,iphone-390 --checks dom,cards --steps landing,signup,enter,move,look,infodesk,honeyram,zone-free,zone-yoga,zone-cardio,zone-posing,equipment,minimap --out docs/qa/V-final/dev-cards --timeout-scale 1.5  [2026-11-04T20:12:42]
+
+=== PC 1440횞900 (pc-1440) 쨌 dev ===
+  [pc-1440] landing ok 5134ms 寃뱀묠 0 ?섏묠 3 ?源?44 0 쨌 ?붾뱶 以鍮?3299ms
+  [pc-1440] signup ok 1005ms 寃뱀묠 0 ?섏묠 3 ?源?44 0 쨌 ?됰꽕??vfpc144plyv 쨌 male
+  [pc-1440] enter ok 5374ms 寃뱀묠 0 ?섏묠 0 ?源?44 0 쨌 ?쒖젏 third 쨌 HUD 1647ms 쨌 ?붾뱶 2647ms
+  [pc-1440] move ok 2445ms 寃뱀묠 0 ?섏묠 0 ?源?44 0 쨌 W ??0.8s ??0.82m
+  [pc-1440] look ok 1509ms 寃뱀묠 5 ?섏묠 0 ?源?44 0 쨌 ?쒕옒洹?90px ??12.9째
+  [pc-1440] infodesk ok 5487ms 寃뱀묠 1 ?섏묠 0 ?源?44 0 쨌 NPC ?꾨줈???꾨━?⑥씠???몃젅?대꼫
+  [pc-1440] honeyram ok 1184ms 寃뱀묠 4 ?섏묠 0 ?源?44 0 쨌 ?섎땲?⑤큸 ?⑤꼸
+  [pc-1440] zone-free ok 8589ms 寃뱀묠 1 ?섏묠 0 ?源?44 0 쨌 ?꾨━?⑥씠??Zone ?꾩갑 3166ms(誘몃땲留??꾨━?⑥씠??Zone) 쨌 NPC ?꾨줈???꾨━?⑥씠???몃젅?대꼫
+  [pc-1440] zone-yoga ok 18642ms 寃뱀묠 1 ?섏묠 0 ?源?44 0 쨌 ?붽?쨌紐낆긽 Zone ?꾩갑 12763ms(誘몃땲留??붽?쨌紐낆긽 Zone) 쨌 NPC ?꾨줈???먰겕?멸굔
+  [pc-1440] zone-cardio ok 9285ms 寃뱀묠 1 ?섏묠 0 ?源?44 0 쨌 ?좎궛??Zone ?꾩갑 3915ms(誘몃땲留??좎궛??Zone) 쨌 NPC ?꾨줈???섎땲?⑤큸
+  [pc-1440] zone-posing ok 27971ms 寃뱀묠 1 ?섏묠 0 ?源?44 0 쨌 Posing Room 쨌 ?ъ쭠 猷??꾩갑 20297ms 쨌 ?ъ쫰 ?좏깮쨌?リ린 (click)
+  [pc-1440] equipment ok 12655ms 寃뱀묠 4 ?섏묠 0 ?源?44 6 쨌 湲곌뎄 ?뺣낫 ???쒖뿰 ??泥댄뿕
+  [pc-1440] minimap ok 5ms 寃뱀묠 1 ?섏묠 0 ?源?44 0 쨌 誘몃땲留?Posing Room 쨌 ?ъ쭠 猷?(29.4, 18.65)
+
+=== iPad 768횞1024 ?몃줈(+媛濡??뚯쟾) (ipad-768) 쨌 dev ===
+  [ipad-768] landing ok 4713ms 寃뱀묠 0 ?섏묠 3 ?源?44 0 쨌 ?붾뱶 以鍮?2880ms
+  [ipad-768] signup ok 392ms 寃뱀묠 0 ?섏묠 3 ?源?44 0 쨌 ?됰꽕??vfipad7soow 쨌 female
+  [ipad-768] enter ok 4338ms 寃뱀묠 3 ?섏묠 0 ?源?44 0 쨌 ?쒖젏 third 쨌 HUD 979ms 쨌 ?붾뱶 1614ms
+  [ipad-768] move ok 2396ms 寃뱀묠 4 ?섏묠 0 ?源?44 0 쨌 議곗씠?ㅽ떛 0.8s ??2.43m
+  [ipad-768] look ok 890ms 寃뱀묠 4 ?섏묠 0 ?源?44 0 쨌 ?쒕옒洹?90px ??12.9째
+  [ipad-768] infodesk ok 3212ms 寃뱀묠 4 ?섏묠 0 ?源?44 0 쨌 NPC ?꾨줈???섎땲?⑤큸
+  [ipad-768] honeyram ok 2165ms 寃뱀묠 10 ?섏묠 0 ?源?44 0 쨌 ?섎땲?⑤큸 ?⑤꼸
+  [ipad-768] zone-free ok 8340ms 寃뱀묠 4 ?섏묠 0 ?源?44 0 쨌 ?꾨━?⑥씠??Zone ?꾩갑 3401ms(誘몃땲留??꾨━?⑥씠??Zone) 쨌 NPC ?꾨줈???꾨━?⑥씠???몃젅?대꼫
+  [ipad-768] zone-yoga ok 15627ms 寃뱀묠 0 ?섏묠 0 ?源?44 0 쨌 ?붽?쨌紐낆긽 Zone ?꾩갑 10629ms(誘몃땲留??붽?쨌紐낆긽 Zone) 쨌 NPC ?꾨줈???먰겕?멸굔
+  [ipad-768] zone-cardio ok 8861ms 寃뱀묠 0 ?섏묠 0 ?源?44 0 쨌 ?좎궛??Zone ?꾩갑 3669ms(誘몃땲留??좎궛??Zone) 쨌 NPC ?꾨줈???먰겕?멸굔
+  [ipad-768] zone-posing ok 24397ms 寃뱀묠 0 ?섏묠 0 ?源?44 0 쨌 Posing Room 쨌 ?ъ쭠 猷??꾩갑 17158ms 쨌 ?ъ쫰 ?좏깮쨌?リ린 (tap)
+  [ipad-768] equipment ok 13666ms 寃뱀묠 8 ?섏묠 0 ?源?44 6 쨌 湲곌뎄 ?뺣낫 ???쒖뿰 ??泥댄뿕
+  [ipad-768] minimap ok 5ms 寃뱀묠 0 ?섏묠 0 ?源?44 0 쨌 誘몃땲留?Posing Room 쨌 ?ъ쭠 猷?(29.31, 18.62)
+
+=== iPhone 390횞844 (iphone-390) 쨌 dev ===
+  [iphone-390] landing ok 4649ms 寃뱀묠 0 ?섏묠 2 ?源?44 0 쨌 ?붾뱶 以鍮?2804ms
+  [iphone-390] signup ok 603ms 寃뱀묠 0 ?섏묠 4 ?源?44 0 쨌 ?됰꽕??vfiphonv8kd 쨌 female
+  [iphone-390] enter ok 5578ms 寃뱀묠 1 ?섏묠 0 ?源?44 0 쨌 ?쒖젏 third 쨌 HUD 2235ms 쨌 ?붾뱶 2867ms
+  [iphone-390] move ok 2140ms 寃뱀묠 1 ?섏묠 0 ?源?44 0 쨌 議곗씠?ㅽ떛 0.8s ??3.21m
+  [iphone-390] look ok 925ms 寃뱀묠 1 ?섏묠 0 ?源?44 0 쨌 ?쒕옒洹?90px ??12.9째
+  [iphone-390] infodesk ok 2933ms 寃뱀묠 1 ?섏묠 0 ?源?44 0 쨌 NPC ?꾨줈???섎땲?⑤큸
+  [iphone-390] honeyram ok 2220ms 寃뱀묠 7 ?섏묠 0 ?源?44 0 쨌 ?섎땲?⑤큸 ?⑤꼸
+  [iphone-390] zone-free ok 7399ms 寃뱀묠 1 ?섏묠 0 ?源?44 0 쨌 ?꾨━?⑥씠??Zone ?꾩갑 3407ms(誘몃땲留??꾨━?⑥씠??Zone) 쨌 NPC ?꾨줈???꾨━?⑥씠???몃젅?대꼫
+  [iphone-390] zone-yoga ok 11764ms 寃뱀묠 1 ?섏묠 0 ?源?44 0 쨌 ?붽?쨌紐낆긽 Zone ?꾩갑 8064ms(誘몃땲留??붽?쨌紐낆긽 Zone) 쨌 NPC ?꾨줈???먰겕?멸굔
+  [iphone-390] zone-cardio ok 6335ms 寃뱀묠 1 ?섏묠 0 ?源?44 0 쨌 ?좎궛??Zone ?꾩갑 2607ms(誘몃땲留??좎궛??Zone) 쨌 NPC ?꾨줈???섎땲?⑤큸
+  [iphone-390] zone-posing ok 15164ms 寃뱀묠 3 ?섏묠 0 ?源?44 0 쨌 Posing Room 쨌 ?ъ쭠 猷??꾩갑 10868ms 쨌 ?ъ쫰 ?좏깮쨌?リ린 (tap)
+  [iphone-390] equipment ok 10541ms 寃뱀묠 9 ?섏묠 0 ?源?44 6 쨌 湲곌뎄 ?뺣낫 ???쒖뿰 ??泥댄뿕
+  [iphone-390] minimap ok 6ms 寃뱀묠 3 ?섏묠 0 ?源?44 0 쨌 誘몃땲留?Posing Room 쨌 ?ъ쭠 猷?(29.37, 18.64)
+
+??? C:\Users\dohwa\orca\workspaces\MIND GYM\mg-verify\docs\qa\V-final\dev-cards\results.json
+?붿빟: C:\Users\dohwa\orca\workspaces\MIND GYM\mg-verify\docs\qa\V-final\dev-cards\summary.md
+?ㅽ뙣 ?④퀎 0: ?놁쓬
+exit=0 seconds=355.9 freeMB=970

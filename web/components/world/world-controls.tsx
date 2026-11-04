@@ -161,6 +161,7 @@ export function WorldControls() {
               onClick={() => {
                 runtime.stop();
                 unlock();
+                runtime.lastView = view; // 이 분기는 view가 first|third일 때만 렌더된다
                 store.setState({ view: "dollhouse" });
               }}
             >
@@ -194,6 +195,12 @@ export function WorldControls() {
       {map && <Minimap />}
       {settings && (
         <section className={styles.settings} aria-label="화면과 이동 설정">
+          <button
+            aria-label="화면과 이동 설정 닫기"
+            onClick={() => setSettings(false)}
+          >
+            닫기
+          </button>
           <label>
             화면 품질{" "}
             <select

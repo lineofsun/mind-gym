@@ -274,7 +274,8 @@
   gap: 2px;
 }
 .sim-segments button {
-  min-height: 38px;
+  min-height: 44px;
+  min-width: 44px; /* V-final: "1×" 같은 짧은 라벨도 터치 타깃 44px */
   padding: 7px 12px;
   border: 0;
   background: none;

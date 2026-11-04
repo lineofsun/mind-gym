@@ -1,0 +1,29 @@
+﻿ M docs/qa/V-final/run-vfinal.ps1
+ M docs/qa/V-final/vfinal-matrix.cjs
+ M web/app/(marketing)/landing-client.tsx
+ M web/components/hud/functional-hud.tsx
+ M web/components/npc/npc-layer.tsx
+ M web/components/npc/npc.css
+ M web/components/posing/posing-room-layer.tsx
+ M web/components/posing/posing.css
+ M web/components/sim/MachineSim.tsx
+ M web/components/sim/sim.css
+ M web/components/world/equipment.tsx
+ M web/components/world/player-controller.tsx
+ M web/components/world/world-context.tsx
+ M web/components/world/world-controls.tsx
+ M web/components/world/world.css
+ M web/styles/design-system.css
+?? docs/qa/V-final/after-fix/
+?? docs/qa/V-final/dev-cards/
+?? docs/qa/V-final/galaxy-360/
+?? docs/qa/V-final/ipad-1024/
+?? docs/qa/V-final/ipad-768/
+?? docs/qa/V-final/iphone-375/
+?? docs/qa/V-final/iphone-390/
+?? docs/qa/V-final/logs/
+?? docs/qa/V-final/pc-1440/
+?? docs/qa/V-final/pc-1920/
+?? docs/qa/V-final/results.json
+?? docs/qa/V-final/summary.md
+?? web/app/dev/layout.tsx

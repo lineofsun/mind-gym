@@ -10,6 +10,18 @@
   width: min(440px, 92%);
   font-family: inherit;
 }
+/* V-final: 설명 출처 접기 제목·링크 터치 타깃 44px */
+.posing-panel details summary {
+  min-height: 44px;
+  display: flex;
+  align-items: center;
+  cursor: pointer;
+}
+.posing-panel details a {
+  display: inline-flex;
+  align-items: center;
+  min-height: 44px;
+}
 .posing-entry > span {
   padding: 5px 10px;
   background: #172b36eb;
@@ -224,6 +236,13 @@
   font-size: 12px;
   color: #c1d2df;
 }
+/* V-final: 가로 폰(높이 ≤ 520px) — 포징 진입 버튼을 조이스틱(좌)·미니맵/근처 목록(우) 사이 하단 중앙으로. */
+@media (max-height: 520px) {
+  .posing-entry {
+    bottom: 12px;
+    width: min(360px, 44%);
+  }
+}
 @media (max-width: 640px) {
   .posing-panel {
     inset: auto 8px 8px 8px;
@@ -249,8 +268,14 @@
   .posing-options button span {
     font-size: 10px;
   }
+  /* V-final: 폰에서 조이스틱(좌하단)과 겹치지 않게 우측으로 붙인다. */
   .posing-entry {
     bottom: 142px;
+    left: auto;
+    right: 12px;
+    transform: none;
+    width: min(240px, 64%); /* 360px 폰에서 조이스틱(~109px)과 닿지 않게 */
+    justify-items: end;
   }
   .posing-entry > span {
     font-size: 11px;

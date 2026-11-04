@@ -497,6 +497,20 @@ async function closeHudPanel(page) {
   await page.locator("#hud-activity-panel").waitFor({ state: "hidden", timeout: T(8000) }).catch(() => {});
   await page.waitForTimeout(T(300));
 }
+// 이전 단계가 남긴 다이얼로그(예: 드래그 종료 시 NPC 위에서 열린 프로필)를 닫아 연쇄 실패를 막는다.
+async function closeAnyDialog(page) {
+  let closed = 0;
+  for (let i = 0; i < 3; i++) {
+    const dialog = page.locator('[role="dialog"]:visible, dialog[open]').first();
+    if (!(await dialog.isVisible().catch(() => false))) break;
+    const close = dialog.locator('button[aria-label$="닫기"]').first();
+    if (await close.isVisible().catch(() => false)) await close.click({ timeout: T(3000) }).catch(() => {});
+    else await page.keyboard.press("Escape").catch(() => {});
+    await page.waitForTimeout(T(400));
+    closed += 1;
+  }
+  return closed;
+}
 async function dismissToast(page) {
   const close = page.locator('.mg-hud-toast button[aria-label="알림 닫기"]');
   if (await close.isVisible().catch(() => false)) await close.click().catch(() => {});
@@ -512,17 +526,19 @@ async function touchDrag(page, from, to, holdMs = 0) {
 async function profileFromNearby(page, device, dev, record, tag) {
   const buttons = page.locator(".npc-nearby button");
   if (!(await buttons.first().isVisible().catch(() => false))) return "근처 트레이너 카드 없음";
-  const name = ((await buttons.first().textContent()) || "").trim();
+  const listed = ((await buttons.first().textContent()) || "").trim();
   await buttons.first().click();
-  const dialog = page.getByRole("dialog", { name, exact: true });
+  // 근처 목록은 4Hz로 갱신되어 클릭 직전에 순서가 바뀔 수 있으므로 열린 다이얼로그의 제목을 읽는다.
+  const dialog = page.locator('.mg-dialog[role="dialog"]').first();
   await dialog.waitFor({ timeout: T(10000) });
   await page.waitForTimeout(T(500));
+  const name = ((await dialog.locator("h2").first().textContent().catch(() => "")) || listed).trim();
   await record.extra(`${tag}-profile-${name.replace(/\s+/g, "")}`, '[role="dialog"]');
-  const closeButton = page.getByRole("button", { name: `${name} 닫기`, exact: true });
+  const closeButton = dialog.locator('button[aria-label$="닫기"]').first();
   if (await closeButton.isVisible().catch(() => false)) await closeButton.click();
   else await page.keyboard.press("Escape");
   await dialog.waitFor({ state: "hidden", timeout: T(8000) }).catch(() => {});
-  return `NPC 프로필 ${name}`;
+  return `NPC 프로필 ${name}${name !== listed ? `(목록 첫 항목은 ${listed})` : ""}`;
 }
 
 // ---------------------------------------------------------------------------
@@ -580,6 +596,8 @@ async function runDevice(browser, device, shared) {
       if (want("axe") && axeScope) record[`axe:${label}`] = await runAxe(page, axeScope).catch((error) => [{ id: "axe-error", impact: "n/a", help: errText(error), nodes: 0, targets: [] }]);
     };
     try {
+      const leftover = await closeAnyDialog(page).catch(() => 0);
+      if (leftover) record.leftoverDialogsClosed = leftover;
       const note = await fn(record);
       record.ok = true;
       if (typeof note === "string") record.note = note;
@@ -597,7 +615,7 @@ async function runDevice(browser, device, shared) {
     }
     if (want("dom") && options.dom !== false) record.checks = await domChecks(page, device).catch((error) => ({ error: errText(error) }));
     if (want("cards") && MODE === "dev" && options.cards !== false) record.cards = await cardChecks(page).catch((error) => ({ error: errText(error) }));
-    if (want("axe") && options.axe) record.axe = await runAxe(page, options.axe).catch((error) => [{ id: "axe-error", impact: "n/a", help: errText(error), nodes: 0, targets: [] }]);
+    if (want("axe") && options.axe && !record.axeSkip) record.axe = await runAxe(page, options.axe).catch((error) => [{ id: "axe-error", impact: "n/a", help: errText(error), nodes: 0, targets: [] }]);
     delete record.extra;
     dev.steps.push(record);
     const c = record.checks && !record.checks.error ? record.checks : null;
@@ -723,8 +741,22 @@ async function runDevice(browser, device, shared) {
       const rect = await canvasRect();
       if (!rect) throw new Error("캔버스 없음");
       const before = await readMarker(page);
-      const y = rect.y + rect.height * 0.42;
-      const x0 = rect.x + rect.width * 0.62;
+      // 드래그 시작점은 HUD 카드·힌트·근처 트레이너 목록이 덮지 않은 캔버스 지점을 고른다(폰에서는 우측 카드가 넓다).
+      const spot = await page.evaluate(
+        ({ rect, candidates }) => {
+          for (const [fx, fy] of candidates) {
+            const x = rect.x + rect.width * fx;
+            const y = rect.y + rect.height * fy;
+            const el = document.elementFromPoint(x, y);
+            if (el && el.tagName === "CANVAS" && el.closest(".mgw-world")) return { x, y, fx, fy };
+          }
+          return null;
+        },
+        { rect, candidates: [[0.62, 0.42], [0.5, 0.62], [0.7, 0.58], [0.35, 0.5], [0.55, 0.3], [0.8, 0.45]] },
+      );
+      if (!spot) throw new Error("UI에 덮이지 않은 캔버스 드래그 지점을 찾지 못함(화면 과밀 후보)");
+      const y = spot.y;
+      const x0 = spot.x;
       if (device.kind === "pc") {
         await page.mouse.move(x0, y);
         await page.mouse.down();
@@ -734,10 +766,14 @@ async function runDevice(browser, device, shared) {
       await page.waitForTimeout(T(400));
       const after = await readMarker(page);
       const turned = before && after ? +Math.abs(((after.deg - before.deg + 540) % 360) - 180).toFixed(1) : null;
-      dev.walks.push({ step: "look", before, after, turnedDeg: turned });
+      // 조작 문제 후보: 드래그가 NPC 위에서 끝나면 클릭으로 인식돼 프로필 다이얼로그가 열린다.
+      const opened = page.locator('.mg-dialog[role="dialog"]').first();
+      const popped = (await opened.isVisible().catch(() => false)) ? ((await opened.locator("h2").first().textContent().catch(() => "")) || "?").trim() : "";
+      dev.walks.push({ step: "look", before, after, turnedDeg: turned, dialogOpenedByDrag: popped || null });
+      if (popped) await record.extra("look-drag-opened-dialog");
       if (turned === null) throw new Error("미니맵 마커를 읽지 못함");
       if (turned < 2) throw new Error(`시점 회전 ${turned}° (2° 미만)`);
-      return `드래그 90px → ${turned}°`;
+      return `드래그 90px → ${turned}°${popped ? ` · 드래그 종료 시 NPC 프로필「${popped}」열림(조작 문제)` : ""}`;
     });
     // 6) 인포데스크: 입구 옆 하니램봇 카드 → 프로필
     await step("infodesk", async (record) => profileFromNearby(page, device, dev, record, "infodesk"));
@@ -781,16 +817,27 @@ async function runDevice(browser, device, shared) {
         await record.extra("zone-posing-entry");
         const label = ((await entry.textContent()) || "").trim();
         if (/시연 중/.test(label)) return `포징 무대 시연 중(체험 버튼 비활성) · ${label}`;
-        if (device.kind === "pc") await entry.click();
-        else await entry.tap().catch(() => entry.click());
         const dialog = page.getByRole("dialog", { name: "포징 체험", exact: true });
+        let how = "click";
+        if (device.kind === "pc") await entry.click();
+        else {
+          // 터치 기기: tap으로 열리지 않으면 click 폴백(어느 경로가 통했는지 기록 → 터치 버그 분리).
+          how = "tap";
+          await entry.tap().catch(() => {});
+          if (!(await dialog.isVisible().catch(() => false))) await page.waitForTimeout(T(1500));
+          if (!(await dialog.isVisible().catch(() => false))) {
+            how = "tap 실패 → click";
+            await entry.click();
+          }
+        }
         await dialog.waitFor({ timeout: T(10000) });
+        record.posingOpenedBy = how;
         await dialog.locator("button[aria-pressed]").first().click();
         await page.waitForTimeout(T(1200));
         await record.extra("zone-posing-dialog", "dialog.posing-panel");
         await dialog.getByRole("button", { name: "포징 체험 닫기" }).click();
         await dialog.waitFor({ state: "hidden", timeout: T(8000) }).catch(() => {});
-        return `${walk.zoneName} 도착 ${walk.ms}ms · 포즈 선택·닫기`;
+        return `${walk.zoneName} 도착 ${walk.ms}ms · 포즈 선택·닫기 (${how})`;
       },
     );
     // 10) 기구 패널: 정보 → 시연 보기 → 체험하기
@@ -831,8 +878,14 @@ async function runDevice(browser, device, shared) {
     // 12) 설정(HUD)
     await step(
       "settings-hud",
-      async () => {
-        await page.locator('button[aria-label="설정 열기"]:visible').first().click();
+      async (record) => {
+        // V-final 결정: 설정은 월드 설정으로 통일돼 HUD 진입점이 없을 수 있다 → 있으면 열고, 없으면 기록만 한다.
+        const trigger = page.locator('button[aria-label="설정 열기"]:visible').first();
+        if (!(await trigger.isVisible().catch(() => false))) {
+          record.axeSkip = true;
+          return "HUD 설정 진입점 없음(월드 설정으로 통일)";
+        }
+        await trigger.click();
         const dialog = page.getByRole("dialog", { name: "나에게 편한 환경", exact: true });
         await dialog.waitFor({ timeout: T(10000) });
         await page.waitForTimeout(T(500));

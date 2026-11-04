@@ -64,6 +64,8 @@ function Batch({ parts }: { parts: InteriorPart[] }) {
   }, [parts]);
   const select = (event: ThreeEvent<MouseEvent>) => {
     event.stopPropagation();
+    // V-final: 시점 드래그 종료(7px 이상 이동)는 기구 선택으로 보지 않는다(컨트롤러의 클릭 임계와 동일).
+    if (event.delta > 7) return;
     const id = parts[event.instanceId ?? 0]?.equipmentId;
     if (id) store.setState({ selected: id });
   };

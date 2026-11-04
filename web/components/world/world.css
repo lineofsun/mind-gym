@@ -3,7 +3,7 @@
   isolation: isolate;
   width: 100%;
   height: 100%;
-  min-height: 400px;
+  min-height: min(400px, 100%); /* V-final: 가로 폰에서 HUD보다 커지지 않게 */
   overflow: hidden;
   background: #233741;
   color: #f2f5f7;
@@ -29,9 +29,13 @@
   display: none;
 }
 .mg-scene-hud .mgw-minimap {
-  top: 160px;
+  top: 176px; /* V-final: 안내 문구가 3줄(768px)일 때 겹치지 않게 */
   left: 90px;
   right: auto;
+}
+/* V-final: 월드의 "선택한 기구" 카드가 HUD 우하단 안내 카드(bottom 120px, 169px)와 같은 자리에 있어 겹침 → 위로 올린다. */
+.mg-scene-hud .mgw-equipmentCard {
+  bottom: 300px;
 }
 .mg-scene-hud .npc-nearby {
   top: 140px;
@@ -69,11 +73,17 @@
   .mg-scene-hud .mgw-minimap {
     top: 252px;
     left: 12px;
+    width: 104px; /* V-final: 내 아바타 이름표(약 375px)를 가리지 않게 축소 */
   }
   .mg-scene-hud .npc-nearby {
     top: 250px;
     right: 12px;
     max-width: 180px;
+  }
+  /* V-final: 설정 패널이 월드 툴바(126~170px)와 자신의 "설정" 토글을 덮어 닫을 수 없던 문제. */
+  .mg-scene-hud .mgw-settings {
+    top: 178px;
+    max-height: calc(100% - 340px);
   }
 }
 .mgw-world canvas:focus-visible {
@@ -190,10 +200,18 @@
 .mgw-settings label:has(input[type="checkbox"]) {
   display: flex;
   align-items: center;
+  min-height: 44px; /* V-final: 터치 타깃 */
 }
 .mgw-settings input[type="range"] {
   width: 100%;
+  min-height: 44px; /* V-final: 터치 타깃(트랙은 그대로, 히트 영역만 확대) */
   accent-color: #c6ff3d;
+}
+/* V-final: 터치 기기에는 키보드 단축키 표기가 의미 없다. */
+@media (pointer: coarse) {
+  .mgw-world kbd {
+    display: none;
+  }
 }
 .mgw-settings p {
   font-size: 12px;
@@ -379,6 +397,55 @@
   .mgw-equipmentCard {
     bottom: 100px;
     right: 10px;
+  }
+}
+/* V-final: 월드 설정 패널이 열려 있는 동안은 같은 자리의 근처 트레이너 카드를 숨긴다(:has — Chromium·Safari 15.4+·Firefox 121+). */
+.mgw-world:has(.mgw-settings) .npc-nearby {
+  display: none;
+}
+@media (max-width: 767px) {
+  /* 폰: 310px 설정 패널이 화면 대부분을 덮으므로 그 동안 미니맵·안내 문구·조이스틱·포징 진입·기구 카드를 숨긴다. */
+  .mgw-world:has(.mgw-settings) .mgw-minimap,
+  .mgw-world:has(.mgw-settings) .mgw-help,
+  .mgw-world:has(.mgw-settings) .mgw-joystickArea,
+  .mgw-world:has(.mgw-settings) .posing-entry,
+  .mgw-world:has(.mgw-settings) .mgw-equipmentCard {
+    visibility: hidden;
+  }
+  /* 폰: NPC 토스트(요가 클래스·포징 타임)가 월드 툴바(126~170px)·안내 문구(178~234px)를 덮지 않게 아래로. */
+  .mg-scene-hud .npc-toast {
+    top: 238px;
+  }
+}
+/* V-final: 가로 폰(높이 ≤ 520px) — 조이스틱이 레일(24~80px)과, 미니맵이 조이스틱과 겹치지 않게 재배치. */
+@media (max-height: 520px) {
+  .mg-scene-hud .mgw-joystickArea {
+    left: 90px;
+  }
+  .mg-scene-hud .mgw-minimap {
+    top: 126px;
+    left: auto;
+    right: 12px;
+    width: 100px; /* 아래 근처 트레이너 카드(bottom 8px, 최대 ~120px)와 겹치지 않는 높이 */
+  }
+  .mg-scene-hud .npc-nearby {
+    top: auto;
+    bottom: 8px;
+    right: 12px;
+  }
+}
+/* V-final: 데스크톱에서 HUD 패널이 열리면 월드 안내 문구·미니맵·근처 트레이너 카드를 패널 옆으로 옮겨 가림을 없애고,
+   월드 설정 패널이 우하단 안내 카드와 겹치지 않도록 높이를 제한한다(1280px 이상에서만 안내 카드가 보인다). */
+@media (min-width: 1280px) {
+  .mg-hud[data-panel="left"] .mgw-help,
+  .mg-hud[data-panel="left"] .mgw-minimap {
+    left: 468px;
+  }
+  .mg-hud[data-panel="right"] .npc-nearby {
+    right: 400px;
+  }
+  .mg-scene-hud .mgw-settings {
+    max-height: calc(100% - 430px);
   }
 }
 @media (prefers-reduced-motion: reduce) {

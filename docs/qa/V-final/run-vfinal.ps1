@@ -9,6 +9,7 @@
   powershell -NoProfile -ExecutionPolicy Bypass -File docs/qa/V-final/run-vfinal.ps1
   powershell -NoProfile -ExecutionPolicy Bypass -File docs/qa/V-final/run-vfinal.ps1 -SkipInstall -SkipLint -SkipTypecheck -SkipUnit -SkipContent -SkipBuild   # 기존 .next로 매트릭스만
   powershell -NoProfile -ExecutionPolicy Bypass -File docs/qa/V-final/run-vfinal.ps1 -Devices pc-1440,iphone-390 -SkipDevCards
+  powershell -NoProfile -ExecutionPolicy Bypass -File docs/qa/V-final/run-vfinal.ps1 -SkipInstall -SkipLint -SkipContent -SkipDevCards -Devices pc-1440,ipad-768,iphone-390 -OutDir docs/qa/V-final/after-fix   # 수정 검증 재실행
 #>
 param(
   [int]$ProdPort = 3808,
@@ -25,7 +26,9 @@ param(
   [string]$DevDevices = "pc-1440,ipad-768,iphone-390",
   [int]$FpsSeconds = 4,
   [int]$LockWaitMinutes = 45,
-  [string]$Owner = "claude-V-final"
+  [string]$Owner = "claude-V-final",
+  [string]$OutDir = "docs/qa/V-final",
+  [string]$ExtraArgs = ""
 )
 $ErrorActionPreference = 'Continue'
 $root = Split-Path -Parent (Split-Path -Parent (Split-Path -Parent (Split-Path -Parent $PSCommandPath)))  # docs/qa/V-final/<script> → repo root
@@ -107,11 +110,24 @@ function Stop-Server($server, [int]$port, [string]$name) {
   if ($server -and $server.proc) { try { Stop-Process -Id $server.proc.Id -Force -ErrorAction SilentlyContinue } catch {} }
   Start-Sleep -Seconds 2
   # pnpm 셸이 아니라 실제 리스너(next 서버 node)가 포트를 쥐고 있으므로 우리 포트의 리스너만 종료한다.
+  # 종료 직후 리스너가 PID 0(소유자 미확정)으로 보일 수 있어 이 저장소의 next 서버 프로세스도 명령줄(--port)로 찾아 종료하고,
+  # LISTENING 항목(PID 0 포함)이 사라질 때까지 최대 30초 기다린다(V-final: 살아남은 서버 위에 새 빌드가 덮이는 사고 방지).
   foreach ($c in @(Get-NetTCPConnection -State Listen -LocalPort $port -ErrorAction SilentlyContinue)) {
     if ($c.OwningProcess -gt 4) { try { Stop-Process -Id $c.OwningProcess -Force -ErrorAction SilentlyContinue } catch {} }
   }
-  Start-Sleep -Seconds 1
-  $left = @(Get-NetTCPConnection -State Listen -LocalPort $port -ErrorAction SilentlyContinue | Where-Object { $_.OwningProcess -gt 4 }).Count
+  $portPattern = "*--port*" + $port + "*"
+  foreach ($p in @(Get-CimInstance Win32_Process | Where-Object { $_.CommandLine -and $_.CommandLine -like "*next*" -and $_.CommandLine -like $portPattern -and $_.CommandLine -like ("*" + $root + "*") })) {
+    try { Stop-Process -Id $p.ProcessId -Force -ErrorAction SilentlyContinue } catch {}
+  }
+  $left = -1
+  for ($i = 0; $i -lt 15; $i++) {
+    Start-Sleep -Seconds 2
+    $left = @(Get-NetTCPConnection -State Listen -LocalPort $port -ErrorAction SilentlyContinue).Count
+    if ($left -eq 0) { break }
+    foreach ($c in @(Get-NetTCPConnection -State Listen -LocalPort $port -ErrorAction SilentlyContinue)) {
+      if ($c.OwningProcess -gt 4) { try { Stop-Process -Id $c.OwningProcess -Force -ErrorAction SilentlyContinue } catch {} }
+    }
+  }
   Write-Log "[server] $name stopped; listeners on $port = $left"
 }
 
@@ -141,7 +157,7 @@ if (-not $SkipMatrix) {
   try {
     $server = Start-Server @('-C', 'web', 'start', '--hostname', '127.0.0.1', '--port', "$ProdPort") $ProdPort 'prod'
     if ($server.ready) {
-      Run-Stage 'matrix-prod' "node docs/qa/V-final/vfinal-matrix.cjs --url http://127.0.0.1:$ProdPort --mode prod --devices $Devices --fps-seconds $FpsSeconds --out docs/qa/V-final" $false | Out-Null
+      Run-Stage 'matrix-prod' "node docs/qa/V-final/vfinal-matrix.cjs --url http://127.0.0.1:$ProdPort --mode prod --devices $Devices --fps-seconds $FpsSeconds --out $OutDir $ExtraArgs" $false | Out-Null
     } else {
       Write-Log "production 서버가 준비되지 않아 매트릭스를 건너뜀 (logs/prod-$ProdPort.*.txt 확인)"
     }
@@ -159,7 +175,7 @@ if (-not $SkipDevCards) {
     $server = Start-Server @('-C', 'web', 'dev', '--hostname', '127.0.0.1', '--port', "$DevPort") $DevPort 'dev'
     if ($server.ready) {
       $steps = 'landing,signup,enter,move,look,infodesk,honeyram,zone-free,zone-yoga,zone-cardio,zone-posing,equipment,minimap'
-      Run-Stage 'matrix-dev-cards' "node docs/qa/V-final/vfinal-matrix.cjs --url http://127.0.0.1:$DevPort --mode dev --devices $DevDevices --checks dom,cards --steps $steps --out docs/qa/V-final/dev-cards --timeout-scale 1.5" $false | Out-Null
+      Run-Stage 'matrix-dev-cards' "node docs/qa/V-final/vfinal-matrix.cjs --url http://127.0.0.1:$DevPort --mode dev --devices $DevDevices --checks dom,cards --steps $steps --out $OutDir/dev-cards --timeout-scale 1.5" $false | Out-Null
     } else {
       Write-Log "dev 서버가 준비되지 않아 카드 점검을 건너뜀 (logs/dev-$DevPort.*.txt 확인)"
     }

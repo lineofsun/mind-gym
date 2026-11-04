@@ -76,6 +76,8 @@ export class WorldRuntime {
   flyProgress = 1;
   flyStart = new Vector3();
   flyRequested = false;
+  /** V-final: 전체 지도에서 다시 입장할 때 돌아갈 시점(기본 근접 시점 유지). */
+  lastView: "first" | "third" | null = null;
   onEntered?: () => void;
   frames: number[] = [];
   tourIndex = -1;

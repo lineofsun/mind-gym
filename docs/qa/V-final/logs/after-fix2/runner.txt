@@ -1,0 +1,62 @@
+﻿[2026-11-04T19:44:37] V-final ?④퀎 B ?쒖옉 쨌 HEAD c14bcdb 쨌 branch HEAD
+[2026-11-04T19:44:41] 3000踰덈? 由ъ뒪?? 3454/pid17216
+[2026-11-04T19:44:41] [lock] acquired: build
+[2026-11-04T19:45:19] [stage] build exit=0 (37.9s)
+[2026-11-04T19:45:19] [lock] released after build
+[2026-11-04T19:45:19] [lock] acquired: matrix-production
+[2026-11-04T19:45:19] [server] prod pid=41936 port=3808 args=-C web start --hostname 127.0.0.1 --port 3808
+[2026-11-04T19:45:22] [server] prod ready=True after 2s
+[2026-11-04T20:12:28] [stage] matrix-prod exit=0 (1626.2s)
+[2026-11-04T20:12:36] [server] prod stopped; listeners on 3808 = 0
+[2026-11-04T20:12:36] [lock] released after matrix-production
+[2026-11-04T20:12:36] [lock] acquired: matrix-dev-cards
+[2026-11-04T20:12:36] [server] dev pid=17164 port=3809 args=-C web dev --hostname 127.0.0.1 --port 3809
+[2026-11-04T20:12:42] [server] dev ready=True after 2s
+[2026-11-04T20:18:38] [stage] matrix-dev-cards exit=0 (355.9s)
+[2026-11-04T20:18:46] [server] dev stopped; listeners on 3809 = 0
+[2026-11-04T20:18:46] [lock] released after matrix-dev-cards
+[2026-11-04T20:18:46] V-final ?④퀎 B 醫낅즺
+[2026-11-04T20:19:40] V-final ?④퀎 B ?쒖옉 쨌 HEAD c14bcdb 쨌 branch HEAD
+[2026-11-04T20:19:43] 3000踰덈? 由ъ뒪?? 3451/pid17216
+[2026-11-04T20:19:43] [lock] acquired: lint
+[2026-11-04T20:19:59] [stage] lint exit=0 (16s)
+[2026-11-04T20:19:59] [lock] released after lint
+[2026-11-04T20:19:59] [lock] acquired: typecheck
+[2026-11-04T20:20:12] [stage] typecheck exit=2 (12.5s)
+[2026-11-04T20:20:12] [lock] released after typecheck
+[2026-11-04T20:20:12] [lock] acquired: unit
+[2026-11-04T20:21:26] [stage] unit exit=0 (73.6s)
+[2026-11-04T20:21:26] [lock] released after unit
+[2026-11-04T20:21:26] [lock] acquired: build
+[2026-11-04T20:21:45] [stage] build exit=1 (19.6s)
+[2026-11-04T20:21:45] [lock] released after build
+[2026-11-04T20:21:45] [lock] acquired: matrix-production
+[2026-11-04T20:21:45] [server] prod pid=61348 port=3808 args=-C web start --hostname 127.0.0.1 --port 3808
+[2026-11-04T20:21:48] [server] prod ready=True after 2s
+[2026-11-04T20:22:38] V-final ?④퀎 B ?쒖옉 쨌 HEAD c14bcdb 쨌 branch HEAD
+[2026-11-04T20:22:40] 3000踰덈? 由ъ뒪?? 3452/pid12144
+[2026-11-04T20:22:40] [lock] acquired: typecheck
+[2026-11-04T20:22:52] [stage] typecheck exit=0 (11.4s)
+[2026-11-04T20:22:52] [lock] released after typecheck
+[2026-11-04T20:22:52] [lock] acquired: build
+[2026-11-04T20:23:03] [stage] build exit=0 (11.1s)
+[2026-11-04T20:23:03] [lock] released after build
+[2026-11-04T20:23:03] [lock] acquired: matrix-production
+[2026-11-04T20:23:03] [server] prod pid=19100 port=3808 args=-C web start --hostname 127.0.0.1 --port 3808
+[2026-11-04T20:23:05] [server] prod ready=True after 2s
+[2026-11-04T20:35:48] [stage] matrix-prod exit=0 (763s)
+[2026-11-04T20:35:56] [server] prod stopped; listeners on 3808 = 0
+[2026-11-04T20:35:56] [lock] released after matrix-production
+[2026-11-04T20:35:56] V-final ?④퀎 B 醫낅즺
+[2026-11-04T20:36:02] V-final ?④퀎 B ?쒖옉 쨌 HEAD c14bcdb 쨌 branch HEAD
+[2026-11-04T20:36:05] 3000踰덈? 由ъ뒪?? 3452/pid12144
+[2026-11-04T20:36:05] [lock] acquired: build
+[2026-11-04T20:36:18] [stage] build exit=0 (12.8s)
+[2026-11-04T20:36:18] [lock] released after build
+[2026-11-04T20:36:18] [lock] acquired: matrix-production
+[2026-11-04T20:36:18] [server] prod pid=37300 port=3808 args=-C web start --hostname 127.0.0.1 --port 3808
+[2026-11-04T20:36:20] [server] prod ready=True after 2s
+[2026-11-04T20:40:42] [stage] matrix-prod exit=0 (261.8s)
+[2026-11-04T20:40:49] [server] prod stopped; listeners on 3808 = 0
+[2026-11-04T20:40:49] [lock] released after matrix-production
+[2026-11-04T20:40:49] V-final ?④퀎 B 醫낅즺

@@ -5,19 +5,12 @@ import {
   Check,
   ChevronRight,
   Dumbbell,
-  Hand,
-  Handshake,
-  Heart,
   Menu,
   MessageCircle,
   Moon,
-  Settings2,
   Sun,
-  ThumbsUp,
   Utensils,
   View,
-  Volume2,
-  VolumeX,
   X,
 } from "lucide-react";
 import {
@@ -291,10 +284,6 @@ export function HudShell({
     window.addEventListener("keydown", keydown);
     return () => window.removeEventListener("keydown", keydown);
   }, [panel, settingsOpen, openPanel]);
-  function openSettings() {
-    setPanel(null);
-    setSettingsOpen(true);
-  }
   function openEquipment(id: string) {
     setExerciseId(id);
     openPanel("equipment");
@@ -463,9 +452,6 @@ export function HudShell({
         <Button variant="secondary" onClick={() => openPanel("trainer")}>
           트레이너에게 문의
         </Button>
-        <Button variant="secondary" onClick={openSettings}>
-          환경 설정
-        </Button>
         <details className="mg-hud-help">
           <summary>{api.demo ? "체험 공간 안내" : "공간 안내"}</summary>
           <p className="mt-3 text-sm leading-relaxed text-[var(--mg-muted)]">
@@ -485,6 +471,15 @@ export function HudShell({
       className="mg-hud"
       data-lighting={night ? "night" : "day"}
       data-view={worldView === "dollhouse" ? "overview" : "eye-level"}
+      data-panel={
+        panel === null
+          ? "none"
+          : compact
+            ? "sheet"
+            : panel === "equipment"
+              ? "right"
+              : "left"
+      }
     >
       <h1 className="sr-only">MIND GYM 가상 헬스장 미리보기</h1>
       <div className="mg-hud-world">
@@ -506,24 +501,11 @@ export function HudShell({
         <div className="mg-pill mg-glass mg-hud-instance">
           <strong>MIND GYM</strong>
           <span>1관</span>
-          <span>{api.demo ? "12/30 · 예시" : "베타"}</span>
+          {api.demo && <span>12/30 · 예시</span>}
           {growth && <span aria-label="성장 레벨">Lv. {growth.level}</span>}
         </div>
         <div className="mg-hud-tools mg-glass" aria-label="공간 설정">
-          <button
-            className="mg-icon-button"
-            type="button"
-            aria-label={sound ? "소리 끄기" : "소리 켜기"}
-            aria-pressed={sound}
-            onClick={() => {
-              setSound((v) => !v);
-              setNotice(
-                "소리 설정을 바꿨어요. 현재 미리보기에는 소리가 없어요.",
-              );
-            }}
-          >
-            {sound ? <Volume2 size={20} /> : <VolumeX size={20} />}
-          </button>
+          {/* V-final: 소리는 아직 없으므로 토스트만 띄우던 소리 버튼을 숨긴다(코디네이터 결정). */}
           <button
             className="mg-icon-button"
             type="button"
@@ -555,15 +537,7 @@ export function HudShell({
           >
             <View size={20} />
           </button>
-          <button
-            ref={settingsTrigger}
-            className="mg-icon-button"
-            type="button"
-            aria-label="설정 열기"
-            onClick={openSettings}
-          >
-            <Settings2 size={20} />
-          </button>
+          {/* V-final: 설정은 월드 툴바의 "설정" 하나로 통일하고 HUD 진입점은 숨긴다(코디네이터 결정, SettingsPanel 자체는 유지). */}
         </div>
       </header>
       <nav className="mg-hud-rail mg-glass" aria-label="내 활동">
@@ -625,28 +599,7 @@ export function HudShell({
           </Button>
         )}
       </aside>
-      <nav className="mg-hud-actions mg-glass" aria-label="인사와 응원">
-        {[
-          { label: "인사", icon: Hand },
-          { label: "엄지척", icon: ThumbsUp },
-          { label: "화이팅", icon: Heart },
-          { label: "하이파이브", icon: Handshake },
-        ].map(({ label, icon: Icon }) => (
-          <button
-            key={label}
-            className="mg-hud-emote"
-            type="button"
-            onClick={() =>
-              setNotice(
-                `${label} 동작을 선택했어요. 캐릭터 연결 전 미리보기예요.`,
-              )
-            }
-          >
-            <Icon size={20} aria-hidden />
-            <span>{label}</span>
-          </button>
-        ))}
-      </nav>
+      {/* V-final: 인사·엄지척·화이팅·하이파이브 이모트 바는 캐릭터 동작 연결 전이라 베타에서 숨긴다(코디네이터 결정). */}
       <p className="mg-hud-demo-badge">
         {api.demo ? "로컬 체험 · 이 브라우저에만 저장" : "나의 운동 공간"}
       </p>
@@ -694,6 +647,8 @@ export function HudShell({
                 "--sheet-height": `${sheetHeight}dvh`,
                 left: panel === "equipment" && !compact ? "auto" : undefined,
                 right: panel === "equipment" && !compact ? 24 : undefined,
+                // V-final: 우측 기구 패널이 월드 툴바(상단 80~124px)를 덮지 않게 아래에서 시작한다.
+                top: panel === "equipment" && !compact ? 132 : undefined,
               } as CSSProperties
             }
             onCloseAutoFocus={(event) => {

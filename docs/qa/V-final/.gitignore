@@ -1,0 +1,14 @@
+# 기기별 전체 스크린샷(한 실행당 200장 안팎)은 디스크에만 보관한다 — 보고서가 인용하는 선별본은 evidence/ 에 커밋.
+pc-*/
+ipad-*/
+iphone-*/
+galaxy-*/
+after-fix*/pc-*/
+after-fix*/ipad-*/
+after-fix*/iphone-*/
+after-fix*/galaxy-*/
+dev-cards/pc-*/
+dev-cards/ipad-*/
+dev-cards/iphone-*/
+logs/*.out.txt
+logs/*.err.txt

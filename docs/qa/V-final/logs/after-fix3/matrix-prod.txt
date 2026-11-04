@@ -1,0 +1,18 @@
+﻿$ node docs/qa/V-final/vfinal-matrix.cjs --url http://127.0.0.1:3818 --mode prod --devices galaxy-360 --fps-seconds 4 --out docs/qa/V-final/after-fix3 --steps landing,signup,enter,move,look,zone-posing,settings-world,minimap,rotate  [2026-11-04T20:46:38]
+routes: /dev/ui=404 /dev/smoke=404 /dev/sim=404 /dev/npc=404 /admin=200 /trainer=200 /privacy=200 /terms=200
+
+=== Galaxy 360횞800 (galaxy-360) 쨌 prod ===
+  [galaxy-360] landing ok 3490ms 寃뱀묠 0 ?섏묠 2 ?源?44 0 axe 0 쨌 ?붾뱶 以鍮?2239ms
+  [galaxy-360] signup ok 515ms 寃뱀묠 0 ?섏묠 4 ?源?44 0 axe 0 쨌 ?됰꽕??vfgalaxx6c0 쨌 male
+  [galaxy-360] enter ok 3038ms 寃뱀묠 0 ?섏묠 0 ?源?44 0 axe 0 쨌 ?쒖젏 third 쨌 HUD 668ms 쨌 ?붾뱶 1015ms 쨌 ?좎뒪?멥뚯삤??異쒖꽍 ?꾨즺 쨌 +10 P??  [galaxy-360] move ok 1992ms 寃뱀묠 0 ?섏묠 0 ?源?44 0 쨌 議곗씠?ㅽ떛 0.8s ??2.25m
+  [galaxy-360] look ok 654ms 寃뱀묠 0 ?섏묠 0 ?源?44 0 쨌 ?쒕옒洹?90px ??12.9째
+  [galaxy-360] zone-posing ok 9397ms 寃뱀묠 0 ?섏묠 0 ?源?44 0 쨌 Posing Room 쨌 ?ъ쭠 猷??꾩갑 4583ms 쨌 ?ъ쫰 ?좏깮쨌?リ린 (tap)
+  [galaxy-360] settings-world ok 96ms 寃뱀묠 0 ?섏묠 0 ?源?44 0 쨌 ?붾뱶 ?ㅼ젙(?붾㈃ ?덉쭏쨌?쒖빞媛겶룹씠??
+  [galaxy-360] minimap ok 12ms 寃뱀묠 0 ?섏묠 0 ?源?44 0 쨌 誘몃땲留?Posing Room 쨌 ?ъ쭠 猷?(29.32, 18.62)
+  [galaxy-360] rotate ok 6156ms 寃뱀묠 3 ?섏묠 0 ?源?44 0 쨌 媛濡?800횞360
+  [galaxy-360] rotate-back ok 1519ms 寃뱀묠 0 ?섏묠 0 ?源?44 0 쨌 ?몃줈 蹂듦? 360횞800
+
+??? C:\Users\dohwa\orca\workspaces\MIND GYM\mg-verify\docs\qa\V-final\after-fix3\results.json
+?붿빟: C:\Users\dohwa\orca\workspaces\MIND GYM\mg-verify\docs\qa\V-final\after-fix3\summary.md
+?ㅽ뙣 ?④퀎 0: ?놁쓬
+exit=0 seconds=39.4 freeMB=1044

@@ -729,7 +729,7 @@ button.mg-pill {
 /* Overlay HUD keeps the central scene open. */
 .mg-hud {
   height: 100dvh;
-  min-height: 500px;
+  min-height: min(500px, 100dvh); /* V-final: 가로 폰(높이 360~390px)에서 스크롤·넘침 방지 */
   position: relative;
   isolation: isolate;
   overflow: hidden;
@@ -824,7 +824,7 @@ button.mg-pill {
   left: 92px;
   top: 100px;
   width: 360px;
-  max-height: calc(100dvh - 130px);
+  max-height: calc(100dvh - 140px);
   padding: 24px;
   overflow: auto;
   background: rgba(31, 38, 47, 0.97);
@@ -941,6 +941,12 @@ button.mg-pill {
   padding: 3px 7px;
   border-radius: 5px;
 }
+/* V-final: 터치 기기에는 키보드 "E" 힌트 버튼이 의미 없고(메뉴 탭·레일이 같은 패널을 연다) 화면 가운데를 가리므로 숨긴다. */
+@media (pointer: coarse) {
+  .mg-hud-hint {
+    display: none;
+  }
+}
 .mg-hud-context {
   position: absolute;
   right: 24px;
@@ -991,7 +997,7 @@ button.mg-pill {
 }
 .mg-hud-demo-badge {
   position: absolute;
-  bottom: 40px;
+  bottom: 14px;
   left: 24px;
   font-size: 12px;
   color: var(--mg-muted);
@@ -1392,7 +1398,7 @@ button.mg-pill {
     top: calc(47% + 18px);
   }
   .mg-hud-toast {
-    bottom: 150px;
+    bottom: 230px; /* V-final: 조이스틱 기본 위치(하단 ~130~220px) 위 */
     width: calc(100% - 32px);
   }
   .mg-scene-hud {
@@ -1440,6 +1446,30 @@ button.mg-pill {
   }
   .mg-toast .mg-icon-button {
     margin-left: auto;
+  }
+}
+/* V-final: 우측 기구 정보 패널이 열리면 그 뒤에 완전히 가려지는 우하단 안내 카드를 숨긴다. */
+@media (min-width: 1280px) {
+  .mg-hud[data-panel="right"] .mg-hud-context {
+    visibility: hidden;
+  }
+}
+/* V-final: 가로로 돌린 폰(높이 ≤ 520px) — 세로 레일이 화면보다 길고 이모트 바·배지가 넘치므로 레일을 촘촘히 하고 이모트 바를 숨긴다. */
+@media (max-height: 520px) {
+  .mg-hud-rail {
+    top: 64px;
+    gap: 2px;
+    padding: 3px;
+  }
+  .mg-hud-rail .mg-hud-nav-item {
+    min-height: 44px;
+  }
+  .mg-hud-actions,
+  .mg-hud-demo-badge {
+    display: none;
+  }
+  .mg-hud-top {
+    top: 8px;
   }
 }
 @media (prefers-reduced-motion: reduce) {

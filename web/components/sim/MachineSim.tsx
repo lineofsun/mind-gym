@@ -300,7 +300,9 @@ function Session({ exerciseId, mode, onComplete }: MachineSimProps) {
               {!state.playing && !orbit
                 ? "정지됨"
                 : stats
-                  ? `${stats.fps} fps`
+                  ? process.env.NODE_ENV === "development"
+                    ? `${stats.fps} fps`
+                    : "재생 중"
                   : "장면 준비 중"}
             </span>
           </div>

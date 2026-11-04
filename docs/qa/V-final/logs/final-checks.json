@@ -1,0 +1,23 @@
+﻿[
+    {
+        "name":  "build",
+        "command":  "pnpm -C web build",
+        "exitCode":  0,
+        "seconds":  37.9,
+        "started":  "2026-11-04T19:44:41.5276068+09:00"
+    },
+    {
+        "name":  "matrix-prod",
+        "command":  "node docs/qa/V-final/vfinal-matrix.cjs --url http://127.0.0.1:3808 --mode prod --devices all --fps-seconds 4 --out docs/qa/V-final",
+        "exitCode":  0,
+        "seconds":  1626.2,
+        "started":  "2026-11-04T19:45:22.6834469+09:00"
+    },
+    {
+        "name":  "matrix-dev-cards",
+        "command":  "node docs/qa/V-final/vfinal-matrix.cjs --url http://127.0.0.1:3809 --mode dev --devices pc-1440,ipad-768,iphone-390 --checks dom,cards --steps landing,signup,enter,move,look,infodesk,honeyram,zone-free,zone-yoga,zone-cardio,zone-posing,equipment,minimap --out docs/qa/V-final/dev-cards --timeout-scale 1.5",
+        "exitCode":  0,
+        "seconds":  355.9,
+        "started":  "2026-11-04T20:12:42.8260592+09:00"
+    }
+]

@@ -1,0 +1,15 @@
+﻿$ pnpm -C web exec vitest run --no-file-parallelism --maxWorkers=1  [2026-11-04T20:20:12]
+
+ RUN  v5.1.0 C:/Users/dohwa/orca/workspaces/MIND GYM/mg-verify/web
+
+
+ Test Files  40 passed (40)
+      Tests  422 passed (422)
+   Start at  20:20:13
+   Duration  71.57s (environment 34%, tests 29%, setup 24%, import 11%, transform 2%)
+
+Environment  jsdom was created 40 times 쨌 21.68s total, 34% of tracked time
+             create it once per worker with pool: 'vmThreads' (keeps per-file isolation) or isolate: false (shares it across files)
+             learn more: https://vitest.dev/guide/improving-performance#test-environments
+
+exit=0 seconds=73.6 freeMB=1054

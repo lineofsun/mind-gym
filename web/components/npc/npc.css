@@ -24,6 +24,12 @@
   color: #c4d0df;
   margin-left: 8px;
 }
+/* V-final: 터치 기기에는 Tab · Enter 키 안내가 의미 없다. */
+@media (pointer: coarse) {
+  .npc-nearby small {
+    display: none;
+  }
+}
 .npc-actions {
   display: grid;
   grid-template-columns: 1fr 1fr;
