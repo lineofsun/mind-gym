@@ -72,6 +72,6 @@
     "src_kdca_kssm_2023",
     "src_lifefitness_manual"
   ],
-  "consensusNotes": "ACSM·KSPO 국민체력100·대한스포츠의학회 모두 정적 스트레칭 시 반동(Ballistic bouncing)을 금하고 통증 역치 직전(Point of mild discomfort)에서 호흡과 함께 15~30초간 2~4회 유지할 것을 권고.",
+  "consensusNotes": "ACSM·KSPO 국민체력100 등 주요 지침 모두 정적 스트레칭 시 반동(Ballistic bouncing)을 금하고 통증 역치 직전(Point of mild discomfort)에서 호흡과 함께 15~30초간 2~4회 유지할 것을 권고. [C02 Claude 검증 2026-11-04] 대한스포츠의학회는 학회 홈페이지만 확인되어 출처 레지스트리(src_kdca_kssm_2023)를 질병관리청 국가건강정보포털(신체활동 지침서 2023)로 교체. 15~30초×2~4회·반동 금지는 ACSM 유연성 권고와 일치(표본 외, 안전 검토만 수행).",
   "reviewStatus": "draft"
 }

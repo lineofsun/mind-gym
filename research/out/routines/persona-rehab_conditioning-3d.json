@@ -792,6 +792,6 @@
     "src_nasm_opt_guide",
     "src_kdca_kssm_2023"
   ],
-  "consensusNotes": "Wiewelhove 등(2019)의 사전 폼롤링 가동성 프로토콜과 NSCA·NASM의 교정운동(SMR → 활성화 → 통합 다관절 → 컨디셔닝) 단계를 결합.",
-  "reviewStatus": "draft"
+  "consensusNotes": "Wiewelhove 등(2019)의 사전 폼롤링 가동성 프로토콜과 NSCA·NASM의 교정운동(SMR → 활성화 → 통합 다관절 → 컨디셔닝) 단계를 결합. [C02 Claude 검증 2026-11-04] exerciseId 참조 무결성·주간 볼륨·휴식·RIR·진행/디로드 규칙을 ACSM(2009)·NSCA 일반 권고와 대조해 통과.",
+  "reviewStatus": "claude_reviewed"
 }

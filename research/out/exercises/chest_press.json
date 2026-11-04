@@ -57,6 +57,6 @@
     "src_technogym_manual",
     "src_nasm_opt_guide"
   ],
-  "consensusNotes": "ACE·NASM·Life Fitness·Technogym 모두 ① 핸들 높이를 가슴 중앙에 맞추는 시트 조절 ② 견갑골을 등받이에 고정 ③ 이완 시 팔꿈치가 몸통 뒤로 과도하게 넘어가지 않도록 통제하는 것에 일치.",
-  "reviewStatus": "draft"
+  "consensusNotes": "ACE·NASM·Life Fitness·Technogym 모두 ① 핸들 높이를 가슴 중앙에 맞추는 시트 조절 ② 견갑골을 등받이에 고정 ③ 이완 시 팔꿈치가 몸통 뒤로 과도하게 넘어가지 않도록 통제하는 것에 일치. [C02 Claude 검증 2026-11-04] 시트 높이(손잡이=가슴 중앙)·견갑 고정·이완 깊이 제한 큐는 Green & Comfort(2007)의 견관절 보호 원칙(외전 45도 전후, 과도한 수평 외전 지양)과 일치. 제조사 매뉴얼 URL(Life Fitness·Technogym) 갱신.",
+  "reviewStatus": "claude_reviewed"
 }

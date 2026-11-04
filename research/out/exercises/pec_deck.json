@@ -63,6 +63,6 @@
     "src_ace_exercise_lib",
     "src_nasm_opt_guide"
   ],
-  "consensusNotes": "Life Fitness·Technogym 매뉴얼과 ACE·NASM 모두 ① 손잡이-가슴 중앙 수평 정렬 ② 팔꿈치 미세 굴곡(Soft Bend, 10~15도) 고정 ③ 견관절 전방 관절낭 보호를 위해 과도한 후방 신장(몸통 수평선 뒤로 깊게 젖힘) 지양에 일치.",
-  "reviewStatus": "draft"
+  "consensusNotes": "Life Fitness·Technogym 매뉴얼과 ACE·NASM 모두 ① 손잡이-가슴 중앙 수평 정렬 ② 팔꿈치 미세 굴곡(Soft Bend, 10~15도) 고정 ③ 견관절 전방 관절낭 보호를 위해 과도한 후방 신장(몸통 수평선 뒤로 깊게 젖힘) 지양에 일치. [C02 Claude 검증 2026-11-04] 과도한 후방 신장 지양은 Green & Comfort(2007)가 펙덱·플라이 계열을 외전+외회전 '위험 자세' 유발 운동으로 지목한 점과 부합. 팔꿈치 10~15도 고정 큐 일치.",
+  "reviewStatus": "claude_reviewed"
 }

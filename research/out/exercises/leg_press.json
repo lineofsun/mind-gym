@@ -63,6 +63,6 @@
     "src_nasm_opt_guide",
     "src_lifefitness_manual"
   ],
-  "consensusNotes": "출처 간 하단 무릎 굴곡 각도 권장 범위(80~100도)에 소폭 차이가 있으나, 모든 출처(ACSM·ACE·NASM·Life Fitness)가 '요추 굴곡(엉덩이 들림) 방지'와 '상단 무릎 완전 잠금(Lockout) 금지'를 최우선 안전 기준으로 제시함. 초보자 기준 무릎 90도 굴곡 채택.",
-  "reviewStatus": "draft"
+  "consensusNotes": "출처 간 하단 무릎 굴곡 각도 권장 범위(80~100도)에 소폭 차이가 있으나, 모든 출처(ACSM·ACE·NASM·Life Fitness)가 '요추 굴곡(엉덩이 들림) 방지'와 '상단 무릎 완전 잠금(Lockout) 금지'를 최우선 안전 기준으로 제시함. 초보자 기준 무릎 90도 굴곡 채택. [C02 Claude 검증 2026-11-04] 세이프티 스토퍼 확인·무릎 완전 잠금 금지·엉덩이 들림 방지 큐가 제조사 매뉴얼(Life Fitness 매뉴얼 허브 URL 갱신)·ACE 표준과 일치. 초보 처방(2~3세트×10~15회, RIR 3)은 ACSM(2009) 입문 8~12RM 권고 범위 안.",
+  "reviewStatus": "claude_reviewed"
 }

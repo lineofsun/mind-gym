@@ -7,7 +7,7 @@
   "goal": "strength",
   "goalKo": "근력 강화",
   "daysPerWeek": 3,
-  "sessionMinutes": 50,
+  "sessionMinutes": 60,
   "weeks": [
     {
       "week": 1,
@@ -832,6 +832,6 @@
     "src_nsca_basics_manual",
     "src_ace_exercise_lib"
   ],
-  "consensusNotes": "NSCA·ACSM 포지션 스탠드는 근력 향상을 위해 다관절 핵심 운동(스쿼트·벤치프레스·데드리프트 및 변형)을 세션 초반에 배치하고 충분한 세트 간 휴식(120~180초)을 부여할 것을 권고. 단, 입문(0~3개월) 단계에서는 1RM 고강도(1~5회) 대신 신경계 적응과 자세 안전을 위해 6~8회(RIR 2~3) 범위를 채택.",
-  "reviewStatus": "draft"
+  "consensusNotes": "NSCA·ACSM 포지션 스탠드는 근력 향상을 위해 다관절 핵심 운동(스쿼트·벤치프레스·데드리프트 및 변형)을 세션 초반에 배치하고 충분한 세트 간 휴식(120~180초)을 부여할 것을 권고. 단, 입문(0~3개월) 단계에서는 1RM 고강도(1~5회) 대신 신경계 적응과 자세 안전을 위해 6~8회(RIR 2~3) 범위를 채택. [C02 Claude 검증 2026-11-04] ACSM(2009)은 입문자에게 8~12RM 부하를 권고하며, 본 루틴의 6~8회는 RIR 3(약 9~11RM 상당 중량)으로 수행하므로 실제 부하는 그 범위 안에 있다. 휴식 120~180초는 다관절 운동 권고(2~3분) 범위.",
+  "reviewStatus": "claude_reviewed"
 }

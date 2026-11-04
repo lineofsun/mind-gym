@@ -63,6 +63,6 @@
     "src_martinfuentes_2020_deadlift",
     "src_ace_exercise_lib"
   ],
-  "consensusNotes": "NASM·NSCA·Martín-Fuentes 등(2020) 모두 컨벤셔널 데드리프트와 달리 RDL은 상단(직립)에서 시작해 무릎 굴곡을 최소화(약 15~20도 고정)하고 순수 고관절 힌지로 햄스트링·둔근 신장성 수축을 유도한다는 점에 일치. 하단 정지 기준은 바닥 터치가 아닌 '골반 후방 이동 종료 지점(정강이 상~중단)'으로 채택.",
-  "reviewStatus": "draft"
+  "consensusNotes": "NASM·NSCA·Martín-Fuentes 등(2020) 모두 컨벤셔널 데드리프트와 달리 RDL은 상단(직립)에서 시작해 무릎 굴곡을 최소화(약 15~20도 고정)하고 순수 고관절 힌지로 햄스트링·둔근 신장성 수축을 유도한다는 점에 일치. 하단 정지 기준은 바닥 터치가 아닌 '골반 후방 이동 종료 지점(정강이 상~중단)'으로 채택. [C02 Claude 검증 2026-11-04] Martín-Fuentes(2020) PubMed ID 정정(32107499) 반영. 무릎 15~20도 고정·정강이 상~중단에서 정지·요추 중립 우선 큐는 NSCA 기술 표준과 일치.",
+  "reviewStatus": "claude_reviewed"
 }

@@ -42,9 +42,9 @@
     "tier": "Tier 1"
   },
   "src_kdca_kssm_2023": {
-    "title": "한국인을 위한 신체활동 지침서 및 스포츠의학 근력·유산소 운동 권고안",
-    "publisher": "질병관리청 · 대한스포츠의학회 (KSSM)",
-    "url": "https://www.sportsmed.or.kr/",
+    "title": "한국인을 위한 신체활동 지침서(2023 개정) 성인 권고 요약 — 국가건강정보포털 '운동'",
+    "publisher": "질병관리청 국가건강정보포털 · 보건복지부(지침 발행)",
+    "url": "https://health.kdca.go.kr/healthinfo/biz/health/gnrlzHealthInfo/gnrlzHealthInfo/gnrlzHealthInfoView.do?cntnts_sn=5293",
     "accessed": "2026-11-04",
     "tier": "Tier 1"
   },
@@ -84,7 +84,7 @@
     "tier": "Tier 1"
   },
   "src_myer_2014_squat_assessment": {
-    "title": "The back squat: A proposed assessment of functional deficits and technical factors that limit performance (Myer, Schoenfeld, McGill et al.)",
+    "title": "The back squat: A proposed assessment of functional deficits and technical factors that limit performance (Myer, Kushner, Brent, Schoenfeld, Hugentobler, Lloyd)",
     "publisher": "Strength and Conditioning Journal (PubMed)",
     "url": "https://pubmed.ncbi.nlm.nih.gov/25506270/",
     "accessed": "2026-11-04",
@@ -107,7 +107,7 @@
   "src_martinfuentes_2020_deadlift": {
     "title": "Electromyographic activity in deadlift exercise and its variants: A systematic review",
     "publisher": "PLOS ONE (PubMed)",
-    "url": "https://pubmed.ncbi.nlm.nih.gov/32106216/",
+    "url": "https://pubmed.ncbi.nlm.nih.gov/32107499/",
     "accessed": "2026-11-04",
     "tier": "Tier 1"
   },
@@ -149,7 +149,7 @@
   "src_nasm_opt_guide": {
     "title": "NASM Essentials of Personal Fitness Training & Kinetic Chain Checkpoints Guide",
     "publisher": "National Academy of Sports Medicine (NASM)",
-    "url": "https://www.nasm.org/resources/exercise-library",
+    "url": "https://www.nasm.org/exercise-library",
     "accessed": "2026-11-04",
     "tier": "Tier 2"
   },
@@ -163,14 +163,14 @@
   "src_lifefitness_manual": {
     "title": "Life Fitness Insignia & Axiom Series Selectorized/Cardio User & Biomechanics Manual",
     "publisher": "Life Fitness",
-    "url": "https://www.lifefitness.com/en-us/support/manuals",
+    "url": "https://support.lifefitness.com/hc/en-us/p/Manuals-Resources",
     "accessed": "2026-11-04",
     "tier": "Tier 2"
   },
   "src_technogym_manual": {
     "title": "Technogym Selection & Pure Strength Equipment User & Ergonomics Guide",
     "publisher": "Technogym",
-    "url": "https://www.technogym.com/en-INT/product-support/",
+    "url": "https://www.technogym.com/en-US/support/quick-links/product-manuals/all/",
     "accessed": "2026-11-04",
     "tier": "Tier 2"
   },

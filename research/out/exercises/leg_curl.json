@@ -63,6 +63,6 @@
     "src_ace_exercise_lib",
     "src_nsca_2016_essentials"
   ],
-  "consensusNotes": "Life Fitness·Technogym 매뉴얼과 ACE·NSCA 모두 시티드 레그컬에서 허벅지 고정 패드(Thigh Stabilization Pad) 밀착을 핵심 요소로 꼽음. 시티드 방식은 고관절이 굴곡된 상태에서 수행되어 햄스트링 신장률이 높고 초보자가 요추 정렬을 유지하기 쉬워 기본 머신으로 채택.",
-  "reviewStatus": "draft"
+  "consensusNotes": "Life Fitness·Technogym 매뉴얼과 ACE·NSCA 모두 시티드 레그컬에서 허벅지 고정 패드(Thigh Stabilization Pad) 밀착을 핵심 요소로 꼽음. 시티드 방식은 고관절이 굴곡된 상태에서 수행되어 햄스트링 신장률이 높고 초보자가 요추 정렬을 유지하기 쉬워 기본 머신으로 채택. [C02 Claude 검증 2026-11-04] 허벅지 고정 패드·피벗 정렬·시작 각도 과신전 방지 큐가 제조사 매뉴얼·NSCA 표준과 일치. 처방(2~3×12~15, RIR 3) ACSM(2009) 입문 권고 범위 내.",
+  "reviewStatus": "claude_reviewed"
 }

@@ -63,6 +63,6 @@
     "src_ace_exercise_lib",
     "src_lifefitness_manual"
   ],
-  "consensusNotes": "Schwanbeck 등(2009)은 프리웨이트 스쿼트가 안정근 및 전체 하체 근활성도(평균 43% 높음)에서 우월함을 보였으나, NSCA·ACE·Life Fitness는 스미스머신이 전후 균형 부담을 줄여 입문자나 대퇴사두 고립 목적에 유용한 보조 기구임을 인정. 고정 수직(또는 7도 경사) 레일 특성상 발 위치를 바벨 수직선보다 10~15cm 앞에 두는 세팅을 채택.",
-  "reviewStatus": "draft"
+  "consensusNotes": "Schwanbeck 등(2009)은 프리웨이트 스쿼트가 안정근 및 전체 하체 근활성도(평균 43% 높음)에서 우월함을 보였으나, NSCA·ACE·Life Fitness는 스미스머신이 전후 균형 부담을 줄여 입문자나 대퇴사두 고립 목적에 유용한 보조 기구임을 인정. 고정 수직(또는 7도 경사) 레일 특성상 발 위치를 바벨 수직선보다 10~15cm 앞에 두는 세팅을 채택. [C02 Claude 검증 2026-11-04] Schwanbeck 등(2009) 초록 대조: 프리웨이트 스쿼트의 전체 근육 평균 EMG가 스미스머신보다 43% 높음(비복근 34%·대퇴이두 26%·내측광근 49%) — 인용 수치 정확.",
+  "reviewStatus": "claude_reviewed"
 }

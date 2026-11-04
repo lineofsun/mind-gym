@@ -1091,6 +1091,6 @@
     "src_schoenfeld_2017_volume",
     "src_nsca_2016_essentials"
   ],
-  "consensusNotes": "ISSN(2017)·ACSM(2026)·Schoenfeld 등(2017) 모두 중·상급자의 체지방 감량(Cutting) 시 제지방량(근량) 보존을 위해 고중량 다관절 운동 강도(RIR 1~2)를 유지하면서 컨디셔닝(슬레드·배틀로프·로잉·인클라인 워킹)으로 에너지 소비를 보완할 것에 일치.",
-  "reviewStatus": "draft"
+  "consensusNotes": "ISSN(2017)·ACSM(2026)·Schoenfeld 등(2017) 모두 중·상급자의 체지방 감량(Cutting) 시 제지방량(근량) 보존을 위해 고중량 다관절 운동 강도(RIR 1~2)를 유지하면서 컨디셔닝(슬레드·배틀로프·로잉·인클라인 워킹)으로 에너지 소비를 보완할 것에 일치. [C02 Claude 검증 2026-11-04] ISSN(2017) 초록(제지방 보존을 위한 고단백 2.3~3.1g/kg FFM, 지속적 적자)과 모순 없음.",
+  "reviewStatus": "claude_reviewed"
 }

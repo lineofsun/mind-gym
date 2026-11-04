@@ -63,6 +63,6 @@
     "src_nsca_2016_essentials",
     "src_technogym_manual"
   ],
-  "consensusNotes": "ACE·NASM·NSCA·Technogym 모두 ① 무릎 약간 굴곡(15~20도) ② 척추 중립 수직 고정(요추 굴곡/과신전 반동 금지) ③ 견갑골 후인(Retraction) 선행 후 팔꿈치 신전을 표준 큐로 일치.",
-  "reviewStatus": "draft"
+  "consensusNotes": "ACE·NASM·NSCA·Technogym 모두 ① 무릎 약간 굴곡(15~20도) ② 척추 중립 수직 고정(요추 굴곡/과신전 반동 금지) ③ 견갑골 후인(Retraction) 선행 후 팔꿈치 신전을 표준 큐로 일치. [C02 Claude 검증 2026-11-04] ACE '시티드 로우' 페이지(무릎 굽힘·등 곧게·팔꿈치를 갈비뼈 쪽으로 당겨 손잡이를 복부까지) 대조 일치.",
+  "reviewStatus": "claude_reviewed"
 }

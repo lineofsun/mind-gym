@@ -57,6 +57,6 @@
     "src_ace_exercise_lib",
     "src_nasm_opt_guide"
   ],
-  "consensusNotes": "Life Fitness·Technogym 매뉴얼과 ACE·NASM 모두 ① 시작 핸들 높이를 어깨선과 일치시킬 것 ② 요추 과신전(허리 꺾임) 방지를 위해 코어 브레이싱과 등받이 밀착을 유지할 것 ③ 어깨 가동성이 부족한 초보자는 견갑면(Scapular Plane, 앞쪽 30도) 또는 뉴트럴 그립을 활용할 것에 일치.",
-  "reviewStatus": "draft"
+  "consensusNotes": "Life Fitness·Technogym 매뉴얼과 ACE·NASM 모두 ① 시작 핸들 높이를 어깨선과 일치시킬 것 ② 요추 과신전(허리 꺾임) 방지를 위해 코어 브레이싱과 등받이 밀착을 유지할 것 ③ 어깨 가동성이 부족한 초보자는 견갑면(Scapular Plane, 앞쪽 30도) 또는 뉴트럴 그립을 활용할 것에 일치. [C02 Claude 검증 2026-11-04] 핸들 시작 높이·요추 과신전 방지·뉴트럴 그립(견갑면) 대안은 ACE·NSCA 표준과 일치. 처방(3×10~15, RIR 3) ACSM(2009) 입문 범위 내.",
+  "reviewStatus": "claude_reviewed"
 }

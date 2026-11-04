@@ -63,6 +63,6 @@
     "src_nasm_opt_guide",
     "src_lifefitness_manual"
   ],
-  "consensusNotes": "NSCA·ACE·NASM·Life Fitness 모두 목 뒤(비하인드 넥) 방식 대신 전면(쇄골~윗가슴) 풀다운을 표준으로 권고. 상체 후방 기울기는 바가 얼굴을 지나갈 수 있는 최소 각도(약 10~15도 고정)로 제한하고 견갑 하강 선행을 핵심 큐로 채택.",
-  "reviewStatus": "draft"
+  "consensusNotes": "NSCA·ACE·NASM·Life Fitness 모두 목 뒤(비하인드 넥) 방식 대신 전면(쇄골~윗가슴) 풀다운을 표준으로 권고. 상체 후방 기울기는 바가 얼굴을 지나갈 수 있는 최소 각도(약 10~15도 고정)로 제한하고 견갑 하강 선행을 핵심 큐로 채택. [C02 Claude 검증 2026-11-04] ACE '시티드 랫 풀다운' 페이지(견갑 하강·후인 후 약간만 뒤로 기울여 윗가슴까지, 팔꿈치가 뒤로 움직이기 시작하면 정지) 대조 일치. 비하인드 넥 금지는 Green & Comfort(2007)가 지적한 외전+외회전 위험 자세 회피와 부합.",
+  "reviewStatus": "claude_reviewed"
 }

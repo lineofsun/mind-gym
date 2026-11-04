@@ -7,7 +7,7 @@
   "goal": "strength",
   "goalKo": "근력 강화",
   "daysPerWeek": 5,
-  "sessionMinutes": 65,
+  "sessionMinutes": 70,
   "weeks": [
     {
       "week": 1,
@@ -1271,6 +1271,6 @@
     "src_escamilla_2001_squat",
     "src_stastny_2017_bench"
   ],
-  "consensusNotes": "NSCA(2016)·ACSM(2009) 및 생체역학 리뷰 모두 중·상급 근력 향상을 위해 3대 운동(스쿼트·벤치·데드)과 오버헤드 프레스를 1~6회(80~90% 1RM, 휴식 150~240초)로 초반 배치하고 약점 보강 보조운동(RDL·핵스쿼트·로우)을 6~10회로 구성할 것에 일치.",
-  "reviewStatus": "draft"
+  "consensusNotes": "NSCA(2016)·ACSM(2009) 및 생체역학 리뷰 모두 중·상급 근력 향상을 위해 3대 운동(스쿼트·벤치·데드)과 오버헤드 프레스를 1~6회(80~90% 1RM, 휴식 150~240초)로 초반 배치하고 약점 보강 보조운동(RDL·핵스쿼트·로우)을 6~10회로 구성할 것에 일치. [C02 Claude 검증 2026-11-04] ACSM(2009) 중·상급 권고(1~6RM 강조, 세트 간 3~5분, 목표 반복 1~2회 초과 시 2~10% 증량)와 일치. 세션 시간은 세트 수×(평균 휴식+40초)+유산소 기준으로 재산정해 상향.",
+  "reviewStatus": "claude_reviewed"
 }

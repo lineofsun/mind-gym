@@ -572,6 +572,6 @@
     "src_iusca_2021_hypertrophy",
     "src_acsm_2026_rt"
   ],
-  "consensusNotes": "Schoenfeld 등(2017, 2019)·IUSCA(2021)·ACSM 모두 근비대 핵심 동인을 주당 부위별 유효 세트 수(입문·초급 주 8~12세트, 점진적으로 10세트 이상)와 적정 반복 범위(8~12회, RIR 2~3)로 제시. 주간 총 볼륨이 같다면 주 2~3회 전신 분할이 회당 피로도를 낮춰 초보자 자세 유지에 유리함에 일치.",
-  "reviewStatus": "draft"
+  "consensusNotes": "Schoenfeld 등(2017, 2019)·IUSCA(2021)·ACSM 모두 근비대 핵심 동인을 주당 부위별 유효 세트 수(입문·초급 주 8~12세트, 점진적으로 10세트 이상)와 적정 반복 범위(8~12회, RIR 2~3)로 제시. 주간 총 볼륨이 같다면 주 2~3회 전신 분할이 회당 피로도를 낮춰 초보자 자세 유지에 유리함에 일치. [C02 Claude 검증 2026-11-04] exerciseId 참조 무결성·주간 볼륨·휴식·RIR·진행/디로드 규칙을 ACSM(2009)·NSCA 일반 권고와 대조해 통과.",
+  "reviewStatus": "claude_reviewed"
 }

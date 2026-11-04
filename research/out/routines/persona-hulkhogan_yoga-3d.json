@@ -592,6 +592,6 @@
     "src_kspo_nfa100",
     "src_wiewelhove_2019_foam"
   ],
-  "consensusNotes": "WHO(2020)·ACSM(2026)·KSPO의 유연성·평형성·저강도 회복 운동 가이드라인을 반영한 마인드바디 통합 루틴.",
-  "reviewStatus": "draft"
+  "consensusNotes": "WHO(2020)·ACSM(2026)·KSPO의 유연성·평형성·저강도 회복 운동 가이드라인을 반영한 마인드바디 통합 루틴. [C02 Claude 검증 2026-11-04] exerciseId 참조 무결성·주간 볼륨·휴식·RIR·진행/디로드 규칙을 ACSM(2009)·NSCA 일반 권고와 대조해 통과.",
+  "reviewStatus": "claude_reviewed"
 }

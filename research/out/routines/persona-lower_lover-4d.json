@@ -55,7 +55,7 @@
                 60,
                 75
               ],
-              "rir": 1
+              "rir": 2
             },
             {
               "exerciseId": "calf_raise",
@@ -145,7 +145,7 @@
                 60,
                 75
               ],
-              "rir": 1
+              "rir": 2
             },
             {
               "exerciseId": "glute_machine",
@@ -281,7 +281,7 @@
                 60,
                 75
               ],
-              "rir": 1
+              "rir": 2
             },
             {
               "exerciseId": "calf_raise",
@@ -371,7 +371,7 @@
                 60,
                 75
               ],
-              "rir": 1
+              "rir": 2
             },
             {
               "exerciseId": "glute_machine",
@@ -507,7 +507,7 @@
                 60,
                 75
               ],
-              "rir": 1
+              "rir": 2
             },
             {
               "exerciseId": "calf_raise",
@@ -597,7 +597,7 @@
                 60,
                 75
               ],
-              "rir": 1
+              "rir": 2
             },
             {
               "exerciseId": "glute_machine",
@@ -733,7 +733,7 @@
                 60,
                 75
               ],
-              "rir": 1
+              "rir": 2
             },
             {
               "exerciseId": "calf_raise",
@@ -823,7 +823,7 @@
                 60,
                 75
               ],
-              "rir": 1
+              "rir": 2
             },
             {
               "exerciseId": "glute_machine",
@@ -915,7 +915,7 @@
       ]
     }
   ],
-  "progression": "자세와 호흡이 흔들리지 않는 범위에서 매주 반복수를 1~2회 늘리거나 중량을 소폭(1~2.5kg) 높인다.",
+  "progression": "자세와 호흡이 흔들리지 않는 범위에서 매주 반복수를 1~2회 늘리거나 중량을 소폭(1~2.5kg) 높인다. 수준별 강도: 백스쿼트·RDL·벤치프레스 등 프리웨이트 복합 운동은 수준과 무관하게 전 주차 RIR 2 이상을 지킨다. 중급(3대 운동 자세 체크 통과자)만 3주 차에 레그 익스텐션·레그컬·카프레이즈·힙 어브덕션 같은 머신 고립 운동을 RIR 1까지 수행할 수 있고, 초급은 전 종목 RIR 2를 유지한다.",
   "deload": "4주 차에는 세트 수를 1세트씩 줄이고 스트레칭·폼롤링 비중을 높여 피로를 회복한다.",
   "warmup": [
     "가벼운 유산소 걷기 또는 폼롤링 5분",
@@ -930,8 +930,10 @@
     "src_schoenfeld_2017_volume",
     "src_schoenfeld_2019_freq",
     "src_escamilla_2001_squat",
-    "src_iusca_2021_hypertrophy"
+    "src_iusca_2021_hypertrophy",
+    "src_acsm_2009_progression",
+    "src_nsca_2016_essentials"
   ],
-  "consensusNotes": "Schoenfeld 등(2017, 2019)의 주 2회 빈도·고볼륨 근비대 근거와 Escamilla(2001)의 슬관절/고관절 우세 생체역학 분리를 결합한 하체 특화 루틴.",
-  "reviewStatus": "draft"
+  "consensusNotes": "Schoenfeld 등(2017, 2019)의 주 2회 빈도·고볼륨 근비대 근거와 Escamilla(2001)의 슬관절/고관절 우세 생체역학 분리를 결합한 하체 특화 루틴. [C02 Claude 검증 2026-11-04] Schoenfeld 등(2019)은 볼륨 동일 시 빈도 효과가 유의하지 않다고 결론지었으므로 '주 2회'는 하체 18세트를 두 세션에 나누기 위한 실용적 배치로 해석한다. [C02 Claude 검증 2026-11-04 · D6] 코디네이터(Fable D6) 결정 반영: 대상이 '초~중급'이므로 전 종목 RIR을 2 이상으로 통일(레그 익스텐션·레그컬의 RIR 1 → 2). 프리웨이트 복합 운동(백스쿼트·RDL·벤치프레스 등)은 수준과 무관하게 RIR ≥ 2를 유지하고, 중급(3대 운동 자세 체크 통과자)에 한해 레그 익스텐션·레그컬·카프레이즈·힙 어브덕션 같은 머신 고립 운동만 3주 차 RIR 1을 허용하며 초급은 RIR 2를 유지한다(§7.3에 수준별 필드가 없어 값은 RIR 2로 통일하고 중급 허용은 본 노트와 progression에만 기재). 근거: IUSCA(2021) Table 1 — 입문·초급은 실패 근접 없이도 충분한 근비대, 실패 훈련은 단관절·머신 운동에 한정 권고; ACSM(2009) — 입문 8~12RM 중강도, 중급부터 주기화된 강도 상승; Schoenfeld 등(2017) — 근비대 효과는 주간 세트 수에 의해 좌우되므로 RIR 1→2 조정이 자극을 크게 줄이지 않음.",
+  "reviewStatus": "claude_reviewed"
 }

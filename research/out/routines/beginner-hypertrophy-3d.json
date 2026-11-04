@@ -21,8 +21,8 @@
               "sets": "3-4",
               "reps": "8-12",
               "restSec": [
-                90,
-                120
+                120,
+                180
               ],
               "rir": 2
             },
@@ -149,10 +149,10 @@
             {
               "exerciseId": "conventional_deadlift",
               "sets": "3-4",
-              "reps": "8-12",
+              "reps": "6-10",
               "restSec": [
-                90,
-                120
+                120,
+                180
               ],
               "rir": 2
             },
@@ -178,7 +178,7 @@
             },
             {
               "exerciseId": "seated_row",
-              "sets": "3-4",
+              "sets": "3",
               "reps": "8-12",
               "restSec": [
                 90,
@@ -188,7 +188,7 @@
             },
             {
               "exerciseId": "shoulder_press",
-              "sets": "3",
+              "sets": "2",
               "reps": "10-15",
               "restSec": [
                 60,
@@ -222,8 +222,8 @@
               "sets": "3-4",
               "reps": "8-12",
               "restSec": [
-                90,
-                120
+                120,
+                180
               ],
               "rir": 2
             },
@@ -350,10 +350,10 @@
             {
               "exerciseId": "conventional_deadlift",
               "sets": "3-4",
-              "reps": "8-12",
+              "reps": "6-10",
               "restSec": [
-                90,
-                120
+                120,
+                180
               ],
               "rir": 2
             },
@@ -379,7 +379,7 @@
             },
             {
               "exerciseId": "seated_row",
-              "sets": "3-4",
+              "sets": "3",
               "reps": "8-12",
               "restSec": [
                 90,
@@ -389,7 +389,7 @@
             },
             {
               "exerciseId": "shoulder_press",
-              "sets": "3",
+              "sets": "2",
               "reps": "10-15",
               "restSec": [
                 60,
@@ -423,8 +423,8 @@
               "sets": "3-4",
               "reps": "8-12",
               "restSec": [
-                90,
-                120
+                120,
+                180
               ],
               "rir": 2
             },
@@ -551,10 +551,10 @@
             {
               "exerciseId": "conventional_deadlift",
               "sets": "3-4",
-              "reps": "8-12",
+              "reps": "6-10",
               "restSec": [
-                90,
-                120
+                120,
+                180
               ],
               "rir": 2
             },
@@ -580,7 +580,7 @@
             },
             {
               "exerciseId": "seated_row",
-              "sets": "3-4",
+              "sets": "3",
               "reps": "8-12",
               "restSec": [
                 90,
@@ -590,7 +590,7 @@
             },
             {
               "exerciseId": "shoulder_press",
-              "sets": "3",
+              "sets": "2",
               "reps": "10-15",
               "restSec": [
                 60,
@@ -624,8 +624,8 @@
               "sets": "3-4",
               "reps": "8-12",
               "restSec": [
-                90,
-                120
+                120,
+                180
               ],
               "rir": 3
             },
@@ -752,10 +752,10 @@
             {
               "exerciseId": "conventional_deadlift",
               "sets": "3-4",
-              "reps": "8-12",
+              "reps": "6-10",
               "restSec": [
-                90,
-                120
+                120,
+                180
               ],
               "rir": 3
             },
@@ -781,7 +781,7 @@
             },
             {
               "exerciseId": "seated_row",
-              "sets": "3-4",
+              "sets": "3",
               "reps": "8-12",
               "restSec": [
                 90,
@@ -791,7 +791,7 @@
             },
             {
               "exerciseId": "shoulder_press",
-              "sets": "3",
+              "sets": "2",
               "reps": "10-15",
               "restSec": [
                 60,
@@ -819,7 +819,8 @@
   "warmup": [
     "트레드밀 가벼운 걷기 5분 (시속 4.5~5.0km, 체온 및 심박수 상승)",
     "고관절·흉추·견관절 동적 가동성 스트레칭 5분 (암서클, 월드 그레이티스트 스트레치, 맨몸 스쿼트 10회)",
-    "첫 복합운동 본 세트 전 빈 봉 또는 50% 중량으로 워밍업 1~2세트 수행"
+    "첫 복합운동 본 세트 전 빈 봉 또는 50% 중량으로 워밍업 1~2세트 수행",
+    "3대 운동(백스쿼트·벤치프레스·컨벤셔널 데드리프트)은 빈 봉(20kg)으로 시작하고, 본 세트 전 파워랙 세이프티 핀(안전바) 높이와 스포터(또는 랙 내 수행)를 확인한다"
   ],
   "cooldown": [
     "트레드밀 저속 걷기 3~5분 (시속 3.5~4.0km, 심박수 안정화)",
@@ -830,8 +831,11 @@
     "src_schoenfeld_2017_volume",
     "src_schoenfeld_2019_freq",
     "src_iusca_2021_hypertrophy",
-    "src_acsm_2026_rt"
+    "src_acsm_2026_rt",
+    "src_acsm_2009_progression",
+    "src_nsca_2016_essentials",
+    "src_hales_2010_deadlift"
   ],
-  "consensusNotes": "Schoenfeld 등(2017, 2019)·IUSCA(2021)·ACSM 모두 근비대 핵심 동인을 주당 부위별 유효 세트 수(입문·초급 주 8~12세트, 점진적으로 10세트 이상)와 적정 반복 범위(8~12회, RIR 2~3)로 제시. 주간 총 볼륨이 같다면 주 2~3회 전신 분할이 회당 피로도를 낮춰 초보자 자세 유지에 유리함에 일치.",
-  "reviewStatus": "draft"
+  "consensusNotes": "Schoenfeld 등(2017, 2019)·IUSCA(2021)·ACSM 모두 근비대 핵심 동인을 주당 부위별 유효 세트 수(입문·초급 주 8~12세트, 점진적으로 10세트 이상)와 적정 반복 범위(8~12회, RIR 2~3)로 제시. 주간 총 볼륨이 같다면 주 2~3회 전신 분할이 회당 피로도를 낮춰 초보자 자세 유지에 유리함에 일치. [C02 Claude 검증 2026-11-04] exerciseId 참조 무결성·주간 볼륨·휴식·RIR·진행/디로드 규칙을 ACSM(2009)·NSCA 일반 권고와 대조해 통과. [C02 Claude 검증 2026-11-04 · D6] 코디네이터(Fable D6) 결정 반영: 초급(3~12개월) 경력자의 백스쿼트·컨벤셔널 데드리프트 세트 간 휴식을 120~180초, 벤치프레스는 90~120초로 상향하고 데드리프트 반복수를 6~10회(전 주차 RIR ≥ 2)로 조정. 근거: ACSM(2009) 포지션 스탠드는 다관절 핵심 운동에 2~3분(고강도 3~5분) 휴식과 입문자 8~12RM(6~10회×RIR 2 상당) 부하를 권고하고, NSCA Essentials(2016)는 구조적 다관절 운동의 기술 유지를 위해 충분한 세트 간 휴식을 요구하며, IUSCA(2021) Table 1은 다관절 운동 휴식 ≥2분과 '입문·초급은 실패 근접 불필요'를 명시함. Hales(2010)·Cholewicki 등(1991)은 피로 시 요추 중립 붕괴와 L4/L5 부하 증가를 지적하므로 데드리프트 고반복(>10회)을 피함. 세션 시간 유지를 위해 보조 머신 운동 세트만 축소(3대 운동 세트·슈퍼세트 변경 없음): seated_row 3-4→3; shoulder_press 2-3→2; shoulder_press 3→2-3. 3대 운동은 빈 봉(20kg) 시작·세이프티 핀/스포터 확인 큐를 warmup에 추가(마스터 §6.9).",
+  "reviewStatus": "claude_reviewed"
 }
