@@ -1,0 +1,246 @@
+{
+  "id": "hip_abduction",
+  "machineModel": "/models/equipment/hip_abduction.glb",
+  "rig": {
+    "movingParts": [
+      {
+        "node": "AbductionArm_L",
+        "type": "rotate",
+        "axis": [
+          0,
+          1,
+          0
+        ],
+        "range": [
+          5,
+          42
+        ],
+        "noteKo": "`rotate` Y `+5° → +42°`"
+      },
+      {
+        "node": "AbductionArm_R",
+        "type": "rotate",
+        "axis": [
+          0,
+          1,
+          0
+        ],
+        "range": [
+          -5,
+          -42
+        ],
+        "noteKo": "`rotate` Y `-5° → -42°`"
+      },
+      {
+        "node": "WeightStackPlate",
+        "type": "translate",
+        "axis": [
+          0,
+          1,
+          0
+        ],
+        "range": [
+          0,
+          0.22
+        ],
+        "noteKo": "`translate` Y `0 → 0.22m`"
+      }
+    ]
+  },
+  "avatar": {
+    "basePose": "seated_upright",
+    "anchors": {
+      "pelvis": "SeatAnchor",
+      "spineLower": "SeatAnchor",
+      "leftFoot": "FootPeg_L",
+      "rightFoot": "FootPeg_R",
+      "leftHand": "SideHandle_L",
+      "rightHand": "SideHandle_R"
+    },
+    "ik": [
+      "leftLeg",
+      "rightLeg",
+      "leftArm",
+      "rightArm",
+      "spine"
+    ],
+    "keyAngles": [
+      {
+        "joint": "hipAbduction",
+        "from": 5,
+        "to": 42
+      },
+      {
+        "joint": "hip",
+        "from": 85,
+        "to": 85
+      },
+      {
+        "joint": "knee",
+        "from": 90,
+        "to": 90
+      }
+    ],
+    "keyAnglesKo": "고관절 외전 `5°(시작) → 42°(최대 수축)`, 고관절 굴곡 `85°`, 무릎 굴곡 `90°`."
+  },
+  "phases": [
+    {
+      "name": "setup",
+      "captionKo": "무릎 바깥을 패드에 대고 상체를 세워요",
+      "t": [
+        0,
+        0
+      ],
+      "role": "setup",
+      "cueKo": "무릎 패드가 바깥쪽을 향하도록(무릎 바깥쪽이 패드에 닿도록) 방향을 맞추고 시트에 깊숙이 앉아 다리를 모은 상태로 시작 각도 레버를 고정한다 / 등받이에 엉덩이와 허리를 붙이고 발판에 양발을 평평하게 올린 뒤 양옆 손잡이를 잡는다 / 어깨에 힘을 빼고 복부에 가볍게 힘을 주어 골반을 안정시킨다"
+    },
+    {
+      "name": "concentric",
+      "captionKo": "1.5초 동안 다리를 벌려요 (내쉬기)",
+      "t": [
+        0,
+        1
+      ],
+      "durationSec": 1.5,
+      "breath": "out",
+      "role": "concentric",
+      "cueKo": "숨을 내쉬며 발이 아닌 무릎 바깥쪽으로 패드를 밀어내듯 1.5초 동안 다리를 양옆으로 넓게 벌린다"
+    },
+    {
+      "name": "peak",
+      "captionKo": "최대 지점 0.5초",
+      "t": [
+        1,
+        1
+      ],
+      "durationSec": 0.5,
+      "breath": "hold",
+      "role": "pause",
+      "cueKo": "최대로 벌린 지점에서 엉덩이 옆쪽(중둔근)이 단단해지는 것을 느끼며 0.5~1초간 멈춘다"
+    },
+    {
+      "name": "eccentric",
+      "captionKo": "3초간 천천히 모아요 (들이마시기)",
+      "t": [
+        1,
+        0
+      ],
+      "durationSec": 3,
+      "breath": "in",
+      "role": "eccentric",
+      "cueKo": "숨을 들이마시며 원판이 쾅 닫히지 않도록 엉덩이 옆쪽 힘으로 버티며 3초간 천천히 다리를 모은다"
+    }
+  ],
+  "muscleHighlight": {
+    "primary": [
+      "gluteus_medius",
+      "gluteus_minimus"
+    ],
+    "secondary": [
+      "tensor_fasciae_latae",
+      "gluteus_maximus"
+    ]
+  },
+  "mistakes": [
+    {
+      "id": "excessive_torso_lean_hip_lift",
+      "labelKo": "상체를 앞으로 과도하게 숙이거나 엉덩이를 시트에서 띄워…",
+      "poseDelta": {
+        "thoracicFlexionDeg": 35,
+        "pelvisLiftM": 0.06,
+        "bounce": 1
+      },
+      "mistakeKo": "상체를 앞으로 과도하게 숙이거나 엉덩이를 시트에서 띄워 반동으로 벌린다",
+      "fixKo": "등받이에 엉덩이와 등을 붙이거나 골반만 살짝 세운 중립 자세를 고정하고 반동 없이 수행한다",
+      "phase": "concentric"
+    },
+    {
+      "id": "slamming_stack_on_return",
+      "labelKo": "다리를 모을 때 힘을 탁 풀어 기구 힘에 의해 다리가…",
+      "poseDelta": {
+        "speedFactor": 1
+      },
+      "mistakeKo": "다리를 모을 때 힘을 탁 풀어 기구 힘에 의해 다리가 빠르게 닫힌다",
+      "fixKo": "모으는 구간(이완)에서도 3초간 천천히 버티며 원판이 살짝 닿기 직전에 다시 벌린다",
+      "phase": "eccentric"
+    }
+  ],
+  "camera": {
+    "demo": [
+      {
+        "pos": [
+          2.2,
+          1.4,
+          1.6
+        ],
+        "target": "SeatAnchor",
+        "fov": 45
+      }
+    ],
+    "experience": "third_person_side"
+  },
+  "experience": {
+    "inputs": [
+      "hold",
+      "drag"
+    ],
+    "tempo": {
+      "concentric": 1.5,
+      "pause": 0.5,
+      "eccentric": 3
+    },
+    "defaultSets": 2,
+    "defaultReps": 12,
+    "loadOptionsKg": [
+      10,
+      15,
+      20,
+      25,
+      30,
+      40
+    ],
+    "beginnerLoadKg": 20,
+    "restSec": 45,
+    "loadKind": "pin_stack",
+    "loadUnit": "kg",
+    "loadGuideKo": "최대 지점에서 1초 멈출 수 있는 무게(20~35kg, 고반복 자극 권장)"
+  },
+  "nameKo": "힙 어브덕션 머신 (아웃타이)",
+  "nameEn": "Seated Hip Abduction Machine",
+  "zone": "lower",
+  "category": "machine",
+  "equipmentType": "selectorized_dual_hip_machine",
+  "difficulty": "beginner",
+  "movement": "rep",
+  "trainerId": "trainer_lower",
+  "research": {
+    "setup": [
+      "무릎 패드가 바깥쪽을 향하도록(무릎 바깥쪽이 패드에 닿도록) 방향을 맞추고 시트에 깊숙이 앉아 다리를 모은 상태로 시작 각도 레버를 고정한다",
+      "등받이에 엉덩이와 허리를 붙이고 발판에 양발을 평평하게 올린 뒤 양옆 손잡이를 잡는다",
+      "어깨에 힘을 빼고 복부에 가볍게 힘을 주어 골반을 안정시킨다"
+    ],
+    "safety": [
+      "시작 레버를 풀거나 잠글 때는 다리에 힘을 살짝 준 상태에서 레버를 당겨 관절에 급격한 충격이 가지 않게 한다",
+      "무릎 안쪽·바깥쪽 패드를 180도 회전시키면 한 기구에서 힙 어브덕션(벌리기)과 힙 어덕션(모으기)을 모두 수행할 수 있다"
+    ],
+    "beginnerPrescription": {
+      "sets": "3",
+      "reps": "15-20",
+      "restSec": [
+        45,
+        60
+      ],
+      "rir": 3,
+      "loadGuideKo": "최대 지점에서 1초 멈출 수 있는 무게(20~35kg, 고반복 자극 권장)"
+    },
+    "consensusNotes": "Life Fitness·Technogym 매뉴얼과 ACE·NASM 모두 시티드 힙 어브덕션이 중둔근·소둔근 및 대둔근 상부 섬유 강화와 스쿼트 시 무릎 내반(Knee Valgus) 예방에 효과적임에 일치. 등받이에 등을 붙인 기본 자세를 초보자 표준으로 채택."
+  },
+  "sources": [
+    "src_lifefitness_manual",
+    "src_technogym_manual",
+    "src_ace_exercise_lib",
+    "src_nasm_opt_guide"
+  ],
+  "reviewStatus": "draft",
+  "generatedBy": "web/scripts/build-sim-specs.ts"
+}

@@ -1,0 +1,251 @@
+{
+  "id": "hack_squat",
+  "machineModel": "/models/equipment/hack_squat.glb",
+  "rig": {
+    "movingParts": [
+      {
+        "node": "HackSled",
+        "type": "translate",
+        "axis": [
+          0,
+          -0.7,
+          0.7
+        ],
+        "range": [
+          0,
+          0.58
+        ],
+        "noteKo": "`translate` axis `[0, -0.7, 0.7]`, range `[0, 0.58]`"
+      },
+      {
+        "node": "SafetyHandle_L",
+        "type": "rotate",
+        "axis": [
+          1,
+          0,
+          0
+        ],
+        "range": [
+          -25,
+          25
+        ],
+        "noteKo": "`rotate` ±25°"
+      },
+      {
+        "node": "SafetyHandle_R",
+        "type": "rotate",
+        "axis": [
+          1,
+          0,
+          0
+        ],
+        "range": [
+          -25,
+          25
+        ],
+        "noteKo": "`rotate` ±25°"
+      }
+    ]
+  },
+  "avatar": {
+    "basePose": "standing_hack_sled",
+    "anchors": {
+      "pelvis": "HackSledAnchor",
+      "spineUpper": "HackSledAnchor",
+      "leftFoot": "FixedPlatform_L",
+      "rightFoot": "FixedPlatform_R",
+      "leftHand": "SafetyGrip_L",
+      "rightHand": "SafetyGrip_R"
+    },
+    "ik": [
+      "leftLeg",
+      "rightLeg",
+      "leftArm",
+      "rightArm",
+      "spine"
+    ],
+    "keyAngles": [
+      {
+        "joint": "knee",
+        "from": 10,
+        "to": 95
+      },
+      {
+        "joint": "hip",
+        "from": 25,
+        "to": 100
+      }
+    ],
+    "keyAnglesKo": "무릎 굴곡 `10°(상단) → 95°(하단)`, 고관절 굴곡 `25° → 100°`."
+  },
+  "phases": [
+    {
+      "name": "setup",
+      "captionKo": "등과 엉덩이를 패드에, 발은 발판 중앙",
+      "t": [
+        0,
+        0
+      ],
+      "role": "setup",
+      "cueKo": "등받이에 엉덩이와 등을 빈틈없이 붙이고 양쪽 어깨를 어깨 패드 아래에 단단히 밀착시킨다 / 양발을 넓은 발판 중앙(또는 살짝 위쪽)에 어깨너비로 두고 발끝을 10~15도 바깥쪽으로 벌린다 / 다리를 살짝 펴서 양옆의 세이프티 스토퍼(안전 레버)를 안쪽/바깥쪽으로 당겨 해제하고 손잡이를 잡는다"
+    },
+    {
+      "name": "eccentric",
+      "captionKo": "3초간 천천히 내려가요 (들이마시기)",
+      "t": [
+        0,
+        1
+      ],
+      "durationSec": 3,
+      "breath": "in",
+      "role": "eccentric",
+      "cueKo": "숨을 들이마시며 등과 엉덩이를 등받이에 붙인 채 무릎이 약 90도가 될 때까지 3초간 천천히 내려간다"
+    },
+    {
+      "name": "bottom",
+      "captionKo": "무릎 약 90~95도에서 0.5초",
+      "t": [
+        1,
+        1
+      ],
+      "durationSec": 0.5,
+      "breath": "hold",
+      "role": "pause",
+      "cueKo": "하단에서 뒤꿈치가 발판에서 뜨지 않게 유지하며 0.5초간 정지한다"
+    },
+    {
+      "name": "concentric",
+      "captionKo": "발 전체로 1.5초 밀어요 (내쉬기)",
+      "t": [
+        1,
+        0
+      ],
+      "durationSec": 1.5,
+      "breath": "out",
+      "role": "concentric",
+      "cueKo": "발바닥 전체로 발판을 강하게 밀어 올리되 상단에서 무릎을 완전히 잠그지 않고 1.5초간 올라오며 숨을 내쉰다"
+    }
+  ],
+  "muscleHighlight": {
+    "primary": [
+      "quadriceps",
+      "gluteus_maximus"
+    ],
+    "secondary": [
+      "hamstrings",
+      "adductors",
+      "core_stabilizers"
+    ]
+  },
+  "mistakes": [
+    {
+      "id": "heels_lifting_feet_too_low",
+      "labelKo": "발을 발판 너무 아래에 두어 내려갈 때 뒤꿈치가 들리고…",
+      "poseDelta": {
+        "footForwardM": 0.06,
+        "heelLiftM": 0.04
+      },
+      "mistakeKo": "발을 발판 너무 아래에 두어 내려갈 때 뒤꿈치가 들리고 무릎 앞쪽에 과부하가 걸린다",
+      "fixKo": "발을 발판 중앙~약간 위쪽으로 옮겨 하단에서도 발바닥 전체가 발판에 붙어 있게 한다",
+      "phase": "setup"
+    },
+    {
+      "id": "hips_lifting_off_pad",
+      "labelKo": "내려갈 때 허리가 뜨거나 상단에서 무릎을 튕기듯 완전히…",
+      "poseDelta": {
+        "pelvisLiftM": 0.07,
+        "bounce": 1
+      },
+      "mistakeKo": "내려갈 때 허리가 뜨거나 상단에서 무릎을 튕기듯 완전히 편다",
+      "fixKo": "복압을 유지해 등 전체를 등받이에 밀착시키고 상단에서는 무릎을 살짝 구부린 상태로 멈춘다",
+      "phase": "bottom"
+    }
+  ],
+  "camera": {
+    "demo": [
+      {
+        "pos": [
+          2.4,
+          1.5,
+          2
+        ],
+        "target": "HackSledAnchor",
+        "fov": 45
+      },
+      {
+        "pos": [
+          2.2,
+          1,
+          1.8
+        ],
+        "target": "HackSledAnchor",
+        "fov": 45,
+        "phase": "bottom"
+      }
+    ],
+    "experience": "third_person_side"
+  },
+  "experience": {
+    "inputs": [
+      "hold",
+      "drag"
+    ],
+    "tempo": {
+      "concentric": 1.5,
+      "pause": 0.5,
+      "eccentric": 3
+    },
+    "defaultSets": 2,
+    "defaultReps": 10,
+    "loadOptionsKg": [
+      20,
+      40,
+      60,
+      80,
+      100
+    ],
+    "beginnerLoadKg": 40,
+    "restSec": 90,
+    "loadKind": "plate_sled",
+    "loadUnit": "kg",
+    "loadGuideKo": "원판 없이 빈 슬레드 무게로 먼저 12회 연습 후 점진적 추가"
+  },
+  "nameKo": "핵 스쿼트 머신",
+  "nameEn": "Hack Squat Machine",
+  "zone": "lower",
+  "category": "machine",
+  "equipmentType": "plate_loaded_linear_hack_squat",
+  "difficulty": "beginner",
+  "movement": "rep",
+  "trainerId": "trainer_lower",
+  "research": {
+    "setup": [
+      "등받이에 엉덩이와 등을 빈틈없이 붙이고 양쪽 어깨를 어깨 패드 아래에 단단히 밀착시킨다",
+      "양발을 넓은 발판 중앙(또는 살짝 위쪽)에 어깨너비로 두고 발끝을 10~15도 바깥쪽으로 벌린다",
+      "다리를 살짝 펴서 양옆의 세이프티 스토퍼(안전 레버)를 안쪽/바깥쪽으로 당겨 해제하고 손잡이를 잡는다"
+    ],
+    "safety": [
+      "세트 종료 후 반드시 세이프티 레버를 끝까지 걸고 슬레드가 안전 걸이에 얹힌 것을 확인한 뒤 어깨를 뺀다",
+      "기구 하단 고정 안전 스토퍼(Bottom Stop) 핀을 자신의 가동범위에 맞게 미리 꽂아 둔다"
+    ],
+    "beginnerPrescription": {
+      "sets": "3",
+      "reps": "10-12",
+      "restSec": [
+        90,
+        120
+      ],
+      "rir": 3,
+      "loadGuideKo": "원판 없이 빈 슬레드 무게로 먼저 12회 연습 후 점진적 추가"
+    },
+    "consensusNotes": "NSCA·ACE·Hammer Strength 매뉴얼 모두 핵 스쿼트가 등받이 지지로 척추 전단력을 줄이면서 대퇴사두근·둔근에 높은 부하를 제공함을 확인. 뒤꿈치 들림 방지를 위한 발판 중단 이상 배치와 상단 무릎 소프트 락을 표준으로 채택."
+  },
+  "sources": [
+    "src_nsca_2016_essentials",
+    "src_ace_exercise_lib",
+    "src_lifefitness_manual",
+    "src_hammer_strength_manual"
+  ],
+  "reviewStatus": "draft",
+  "generatedBy": "web/scripts/build-sim-specs.ts"
+}

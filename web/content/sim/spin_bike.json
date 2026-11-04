@@ -1,0 +1,212 @@
+{
+  "id": "spin_bike",
+  "machineModel": "/models/equipment/spin_bike.glb",
+  "rig": {
+    "movingParts": [
+      {
+        "node": "CrankAxle",
+        "type": "rotate",
+        "axis": [
+          1,
+          0,
+          0
+        ],
+        "range": [
+          0,
+          360
+        ],
+        "noteKo": "`rotate` X축"
+      },
+      {
+        "node": "Flywheel",
+        "type": "rotate",
+        "axis": [
+          1,
+          0,
+          0
+        ],
+        "range": [
+          0,
+          1080
+        ],
+        "noteKo": "크랭크 3배속"
+      }
+    ],
+    "adjustable": [
+      {
+        "node": "BrakeKnob",
+        "noteKo": "`translate` Y 정지 동작"
+      }
+    ]
+  },
+  "avatar": {
+    "basePose": "cycling_upright",
+    "anchors": {
+      "pelvis": "SpinSaddleAnchor",
+      "leftFoot": "CagePedal_L",
+      "rightFoot": "CagePedal_R",
+      "leftHand": "AeroBar_L",
+      "rightHand": "AeroBar_R"
+    },
+    "ik": [
+      "leftLeg",
+      "rightLeg",
+      "leftArm",
+      "rightArm"
+    ],
+    "keyAngles": [
+      {
+        "joint": "knee",
+        "from": 12,
+        "to": 108
+      },
+      {
+        "joint": "trunkLean",
+        "from": 30,
+        "to": 30
+      },
+      {
+        "joint": "elbow",
+        "from": 25,
+        "to": 25
+      }
+    ],
+    "keyAnglesKo": "무릎 굴곡 `12°(6시) ↔ 108°(12시)`, 몸통 전경사 `30°`, 팔꿈치 굴곡 `25°`."
+  },
+  "phases": [
+    {
+      "name": "setup",
+      "captionKo": "안장·핸들을 맞추고 케이지에 발을 고정",
+      "t": [
+        0,
+        0
+      ],
+      "role": "setup",
+      "cueKo": "바이크 옆에 서서 안장 높이를 골반 뼈 높이에 맞추고, 안장 앞코에서 핸들바까지의 거리가 팔꿈치~손끝 길이 정도가 되도록 안장 앞뒤를 조절한다 / 초보자는 허리 부담을 줄이기 위해 핸들바 높이를 안장 높이보다 같거나 살짝 높게 설정한다 / 페달 케이지(스트랩)에 발을 넣고 조인 뒤 저항 다이얼(비상 브레이크 겸용) 위치를 확인한다"
+    },
+    {
+      "name": "continuous_spin",
+      "captionKo": "저항을 걸고 70~85 RPM, 엉덩이는 안정",
+      "t": [
+        0,
+        1
+      ],
+      "durationSec": 60,
+      "role": "stage",
+      "cycleSec": 0.8,
+      "cueKo": "엉덩이를 안장 뒤쪽 넓은 부분에 두고 코어에 힘을 준 채, 플라이휠에 약간의 저항이 걸린 상태에서 분당 70~90회(RPM)로 부드럽게 페달을 굴린다"
+    }
+  ],
+  "muscleHighlight": {
+    "primary": [
+      "quadriceps",
+      "gluteus_maximus",
+      "hamstrings",
+      "gastrocnemius"
+    ],
+    "secondary": [
+      "core_stabilizers",
+      "tibialis_anterior"
+    ]
+  },
+  "mistakes": [
+    {
+      "id": "zero_resistance_high_rpm_bounce",
+      "labelKo": "저항을 거의 0으로 풀어 놓고 다리만 빠르게 돌려 안장…",
+      "poseDelta": {
+        "pelvisBounceM": 0.05,
+        "speedFactor": 1
+      },
+      "mistakeKo": "저항을 거의 0으로 풀어 놓고 다리만 빠르게 돌려 안장 위에서 엉덩이가 위아래로 통통 튄다",
+      "fixKo": "저항 다이얼을 오른쪽(+)으로 돌려 발바닥에 적당한 무게감이 느껴지게 한 뒤 엉덩이가 흔들리지 않는 속도로 탄다",
+      "phase": "continuous_spin"
+    },
+    {
+      "id": "Sudden_pedal_stop_attempt",
+      "labelKo": "무거운 플라이휠이 돌아가는 상태에서 다리 힘으로 갑자기…",
+      "poseDelta": {
+        "suddenStop": 1
+      },
+      "mistakeKo": "무거운 플라이휠이 돌아가는 상태에서 다리 힘으로 갑자기 페달을 멈추려 해 무릎과 발목이 꺾인다",
+      "fixKo": "멈출 때는 다리에 힘을 빼지 말고 반드시 중앙의 빨간색 비상 브레이크 노브를 위에서 꾹 눌러 멈춘다",
+      "phase": "continuous_spin"
+    }
+  ],
+  "camera": {
+    "demo": [
+      {
+        "pos": [
+          2.6,
+          1.6,
+          2.2
+        ],
+        "target": "SpinSaddleAnchor",
+        "fov": 45
+      }
+    ],
+    "experience": "third_person_rear_quarter"
+  },
+  "experience": {
+    "inputs": [
+      "hold"
+    ],
+    "tempo": {
+      "concentric": 0.4,
+      "pause": 0,
+      "eccentric": 0.4
+    },
+    "defaultSets": 1,
+    "defaultReps": 75,
+    "loadOptionsKg": [
+      2,
+      3,
+      4,
+      5,
+      6,
+      7
+    ],
+    "beginnerLoadKg": 4,
+    "restSec": 0,
+    "loadKind": "cardio_level",
+    "loadUnit": "level",
+    "loadGuideKo": "엉덩이가 안장에서 튀지 않는 적정 저항 + RPE 5~7 중~중고강도 인터벌",
+    "cadencePerMin": 75
+  },
+  "nameKo": "스핀 바이크 (인도어 사이클)",
+  "nameEn": "Indoor Spin Bike",
+  "zone": "cardio",
+  "category": "cardio",
+  "equipmentType": "flywheel_spin_bike",
+  "difficulty": "beginner",
+  "movement": "cyclic",
+  "research": {
+    "setup": [
+      "바이크 옆에 서서 안장 높이를 골반 뼈 높이에 맞추고, 안장 앞코에서 핸들바까지의 거리가 팔꿈치~손끝 길이 정도가 되도록 안장 앞뒤를 조절한다",
+      "초보자는 허리 부담을 줄이기 위해 핸들바 높이를 안장 높이보다 같거나 살짝 높게 설정한다",
+      "페달 케이지(스트랩)에 발을 넣고 조인 뒤 저항 다이얼(비상 브레이크 겸용) 위치를 확인한다"
+    ],
+    "safety": [
+      "스핀 바이크는 플라이휠과 페달이 직결(고정 기어 방식이 많음)되어 있어 플라이휠이 도는 동안 페달도 함께 강제로 회전하므로 절대 회전 중 발을 빼거나 다리로 급제동하지 않는다",
+      "세트를 마치면 비상 브레이크 노브를 눌러 플라이휠이 완전히 멈춘 것을 확인한 뒤 내려온다"
+    ],
+    "beginnerPrescription": {
+      "sets": "1",
+      "reps": "15-25분 (안장 착석 페달링 기준, 70~85 RPM)",
+      "restSec": [
+        0,
+        0
+      ],
+      "rir": 3,
+      "loadGuideKo": "엉덩이가 안장에서 튀지 않는 적정 저항 + RPE 5~7 중~중고강도 인터벌"
+    },
+    "consensusNotes": "ACE·NASM·Life Fitness 인도어 사이클 가이드 모두 스핀 바이크의 가장 중요한 안전 수칙으로 ① 무저항 고속 페달링(안장 바운싱) 금지 ② 플라이휠 관성 급제동 시 비상 브레이크 노브(Emergency Push-Brake) 사용 ③ 초보자 핸들바 높이 상향 세팅을 제시."
+  },
+  "sources": [
+    "src_ace_exercise_lib",
+    "src_nasm_opt_guide",
+    "src_acsm_2026_rt",
+    "src_lifefitness_manual"
+  ],
+  "reviewStatus": "draft",
+  "generatedBy": "web/scripts/build-sim-specs.ts"
+}

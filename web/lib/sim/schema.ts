@@ -80,7 +80,7 @@ export const avatarSchema = z
      * cycling_recumbent | stepping | rowing_seated | standing_split
      */
     basePose: z.string().min(1),
-    anchors: z.record(z.enum(avatarAnchorKeys), z.string().min(1)),
+    anchors: z.partialRecord(z.enum(avatarAnchorKeys), z.string().min(1)),
     ik: z.array(ikChainSchema),
     /** 핵심 관절 각도(브레인스토밍 메모 → 수치). 리타깃·IK 폴벡터 참고용 */
     keyAngles: z.array(keyAngleSchema).optional(),
@@ -268,11 +268,30 @@ export const researchRefSchema = z
   })
   .strict();
 
+/** t로 움직이지 않지만 리그에 있어야 하는 조절 노드(세이프티 핀·시트 높이·안전 클립 등) */
+export const adjustablePartSchema = z
+  .object({
+    node: z.string().min(1),
+    noteKo: z.string().optional(),
+  })
+  .strict();
+
+/**
+ * 카메라 target이 리그 노드가 아닐 때 쓰는 가상 노드 이름.
+ * Codex는 이 값을 아바타 골반 본 위치로 해석한다.
+ */
+export const VIRTUAL_CAMERA_TARGET_PELVIS = "AvatarPelvis";
+
 export const simSpecSchema = z
   .object({
     id: z.string().regex(/^[a-z0-9_]+$/),
     machineModel: z.string().startsWith("/models/equipment/"),
-    rig: z.object({ movingParts: z.array(movingPartSchema).min(1) }).strict(),
+    rig: z
+      .object({
+        movingParts: z.array(movingPartSchema).min(1),
+        adjustable: z.array(adjustablePartSchema).optional(),
+      })
+      .strict(),
     avatar: avatarSchema,
     phases: z.array(simPhaseSchema).min(2),
     muscleHighlight: muscleHighlightSchema,

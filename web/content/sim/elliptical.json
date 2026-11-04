@@ -1,0 +1,235 @@
+{
+  "id": "elliptical",
+  "machineModel": "/models/equipment/elliptical.glb",
+  "rig": {
+    "movingParts": [
+      {
+        "node": "Pedal_L",
+        "type": "rotate",
+        "axis": [
+          1,
+          0,
+          0
+        ],
+        "range": [
+          0,
+          360
+        ],
+        "noteKo": "타원 궤적을 크랭크 회전으로 근사"
+      },
+      {
+        "node": "Pedal_R",
+        "type": "rotate",
+        "axis": [
+          1,
+          0,
+          0
+        ],
+        "range": [
+          180,
+          540
+        ],
+        "noteKo": "180° 위상차"
+      },
+      {
+        "node": "SwingArm_L",
+        "type": "rotate",
+        "axis": [
+          1,
+          0,
+          0
+        ],
+        "range": [
+          -22,
+          22
+        ],
+        "noteKo": "`rotate` X축 `±22°`"
+      },
+      {
+        "node": "SwingArm_R",
+        "type": "rotate",
+        "axis": [
+          1,
+          0,
+          0
+        ],
+        "range": [
+          -22,
+          22
+        ],
+        "noteKo": "`rotate` X축 `±22°`"
+      }
+    ]
+  },
+  "avatar": {
+    "basePose": "standing_stride",
+    "anchors": {
+      "leftFoot": "Pedal_L",
+      "rightFoot": "Pedal_R",
+      "leftHand": "SwingHandle_L",
+      "rightHand": "SwingHandle_R"
+    },
+    "ik": [
+      "leftLeg",
+      "rightLeg",
+      "leftArm",
+      "rightArm"
+    ],
+    "keyAngles": [
+      {
+        "joint": "knee",
+        "from": 20,
+        "to": 65
+      },
+      {
+        "joint": "hip",
+        "from": 15,
+        "to": 50
+      },
+      {
+        "joint": "trunkLean",
+        "from": 5,
+        "to": 5
+      }
+    ],
+    "keyAnglesKo": "무릎 굴곡 `20° ↔ 65°`, 고관절 굴곡 `15° ↔ 50°`, 몸통 직립(`전경사 5°`)."
+  },
+  "phases": [
+    {
+      "name": "setup",
+      "captionKo": "페달에 발 전체를 올리고 손잡이를 가볍게",
+      "t": [
+        0,
+        0
+      ],
+      "role": "setup",
+      "cueKo": "양쪽 페달 중 가장 낮은 위치에 있는 페달을 먼저 확인하고 고정 손잡이를 잡은 채 낮은 페달부터 한 발씩 올라선다 / 발판 앞쪽 테두리에 발이 닿도록 평평하게 서고 시선을 정면 콘솔에 둔다 / 양손으로 움직이는 상체 핸들바(Moving Handlebars)를 가볍게 잡고 천천히 페달을 밟아 전원을 켠다"
+    },
+    {
+      "name": "continuous_stride",
+      "captionKo": "발뒤꿈치를 붙인 채 부드럽게 스트라이드",
+      "t": [
+        0,
+        1
+      ],
+      "durationSec": 60,
+      "role": "stage",
+      "cycleSec": 1.1,
+      "cueKo": "상체를 곧게 세우고 발뒤꿈치가 페달에서 뜨지 않게 발바닥 전체로 타원형 궤적을 부드럽게 밟으며, 다리와 반대쪽 팔 핸들을 리드미컬하게 밀고 당긴다"
+    }
+  ],
+  "muscleHighlight": {
+    "primary": [
+      "quadriceps",
+      "gluteus_maximus",
+      "hamstrings"
+    ],
+    "secondary": [
+      "pectoralis_major",
+      "latissimus_dorsi",
+      "deltoids",
+      "core_stabilizers"
+    ]
+  },
+  "mistakes": [
+    {
+      "id": "heels_lifting_toe_pushing",
+      "labelKo": "뒤꿈치를 계속 들고 발끝으로만 페달을 밟아 종아리가 쉽게…",
+      "poseDelta": {
+        "anklePlantarflexionDeg": 25,
+        "heelLiftM": 0.06
+      },
+      "mistakeKo": "뒤꿈치를 계속 들고 발끝으로만 페달을 밟아 종아리가 쉽게 뭉치고 발가락이 저린다",
+      "fixKo": "엉덩이를 살짝 뒤로 앉는 느낌으로 발뒤꿈치를 페달에 붙이고 허벅지와 둔근으로 밟는다",
+      "phase": "continuous_stride"
+    },
+    {
+      "id": "slouching_on_console",
+      "labelKo": "고정 손잡이나 콘솔 위에 상체 체중을 기대어 등을…",
+      "poseDelta": {
+        "thoracicFlexionDeg": 25,
+        "handrailLeanDeg": 15
+      },
+      "mistakeKo": "고정 손잡이나 콘솔 위에 상체 체중을 기대어 등을 구부정하게 숙인다",
+      "fixKo": "가슴을 펴고 복부에 힘을 주어 척추를 수직으로 세운 채 상체 핸들도 함께 당기고 민다",
+      "phase": "continuous_stride"
+    }
+  ],
+  "camera": {
+    "demo": [
+      {
+        "pos": [
+          2.6,
+          1.6,
+          2.2
+        ],
+        "target": "AvatarPelvis",
+        "fov": 45
+      }
+    ],
+    "experience": "third_person_rear_quarter"
+  },
+  "experience": {
+    "inputs": [
+      "hold"
+    ],
+    "tempo": {
+      "concentric": 0.55,
+      "pause": 0,
+      "eccentric": 0.55
+    },
+    "defaultSets": 1,
+    "defaultReps": 55,
+    "loadOptionsKg": [
+      2,
+      3,
+      4,
+      5,
+      6,
+      7
+    ],
+    "beginnerLoadKg": 4,
+    "restSec": 0,
+    "loadKind": "cardio_level",
+    "loadUnit": "level",
+    "loadGuideKo": "RPE 5~6 (숨이 적당히 차면서 옆 사람과 짧은 대화가 가능한 저항 강도)",
+    "cadencePerMin": 55
+  },
+  "nameKo": "일립티컬 트레이너 (크로스 트레이너)",
+  "nameEn": "Elliptical Trainer",
+  "zone": "cardio",
+  "category": "cardio",
+  "equipmentType": "elliptical_cross_trainer",
+  "difficulty": "beginner",
+  "movement": "cyclic",
+  "research": {
+    "setup": [
+      "양쪽 페달 중 가장 낮은 위치에 있는 페달을 먼저 확인하고 고정 손잡이를 잡은 채 낮은 페달부터 한 발씩 올라선다",
+      "발판 앞쪽 테두리에 발이 닿도록 평평하게 서고 시선을 정면 콘솔에 둔다",
+      "양손으로 움직이는 상체 핸들바(Moving Handlebars)를 가볍게 잡고 천천히 페달을 밟아 전원을 켠다"
+    ],
+    "safety": [
+      "페달이 멈추지 않은 상태에서 올라타거나 내려오면 페달이 회전하며 정강이를 부딪힐 수 있으므로 완전히 멈춘 뒤 고정 손잡이를 잡고 내린다",
+      "무릎이나 발목 충격이 거의 없는 저충격(Low-Impact) 유산소 기구이므로 과체중이나 관절이 약한 입문자에게 특히 안전하다"
+    ],
+    "beginnerPrescription": {
+      "sets": "1",
+      "reps": "20-30분 (저항 레벨 3~6, 분당 50~60 스트라이드)",
+      "restSec": [
+        0,
+        0
+      ],
+      "rir": 3,
+      "loadGuideKo": "RPE 5~6 (숨이 적당히 차면서 옆 사람과 짧은 대화가 가능한 저항 강도)"
+    },
+    "consensusNotes": "NASM·ACSM·Life Fitness·Technogym 모두 일립티컬이 관절 충격이 적은 전신 유산소 기구임을 강조하며, ① 뒤꿈치 페달 밀착(발가락 저림 방지) ② 콘솔 기대기 금지(직립 자세) ③ 상·하체 교차 밀기/당기기를 표준 큐로 제시."
+  },
+  "sources": [
+    "src_nasm_opt_guide",
+    "src_acsm_2026_rt",
+    "src_lifefitness_manual",
+    "src_technogym_manual"
+  ],
+  "reviewStatus": "draft",
+  "generatedBy": "web/scripts/build-sim-specs.ts"
+}

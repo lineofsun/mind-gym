@@ -38,4 +38,10 @@ export {
 } from "./schema";
 
 export { FALLBACK_SIM_SPEC } from "./fallback-spec";
+export {
+  getSimSpec,
+  hasSimSpec,
+  listSimSpecIds,
+  type SimSpecId,
+} from "./spec-registry";
 export { useMachineSimulator } from "./use-machine-simulator";

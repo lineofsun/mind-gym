@@ -1,0 +1,240 @@
+{
+  "id": "pec_deck",
+  "machineModel": "/models/equipment/pec_deck.glb",
+  "rig": {
+    "movingParts": [
+      {
+        "node": "FlyArm_L",
+        "type": "rotate",
+        "axis": [
+          0,
+          1,
+          0
+        ],
+        "range": [
+          5,
+          -75
+        ],
+        "noteKo": "`rotate` Y `+5° → -75°`"
+      },
+      {
+        "node": "FlyArm_R",
+        "type": "rotate",
+        "axis": [
+          0,
+          1,
+          0
+        ],
+        "range": [
+          -5,
+          75
+        ],
+        "noteKo": "`rotate` Y `-5° → +75°`"
+      },
+      {
+        "node": "WeightStackPlate",
+        "type": "translate",
+        "axis": [
+          0,
+          1,
+          0
+        ],
+        "range": [
+          0,
+          0.28
+        ],
+        "noteKo": "`translate` Y `0 → 0.28m`"
+      }
+    ]
+  },
+  "avatar": {
+    "basePose": "seated_upright",
+    "anchors": {
+      "pelvis": "BackrestAnchor",
+      "spineUpper": "BackrestAnchor",
+      "leftFoot": "FloorFoot_L",
+      "rightFoot": "FloorFoot_R",
+      "leftHand": "FlyHandle_L",
+      "rightHand": "FlyHandle_R"
+    },
+    "ik": [
+      "leftLeg",
+      "rightLeg",
+      "leftArm",
+      "rightArm",
+      "spine"
+    ],
+    "keyAngles": [
+      {
+        "joint": "shoulderHorizontalAdduction",
+        "from": -5,
+        "to": 75
+      },
+      {
+        "joint": "elbow",
+        "from": 15,
+        "to": 15
+      }
+    ],
+    "keyAnglesKo": "어깨 수평 내전 `-5°(시작) → +75°(정점)`, 팔꿈치 굴곡 `15°` 고정."
+  },
+  "phases": [
+    {
+      "name": "setup",
+      "captionKo": "팔꿈치를 살짝 굽혀 핸들을 어깨 높이에",
+      "t": [
+        0,
+        0
+      ],
+      "role": "setup",
+      "cueKo": "가슴 운동(펙덱 플라이) 시 등받이에 등을 대고 앉아 손잡이가 가슴 중앙(어깨보다 살짝 아래) 높이에 오도록 시트를 조절한다 / 양쪽 암(Arm)의 상단 각도 조절 핀을 조정해 앉았을 때 손잡이가 몸통 옆선(또는 살짝 뒤, 어깨가 불편하지 않은 범위)에 오게 맞춘다 / 견갑골을 뒤로 모아 내리고 팔꿈치를 약 10~15도 살짝 구부려 고정한 상태로 손잡이를 잡는다(후면 어깨 운동 시에는 반대로 가슴을 패드에 대고 앉아 바깥쪽으로 벌린다)"
+    },
+    {
+      "name": "concentric",
+      "captionKo": "큰 원호로 가슴 앞에서 1.5초 모아요 (내쉬기)",
+      "t": [
+        0,
+        1
+      ],
+      "durationSec": 1.5,
+      "breath": "out",
+      "role": "concentric",
+      "cueKo": "숨을 내쉬며 팔꿈치 각도를 고정한 채 큰 나무를 안아주듯 큰 원을 그리며 가슴 앞에서 양손을 1.5초간 모은다"
+    },
+    {
+      "name": "peak",
+      "captionKo": "가슴 수축 0.5초 유지",
+      "t": [
+        1,
+        1
+      ],
+      "durationSec": 0.5,
+      "breath": "hold",
+      "role": "pause",
+      "cueKo": "양쪽 손잡이가 가슴 중앙 앞에서 만난 지점에서 가슴 안쪽을 0.5~1초간 지그시 조인다"
+    },
+    {
+      "name": "eccentric",
+      "captionKo": "3초간 천천히 열어요, 몸통 선까지만 (들이마시기)",
+      "t": [
+        1,
+        0
+      ],
+      "durationSec": 3,
+      "breath": "in",
+      "role": "eccentric",
+      "cueKo": "숨을 들이마시며 가슴이 넓게 펴지는 것을 느끼면서 손잡이가 어깨선 부근에 올 때까지 3초간 천천히 벌린다"
+    }
+  ],
+  "muscleHighlight": {
+    "primary": [
+      "pectoralis_major",
+      "anterior_deltoid"
+    ],
+    "secondary": [
+      "serratus_anterior",
+      "biceps_brachii",
+      "posterior_deltoid"
+    ]
+  },
+  "mistakes": [
+    {
+      "id": "overstretching_past_torso",
+      "labelKo": "시작 위치를 등 뒤로 너무 깊게 설정해 이완할 때 어깨…",
+      "poseDelta": {
+        "overStretchDeg": 15
+      },
+      "mistakeKo": "시작 위치를 등 뒤로 너무 깊게 설정해 이완할 때 어깨 관절 앞쪽이 과도하게 꺾인다",
+      "fixKo": "시작 각도 핀을 한두 칸 앞으로 조정해 팔이 몸통 수평선(또는 가벼운 스트레칭 범위)까지만 벌어지게 제한한다",
+      "phase": "setup"
+    },
+    {
+      "id": "bending_elbows_into_press",
+      "labelKo": "모을 때 팔꿈치를 크게 접어 플라이가 아닌 프레스처럼 팔…",
+      "poseDelta": {
+        "elbowFlexionDeg": 70
+      },
+      "mistakeKo": "모을 때 팔꿈치를 크게 접어 플라이가 아닌 프레스처럼 팔 힘으로 민다",
+      "fixKo": "팔꿈치는 약 10~15도만 살짝 구부린 각도를 처음부터 끝까지 그대로 유지하며 원호로 모은다",
+      "phase": "peak"
+    }
+  ],
+  "camera": {
+    "demo": [
+      {
+        "pos": [
+          2.2,
+          1.4,
+          1.6
+        ],
+        "target": "BackrestAnchor",
+        "fov": 45
+      }
+    ],
+    "experience": "third_person_side"
+  },
+  "experience": {
+    "inputs": [
+      "hold",
+      "drag"
+    ],
+    "tempo": {
+      "concentric": 1.5,
+      "pause": 0.5,
+      "eccentric": 3
+    },
+    "defaultSets": 2,
+    "defaultReps": 12,
+    "loadOptionsKg": [
+      5,
+      10,
+      15,
+      20,
+      25,
+      30
+    ],
+    "beginnerLoadKg": 10,
+    "restSec": 60,
+    "loadKind": "pin_stack",
+    "loadUnit": "kg",
+    "loadGuideKo": "팔꿈치 각도를 유지한 채 가슴 앞에서 1초간 멈출 수 있는 가벼운 무게(10~20kg)"
+  },
+  "nameKo": "펙덱 플라이 / 리어델트 머신",
+  "nameEn": "Pec Deck Fly / Rear Delt Machine",
+  "zone": "upper",
+  "category": "machine",
+  "equipmentType": "selectorized_dual_fly_machine",
+  "difficulty": "beginner",
+  "movement": "rep",
+  "trainerId": "trainer_upper",
+  "research": {
+    "setup": [
+      "가슴 운동(펙덱 플라이) 시 등받이에 등을 대고 앉아 손잡이가 가슴 중앙(어깨보다 살짝 아래) 높이에 오도록 시트를 조절한다",
+      "양쪽 암(Arm)의 상단 각도 조절 핀을 조정해 앉았을 때 손잡이가 몸통 옆선(또는 살짝 뒤, 어깨가 불편하지 않은 범위)에 오게 맞춘다",
+      "견갑골을 뒤로 모아 내리고 팔꿈치를 약 10~15도 살짝 구부려 고정한 상태로 손잡이를 잡는다(후면 어깨 운동 시에는 반대로 가슴을 패드에 대고 앉아 바깥쪽으로 벌린다)"
+    ],
+    "safety": [
+      "처음 손잡이를 잡을 때 한 팔씩 뒤로 크게 젖혀 잡으면 어깨 부상 위험이 있으므로 몸을 한쪽씩 돌려 잡거나 시작 각도를 좁게 세팅한다",
+      "펙덱/리어델트 겸용 머신은 상단 핀을 맨 앞으로 옮기고 마주 앉으면 후면 어깨(리어 델트 플라이) 운동으로도 활용할 수 있다"
+    ],
+    "beginnerPrescription": {
+      "sets": "3",
+      "reps": "12-15",
+      "restSec": [
+        60,
+        75
+      ],
+      "rir": 3,
+      "loadGuideKo": "팔꿈치 각도를 유지한 채 가슴 앞에서 1초간 멈출 수 있는 가벼운 무게(10~20kg)"
+    },
+    "consensusNotes": "Life Fitness·Technogym 매뉴얼과 ACE·NASM 모두 ① 손잡이-가슴 중앙 수평 정렬 ② 팔꿈치 미세 굴곡(Soft Bend, 10~15도) 고정 ③ 견관절 전방 관절낭 보호를 위해 과도한 후방 신장(몸통 수평선 뒤로 깊게 젖힘) 지양에 일치."
+  },
+  "sources": [
+    "src_lifefitness_manual",
+    "src_technogym_manual",
+    "src_ace_exercise_lib",
+    "src_nasm_opt_guide"
+  ],
+  "reviewStatus": "draft",
+  "generatedBy": "web/scripts/build-sim-specs.ts"
+}

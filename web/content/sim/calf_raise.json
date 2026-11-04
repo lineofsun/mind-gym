@@ -1,0 +1,227 @@
+{
+  "id": "calf_raise",
+  "machineModel": "/models/equipment/calf_raise.glb",
+  "rig": {
+    "movingParts": [
+      {
+        "node": "ShoulderPadArm",
+        "type": "translate",
+        "axis": [
+          0,
+          1,
+          0
+        ],
+        "range": [
+          -0.05,
+          0.11
+        ],
+        "noteKo": "`translate` Y `-0.05m → +0.11m`"
+      },
+      {
+        "node": "WeightStackPlate",
+        "type": "translate",
+        "axis": [
+          0,
+          1,
+          0
+        ],
+        "range": [
+          0,
+          0.16
+        ],
+        "noteKo": "`translate` Y `0 → 0.16m`"
+      }
+    ]
+  },
+  "avatar": {
+    "basePose": "standing_shoulder_pad",
+    "anchors": {
+      "leftToe": "StepEdge_L",
+      "rightToe": "StepEdge_R",
+      "upperTraps": "ShoulderPadAnchor",
+      "leftHand": "PadHandle_L",
+      "rightHand": "PadHandle_R"
+    },
+    "ik": [
+      "leftLeg",
+      "rightLeg",
+      "leftArm",
+      "rightArm",
+      "spine"
+    ],
+    "keyAngles": [
+      {
+        "joint": "ankleDorsiflexion",
+        "from": -20,
+        "to": 35
+      },
+      {
+        "joint": "knee",
+        "from": 8,
+        "to": 8
+      }
+    ],
+    "keyAnglesKo": "발목 배측굴곡 `-20°(하단 스트레칭) → +35°(상단 족저굴곡)`, 무릎 굴곡 `8°` 고정."
+  },
+  "phases": [
+    {
+      "name": "setup",
+      "captionKo": "앞발을 발판 모서리에, 어깨 패드 아래에",
+      "t": [
+        0,
+        0
+      ],
+      "role": "setup",
+      "cueKo": "자신의 키에 맞게 어깨 패드 높이(또는 시트 거리)를 조절하고 발판 끝에 앞발바닥(엄지·새끼발가락 뿌리 부분)만 걸치고 올라선다 / 뒤꿈치는 발판 밖으로 자유롭게 나오게 두고, 무릎은 완전히 잠그지 않고 살짝(약 5~10도) 부드럽게 유지한다 / 양손으로 손잡이를 잡고 복부와 둔근에 힘을 주어 몸통을 일직선으로 세운다"
+    },
+    {
+      "name": "eccentric",
+      "captionKo": "2.5초간 뒤꿈치를 내려 스트레칭 (들이마시기)",
+      "t": [
+        0,
+        1
+      ],
+      "durationSec": 2.5,
+      "breath": "in",
+      "role": "eccentric",
+      "cueKo": "숨을 들이마시며 종아리와 아킬레스건이 시원하게 늘어날 때까지 뒤꿈치를 발판 아래로 2.5초간 천천히 내린다"
+    },
+    {
+      "name": "concentric",
+      "captionKo": "1.5초 동안 뒤꿈치를 올려요 (내쉬기)",
+      "t": [
+        1,
+        0
+      ],
+      "durationSec": 1.5,
+      "breath": "out",
+      "role": "concentric",
+      "cueKo": "숨을 내쉬며 엄지발가락 뿌리 쪽으로 발판을 강하게 밀어 뒤꿈치를 최대한 높이 1.5초간 들어 올린다"
+    },
+    {
+      "name": "peak",
+      "captionKo": "최상단에서 1초 유지",
+      "t": [
+        0,
+        0
+      ],
+      "durationSec": 1,
+      "breath": "hold",
+      "role": "pause",
+      "cueKo": "가장 높은 지점에서 종아리를 1초간 강하게 수축하며 멈춘다"
+    }
+  ],
+  "muscleHighlight": {
+    "primary": [
+      "gastrocnemius",
+      "soleus"
+    ],
+    "secondary": [
+      "tibialis_posterior",
+      "peroneals"
+    ]
+  },
+  "mistakes": [
+    {
+      "id": "bouncing_at_bottom",
+      "labelKo": "하단에서 아킬레스건의 탄성 반동을 이용해 위아래로 빠르게…",
+      "poseDelta": {
+        "speedFactor": 1,
+        "bounce": 1
+      },
+      "mistakeKo": "하단에서 아킬레스건의 탄성 반동을 이용해 위아래로 빠르게 까딱거린다",
+      "fixKo": "하단에서 0.5초, 상단에서 1초간 정지하며 반동 없이 전체 가동범위를 다 쓴다",
+      "phase": "eccentric"
+    },
+    {
+      "id": "bending_knees_ankle_roll",
+      "labelKo": "무릎을 굽혔다 펴는 스쿼트 동작으로 밀거나 발목이…",
+      "poseDelta": {
+        "kneeFlexionDeg": 35,
+        "bounce": 1,
+        "ankleRollDeg": 15
+      },
+      "mistakeKo": "무릎을 굽혔다 펴는 스쿼트 동작으로 밀거나 발목이 바깥쪽(새끼발가락 쪽)으로 꺾인다",
+      "fixKo": "무릎 각도를 고정하고 엄지발가락과 두 번째 발가락 뿌리로 수직 상승한다",
+      "phase": "concentric"
+    }
+  ],
+  "camera": {
+    "demo": [
+      {
+        "pos": [
+          2.4,
+          1.5,
+          2
+        ],
+        "target": "ShoulderPadAnchor",
+        "fov": 45
+      }
+    ],
+    "experience": "third_person_side"
+  },
+  "experience": {
+    "inputs": [
+      "hold",
+      "drag"
+    ],
+    "tempo": {
+      "concentric": 1.5,
+      "pause": 1,
+      "eccentric": 2.5
+    },
+    "defaultSets": 2,
+    "defaultReps": 12,
+    "loadOptionsKg": [
+      10,
+      15,
+      20,
+      25,
+      30,
+      40
+    ],
+    "beginnerLoadKg": 20,
+    "restSec": 45,
+    "loadKind": "pin_stack",
+    "loadUnit": "kg",
+    "loadGuideKo": "상단에서 1초간 멈출 수 있는 무게(20~40kg, 전체 가동범위 유지)"
+  },
+  "nameKo": "스탠딩 / 시티드 카프 레이즈 머신",
+  "nameEn": "Calf Raise Machine",
+  "zone": "lower",
+  "category": "machine",
+  "equipmentType": "selectorized_calf_machine",
+  "difficulty": "beginner",
+  "movement": "rep",
+  "trainerId": "trainer_lower",
+  "research": {
+    "setup": [
+      "자신의 키에 맞게 어깨 패드 높이(또는 시트 거리)를 조절하고 발판 끝에 앞발바닥(엄지·새끼발가락 뿌리 부분)만 걸치고 올라선다",
+      "뒤꿈치는 발판 밖으로 자유롭게 나오게 두고, 무릎은 완전히 잠그지 않고 살짝(약 5~10도) 부드럽게 유지한다",
+      "양손으로 손잡이를 잡고 복부와 둔근에 힘을 주어 몸통을 일직선으로 세운다"
+    ],
+    "safety": [
+      "앞발바닥이 발판 끝에서 미끄러지지 않도록 신발 바닥 접지를 먼저 확인한다",
+      "세트가 끝날 때는 무릎을 굽혀 패드를 안전 걸이에 완전히 내려놓은 뒤 발판에서 내려온다"
+    ],
+    "beginnerPrescription": {
+      "sets": "3",
+      "reps": "15-20",
+      "restSec": [
+        45,
+        60
+      ],
+      "rir": 3,
+      "loadGuideKo": "상단에서 1초간 멈출 수 있는 무게(20~40kg, 전체 가동범위 유지)"
+    },
+    "consensusNotes": "NSCA·ACE·NASM 모두 카프 레이즈에서 아킬레스건의 신장-단축 반동(Bouncing)을 배제하고 족저굴곡(상단 1초 정지)과 배측굴곡(하단 스트레칭)의 완전 가동범위 수행을 핵심으로 일치."
+  },
+  "sources": [
+    "src_nsca_2016_essentials",
+    "src_ace_exercise_lib",
+    "src_nasm_opt_guide",
+    "src_lifefitness_manual"
+  ],
+  "reviewStatus": "draft",
+  "generatedBy": "web/scripts/build-sim-specs.ts"
+}

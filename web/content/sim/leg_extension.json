@@ -1,0 +1,230 @@
+{
+  "id": "leg_extension",
+  "machineModel": "/models/equipment/leg_extension.glb",
+  "rig": {
+    "movingParts": [
+      {
+        "node": "ExtensionArm",
+        "type": "rotate",
+        "axis": [
+          1,
+          0,
+          0
+        ],
+        "range": [
+          0,
+          85
+        ],
+        "noteKo": "`rotate` X축 `0° → 85°`"
+      },
+      {
+        "node": "WeightStackPlate",
+        "type": "translate",
+        "axis": [
+          0,
+          1,
+          0
+        ],
+        "range": [
+          0,
+          0.28
+        ],
+        "noteKo": "`translate` Y `0 → 0.28m`"
+      }
+    ]
+  },
+  "avatar": {
+    "basePose": "seated_upright",
+    "anchors": {
+      "pelvis": "SeatAnchor",
+      "spineLower": "SeatAnchor",
+      "leftFoot": "ShinPad_L",
+      "rightFoot": "ShinPad_R",
+      "leftHand": "SideHandle_L",
+      "rightHand": "SideHandle_R"
+    },
+    "ik": [
+      "leftLeg",
+      "rightLeg",
+      "leftArm",
+      "rightArm",
+      "spine"
+    ],
+    "keyAngles": [
+      {
+        "joint": "knee",
+        "from": 90,
+        "to": 5
+      },
+      {
+        "joint": "hip",
+        "from": 95,
+        "to": 95
+      },
+      {
+        "joint": "ankleDorsiflexion",
+        "from": 10,
+        "to": 10
+      }
+    ],
+    "keyAnglesKo": "무릎 굴곡 `90°(시작) → 5°(상단 수축)`, 고관절 굴곡 `95°`(시트 고정), 발목 배측굴곡 `10°`."
+  },
+  "phases": [
+    {
+      "name": "setup",
+      "captionKo": "무릎 축을 기구 축에 맞추고 발목을 패드 아래에",
+      "t": [
+        0,
+        0
+      ],
+      "role": "setup",
+      "cueKo": "등받이 앞뒤 위치를 조절해 무릎 관절 옆면이 기구의 회전축(빨간색/노란색 피벗 마커)과 정확히 일치하도록 앉는다 / 발목 패드(정강이 패드)가 발목 바로 위(정강이 하단)에 닿도록 패드 높이를 맞추고 발끝을 몸 쪽으로 살짝 당긴다(배측굴곡) / 웨이트 스택 핀을 알맞은 무게에 끝까지 꽂고 양옆 손잡이를 잡아 엉덩이와 등을 시트에 고정한다"
+    },
+    {
+      "name": "concentric",
+      "captionKo": "1.5초 동안 다리를 펴요 (내쉬기)",
+      "t": [
+        0,
+        1
+      ],
+      "durationSec": 1.5,
+      "breath": "out",
+      "role": "concentric",
+      "cueKo": "숨을 내쉬며 허벅지 앞쪽(대퇴사두근) 힘으로 다리를 1.5초 동안 부드럽게 펴 올린다"
+    },
+    {
+      "name": "top",
+      "captionKo": "최상단에서 0.5초 수축 유지",
+      "t": [
+        1,
+        1
+      ],
+      "durationSec": 0.5,
+      "breath": "hold",
+      "role": "pause",
+      "cueKo": "다리가 거의 일직선이 된 상단 지점에서 허벅지 앞쪽을 강하게 조이며 0.5~1초간 유지한다"
+    },
+    {
+      "name": "eccentric",
+      "captionKo": "3초간 천천히 내려요 (들이마시기)",
+      "t": [
+        1,
+        0
+      ],
+      "durationSec": 3,
+      "breath": "in",
+      "role": "eccentric",
+      "cueKo": "숨을 들이마시며 원판이 서로 부딪히지 않도록 3초간 천천히 시작 위치(무릎 약 90도)로 내린다"
+    }
+  ],
+  "muscleHighlight": {
+    "primary": [
+      "quadriceps"
+    ],
+    "secondary": [
+      "tibialis_anterior"
+    ]
+  },
+  "mistakes": [
+    {
+      "id": "knee_axis_misalignment",
+      "labelKo": "무릎이 기구 회전축보다 너무 앞이나 뒤에 위치해 무릎…",
+      "poseDelta": {
+        "seatOffsetM": 0.06
+      },
+      "mistakeKo": "무릎이 기구 회전축보다 너무 앞이나 뒤에 위치해 무릎 관절에 압박이 가해진다",
+      "fixKo": "등받이를 조절해 무릎 오금이 시트 끝에 가볍게 닿고 무릎 옆면이 기구 회전축 표시와 일직선이 되게 맞춘다",
+      "phase": "concentric"
+    },
+    {
+      "id": "kicking_with_momentum_hip_lift",
+      "labelKo": "반동으로 다리를 차 올리거나 상단에서 엉덩이가 시트에서…",
+      "poseDelta": {
+        "speedFactor": 1,
+        "pelvisLiftM": 0.06,
+        "bounce": 1
+      },
+      "mistakeKo": "반동으로 다리를 차 올리거나 상단에서 엉덩이가 시트에서 들린다",
+      "fixKo": "양손으로 손잡이를 당겨 엉덩이를 시트에 눌러 고정하고 상단에서 0.5초 정지할 수 있는 무게로 낮춘다",
+      "phase": "top"
+    }
+  ],
+  "camera": {
+    "demo": [
+      {
+        "pos": [
+          2.2,
+          1.4,
+          1.6
+        ],
+        "target": "SeatAnchor",
+        "fov": 45
+      }
+    ],
+    "experience": "third_person_side"
+  },
+  "experience": {
+    "inputs": [
+      "hold",
+      "drag"
+    ],
+    "tempo": {
+      "concentric": 1.5,
+      "pause": 0.5,
+      "eccentric": 3
+    },
+    "defaultSets": 2,
+    "defaultReps": 12,
+    "loadOptionsKg": [
+      10,
+      15,
+      20,
+      25,
+      30,
+      40
+    ],
+    "beginnerLoadKg": 20,
+    "restSec": 60,
+    "loadKind": "pin_stack",
+    "loadUnit": "kg",
+    "loadGuideKo": "상단에서 1초간 멈출 수 있는 가벼운 무게(15~25kg)로 대퇴사두근 수축 감각 익히기"
+  },
+  "nameKo": "레그 익스텐션",
+  "nameEn": "Leg Extension",
+  "zone": "lower",
+  "category": "machine",
+  "equipmentType": "selectorized_machine",
+  "difficulty": "beginner",
+  "movement": "rep",
+  "trainerId": "trainer_lower",
+  "research": {
+    "setup": [
+      "등받이 앞뒤 위치를 조절해 무릎 관절 옆면이 기구의 회전축(빨간색/노란색 피벗 마커)과 정확히 일치하도록 앉는다",
+      "발목 패드(정강이 패드)가 발목 바로 위(정강이 하단)에 닿도록 패드 높이를 맞추고 발끝을 몸 쪽으로 살짝 당긴다(배측굴곡)",
+      "웨이트 스택 핀을 알맞은 무게에 끝까지 꽂고 양옆 손잡이를 잡아 엉덩이와 등을 시트에 고정한다"
+    ],
+    "safety": [
+      "전방십자인대(ACL) 수술 이력이나 슬개대퇴 통증이 있는 경우 시작 각도를 90도보다 완만하게 제한하거나 레그프레스(닫힌 사슬 운동)로 대체한다",
+      "운동 중에는 절대 웨이트 스택 핀을 뽑거나 바꾸지 않는다"
+    ],
+    "beginnerPrescription": {
+      "sets": "2-3",
+      "reps": "12-15",
+      "restSec": [
+        60,
+        75
+      ],
+      "rir": 3,
+      "loadGuideKo": "상단에서 1초간 멈출 수 있는 가벼운 무게(15~25kg)로 대퇴사두근 수축 감각 익히기"
+    },
+    "consensusNotes": "Life Fitness·Technogym 매뉴얼과 NSCA·ACE 모두 ① 무릎 관절과 머신 피벗축 정렬 ② 발목 바로 위 패드 위치 ③ 상단 정점 수축 후 통제된 하강에 일치. 열린 사슬 운동 특성상 반동을 배제하고 12~15회 중고반복 처방을 표준으로 채택."
+  },
+  "sources": [
+    "src_lifefitness_manual",
+    "src_technogym_manual",
+    "src_ace_exercise_lib",
+    "src_nsca_2016_essentials"
+  ],
+  "reviewStatus": "draft",
+  "generatedBy": "web/scripts/build-sim-specs.ts"
+}
