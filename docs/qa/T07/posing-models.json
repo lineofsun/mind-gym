@@ -1,0 +1,115 @@
+{
+  "checkedAt": "2026-11-04T05:59:18.677Z",
+  "source": "C:\\Users\\dohwa\\orca\\workspaces\\MIND GYM\\mg-characters\\web\\public\\models\\characters",
+  "scopeKo": "실제 Meshopt GLB 디코딩·상의 노드·포즈 6종 본 방향 검증. 렌더 이미지 검증은 포함하지 않음.",
+  "characters": [
+    {
+      "id": "trainer_lower",
+      "bytes": 308020,
+      "sha256": "8857e816d2d0878e368d4ecc26c69c77d9cb3c9d6cf26292c05baeaa45d7cc9b",
+      "jointCount": 6,
+      "wardrobe": [
+        "Basic_Top",
+        "Posing_Top"
+      ],
+      "poses": [
+        {
+          "poseId": "front_double_biceps",
+          "maxDirectionError": 4.599373093123576e-8
+        },
+        {
+          "poseId": "front_lat_spread",
+          "maxDirectionError": 4.924867577043192e-8
+        },
+        {
+          "poseId": "side_chest",
+          "maxDirectionError": 6.631476755454449e-8
+        },
+        {
+          "poseId": "back_double_biceps",
+          "maxDirectionError": 4.599373093123576e-8
+        },
+        {
+          "poseId": "abs_and_thighs",
+          "maxDirectionError": 3.4954570329534515e-8
+        },
+        {
+          "poseId": "physique_front",
+          "maxDirectionError": 5.116196513091764e-8
+        }
+      ]
+    },
+    {
+      "id": "trainer_upper",
+      "bytes": 301200,
+      "sha256": "ed761f502764b65efd6b53d47d79a4aea27aea3719e1ff6ce2873d69c6a150a8",
+      "jointCount": 6,
+      "wardrobe": [
+        "Basic_Top",
+        "Posing_Top"
+      ],
+      "poses": [
+        {
+          "poseId": "front_double_biceps",
+          "maxDirectionError": 2.4631437620143834e-8
+        },
+        {
+          "poseId": "front_lat_spread",
+          "maxDirectionError": 2.5592841641754915e-8
+        },
+        {
+          "poseId": "side_chest",
+          "maxDirectionError": 2.4261987287943072e-8
+        },
+        {
+          "poseId": "back_double_biceps",
+          "maxDirectionError": 2.4631437620143834e-8
+        },
+        {
+          "poseId": "abs_and_thighs",
+          "maxDirectionError": 2.1073696245784473e-8
+        },
+        {
+          "poseId": "physique_front",
+          "maxDirectionError": 2.833803220549678e-8
+        }
+      ]
+    },
+    {
+      "id": "trainer_free",
+      "bytes": 306596,
+      "sha256": "ad8779668a7cc2efe41f6a96af06291ca3789c5d38f8705fa5a24f4d7bc0d3a6",
+      "jointCount": 6,
+      "wardrobe": [
+        "Basic_Top",
+        "Posing_Top"
+      ],
+      "poses": [
+        {
+          "poseId": "front_double_biceps",
+          "maxDirectionError": 3.1623213605561095e-8
+        },
+        {
+          "poseId": "front_lat_spread",
+          "maxDirectionError": 3.205246837362229e-8
+        },
+        {
+          "poseId": "side_chest",
+          "maxDirectionError": 4.711331561953796e-8
+        },
+        {
+          "poseId": "back_double_biceps",
+          "maxDirectionError": 3.1623213605561095e-8
+        },
+        {
+          "poseId": "abs_and_thighs",
+          "maxDirectionError": 2.600852587600132e-8
+        },
+        {
+          "poseId": "physique_front",
+          "maxDirectionError": 3.36875302050297e-8
+        }
+      ]
+    }
+  ]
+}

@@ -178,6 +178,7 @@ export function PosingRoomLayer() {
             visible: root?.visible,
             count: root?.children.length,
             updateFrames: root?.userData.updateFrames ?? 0,
+            updateMs: root?.userData.updateMs ?? 0,
           };
         }),
       }),

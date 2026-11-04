@@ -9,10 +9,10 @@ export default defineConfig({
   timeout: 120_000, expect: { timeout: 30_000 },
   outputDir: fileURLToPath(new URL("./posing-test-results", import.meta.url)),
   reporter: [["list"]],
-  use: { baseURL: sharedURL || "http://127.0.0.1:3452", trace: "retain-on-failure", screenshot: "only-on-failure", launchOptions: { args: ["--use-angle=swiftshader", "--enable-unsafe-swiftshader"] } },
+  use: { baseURL: sharedURL || "http://localhost:3452", trace: "retain-on-failure", screenshot: "only-on-failure", launchOptions: { args: ["--use-angle=swiftshader", "--enable-unsafe-swiftshader"] } },
   projects: [
     { name: "posing-desktop", use: { ...devices["Desktop Chrome"], viewport: { width: 1440, height: 900 } } },
     { name: "posing-mobile", use: { ...devices["Pixel 7"], viewport: { width: 390, height: 844 } } },
   ],
-  webServer: sharedURL ? undefined : { command: "pnpm dev --hostname 127.0.0.1 --port 3452", cwd: root, url: "http://127.0.0.1:3452/dev/npc", reuseExistingServer: false, timeout: 180_000, env: { NEXT_TELEMETRY_DISABLED: "1" } },
+  webServer: sharedURL ? undefined : { command: "pnpm dev --hostname localhost --port 3452", cwd: root, url: "http://localhost:3452/dev/npc", reuseExistingServer: false, timeout: 180_000, env: { NEXT_TELEMETRY_DISABLED: "1" } },
 });

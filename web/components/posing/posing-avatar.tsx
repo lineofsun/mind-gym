@@ -3,8 +3,10 @@ import { useEffect, useMemo, useRef, useState } from "react";
 import { useFrame } from "@react-three/fiber";
 import { Box3, Group, Mesh, MeshStandardMaterial, Vector3 } from "three";
 import { GLTFLoader } from "three/addons/loaders/GLTFLoader.js";
+import { MeshoptDecoder } from "three/addons/libs/meshopt_decoder.module.js";
 import { clone } from "three/addons/utils/SkeletonUtils.js";
-import { getPosePreset } from "../../lib/posing/presets.ts";
+import { getPosePreset, nextPoseYaw } from "../../lib/posing/presets.ts";
+import { createPoseRig } from "../../lib/posing/rig.ts";
 import type { PosingVector3 } from "../../lib/posing/types.ts";
 
 export interface PosingAvatarProps {
@@ -14,6 +16,8 @@ export interface PosingAvatarProps {
   npcId?: string;
   hideHead?: boolean;
   instant?: boolean;
+  facing?: string;
+  mirror?: boolean;
 }
 const skin = "#e8bb97";
 function Part({
@@ -50,7 +54,9 @@ function useCharacterModel(id: string | undefined, color: string) {
           response.headers.get("content-type")?.includes("text/html")
         )
           return;
-        const gltf = await new GLTFLoader().loadAsync(url);
+        const gltf = await new GLTFLoader()
+          .setMeshoptDecoder(MeshoptDecoder)
+          .loadAsync(url);
         if (cancelled) {
           gltf.scene.traverse((o) => {
             if (o instanceof Mesh) {
@@ -82,10 +88,28 @@ function useCharacterModel(id: string | undefined, color: string) {
       -bounds.min.y * factor,
       (-(bounds.min.z + bounds.max.z) * factor) / 2,
     );
+    let hasPosingTop = false;
+    object.traverse((child) => {
+      if (
+        child.name === "Posing_Top" ||
+        child.userData.wardrobe_role === "posing_top"
+      )
+        hasPosingTop = true;
+    });
     object.traverse((child) => {
       child.castShadow = false;
       child.receiveShadow = false;
-      child.userData.posingBindRotation = child.rotation.clone();
+      if (
+        hasPosingTop &&
+        (child.name === "Basic_Top" ||
+          child.userData.wardrobe_role === "basic_top")
+      )
+        child.visible = false;
+      if (
+        child.name === "Posing_Top" ||
+        child.userData.wardrobe_role === "posing_top"
+      )
+        child.visible = true;
       if (child instanceof Mesh) {
         const multiple = Array.isArray(child.material);
         const copies = (
@@ -94,7 +118,8 @@ function useCharacterModel(id: string | undefined, color: string) {
           const copy = material.clone();
           if (
             copy instanceof MeshStandardMaterial &&
-            /shirt|tank|top|cloth|outfit|torso/i.test(
+            !/trim/i.test(material.name) &&
+            /shirt|tank|top|outfit|torso/i.test(
               `${child.name} ${material.name}`,
             )
           )
@@ -140,14 +165,30 @@ export function PosingAvatar({
   npcId,
   hideHead = false,
   instant = false,
+  facing,
+  mirror = false,
 }: PosingAvatarProps) {
   const root = useRef<Group>(null);
   const model = useCharacterModel(npcId, color);
-  const preset = useMemo(() => getPosePreset(poseId), [poseId]);
+  const rig = useMemo(() => (model ? createPoseRig(model) : null), [model]);
+  const preset = useMemo(
+    () => getPosePreset(poseId, { facing, mirror }),
+    [poseId, facing, mirror],
+  );
+  const turn = useRef({ input: 0, target: 0 });
   useFrame((_, delta) => {
     if (!root.current) return;
     const speed = instant ? 1 : 1 - Math.exp(-12 * delta);
-    root.current.rotation.y += (preset.yaw - root.current.rotation.y) * speed;
+    if (turn.current.input !== preset.yaw) {
+      turn.current.target = nextPoseYaw(
+        turn.current.target,
+        preset.yaw,
+        !!facing,
+      );
+      turn.current.input = preset.yaw;
+    }
+    root.current.rotation.y +=
+      (turn.current.target - root.current.rotation.y) * speed;
     const joints = [
       "leftArm",
       "rightArm",
@@ -165,36 +206,7 @@ export function PosingAvatar({
         joint.rotation.z += (target[2] - joint.rotation.z) * speed;
       }
     }
-    if (model) {
-      // glTF가 Mixamo/Humanoid 이름을 제공하면 같은 프리셋을 bind 회전에 더합니다.
-      const aliases = {
-        leftArm: ["LeftArm", "upper_arm.L"],
-        rightArm: ["RightArm", "upper_arm.R"],
-        leftForeArm: ["LeftForeArm", "forearm.L"],
-        rightForeArm: ["RightForeArm", "forearm.R"],
-        leftThigh: ["LeftUpLeg", "thigh.L"],
-        rightThigh: ["RightUpLeg", "thigh.R"],
-      };
-      model.traverse((joint) => {
-        const name = joints.find((key) =>
-          aliases[key].some(
-            (alias) =>
-              joint.name === alias ||
-              joint.name === `mixamorig${alias}` ||
-              joint.name === `mixamorig:${alias}`,
-          ),
-        );
-        if (name && joint.userData.posingBindRotation) {
-          const base = joint.userData.posingBindRotation;
-          const target = preset[name];
-          joint.rotation.set(
-            base.x + target[0],
-            base.y + target[1],
-            base.z + target[2],
-          );
-        }
-      });
-    }
+    rig?.apply(preset, speed);
   }, -0.6);
   const shoulder =
     gender === "female" ? 0.22 : npcId === "trainer_free" ? 0.3 : 0.26;

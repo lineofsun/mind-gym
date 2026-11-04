@@ -109,6 +109,7 @@ function VirtualMirror({
     if (actors.current) actors.current.visible = active;
     if (virtualRoom.current) virtualRoom.current.visible = active;
     if (!active || !actors.current) return; // 방 밖에서는 탐색·행렬·본 복사 모두 중단합니다.
+    const updateStartedAt = performance.now();
     frames.current++;
     scene.updateMatrixWorld(true);
     const sources: Object3D[] = [];
@@ -212,6 +213,7 @@ function VirtualMirror({
       copy.object.matrixWorldNeedsUpdate = true;
     }
     actors.current.userData.updateFrames = frames.current;
+    actors.current.userData.updateMs = performance.now() - updateStartedAt;
   });
   return (
     <group name={`fake-${mirror.id}`}>

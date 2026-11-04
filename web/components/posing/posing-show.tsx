@@ -4,7 +4,7 @@ import { useFrame } from "@react-three/fiber";
 import { getPosingRoutine } from "../../lib/posing/catalog.ts";
 import { sampleRoutine } from "../../lib/posing/timeline.ts";
 import { POSING_OUTFIT_COLORS, POSING_STAGE } from "../../lib/posing/types.ts";
-import type { PosingShowProps } from "../../lib/posing/types.ts";
+import type { PosingShowProps, PosingStep } from "../../lib/posing/types.ts";
 import { usePosingStore } from "../../lib/posing/store.ts";
 import { PosingAvatar } from "./posing-avatar.tsx";
 
@@ -16,7 +16,7 @@ export function PosingShow({ npcId, routineId, onDone }: PosingShowProps) {
     lastCaption: "",
     lastRemaining: -1,
   });
-  const [clip, setClip] = useState<string | null>(null);
+  const [step, setStep] = useState<PosingStep | null>(null);
   useEffect(() => {
     usePosingStore.getState().closePractice();
     return () => {
@@ -36,8 +36,7 @@ export function PosingShow({ npcId, routineId, onDone }: PosingShowProps) {
       onDone();
       return;
     }
-    const nextClip = sample.step?.animationClip ?? null;
-    if (nextClip !== clip) setClip(nextClip);
+    if (sample.step !== step) setStep(sample.step);
     if (
       time.lastCaption !== sample.step?.captionKo ||
       time.lastRemaining !== sample.remainingSec
@@ -63,7 +62,9 @@ export function PosingShow({ npcId, routineId, onDone }: PosingShowProps) {
     >
       <PosingAvatar
         npcId={npcId}
-        poseId={clip}
+        poseId={step?.poseId ?? step?.animationClip}
+        facing={step?.facing}
+        mirror={step?.mirror}
         color={POSING_OUTFIT_COLORS[npcId]}
       />
     </group>

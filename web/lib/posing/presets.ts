@@ -1,4 +1,4 @@
-import type { PosingVector3 } from "./types.ts";
+import type { PoseFacing, PosingVector3 } from "./types.ts";
 
 export interface PosePreset {
   yaw: number;
@@ -58,10 +58,48 @@ const presets: Record<string, Partial<PosePreset>> = {
     rightForeArm: [-1, 0, -0.9],
   },
   vacuum: arms(160, 120),
+  lat_spread: arms(48, 112),
+  quad_flex: { ...arms(28, 8), leftThigh: [-0.22, 0, 0.13] },
   wave: { rightArm: [0, 0, -2.5], rightForeArm: [0, 0, -0.6] },
   nod: {},
 };
 /** 시각적 학습용 본 회전 프리셋이며 근육·관절 정밀 시뮬레이션은 아닙니다. */
-export function getPosePreset(id: string | null): PosePreset {
-  return { ...neutral, ...(id ? presets[id] : {}) };
+export function getPosePreset(
+  id: string | null,
+  options: { facing?: string; mirror?: boolean } = {},
+): PosePreset {
+  const preset = { ...neutral, ...(id ? presets[id] : {}) };
+  if (options.mirror) {
+    const reflect = ([x, y, z]: PosingVector3): PosingVector3 => [x, -y, -z];
+    for (const [left, right] of [
+      ["leftArm", "rightArm"],
+      ["leftForeArm", "rightForeArm"],
+      ["leftThigh", "rightThigh"],
+    ] as const) {
+      const saved = preset[left];
+      preset[left] = reflect(preset[right]);
+      preset[right] = reflect(saved);
+    }
+  }
+  const facingYaw: Record<PoseFacing, number> = {
+    front: 0,
+    left_side: Math.PI / 2,
+    back: Math.PI,
+    right_side: (3 * Math.PI) / 2,
+  };
+  if (options.facing && options.facing in facingYaw)
+    preset.yaw = facingYaw[options.facing as PoseFacing];
+  return preset;
+}
+
+/** C01 공연은 오른쪽으로 이어 돌며, 자유 체험은 가장 짧은 방향으로 전환합니다. */
+export function nextPoseYaw(
+  current: number,
+  facingYaw: number,
+  clockwise: boolean,
+) {
+  const turn = 2 * Math.PI;
+  const forward = (((facingYaw - current) % turn) + turn) % turn;
+  if (forward < 1e-8 || turn - forward < 1e-8) return current;
+  return current + (clockwise || forward <= Math.PI ? forward : forward - turn);
 }
