@@ -1,318 +1,782 @@
 {
-  "date": "2026-11-04T02:59:06.144Z",
+  "date": "2026-11-04T03:53:26.631Z",
   "pass": true,
   "sampleCount": 101,
   "note": "코드 생성 플레이스홀더의 도달성/유한값/명명 규약 검증이며 실제 인체 생체역학 검증은 아님.",
   "results": [
     {
       "id": "back_squat",
-      "specSource": "audit fixture",
+      "specSource": "T09L JSON",
       "finite": true,
       "maxIkErrorM": 0,
-      "meshesWithGhost": 64,
+      "maxAnchorErrorM": 1.4946834900704541e-16,
+      "meshesWithGhost": 70,
       "missingNodes": [],
       "missingAnchors": [],
-      "bones": 22
+      "bones": 22,
+      "highlightedSegments": 3,
+      "ghosts": [
+        {
+          "id": "knee_valgus",
+          "visible": true,
+          "maxBoneDifferenceM": 0.17551381545234504
+        },
+        {
+          "id": "butt_wink_lumbar_flexion",
+          "visible": true,
+          "maxBoneDifferenceM": 0.34290407902732906
+        },
+        {
+          "id": "good_morning_squat_hips_rising_fast",
+          "visible": true,
+          "maxBoneDifferenceM": 0.25010747187286275
+        },
+        {
+          "id": "cervical_hyperextension_or_c7_bar_placement",
+          "visible": true,
+          "maxBoneDifferenceM": 0.16
+        }
+      ]
     },
     {
       "id": "bench_press",
-      "specSource": "audit fixture",
+      "specSource": "T09L JSON",
       "finite": true,
       "maxIkErrorM": 0,
-      "meshesWithGhost": 67,
-      "missingNodes": [],
-      "missingAnchors": [],
-      "bones": 22
-    },
-    {
-      "id": "conventional_deadlift",
-      "specSource": "audit fixture",
-      "finite": true,
-      "maxIkErrorM": 0,
-      "meshesWithGhost": 55,
-      "missingNodes": [],
-      "missingAnchors": [],
-      "bones": 22
-    },
-    {
-      "id": "goblet_squat",
-      "specSource": "audit fixture",
-      "finite": true,
-      "maxIkErrorM": 0,
-      "meshesWithGhost": 51,
-      "missingNodes": [],
-      "missingAnchors": [],
-      "bones": 22
-    },
-    {
-      "id": "dumbbell_bench_press",
-      "specSource": "audit fixture",
-      "finite": true,
-      "maxIkErrorM": 0,
-      "meshesWithGhost": 59,
-      "missingNodes": [],
-      "missingAnchors": [],
-      "bones": 22
-    },
-    {
-      "id": "romanian_deadlift",
-      "specSource": "audit fixture",
-      "finite": true,
-      "maxIkErrorM": 0,
-      "meshesWithGhost": 55,
-      "missingNodes": [],
-      "missingAnchors": [],
-      "bones": 22
-    },
-    {
-      "id": "leg_press",
-      "specSource": "audit fixture",
-      "finite": true,
-      "maxIkErrorM": 0,
-      "meshesWithGhost": 55,
-      "missingNodes": [],
-      "missingAnchors": [],
-      "bones": 22
-    },
-    {
-      "id": "leg_extension",
-      "specSource": "audit fixture",
-      "finite": true,
-      "maxIkErrorM": 0,
-      "meshesWithGhost": 67,
-      "missingNodes": [],
-      "missingAnchors": [],
-      "bones": 22
-    },
-    {
-      "id": "leg_curl",
-      "specSource": "audit fixture",
-      "finite": true,
-      "maxIkErrorM": 0,
-      "meshesWithGhost": 68,
-      "missingNodes": [],
-      "missingAnchors": [],
-      "bones": 22
-    },
-    {
-      "id": "lat_pulldown",
-      "specSource": "audit fixture",
-      "finite": true,
-      "maxIkErrorM": 0,
-      "meshesWithGhost": 69,
-      "missingNodes": [],
-      "missingAnchors": [],
-      "bones": 22
-    },
-    {
-      "id": "seated_row",
-      "specSource": "audit fixture",
-      "finite": true,
-      "maxIkErrorM": 0,
-      "meshesWithGhost": 68,
-      "missingNodes": [],
-      "missingAnchors": [],
-      "bones": 22
-    },
-    {
-      "id": "chest_press",
-      "specSource": "audit fixture",
-      "finite": true,
-      "maxIkErrorM": 0,
-      "meshesWithGhost": 69,
-      "missingNodes": [],
-      "missingAnchors": [],
-      "bones": 22
-    },
-    {
-      "id": "shoulder_press",
-      "specSource": "audit fixture",
-      "finite": true,
-      "maxIkErrorM": 0,
-      "meshesWithGhost": 69,
-      "missingNodes": [],
-      "missingAnchors": [],
-      "bones": 22
-    },
-    {
-      "id": "pec_deck",
-      "specSource": "audit fixture",
-      "finite": true,
-      "maxIkErrorM": 0,
-      "meshesWithGhost": 69,
-      "missingNodes": [],
-      "missingAnchors": [],
-      "bones": 22
-    },
-    {
-      "id": "treadmill",
-      "specSource": "audit fixture",
-      "finite": true,
-      "maxIkErrorM": 0,
-      "meshesWithGhost": 64,
-      "missingNodes": [],
-      "missingAnchors": [],
-      "bones": 22
-    },
-    {
-      "id": "smith_squat",
-      "specSource": "audit fixture",
-      "finite": true,
-      "maxIkErrorM": 0,
-      "meshesWithGhost": 66,
-      "missingNodes": [],
-      "missingAnchors": [],
-      "bones": 22
-    },
-    {
-      "id": "glute_machine",
-      "specSource": "audit fixture",
-      "finite": true,
-      "maxIkErrorM": 0,
-      "meshesWithGhost": 65,
-      "missingNodes": [],
-      "missingAnchors": [],
-      "bones": 22
-    },
-    {
-      "id": "hip_abduction",
-      "specSource": "audit fixture",
-      "finite": true,
-      "maxIkErrorM": 0,
-      "meshesWithGhost": 69,
-      "missingNodes": [],
-      "missingAnchors": [],
-      "bones": 22
-    },
-    {
-      "id": "hip_adduction",
-      "specSource": "audit fixture",
-      "finite": true,
-      "maxIkErrorM": 0,
-      "meshesWithGhost": 69,
-      "missingNodes": [],
-      "missingAnchors": [],
-      "bones": 22
-    },
-    {
-      "id": "calf_raise",
-      "specSource": "audit fixture",
-      "finite": true,
-      "maxIkErrorM": 0,
-      "meshesWithGhost": 64,
-      "missingNodes": [],
-      "missingAnchors": [],
-      "bones": 22
-    },
-    {
-      "id": "hack_squat",
-      "specSource": "audit fixture",
-      "finite": true,
-      "maxIkErrorM": 0,
+      "maxAnchorErrorM": 1.1443916996305594e-16,
       "meshesWithGhost": 73,
       "missingNodes": [],
       "missingAnchors": [],
-      "bones": 22
+      "bones": 22,
+      "highlightedSegments": 3,
+      "ghosts": [
+        {
+          "id": "elbow_flare_90_guillotine_path",
+          "visible": true,
+          "maxBoneDifferenceM": 0.16000000000000003
+        },
+        {
+          "id": "scapular_protraction_at_top",
+          "visible": true,
+          "maxBoneDifferenceM": 0.09999999999999998
+        },
+        {
+          "id": "thumbless_grip_wrist_hyperextension",
+          "visible": true,
+          "maxBoneDifferenceM": 0.6327171258724263
+        },
+        {
+          "id": "bouncing_off_chest_and_hip_lift",
+          "visible": true,
+          "maxBoneDifferenceM": 0.16000000000000003
+        }
+      ]
     },
     {
-      "id": "incline_chest_press",
-      "specSource": "audit fixture",
+      "id": "conventional_deadlift",
+      "specSource": "T09L JSON",
       "finite": true,
       "maxIkErrorM": 0,
-      "meshesWithGhost": 69,
+      "maxAnchorErrorM": 1.415262216750919e-16,
+      "meshesWithGhost": 61,
       "missingNodes": [],
       "missingAnchors": [],
-      "bones": 22
+      "bones": 22,
+      "highlightedSegments": 4,
+      "ghosts": [
+        {
+          "id": "lumbar_rounding_and_bar_drift",
+          "visible": true,
+          "maxBoneDifferenceM": 0.37
+        },
+        {
+          "id": "hips_shoot_up_stripper_pull",
+          "visible": true,
+          "maxBoneDifferenceM": 0.24644715525497546
+        },
+        {
+          "id": "bending_knees_first_on_descent",
+          "visible": true,
+          "maxBoneDifferenceM": 0.32000000000000006
+        },
+        {
+          "id": "hyperextension_at_lockout_and_elbow_flexion",
+          "visible": true,
+          "maxBoneDifferenceM": 0.15
+        }
+      ]
     },
     {
-      "id": "biceps_curl_machine",
-      "specSource": "audit fixture",
+      "id": "goblet_squat",
+      "specSource": "T09L JSON",
       "finite": true,
       "maxIkErrorM": 0,
-      "meshesWithGhost": 67,
-      "missingNodes": [],
-      "missingAnchors": [],
-      "bones": 22
-    },
-    {
-      "id": "triceps_extension_machine",
-      "specSource": "audit fixture",
-      "finite": true,
-      "maxIkErrorM": 0,
-      "meshesWithGhost": 67,
-      "missingNodes": [],
-      "missingAnchors": [],
-      "bones": 22
-    },
-    {
-      "id": "cable_crossover",
-      "specSource": "audit fixture",
-      "finite": true,
-      "maxIkErrorM": 0,
+      "maxAnchorErrorM": 1.4946834900704541e-16,
       "meshesWithGhost": 57,
       "missingNodes": [],
       "missingAnchors": [],
-      "bones": 22
+      "bones": 22,
+      "highlightedSegments": 3,
+      "ghosts": [
+        {
+          "id": "weight_drifting_forward",
+          "visible": true,
+          "maxBoneDifferenceM": 0.31999999999999995
+        },
+        {
+          "id": "knee_valgus_heels_up",
+          "visible": true,
+          "maxBoneDifferenceM": 0.19802664598972705
+        }
+      ]
+    },
+    {
+      "id": "dumbbell_bench_press",
+      "specSource": "T09L JSON",
+      "finite": true,
+      "maxIkErrorM": 0,
+      "maxAnchorErrorM": 1.1443916996305594e-16,
+      "meshesWithGhost": 65,
+      "missingNodes": [],
+      "missingAnchors": [],
+      "bones": 22,
+      "highlightedSegments": 3,
+      "ghosts": [
+        {
+          "id": "excessive_bottom_drop",
+          "visible": true,
+          "maxBoneDifferenceM": 0.16000000000000003
+        },
+        {
+          "id": "clanging_dumbbells_elbow_flare",
+          "visible": true,
+          "maxBoneDifferenceM": 0.14860448285671668
+        }
+      ]
+    },
+    {
+      "id": "romanian_deadlift",
+      "specSource": "T09L JSON",
+      "finite": true,
+      "maxIkErrorM": 0,
+      "maxAnchorErrorM": 1.415262216750919e-16,
+      "meshesWithGhost": 61,
+      "missingNodes": [],
+      "missingAnchors": [],
+      "bones": 22,
+      "highlightedSegments": 3,
+      "ghosts": [
+        {
+          "id": "spine_flexion_overreach",
+          "visible": true,
+          "maxBoneDifferenceM": 0.37
+        },
+        {
+          "id": "squatting_the_rdl",
+          "visible": true,
+          "maxBoneDifferenceM": 0.16000000000000003
+        }
+      ]
+    },
+    {
+      "id": "leg_press",
+      "specSource": "T09L JSON",
+      "finite": true,
+      "maxIkErrorM": 0,
+      "maxAnchorErrorM": 1.594436429147036e-16,
+      "meshesWithGhost": 63,
+      "missingNodes": [],
+      "missingAnchors": [],
+      "bones": 22,
+      "highlightedSegments": 3,
+      "ghosts": [
+        {
+          "id": "knee_valgus",
+          "visible": true,
+          "maxBoneDifferenceM": 0.35220768875515185
+        },
+        {
+          "id": "hip_lift_knee_lockout",
+          "visible": true,
+          "maxBoneDifferenceM": 0.16000000000000003
+        }
+      ]
+    },
+    {
+      "id": "leg_extension",
+      "specSource": "T09L JSON",
+      "finite": true,
+      "maxIkErrorM": 0,
+      "maxAnchorErrorM": 1.7554167342883506e-16,
+      "meshesWithGhost": 73,
+      "missingNodes": [],
+      "missingAnchors": [],
+      "bones": 22,
+      "highlightedSegments": 2,
+      "ghosts": [
+        {
+          "id": "knee_axis_misalignment",
+          "visible": true,
+          "maxBoneDifferenceM": 0.16
+        },
+        {
+          "id": "kicking_with_momentum_hip_lift",
+          "visible": true,
+          "maxBoneDifferenceM": 0.32
+        }
+      ]
+    },
+    {
+      "id": "leg_curl",
+      "specSource": "T09L JSON",
+      "finite": true,
+      "maxIkErrorM": 0,
+      "maxAnchorErrorM": 1.2412670766236366e-16,
+      "meshesWithGhost": 74,
+      "missingNodes": [],
+      "missingAnchors": [],
+      "bones": 22,
+      "highlightedSegments": 2,
+      "ghosts": [
+        {
+          "id": "thigh_pad_loose_hip_shift",
+          "visible": true,
+          "maxBoneDifferenceM": 0.11863144180433159
+        },
+        {
+          "id": "hyperextending_low_back",
+          "visible": true,
+          "maxBoneDifferenceM": 0.44
+        }
+      ]
+    },
+    {
+      "id": "lat_pulldown",
+      "specSource": "T09L JSON",
+      "finite": true,
+      "maxIkErrorM": 0,
+      "maxAnchorErrorM": 2.2530044628618934e-16,
+      "meshesWithGhost": 75,
+      "missingNodes": [],
+      "missingAnchors": [],
+      "bones": 22,
+      "highlightedSegments": 1,
+      "ghosts": [
+        {
+          "id": "behind_neck_or_excessive_lean",
+          "visible": true,
+          "maxBoneDifferenceM": 0.52
+        },
+        {
+          "id": "pulling_with_arms_shrugging",
+          "visible": true,
+          "maxBoneDifferenceM": 0.10000000000000009
+        }
+      ]
+    },
+    {
+      "id": "seated_row",
+      "specSource": "T09L JSON",
+      "finite": true,
+      "maxIkErrorM": 0,
+      "maxAnchorErrorM": 8.326672684688674e-17,
+      "meshesWithGhost": 74,
+      "missingNodes": [],
+      "missingAnchors": [],
+      "bones": 22,
+      "highlightedSegments": 2,
+      "ghosts": [
+        {
+          "id": "torso_swing_lumbar_flexion",
+          "visible": true,
+          "maxBoneDifferenceM": 0.62
+        },
+        {
+          "id": "shoulder_elevation_bicep_pull",
+          "visible": true,
+          "maxBoneDifferenceM": 0.10000000000000009
+        }
+      ]
+    },
+    {
+      "id": "chest_press",
+      "specSource": "T09L JSON",
+      "finite": true,
+      "maxIkErrorM": 0,
+      "maxAnchorErrorM": 1.6653345369377348e-16,
+      "meshesWithGhost": 79,
+      "missingNodes": [],
+      "missingAnchors": [],
+      "bones": 22,
+      "highlightedSegments": 3,
+      "ghosts": [
+        {
+          "id": "seat_too_low_elbow_flare",
+          "visible": true,
+          "maxBoneDifferenceM": 0.16
+        },
+        {
+          "id": "shoulders_rolling_forward",
+          "visible": true,
+          "maxBoneDifferenceM": 0.10000000000000009
+        }
+      ]
+    },
+    {
+      "id": "shoulder_press",
+      "specSource": "T09L JSON",
+      "finite": true,
+      "maxIkErrorM": 0,
+      "maxAnchorErrorM": 6.938893903907228e-17,
+      "meshesWithGhost": 79,
+      "missingNodes": [],
+      "missingAnchors": [],
+      "bones": 22,
+      "highlightedSegments": 2,
+      "ghosts": [
+        {
+          "id": "excessive_lumbar_arch",
+          "visible": true,
+          "maxBoneDifferenceM": 0.22
+        },
+        {
+          "id": "seat_too_high_excessive_drop",
+          "visible": true,
+          "maxBoneDifferenceM": 0.32
+        }
+      ]
+    },
+    {
+      "id": "pec_deck",
+      "specSource": "T09L JSON",
+      "finite": true,
+      "maxIkErrorM": 0,
+      "maxAnchorErrorM": 1.2412670766236366e-16,
+      "meshesWithGhost": 79,
+      "missingNodes": [],
+      "missingAnchors": [],
+      "bones": 22,
+      "highlightedSegments": 3,
+      "ghosts": [
+        {
+          "id": "overstretching_past_torso",
+          "visible": true,
+          "maxBoneDifferenceM": 0.16
+        },
+        {
+          "id": "bending_elbows_into_press",
+          "visible": true,
+          "maxBoneDifferenceM": 0.051727731533570194
+        }
+      ]
+    },
+    {
+      "id": "treadmill",
+      "specSource": "T09L JSON",
+      "finite": true,
+      "maxIkErrorM": 0,
+      "maxAnchorErrorM": 0,
+      "meshesWithGhost": 70,
+      "missingNodes": [],
+      "missingAnchors": [],
+      "bones": 22,
+      "highlightedSegments": 5,
+      "ghosts": [
+        {
+          "id": "holding_handrails_slouching",
+          "visible": true,
+          "maxBoneDifferenceM": 0.2740620925299102
+        },
+        {
+          "id": "overstriding_heavy_heel_strike",
+          "visible": true,
+          "maxBoneDifferenceM": 0.32
+        }
+      ]
+    },
+    {
+      "id": "smith_squat",
+      "specSource": "T09L JSON",
+      "finite": true,
+      "maxIkErrorM": 0,
+      "maxAnchorErrorM": 1.4946834900704541e-16,
+      "meshesWithGhost": 72,
+      "missingNodes": [],
+      "missingAnchors": [],
+      "bones": 22,
+      "highlightedSegments": 3,
+      "ghosts": [
+        {
+          "id": "feet_too_far_forward_or_back",
+          "visible": true,
+          "maxBoneDifferenceM": 0.1941538765752886
+        },
+        {
+          "id": "leaning_into_bar_relaxing_core",
+          "visible": true,
+          "maxBoneDifferenceM": 0.31756826136526584
+        }
+      ]
+    },
+    {
+      "id": "glute_machine",
+      "specSource": "T09L JSON",
+      "finite": true,
+      "maxIkErrorM": 0,
+      "maxAnchorErrorM": 1.7772239894833365e-16,
+      "meshesWithGhost": 71,
+      "missingNodes": [],
+      "missingAnchors": [],
+      "bones": 22,
+      "highlightedSegments": 1,
+      "ghosts": [
+        {
+          "id": "lumbar_hyperextension",
+          "visible": true,
+          "maxBoneDifferenceM": 0.22
+        },
+        {
+          "id": "pelvic_rotation_momentum",
+          "visible": true,
+          "maxBoneDifferenceM": 0.23335355078886114
+        }
+      ]
+    },
+    {
+      "id": "hip_abduction",
+      "specSource": "T09L JSON",
+      "finite": true,
+      "maxIkErrorM": 0,
+      "maxAnchorErrorM": 1.3877787807814457e-16,
+      "meshesWithGhost": 79,
+      "missingNodes": [],
+      "missingAnchors": [],
+      "bones": 22,
+      "highlightedSegments": 1,
+      "ghosts": [
+        {
+          "id": "excessive_torso_lean_hip_lift",
+          "visible": true,
+          "maxBoneDifferenceM": 0.32
+        },
+        {
+          "id": "slamming_stack_on_return",
+          "visible": true,
+          "maxBoneDifferenceM": 0.16
+        }
+      ]
+    },
+    {
+      "id": "hip_adduction",
+      "specSource": "T09L JSON",
+      "finite": true,
+      "maxIkErrorM": 0,
+      "maxAnchorErrorM": 1.3877787807814457e-16,
+      "meshesWithGhost": 79,
+      "missingNodes": [],
+      "missingAnchors": [],
+      "bones": 22,
+      "highlightedSegments": 2,
+      "ghosts": [
+        {
+          "id": "overwide_start_angle",
+          "visible": true,
+          "maxBoneDifferenceM": 0.16
+        },
+        {
+          "id": "using_spine_momentum",
+          "visible": true,
+          "maxBoneDifferenceM": 0.44
+        }
+      ]
+    },
+    {
+      "id": "calf_raise",
+      "specSource": "T09L JSON",
+      "finite": true,
+      "maxIkErrorM": 0,
+      "maxAnchorErrorM": 6.206335383118183e-17,
+      "meshesWithGhost": 70,
+      "missingNodes": [],
+      "missingAnchors": [],
+      "bones": 22,
+      "highlightedSegments": 2,
+      "ghosts": [
+        {
+          "id": "bouncing_at_bottom",
+          "visible": true,
+          "maxBoneDifferenceM": 0.32
+        },
+        {
+          "id": "bending_knees_ankle_roll",
+          "visible": true,
+          "maxBoneDifferenceM": 0.5043746811824109
+        }
+      ]
+    },
+    {
+      "id": "hack_squat",
+      "specSource": "T09L JSON",
+      "finite": true,
+      "maxIkErrorM": 0,
+      "maxAnchorErrorM": 1.2719202621569003e-16,
+      "meshesWithGhost": 76,
+      "missingNodes": [],
+      "missingAnchors": [],
+      "bones": 22,
+      "highlightedSegments": 3,
+      "ghosts": [
+        {
+          "id": "heels_lifting_feet_too_low",
+          "visible": true,
+          "maxBoneDifferenceM": 0.20000000000000007
+        },
+        {
+          "id": "hips_lifting_off_pad",
+          "visible": true,
+          "maxBoneDifferenceM": 0.18350041299841832
+        }
+      ]
+    },
+    {
+      "id": "incline_chest_press",
+      "specSource": "T09L JSON",
+      "finite": true,
+      "maxIkErrorM": 0,
+      "maxAnchorErrorM": 1.1102230246251565e-16,
+      "meshesWithGhost": 79,
+      "missingNodes": [],
+      "missingAnchors": [],
+      "bones": 22,
+      "highlightedSegments": 3,
+      "ghosts": [
+        {
+          "id": "seat_too_high_flat_press",
+          "visible": true,
+          "maxBoneDifferenceM": 0.16
+        },
+        {
+          "id": "shoulder_shrug_arch",
+          "visible": true,
+          "maxBoneDifferenceM": 0.20591260281974005
+        }
+      ]
+    },
+    {
+      "id": "biceps_curl_machine",
+      "specSource": "T09L JSON",
+      "finite": true,
+      "maxIkErrorM": 0,
+      "maxAnchorErrorM": 1.2412670766236366e-16,
+      "meshesWithGhost": 73,
+      "missingNodes": [],
+      "missingAnchors": [],
+      "bones": 22,
+      "highlightedSegments": 2,
+      "ghosts": [
+        {
+          "id": "elbows_lifting_off_pad",
+          "visible": true,
+          "maxBoneDifferenceM": 0.2932328697096703
+        },
+        {
+          "id": "wrist_flexion_bottom_drop",
+          "visible": true,
+          "maxBoneDifferenceM": 0.23420145015391727
+        }
+      ]
+    },
+    {
+      "id": "triceps_extension_machine",
+      "specSource": "T09L JSON",
+      "finite": true,
+      "maxIkErrorM": 0,
+      "maxAnchorErrorM": 1.2412670766236366e-16,
+      "meshesWithGhost": 73,
+      "missingNodes": [],
+      "missingAnchors": [],
+      "bones": 22,
+      "highlightedSegments": 2,
+      "ghosts": [
+        {
+          "id": "shoulder_shrug_torso_lean",
+          "visible": true,
+          "maxBoneDifferenceM": 0.16
+        },
+        {
+          "id": "elbows_flaring_out",
+          "visible": true,
+          "maxBoneDifferenceM": 0.25292057403208723
+        }
+      ]
+    },
+    {
+      "id": "cable_crossover",
+      "specSource": "T09L JSON",
+      "finite": true,
+      "maxIkErrorM": 0,
+      "maxAnchorErrorM": 1.3877787807814457e-16,
+      "meshesWithGhost": 63,
+      "missingNodes": [],
+      "missingAnchors": [],
+      "bones": 22,
+      "highlightedSegments": 3,
+      "ghosts": [
+        {
+          "id": "arms_too_far_back",
+          "visible": true,
+          "maxBoneDifferenceM": 0.16
+        },
+        {
+          "id": "pressing_with_bent_elbows",
+          "visible": true,
+          "maxBoneDifferenceM": 0.16
+        }
+      ]
     },
     {
       "id": "elliptical",
-      "specSource": "audit fixture",
+      "specSource": "T09L JSON",
       "finite": true,
       "maxIkErrorM": 0,
-      "meshesWithGhost": 59,
+      "maxAnchorErrorM": 1.6667795129466247e-16,
+      "meshesWithGhost": 65,
       "missingNodes": [],
       "missingAnchors": [],
-      "bones": 22
+      "bones": 22,
+      "highlightedSegments": 3,
+      "ghosts": [
+        {
+          "id": "heels_lifting_toe_pushing",
+          "visible": true,
+          "maxBoneDifferenceM": 0.16620658900855387
+        },
+        {
+          "id": "slouching_on_console",
+          "visible": true,
+          "maxBoneDifferenceM": 0.28
+        }
+      ]
     },
     {
       "id": "upright_bike",
-      "specSource": "audit fixture",
+      "specSource": "T09L JSON",
       "finite": true,
       "maxIkErrorM": 0,
-      "meshesWithGhost": 58,
+      "maxAnchorErrorM": 1.6653345369377348e-16,
+      "meshesWithGhost": 64,
       "missingNodes": [],
       "missingAnchors": [],
-      "bones": 22
+      "bones": 22,
+      "highlightedSegments": 4,
+      "ghosts": [
+        {
+          "id": "seat_too_low_or_high",
+          "visible": true,
+          "maxBoneDifferenceM": 0.15999999999999998
+        },
+        {
+          "id": "rounding_back_knees_flaring",
+          "visible": true,
+          "maxBoneDifferenceM": 0.32
+        }
+      ]
     },
     {
       "id": "recumbent_bike",
-      "specSource": "audit fixture",
+      "specSource": "T09L JSON",
       "finite": true,
       "maxIkErrorM": 0,
-      "meshesWithGhost": 59,
+      "maxAnchorErrorM": 2.220446049250313e-16,
+      "meshesWithGhost": 65,
       "missingNodes": [],
       "missingAnchors": [],
-      "bones": 22
+      "bones": 22,
+      "highlightedSegments": 3,
+      "ghosts": [
+        {
+          "id": "seat_too_far_knee_lock",
+          "visible": true,
+          "maxBoneDifferenceM": 0.31999999999999995
+        },
+        {
+          "id": "hips_sliding_forward_slouch",
+          "visible": true,
+          "maxBoneDifferenceM": 0.15000000000000002
+        }
+      ]
     },
     {
       "id": "stair_climber",
-      "specSource": "audit fixture",
+      "specSource": "T09L JSON",
       "finite": true,
       "maxIkErrorM": 0,
-      "meshesWithGhost": 59,
+      "maxAnchorErrorM": 1.6653345369377348e-16,
+      "meshesWithGhost": 65,
       "missingNodes": [],
       "missingAnchors": [],
-      "bones": 22
+      "bones": 22,
+      "highlightedSegments": 5,
+      "ghosts": [
+        {
+          "id": "leaning_heavily_on_rails",
+          "visible": true,
+          "maxBoneDifferenceM": 0.9
+        },
+        {
+          "id": "stepping_on_tiptoes_knee_valgus",
+          "visible": true,
+          "maxBoneDifferenceM": 0.2001082212335653
+        }
+      ]
     },
     {
       "id": "rowing_machine",
-      "specSource": "audit fixture",
+      "specSource": "T09L JSON",
       "finite": true,
       "maxIkErrorM": 0,
-      "meshesWithGhost": 55,
+      "maxAnchorErrorM": 1.8619006149354548e-16,
+      "meshesWithGhost": 61,
       "missingNodes": [],
       "missingAnchors": [],
-      "bones": 22
+      "bones": 22,
+      "highlightedSegments": 4,
+      "ghosts": [
+        {
+          "id": "bending_knees_too_early_on_recovery",
+          "visible": true,
+          "maxBoneDifferenceM": 0.16
+        },
+        {
+          "id": "pulling_with_arms_damper_10",
+          "visible": true,
+          "maxBoneDifferenceM": 0.25
+        }
+      ]
     },
     {
       "id": "spin_bike",
-      "specSource": "audit fixture",
+      "specSource": "T09L JSON",
       "finite": true,
       "maxIkErrorM": 0,
-      "meshesWithGhost": 58,
+      "maxAnchorErrorM": 1.6653345369377348e-16,
+      "meshesWithGhost": 64,
       "missingNodes": [],
       "missingAnchors": [],
-      "bones": 22
+      "bones": 22,
+      "highlightedSegments": 5,
+      "ghosts": [
+        {
+          "id": "zero_resistance_high_rpm_bounce",
+          "visible": true,
+          "maxBoneDifferenceM": 0.16
+        },
+        {
+          "id": "Sudden_pedal_stop_attempt",
+          "visible": true,
+          "maxBoneDifferenceM": 0.16
+        }
+      ]
     }
   ],
   "ikDegenerateCasesFinite": true

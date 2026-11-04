@@ -1,0 +1,17 @@
+{
+  "date": "2026-11-04T04:22:43.675Z",
+  "errors": [],
+  "touchHold": {
+    "start": 0,
+    "moved": 0.58893,
+    "pointerCancelReleased": true,
+    "pointerCancelPaused": true
+  },
+  "windowBlurPaused": true,
+  "keyboardSliderChangedT": true,
+  "cameraAndMuscleChangedCanvas": true,
+  "loadChangedCanvas": true,
+  "ghostChangedCanvas": true,
+  "visualControlsPass": true,
+  "pass": true
+}

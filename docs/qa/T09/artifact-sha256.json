@@ -1,0 +1,307 @@
+{
+  "createdUtc": "2026-11-04T04:33:18.208973+00:00",
+  "algorithm": "SHA-256",
+  "count": 60,
+  "files": [
+    {
+      "path": "browser-smoke.json",
+      "bytes": 293,
+      "sha256": "eaf9f7635a9107be850ff928804a90259192233f5024ec3865a879869c93bac0"
+    },
+    {
+      "path": "build.log",
+      "bytes": 698,
+      "sha256": "29d5ab07f8380e821f7244cc2dd0ef3cc639d4a957ffe2d7be256ee8dd62aaed"
+    },
+    {
+      "path": "demo-leg_press.gif",
+      "bytes": 820181,
+      "sha256": "5bd529b7f24389123dd5ad652c29321442723ffab9772752c409e1f2dfd70674"
+    },
+    {
+      "path": "demo-recording.json",
+      "bytes": 1878,
+      "sha256": "09298c6fec79611e3ccd3d568a8c863dcb61b92b2f59205841b85fa71d8e760d"
+    },
+    {
+      "path": "desktop-smoke.png",
+      "bytes": 161733,
+      "sha256": "591ee180c475a494e0441d7158ba3fcc8e26fffc7d54d81a12a58b0053ed65a5"
+    },
+    {
+      "path": "integration/back_squat-ghost.png",
+      "bytes": 53275,
+      "sha256": "5516aeb61b8efcfc435b617382968b4e8b8c742bed8f53b74d731bf525e2deff"
+    },
+    {
+      "path": "integration/back_squat-mobile-experience.png",
+      "bytes": 508857,
+      "sha256": "a0f95d5ed7013685660e3f0727f27da760c5eb70fd0f76ef221c8b023e665b12"
+    },
+    {
+      "path": "integration/back_squat-summary.png",
+      "bytes": 133756,
+      "sha256": "f106804a9183b50b5f5b8ccfb283bd65cb6421e3a900f396edd3325903da6d01"
+    },
+    {
+      "path": "integration/bench_press-ghost.png",
+      "bytes": 54575,
+      "sha256": "6124844cd6ce12f8ca8feda5ac2375dc004cc1749b3b700cd6aa117a020154c6"
+    },
+    {
+      "path": "integration/bench_press-mobile-experience.png",
+      "bytes": 507294,
+      "sha256": "4b2e34629b4c30f9ad3f0cbf15e8abd6d2ca84e74b9a05a1215b9dc9a753e1bb"
+    },
+    {
+      "path": "integration/bench_press-summary.png",
+      "bytes": 137335,
+      "sha256": "d0b722e8e8087fd9ddc84b83b8a3e24d67af3cd1f51123cc904d57162a3406a1"
+    },
+    {
+      "path": "integration/conventional_deadlift-ghost.png",
+      "bytes": 47932,
+      "sha256": "bcb6235d3f7b01d17b59c1d30d9d31e4a42e34f8c7bde8990742e814fcfdbea0"
+    },
+    {
+      "path": "integration/conventional_deadlift-mobile-experience.png",
+      "bytes": 516956,
+      "sha256": "abb7946161c9599dba0dff4cf3f9de8514298b459a628e62c2844745ba99aba7"
+    },
+    {
+      "path": "integration/conventional_deadlift-summary.png",
+      "bytes": 127524,
+      "sha256": "fab4d47c8b82fa6ab7e0f574e66f0f4a29c029ce77945e13547e48c31800bd15"
+    },
+    {
+      "path": "integration/lat_pulldown-mobile-experience.png",
+      "bytes": 329884,
+      "sha256": "6f9408cfc352d901d2502742d0d06ff08e13bc608ab491e2972fe73e4d671a23"
+    },
+    {
+      "path": "integration/leg_press-mobile-experience.png",
+      "bytes": 338347,
+      "sha256": "6d2718afd6bddf1acab3ff74e175de508056a509790620d8b8bba97f174a958c"
+    },
+    {
+      "path": "integration-lessons.json",
+      "bytes": 2731,
+      "sha256": "1c88c647caa1c3b89aadcdc0b94bfb41a40a22cc612b761495d33bba037f4a9c"
+    },
+    {
+      "path": "integration-matrix.json",
+      "bytes": 21050,
+      "sha256": "10f7abed24642daf9340ec24974d3de999d728bfccf8b1de1a0a343711558966"
+    },
+    {
+      "path": "interactions.json",
+      "bytes": 390,
+      "sha256": "5f869684af1137b2524aa5d96691ed8009f807bbf8125f9ccb2151464570e49e"
+    },
+    {
+      "path": "lint.log",
+      "bytes": 28,
+      "sha256": "b543827ce56a63357c629028555ecec2cc964dda33dbbf2a9a2872b1a2ab20f8"
+    },
+    {
+      "path": "mobile-accessibility.json",
+      "bytes": 2299,
+      "sha256": "aa6497a9703e6dd60ec6d73cab10183360c5350d0c2e8dea8f3b2f7a2b8241b0"
+    },
+    {
+      "path": "mobile-smoke.png",
+      "bytes": 102971,
+      "sha256": "dac153e11b2d4ae08895a4efd9f795bd0444cdfe316be1be75b846427256ba4b"
+    },
+    {
+      "path": "mobile-touch-ghost.png",
+      "bytes": 32699,
+      "sha256": "79a8d8b4a5f6f17837730abab9f3deba738630dbd2055f040922125805a08b24"
+    },
+    {
+      "path": "rig-audit.json",
+      "bytes": 19855,
+      "sha256": "ae830e8a1e5fcaf30bceb78028056f1c3813e1863601f26eaf86b99a4c4a90be"
+    },
+    {
+      "path": "rig-back_squat.gif",
+      "bytes": 653283,
+      "sha256": "5b175e5667dcb092ad075888807c162b46fea3e19174ab9b70aab5e2da578e34"
+    },
+    {
+      "path": "rig-bench_press.gif",
+      "bytes": 724854,
+      "sha256": "39f1ebf45e0e3a097fbaa0b119114f84883b51a606ab0665f5e5daed9339f435"
+    },
+    {
+      "path": "rig-conventional_deadlift.gif",
+      "bytes": 494492,
+      "sha256": "a8cc2a89bae41e7b1b90a45d6bf722eca1e36b013171001308f76e412a69f3bc"
+    },
+    {
+      "path": "rig-screenshots.json",
+      "bytes": 119,
+      "sha256": "2bfc2043014dfc507d9f9f14940c5681dfb61c0b1c648bec1bc4d6351028835f"
+    },
+    {
+      "path": "rigs/back_squat.png",
+      "bytes": 72182,
+      "sha256": "00b74acfd7e93db41bb048be63e5cc7eab0b02401291a73fd61b43f95027eee6"
+    },
+    {
+      "path": "rigs/bench_press.png",
+      "bytes": 71348,
+      "sha256": "df5cd0866178d26600743857d35084bfc45ac620f90461b4f18a442b6314c52b"
+    },
+    {
+      "path": "rigs/biceps_curl_machine.png",
+      "bytes": 59884,
+      "sha256": "32a34a21f15fe07f11d21cd2c07eae5c9d9d2614800e157be10b9fd4f1fd2399"
+    },
+    {
+      "path": "rigs/cable_crossover.png",
+      "bytes": 63399,
+      "sha256": "fd525f62f8037815a5147b7d040ed8010f7ee68322d088faf0288d633c9ff342"
+    },
+    {
+      "path": "rigs/calf_raise.png",
+      "bytes": 60829,
+      "sha256": "666d1e747d04cf983ae8bd5f07317aea6bcaf3c07a268e1f72ad5625d39cf14a"
+    },
+    {
+      "path": "rigs/chest_press.png",
+      "bytes": 61062,
+      "sha256": "1f329f98f7679af08810cd14eff0ef1e835b9418a2f39eda6e23462213c822cc"
+    },
+    {
+      "path": "rigs/conventional_deadlift.png",
+      "bytes": 60356,
+      "sha256": "8aa99dd06bb786bc08dff62a13e31103620cde23492612bdb94a044d9710eab5"
+    },
+    {
+      "path": "rigs/dumbbell_bench_press.png",
+      "bytes": 55622,
+      "sha256": "b28ba4cbde0cb8c4085a46999adfc1208d894cfa6e4a088dad001a22776054b5"
+    },
+    {
+      "path": "rigs/elliptical.png",
+      "bytes": 58326,
+      "sha256": "177c0df9e002a92ef512adff56a4c0dfa2015bcd539923bce6a7d472428e9c96"
+    },
+    {
+      "path": "rigs/glute_machine.png",
+      "bytes": 59396,
+      "sha256": "1d0531afe81745cd613ef7284140296c0981a75b9d22292cac7611d765312b99"
+    },
+    {
+      "path": "rigs/goblet_squat.png",
+      "bytes": 55569,
+      "sha256": "3a841188e727b4f156cb04e600fe50061ade20fc4e14a87161d6b8c8b4299ab6"
+    },
+    {
+      "path": "rigs/hack_squat.png",
+      "bytes": 69847,
+      "sha256": "004bf6ce0140c933e244bef66e162770dd2de812a3e5cdedaae9962a5fecbed0"
+    },
+    {
+      "path": "rigs/hip_abduction.png",
+      "bytes": 61912,
+      "sha256": "512cadfeb43c4d6ee5565120f494a85dfebca65f653b09d93c5a4c97ce062183"
+    },
+    {
+      "path": "rigs/hip_adduction.png",
+      "bytes": 61950,
+      "sha256": "a5623656e0a0082b41a6d81bc4dc508d74d9f78f8d833cbda2280a007ec7c76d"
+    },
+    {
+      "path": "rigs/incline_chest_press.png",
+      "bytes": 60014,
+      "sha256": "2a4f28696fde906b0d54e11a4480fdd9c01048399d0170b391a8e934fe478968"
+    },
+    {
+      "path": "rigs/lat_pulldown.png",
+      "bytes": 61825,
+      "sha256": "a46fa493d3b23c500bddb95d8c40821b9c56cc4a5a1a0b0378042f64f3476ca9"
+    },
+    {
+      "path": "rigs/leg_curl.png",
+      "bytes": 61892,
+      "sha256": "6e42a4ed8d78ed852f7c54903ac2a90230a525a17fc06071b7fcbe6055e32b7a"
+    },
+    {
+      "path": "rigs/leg_extension.png",
+      "bytes": 61037,
+      "sha256": "920bb494bcf13eb446052f4e2b307fbd927c3f0f816d58271a3240d5dfd3a153"
+    },
+    {
+      "path": "rigs/leg_press.png",
+      "bytes": 56928,
+      "sha256": "c3dbf244e09c0b9b58cfd6ebac36ab37312053c6498a906d5158955e9a717130"
+    },
+    {
+      "path": "rigs/pec_deck.png",
+      "bytes": 61208,
+      "sha256": "3e168b1477dc0280fe38bdfe864044475ac25df8e7608b64d9ce77310e572cce"
+    },
+    {
+      "path": "rigs/recumbent_bike.png",
+      "bytes": 58576,
+      "sha256": "9df01dca0381bfe94c8e4436f475f0be5c17e8c8ee06d8294d0ecd79fddb9e2c"
+    },
+    {
+      "path": "rigs/romanian_deadlift.png",
+      "bytes": 61169,
+      "sha256": "b917f50ce63fc17bc3b01aa88587de00e482a24c101ba812e66ad313f6635f68"
+    },
+    {
+      "path": "rigs/rowing_machine.png",
+      "bytes": 57291,
+      "sha256": "383fb149a3a2643b4067886d1e6a2f0f2e22baf20c35781621a6e98169693c09"
+    },
+    {
+      "path": "rigs/seated_row.png",
+      "bytes": 61829,
+      "sha256": "2d69364c2808d15d60d58c6d85ac4aa11c22963c5df02aa1cbb52418f327b1fe"
+    },
+    {
+      "path": "rigs/shoulder_press.png",
+      "bytes": 61106,
+      "sha256": "484e287cb61309172038a589e34171d6492539e2fb11955d4935f6b970c22d94"
+    },
+    {
+      "path": "rigs/smith_squat.png",
+      "bytes": 73593,
+      "sha256": "822e4fe15d10088a34a7b2baeba6d12cbfc02ea72e994d1dbb360ceb7ef3ee68"
+    },
+    {
+      "path": "rigs/spin_bike.png",
+      "bytes": 57260,
+      "sha256": "b6526925a080855764923ca17de9fa7ea620226c9142676048f45a4473c10bff"
+    },
+    {
+      "path": "rigs/stair_climber.png",
+      "bytes": 57671,
+      "sha256": "2e6be479b344f61d5d45c901cd5afaba7dd1256973dbbb309e819f29ce59b630"
+    },
+    {
+      "path": "rigs/treadmill.png",
+      "bytes": 60327,
+      "sha256": "6d0354a866b980da677cd77d8f1a49d170fe26dd2554e9f2f5c4672bfb8e1f05"
+    },
+    {
+      "path": "rigs/triceps_extension_machine.png",
+      "bytes": 59883,
+      "sha256": "fed781fa2dbe20e1fb6589baebcd0d54b317ec44b7ed093fb78aff305af123d3"
+    },
+    {
+      "path": "rigs/upright_bike.png",
+      "bytes": 57437,
+      "sha256": "64555ca48c2d98c326ffb3ae708ec715fbb71c655c1d766e6454563df077e1ec"
+    },
+    {
+      "path": "typecheck.log",
+      "bytes": 15,
+      "sha256": "8366207267355d3e3d5bf3bf6e8c94c5f93f6078c34f08973fa2b38cdda6cc92"
+    }
+  ]
+}

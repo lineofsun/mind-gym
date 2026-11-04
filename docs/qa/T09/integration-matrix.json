@@ -1,0 +1,876 @@
+{
+  "date": "2026-11-04T04:16:44.682Z",
+  "mode": "matrix",
+  "rows": [
+    {
+      "id": "back_squat",
+      "frames": {
+        "frames": 128,
+        "seconds": 2.5159999999761586,
+        "fps": 50.87440381606237
+      },
+      "stats": {
+        "engine": "three.js r187",
+        "rigReady": "back_squat",
+        "boneCount": "22",
+        "fps": "49.93",
+        "calls": "42",
+        "triangles": "2880",
+        "geometries": "4",
+        "ikError": "0",
+        "frameP95": "26.19999998807907"
+      },
+      "ghostChangedPausedFrame": true,
+      "speedSelection": true,
+      "experience": {
+        "lessonSetup": true
+      },
+      "overflow": false
+    },
+    {
+      "id": "bench_press",
+      "frames": {
+        "frames": 114,
+        "seconds": 2.519799999976158,
+        "fps": 45.24168584851125
+      },
+      "stats": {
+        "engine": "three.js r187",
+        "rigReady": "bench_press",
+        "boneCount": "22",
+        "fps": "45.45",
+        "calls": "45",
+        "triangles": "2972",
+        "geometries": "4",
+        "ikError": "0",
+        "frameP95": "28.899999976158142"
+      },
+      "ghostChangedPausedFrame": true,
+      "speedSelection": true,
+      "experience": {
+        "lessonSetup": true
+      },
+      "overflow": false
+    },
+    {
+      "id": "conventional_deadlift",
+      "frames": {
+        "frames": 130,
+        "seconds": 2.50339999998808,
+        "fps": 51.929376048821204
+      },
+      "stats": {
+        "engine": "three.js r187",
+        "rigReady": "conventional_deadlift",
+        "boneCount": "22",
+        "fps": "53.24",
+        "calls": "35",
+        "triangles": "2600",
+        "geometries": "4",
+        "ikError": "0",
+        "frameP95": "25"
+      },
+      "ghostChangedPausedFrame": true,
+      "speedSelection": true,
+      "experience": {
+        "lessonSetup": true
+      },
+      "overflow": false
+    },
+    {
+      "id": "goblet_squat",
+      "frames": {
+        "frames": 126,
+        "seconds": 2.5060999999999987,
+        "fps": 50.27732333107221
+      },
+      "stats": {
+        "engine": "three.js r187",
+        "rigReady": "goblet_squat",
+        "boneCount": "22",
+        "fps": "52.73",
+        "calls": "31",
+        "triangles": "2440",
+        "geometries": "4",
+        "ikError": "0",
+        "frameP95": "25.80000001192093"
+      },
+      "ghostChangedPausedFrame": true,
+      "speedSelection": true,
+      "experience": {
+        "holdChangedT": true,
+        "from": 0,
+        "to": 0.29443,
+        "keyboardSlider": true
+      },
+      "overflow": false
+    },
+    {
+      "id": "dumbbell_bench_press",
+      "frames": {
+        "frames": 149,
+        "seconds": 2.5034000000000014,
+        "fps": 59.5190540864424
+      },
+      "stats": {
+        "engine": "three.js r187",
+        "rigReady": "dumbbell_bench_press",
+        "boneCount": "22",
+        "fps": "60.24",
+        "calls": "39",
+        "triangles": "2620",
+        "geometries": "4",
+        "ikError": "0",
+        "frameP95": "21.100000023841858"
+      },
+      "ghostChangedPausedFrame": true,
+      "speedSelection": true,
+      "experience": {
+        "holdChangedT": true,
+        "from": 0,
+        "to": 0.57773,
+        "keyboardSlider": true
+      },
+      "overflow": false
+    },
+    {
+      "id": "romanian_deadlift",
+      "frames": {
+        "frames": 144,
+        "seconds": 2.5127999999880775,
+        "fps": 57.30659025815156
+      },
+      "stats": {
+        "engine": "three.js r187",
+        "rigReady": "romanian_deadlift",
+        "boneCount": "22",
+        "fps": "59.59",
+        "calls": "33",
+        "triangles": "2520",
+        "geometries": "4",
+        "ikError": "0",
+        "frameP95": "21.5"
+      },
+      "ghostChangedPausedFrame": true,
+      "speedSelection": true,
+      "experience": {
+        "holdChangedT": true,
+        "from": 0,
+        "to": 0.2944,
+        "keyboardSlider": true
+      },
+      "overflow": false
+    },
+    {
+      "id": "leg_press",
+      "frames": {
+        "frames": 149,
+        "seconds": 2.5098999999880762,
+        "fps": 59.3649149371321
+      },
+      "stats": {
+        "engine": "three.js r187",
+        "rigReady": "leg_press",
+        "boneCount": "22",
+        "fps": "60.26",
+        "calls": "37",
+        "triangles": "2596",
+        "geometries": "4",
+        "ikError": "0",
+        "frameP95": "21.100000023841858"
+      },
+      "ghostChangedPausedFrame": true,
+      "speedSelection": true,
+      "experience": {
+        "holdChangedT": true,
+        "from": 0,
+        "to": 0.2889,
+        "keyboardSlider": true
+      },
+      "overflow": false
+    },
+    {
+      "id": "leg_extension",
+      "frames": {
+        "frames": 139,
+        "seconds": 2.5066999999999973,
+        "fps": 55.45139027406557
+      },
+      "stats": {
+        "engine": "three.js r187",
+        "rigReady": "leg_extension",
+        "boneCount": "22",
+        "fps": "57.99",
+        "calls": "44",
+        "triangles": "2864",
+        "geometries": "4",
+        "ikError": "0",
+        "frameP95": "24.5"
+      },
+      "ghostChangedPausedFrame": true,
+      "speedSelection": true,
+      "experience": {
+        "holdChangedT": true,
+        "from": 0,
+        "to": 0.5778,
+        "keyboardSlider": true
+      },
+      "overflow": false
+    },
+    {
+      "id": "leg_curl",
+      "frames": {
+        "frames": 135,
+        "seconds": 2.510399999999994,
+        "fps": 53.77629063097527
+      },
+      "stats": {
+        "engine": "three.js r187",
+        "rigReady": "leg_curl",
+        "boneCount": "22",
+        "fps": "57.45",
+        "calls": "45",
+        "triangles": "2904",
+        "geometries": "4",
+        "ikError": "0",
+        "frameP95": "24.400000035762787"
+      },
+      "ghostChangedPausedFrame": true,
+      "speedSelection": true,
+      "experience": {
+        "holdChangedT": true,
+        "from": 0,
+        "to": 0.6222,
+        "keyboardSlider": true
+      },
+      "overflow": false
+    },
+    {
+      "id": "lat_pulldown",
+      "frames": {
+        "frames": 147,
+        "seconds": 2.5026999999880792,
+        "fps": 58.73656451060862
+      },
+      "stats": {
+        "engine": "three.js r187",
+        "rigReady": "lat_pulldown",
+        "boneCount": "22",
+        "fps": "55.84",
+        "calls": "46",
+        "triangles": "2944",
+        "geometries": "4",
+        "ikError": "0",
+        "frameP95": "24"
+      },
+      "ghostChangedPausedFrame": true,
+      "speedSelection": true,
+      "experience": {
+        "holdChangedT": true,
+        "from": 0,
+        "to": 0.5778,
+        "keyboardSlider": true
+      },
+      "overflow": false
+    },
+    {
+      "id": "seated_row",
+      "frames": {
+        "frames": 147,
+        "seconds": 2.517199999976161,
+        "fps": 58.39822024526941
+      },
+      "stats": {
+        "engine": "three.js r187",
+        "rigReady": "seated_row",
+        "boneCount": "22",
+        "fps": "58.99",
+        "calls": "45",
+        "triangles": "2904",
+        "geometries": "4",
+        "ikError": "0",
+        "frameP95": "23.099999964237213"
+      },
+      "ghostChangedPausedFrame": true,
+      "speedSelection": true,
+      "experience": {
+        "holdChangedT": true,
+        "from": 0,
+        "to": 0.58893,
+        "keyboardSlider": true
+      },
+      "overflow": false
+    },
+    {
+      "id": "chest_press",
+      "frames": {
+        "frames": 140,
+        "seconds": 2.511199999964243,
+        "fps": 55.75023893038924
+      },
+      "stats": {
+        "engine": "three.js r187",
+        "rigReady": "chest_press",
+        "boneCount": "22",
+        "fps": "55.97",
+        "calls": "50",
+        "triangles": "3048",
+        "geometries": "4",
+        "ikError": "0",
+        "frameP95": "26.19999998807907"
+      },
+      "ghostChangedPausedFrame": true,
+      "speedSelection": true,
+      "experience": {
+        "holdChangedT": true,
+        "from": 0,
+        "to": 0.6,
+        "keyboardSlider": true
+      },
+      "overflow": false
+    },
+    {
+      "id": "shoulder_press",
+      "frames": {
+        "frames": 147,
+        "seconds": 2.509999999952328,
+        "fps": 58.565737052905156
+      },
+      "stats": {
+        "engine": "three.js r187",
+        "rigReady": "shoulder_press",
+        "boneCount": "22",
+        "fps": "59.92",
+        "calls": "51",
+        "triangles": "3060",
+        "geometries": "4",
+        "ikError": "0",
+        "frameP95": "21.599999964237213"
+      },
+      "ghostChangedPausedFrame": true,
+      "speedSelection": true,
+      "experience": {
+        "holdChangedT": true,
+        "from": 0,
+        "to": 0.58893,
+        "keyboardSlider": true
+      },
+      "overflow": false
+    },
+    {
+      "id": "pec_deck",
+      "frames": {
+        "frames": 152,
+        "seconds": 2.5113999999880905,
+        "fps": 60.52401051235199
+      },
+      "stats": {
+        "engine": "three.js r187",
+        "rigReady": "pec_deck",
+        "boneCount": "22",
+        "fps": "59.93",
+        "calls": "51",
+        "triangles": "3060",
+        "geometries": "4",
+        "ikError": "0",
+        "frameP95": "20.5"
+      },
+      "ghostChangedPausedFrame": true,
+      "speedSelection": true,
+      "experience": {
+        "holdChangedT": true,
+        "from": 0,
+        "to": 0.57773,
+        "keyboardSlider": true
+      },
+      "overflow": false
+    },
+    {
+      "id": "treadmill",
+      "frames": {
+        "frames": 144,
+        "seconds": 2.5141999999761464,
+        "fps": 57.27467981917358
+      },
+      "stats": {
+        "engine": "three.js r187",
+        "rigReady": "treadmill",
+        "boneCount": "22",
+        "fps": "57.13",
+        "calls": "44",
+        "triangles": "2780",
+        "geometries": "4",
+        "ikError": "0",
+        "frameP95": "23.30000001192093"
+      },
+      "ghostChangedPausedFrame": true,
+      "speedSelection": true,
+      "experience": {
+        "holdChangedT": true,
+        "from": 0,
+        "to": 0.78791,
+        "cadenceInput": true
+      },
+      "overflow": false
+    },
+    {
+      "id": "smith_squat",
+      "frames": {
+        "frames": 151,
+        "seconds": 2.5014999999642313,
+        "fps": 60.36378173182456
+      },
+      "stats": {
+        "engine": "three.js r187",
+        "rigReady": "smith_squat",
+        "boneCount": "22",
+        "fps": "59.99",
+        "calls": "44",
+        "triangles": "2960",
+        "geometries": "4",
+        "ikError": "0",
+        "frameP95": "21.69999998807907"
+      },
+      "ghostChangedPausedFrame": true,
+      "speedSelection": true,
+      "experience": {
+        "holdChangedT": true,
+        "from": 0,
+        "to": 0.29447,
+        "keyboardSlider": true
+      },
+      "overflow": false
+    },
+    {
+      "id": "glute_machine",
+      "frames": {
+        "frames": 147,
+        "seconds": 2.508699999988079,
+        "fps": 58.59608562231376
+      },
+      "stats": {
+        "engine": "three.js r187",
+        "rigReady": "glute_machine",
+        "boneCount": "22",
+        "fps": "59.15",
+        "calls": "42",
+        "triangles": "2756",
+        "geometries": "4",
+        "ikError": "0",
+        "frameP95": "23.30000001192093"
+      },
+      "ghostChangedPausedFrame": true,
+      "speedSelection": true,
+      "experience": {
+        "holdChangedT": true,
+        "from": 0,
+        "to": 0.58887,
+        "keyboardSlider": true
+      },
+      "overflow": false
+    },
+    {
+      "id": "hip_abduction",
+      "frames": {
+        "frames": 138,
+        "seconds": 2.507599999964237,
+        "fps": 55.032700590990636
+      },
+      "stats": {
+        "engine": "three.js r187",
+        "rigReady": "hip_abduction",
+        "boneCount": "22",
+        "fps": "56.14",
+        "calls": "50",
+        "triangles": "3048",
+        "geometries": "4",
+        "ikError": "0",
+        "frameP95": "24.30000001192093"
+      },
+      "ghostChangedPausedFrame": true,
+      "speedSelection": true,
+      "experience": {
+        "holdChangedT": true,
+        "from": 0,
+        "to": 0.57773,
+        "keyboardSlider": true
+      },
+      "overflow": false
+    },
+    {
+      "id": "hip_adduction",
+      "frames": {
+        "frames": 147,
+        "seconds": 2.5012999999642487,
+        "fps": 58.76943989209654
+      },
+      "stats": {
+        "engine": "three.js r187",
+        "rigReady": "hip_adduction",
+        "boneCount": "22",
+        "fps": "56.32",
+        "calls": "50",
+        "triangles": "3048",
+        "geometries": "4",
+        "ikError": "0",
+        "frameP95": "25"
+      },
+      "ghostChangedPausedFrame": true,
+      "speedSelection": true,
+      "experience": {
+        "holdChangedT": true,
+        "from": 0,
+        "to": 0.58887,
+        "keyboardSlider": true
+      },
+      "overflow": false
+    },
+    {
+      "id": "calf_raise",
+      "frames": {
+        "frames": 151,
+        "seconds": 2.51209999997617,
+        "fps": 60.10907209164938
+      },
+      "stats": {
+        "engine": "three.js r187",
+        "rigReady": "calf_raise",
+        "boneCount": "22",
+        "fps": "59.18",
+        "calls": "41",
+        "triangles": "2744",
+        "geometries": "4",
+        "ikError": "0",
+        "frameP95": "22"
+      },
+      "ghostChangedPausedFrame": true,
+      "speedSelection": true,
+      "experience": {
+        "holdChangedT": true,
+        "from": 0,
+        "to": 0.34664,
+        "keyboardSlider": true
+      },
+      "overflow": false
+    },
+    {
+      "id": "hack_squat",
+      "frames": {
+        "frames": 151,
+        "seconds": 2.5161999999523106,
+        "fps": 60.011127892401994
+      },
+      "stats": {
+        "engine": "three.js r187",
+        "rigReady": "hack_squat",
+        "boneCount": "22",
+        "fps": "58.69",
+        "calls": "45",
+        "triangles": "2904",
+        "geometries": "4",
+        "ikError": "0",
+        "frameP95": "20.099999964237213"
+      },
+      "ghostChangedPausedFrame": true,
+      "speedSelection": true,
+      "experience": {
+        "holdChangedT": true,
+        "from": 0,
+        "to": 0.29443,
+        "keyboardSlider": true
+      },
+      "overflow": false
+    },
+    {
+      "id": "incline_chest_press",
+      "frames": {
+        "frames": 152,
+        "seconds": 2.515899999999994,
+        "fps": 60.41575579315567
+      },
+      "stats": {
+        "engine": "three.js r187",
+        "rigReady": "incline_chest_press",
+        "boneCount": "22",
+        "fps": "59.98",
+        "calls": "50",
+        "triangles": "3048",
+        "geometries": "4",
+        "ikError": "0",
+        "frameP95": "19.5"
+      },
+      "ghostChangedPausedFrame": true,
+      "speedSelection": true,
+      "experience": {
+        "holdChangedT": true,
+        "from": 0,
+        "to": 0.57773,
+        "keyboardSlider": true
+      },
+      "overflow": false
+    },
+    {
+      "id": "biceps_curl_machine",
+      "frames": {
+        "frames": 151,
+        "seconds": 2.5036999999523104,
+        "fps": 60.310740105793904
+      },
+      "stats": {
+        "engine": "three.js r187",
+        "rigReady": "biceps_curl_machine",
+        "boneCount": "22",
+        "fps": "59.93",
+        "calls": "45",
+        "triangles": "2848",
+        "geometries": "4",
+        "ikError": "0",
+        "frameP95": "20.30000001192093"
+      },
+      "ghostChangedPausedFrame": true,
+      "speedSelection": true,
+      "experience": {
+        "holdChangedT": true,
+        "from": 0,
+        "to": 0.58887,
+        "keyboardSlider": true
+      },
+      "overflow": false
+    },
+    {
+      "id": "triceps_extension_machine",
+      "frames": {
+        "frames": 151,
+        "seconds": 2.5022999999761524,
+        "fps": 60.34448307614558
+      },
+      "stats": {
+        "engine": "three.js r187",
+        "rigReady": "triceps_extension_machine",
+        "boneCount": "22",
+        "fps": "60.05",
+        "calls": "45",
+        "triangles": "2848",
+        "geometries": "4",
+        "ikError": "0",
+        "frameP95": "19.19999998807907"
+      },
+      "ghostChangedPausedFrame": true,
+      "speedSelection": true,
+      "experience": {
+        "holdChangedT": true,
+        "from": 0,
+        "to": 0.58887,
+        "keyboardSlider": true
+      },
+      "overflow": false
+    },
+    {
+      "id": "cable_crossover",
+      "frames": {
+        "frames": 130,
+        "seconds": 2.5132999999523165,
+        "fps": 51.724823937638334
+      },
+      "stats": {
+        "engine": "three.js r187",
+        "rigReady": "cable_crossover",
+        "boneCount": "22",
+        "fps": "59.98",
+        "calls": "37",
+        "triangles": "2680",
+        "geometries": "4",
+        "ikError": "0",
+        "frameP95": "21"
+      },
+      "ghostChangedPausedFrame": true,
+      "speedSelection": true,
+      "experience": {
+        "holdChangedT": true,
+        "from": 0,
+        "to": 0.5778,
+        "keyboardSlider": true
+      },
+      "overflow": false
+    },
+    {
+      "id": "elliptical",
+      "frames": {
+        "frames": 143,
+        "seconds": 2.5008999999761583,
+        "fps": 57.17941541099734
+      },
+      "stats": {
+        "engine": "three.js r187",
+        "rigReady": "elliptical",
+        "boneCount": "22",
+        "fps": "59.67",
+        "calls": "39",
+        "triangles": "2776",
+        "geometries": "4",
+        "ikError": "0",
+        "frameP95": "23"
+      },
+      "ghostChangedPausedFrame": true,
+      "speedSelection": true,
+      "experience": {
+        "holdChangedT": true,
+        "from": 0,
+        "to": 0.803,
+        "cadenceInput": true
+      },
+      "overflow": false
+    },
+    {
+      "id": "upright_bike",
+      "frames": {
+        "frames": 136,
+        "seconds": 2.5160999999880733,
+        "fps": 54.05190572737358
+      },
+      "stats": {
+        "engine": "three.js r187",
+        "rigReady": "upright_bike",
+        "boneCount": "22",
+        "fps": "54.34",
+        "calls": "38",
+        "triangles": "2636",
+        "geometries": "4",
+        "ikError": "0",
+        "frameP95": "29.69999998807907"
+      },
+      "ghostChangedPausedFrame": true,
+      "speedSelection": true,
+      "experience": {
+        "holdChangedT": true,
+        "from": 0,
+        "to": 0.01953,
+        "cadenceInput": true
+      },
+      "overflow": false
+    },
+    {
+      "id": "recumbent_bike",
+      "frames": {
+        "frames": 149,
+        "seconds": 2.513999999976135,
+        "fps": 59.26809864813622
+      },
+      "stats": {
+        "engine": "three.js r187",
+        "rigReady": "recumbent_bike",
+        "boneCount": "22",
+        "fps": "59.66",
+        "calls": "39",
+        "triangles": "2648",
+        "geometries": "4",
+        "ikError": "0",
+        "frameP95": "20.69999998807907"
+      },
+      "ghostChangedPausedFrame": true,
+      "speedSelection": true,
+      "experience": {
+        "holdChangedT": true,
+        "from": 0,
+        "to": 0.98144,
+        "cadenceInput": true
+      },
+      "overflow": false
+    },
+    {
+      "id": "stair_climber",
+      "frames": {
+        "frames": 146,
+        "seconds": 2.512899999952293,
+        "fps": 58.10020295386676
+      },
+      "stats": {
+        "engine": "three.js r187",
+        "rigReady": "stair_climber",
+        "boneCount": "22",
+        "fps": "56.84",
+        "calls": "39",
+        "triangles": "2720",
+        "geometries": "4",
+        "ikError": "0",
+        "frameP95": "27.5"
+      },
+      "ghostChangedPausedFrame": true,
+      "speedSelection": true,
+      "experience": {
+        "holdChangedT": true,
+        "from": 0,
+        "to": 0.72217,
+        "cadenceInput": true
+      },
+      "overflow": false
+    },
+    {
+      "id": "rowing_machine",
+      "frames": {
+        "frames": 150,
+        "seconds": 2.514899999952293,
+        "fps": 59.64451866986578
+      },
+      "stats": {
+        "engine": "three.js r187",
+        "rigReady": "rowing_machine",
+        "boneCount": "22",
+        "fps": "59.99",
+        "calls": "35",
+        "triangles": "2544",
+        "geometries": "4",
+        "ikError": "0",
+        "frameP95": "19.30000001192093"
+      },
+      "ghostChangedPausedFrame": true,
+      "speedSelection": true,
+      "experience": {
+        "holdChangedT": true,
+        "from": 0,
+        "to": 0.8667,
+        "keyboardSlider": true
+      },
+      "overflow": false
+    },
+    {
+      "id": "spin_bike",
+      "frames": {
+        "frames": 152,
+        "seconds": 2.5159999999880673,
+        "fps": 60.413354531288114
+      },
+      "stats": {
+        "engine": "three.js r187",
+        "rigReady": "spin_bike",
+        "boneCount": "22",
+        "fps": "59.99",
+        "calls": "38",
+        "triangles": "2636",
+        "geometries": "4",
+        "ikError": "0",
+        "frameP95": "21"
+      },
+      "ghostChangedPausedFrame": true,
+      "speedSelection": true,
+      "experience": {
+        "holdChangedT": true,
+        "from": 0,
+        "to": 0.10413,
+        "cadenceInput": true
+      },
+      "overflow": false
+    }
+  ],
+  "errors": [],
+  "environment": {
+    "viewport": "390x844",
+    "dpr": 2.625,
+    "canvasDprCap": 1.25,
+    "touch": true,
+    "mobile": true,
+    "realPhone": false,
+    "browser": "156.0.8078.4"
+  },
+  "pass": true
+}
