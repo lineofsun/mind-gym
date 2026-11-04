@@ -34,6 +34,7 @@ import { GraphicsBoundary } from "./graphics-boundary";
 import { graphicsPolicy } from "@/lib/graphics";
 import { useGraphicsStore } from "@/lib/graphics-store";
 import { subscribeNpcUiActions, type HoneyramView } from "@/lib/npc-ui-bridge";
+import { useInquiryUpdates } from "@/lib/client-api/use-inquiry-updates";
 import { Button } from "@/components/ui/kit";
 import type {
   ClientApi,
@@ -149,6 +150,7 @@ export function HudShell({
     settingsTrigger = useRef<HTMLButtonElement | null>(null),
     hintTrigger = useRef<HTMLButtonElement | null>(null);
   const changed = useCallback(() => setRevision((n) => n + 1), []);
+  const inquiryUpdates = useInquiryUpdates(api, changed);
   useEffect(() => {
     let active = true;
     api.growth
@@ -293,7 +295,9 @@ export function HudShell({
         detail: { exerciseId: id },
       }),
     );
-    setNotice("위치 안내를 요청했어요. 가상 공간에서 그 기구 쪽으로 걸어갑니다.");
+    setNotice(
+      "위치 안내를 요청했어요. 가상 공간에서 그 기구 쪽으로 걸어갑니다.",
+    );
   }
   function requestTrainer(draft: TrainerRequest) {
     setInquiryDraft(draft);
@@ -353,6 +357,7 @@ export function HudShell({
           initialTrainerId={inquiryDraft?.trainerId}
           initialContent={inquiryDraft?.content}
           initialMeta={inquiryDraft?.meta}
+          latestUpdates={inquiryUpdates}
           onNavigateToEquipment={navigate}
           onChanged={changed}
         />
@@ -449,7 +454,7 @@ export function HudShell({
           환경 설정
         </Button>
         <details className="mg-hud-help">
-          <summary>체험 공간 안내</summary>
+          <summary>{api.demo ? "체험 공간 안내" : "공간 안내"}</summary>
           <p className="mt-3 text-sm leading-relaxed text-[var(--mg-muted)]">
             {api.demo
               ? "이 브라우저에서 가입·출석·기록·문의 흐름을 체험해요. 실제 상담 전달은 연결 전이에요."
@@ -488,7 +493,7 @@ export function HudShell({
         <div className="mg-pill mg-glass mg-hud-instance">
           <strong>MIND GYM</strong>
           <span>1관</span>
-          <span>12/30 · 예시</span>
+          <span>{api.demo ? "12/30 · 예시" : "베타"}</span>
           {growth && <span aria-label="성장 레벨">Lv. {growth.level}</span>}
         </div>
         <div className="mg-hud-tools mg-glass" aria-label="공간 설정">
@@ -580,7 +585,7 @@ export function HudShell({
         </>
       )}
       <aside className="mg-hud-context mg-glass" aria-label="주변 공간 안내">
-        <p>인포데스크 · 체험</p>
+        <p>{api.demo ? "인포데스크 · 체험" : "인포데스크"}</p>
         <h2>어디부터 둘러볼까요?</h2>
         <Button variant="secondary" onClick={() => openHoneyram("ai_honeyram")}>
           하니램봇 안내 <ChevronRight size={16} />
@@ -593,7 +598,7 @@ export function HudShell({
               openPanel("inquiries");
             }}
           >
-            체험 답변 도착 · {unread}건
+            {api.demo ? "체험 답변 도착" : "답변 도착"} · {unread}건
           </Button>
         )}
       </aside>

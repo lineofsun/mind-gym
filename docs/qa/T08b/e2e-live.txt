@@ -1,0 +1,18 @@
+[WebServer] (node:41568) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+[WebServer] (Use `node --trace-warnings ...` to show where the warning was created)
+[WebServer] $ next dev "--hostname" "127.0.0.1" "--port" "3100"
+[WebServer] (node:46416) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+[WebServer] (Use `node --trace-warnings ...` to show where the warning was created)
+[WebServer] (node:37660) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+[WebServer] (Use `node --trace-warnings ...` to show where the warning was created)
+[WebServer] (node:61580) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+[WebServer] (Use `node --trace-warnings ...` to show where the warning was created)
+
+Running 2 tests using 1 worker
+
+(node:10168) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+(Use `node --trace-warnings ...` to show where the warning was created)
+  ok 1 [desktop-chromium] › tests\e2e\t08b-live.spec.ts:77:5 › live 가입 뒤 자동로그인에 실패해도 복구 코드를 저장할 수 있다 (4.5s)
+  ok 2 [desktop-chromium] › tests\e2e\t08b-live.spec.ts:111:5 › live 초기 세션 조회가 실패해도 복구 후 새 코드를 안내하고 로그인 화면으로 돌아온다 (4.3s)
+
+  2 passed (19.7s)
