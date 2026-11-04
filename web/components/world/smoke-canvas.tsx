@@ -89,7 +89,7 @@ export function SmokeCanvas() {
   if (!preview) return <LegacySmokeCanvas />;
   return (
     <div style={{ position: "fixed", inset: 0, zIndex: 1 }}>
-      <LandingScene />
+      <LandingScene initialView="dollhouse" />
     </div>
   );
 }

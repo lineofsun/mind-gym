@@ -104,6 +104,8 @@ export interface Layout {
   waypoints: Record<string, Vec3>;
 }
 export interface WorldCanvasProps {
+  nickname?: string;
+  gender?: "male" | "female";
   initialView?: ViewMode;
   entered?: boolean;
   onEntered?: () => void;

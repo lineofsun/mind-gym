@@ -42,6 +42,9 @@ function HudWorld(actions: HudWorldActions) {
   return (
     <LandingScene
       entered
+      initialView="third"
+      nickname={actions.nickname}
+      gender={actions.gender}
       className="mg-scene-hud"
       onEquipmentSelect={(equipment: Equipment) => {
         const id = exerciseIdForEquipment(equipment);
@@ -190,6 +193,7 @@ export default function LandingClient() {
         <HudShell
           api={clientApi}
           nickname={visitor.nickname}
+          gender={visitor.gender}
           renderWorld={HudWorld}
           onLogout={async () => {
             authIntent.current += 1;
@@ -440,9 +444,11 @@ export default function LandingClient() {
           className="mg-landing-visual"
           aria-label="가상 헬스장 미리보기"
         >
-          <GraphicsBoundary className="min-h-[360px] sm:min-h-[620px]">
+          <GraphicsBoundary className="mg-landing-preview">
             <div className="mg-scene mg-scene-world">
               <LandingScene
+                initialView="third"
+                gender={gender}
                 entered={false}
                 showControls={false}
                 interactive={false}

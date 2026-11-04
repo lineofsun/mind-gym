@@ -64,12 +64,13 @@ export function TrainerCard({
     const distance = camera.position.distanceTo(
       sprite.current.getWorldPosition(worldPosition.current),
     );
-    const factor = Math.max(0.85, Math.min(2.2, distance / 7));
+    sprite.current.visible = distance <= 12;
+    const factor = Math.max(0.12, Math.min(1, distance / 7));
     sprite.current.scale.set(1.9 * factor, 0.71 * factor, 1);
   });
   // A faint depth-independent backing remains visible when walls occlude the primary card.
   return (
-    <group position={[0, 2.25, 0]}>
+    <group position={[0, robot ? 2.65 : 2.35, 0]}>
       <sprite ref={sprite} scale={[1.9, 0.71, 1]}>
         <spriteMaterial
           map={texture}

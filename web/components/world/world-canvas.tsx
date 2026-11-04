@@ -47,7 +47,5 @@ export function WorldCanvas(props: WorldCanvasProps) {
   );
 }
 export function LandingScene(props: WorldCanvasProps) {
-  return (
-    <WorldCanvas {...props} initialView={props.initialView ?? "dollhouse"} />
-  );
+  return <WorldCanvas {...props} initialView={props.initialView ?? "third"} />;
 }

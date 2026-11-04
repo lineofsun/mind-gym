@@ -623,9 +623,22 @@ button.mg-pill {
   min-width: 0;
   position: relative;
   align-self: stretch;
-  display: flex;
-  flex-direction: column;
-  justify-content: center;
+  display: grid;
+  grid-template-rows: minmax(0, 1fr) auto;
+  min-height: 620px;
+}
+.mg-landing-preview {
+  height: auto;
+  min-height: 0;
+}
+.mg-landing-preview .mgw-world {
+  min-height: 0;
+}
+.mg-landing-preview > .mg-scene-world {
+  position: absolute;
+  inset: 0;
+  height: 100%;
+  min-height: 0;
 }
 .mg-scene {
   position: relative;
@@ -1239,7 +1252,9 @@ button.mg-pill {
   .mg-landing-visual {
     order: -1;
     width: 100%;
-    min-height: 260px;
+    height: 45svh;
+    min-height: 0;
+    grid-template-rows: minmax(0, 1fr);
   }
   .mg-scene {
     min-height: 270px;

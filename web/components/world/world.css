@@ -18,6 +18,64 @@
   outline: none;
   touch-action: none;
 }
+.mg-scene-hud.mgw-world {
+  max-width: none;
+}
+.mg-scene-hud .mgw-toolbar {
+  top: 80px;
+  justify-content: flex-end;
+}
+.mg-scene-hud .mgw-brand {
+  display: none;
+}
+.mg-scene-hud .mgw-minimap {
+  top: 160px;
+  left: 90px;
+  right: auto;
+}
+.mg-scene-hud .npc-nearby {
+  top: 140px;
+}
+.mg-scene-hud .mgw-settings {
+  top: 132px;
+}
+.mg-scene-hud .mgw-fps {
+  display: none;
+}
+.mg-scene-hud .mgw-help {
+  top: 86px;
+  bottom: auto;
+  left: 90px;
+  transform: none;
+  width: auto;
+  max-width: calc(100% - 490px);
+  pointer-events: none;
+  animation: mgw-help-fade 1s 6s forwards;
+}
+@keyframes mgw-help-fade {
+  to {
+    opacity: 0.45;
+  }
+}
+@media (max-width: 767px) {
+  .mg-scene-hud .mgw-toolbar {
+    top: 126px;
+  }
+  .mg-scene-hud .mgw-help {
+    top: 178px;
+    left: 12px;
+    max-width: calc(100% - 24px);
+  }
+  .mg-scene-hud .mgw-minimap {
+    top: 252px;
+    left: 12px;
+  }
+  .mg-scene-hud .npc-nearby {
+    top: 250px;
+    right: 12px;
+    max-width: 180px;
+  }
+}
 .mgw-world canvas:focus-visible {
   outline: 2px solid #c6ff3d;
   outline-offset: -3px;

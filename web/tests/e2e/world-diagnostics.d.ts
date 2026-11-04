@@ -12,6 +12,16 @@ interface MindGymWorldSnapshot {
   fps: number;
   selected: string | null;
   zone: string;
+  yaw: number;
+  zoom: number;
+  clickToMove: boolean;
+  camera: {
+    position: [number, number, number];
+    direction: [number, number, number];
+    fov: number;
+    near: number;
+    far: number;
+  };
 }
 interface Window {
   __MIND_GYM__?: {

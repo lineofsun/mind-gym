@@ -1,0 +1,38 @@
+[
+  {
+    "file": "1440-room.png",
+    "size": [
+      1440,
+      900
+    ],
+    "left_dark_fraction": 0.059,
+    "right_dark_fraction": 0.1404
+  },
+  {
+    "file": "375-room.png",
+    "size": [
+      375,
+      812
+    ],
+    "left_dark_fraction": 0.162,
+    "right_dark_fraction": 0.0536
+  },
+  {
+    "file": "1440-landing-room.png",
+    "size": [
+      964,
+      1066
+    ],
+    "left_dark_fraction": 0.1833,
+    "right_dark_fraction": 0.2022
+  },
+  {
+    "file": "375-landing-room.png",
+    "size": [
+      343,
+      366
+    ],
+    "left_dark_fraction": 0.1627,
+    "right_dark_fraction": 0.2056
+  }
+]

@@ -1,5 +1,5 @@
 "use client";
-import { WorldMaterial } from "./world-material";
+import { VisitorAvatar } from "./visitor-avatar";
 /* eslint-disable react-hooks/immutability -- R3F 카메라와 프레임 런타임은 명령형 자원입니다. React UI는 별도의 Zustand 스냅샷만 구독합니다. */
 import { useEffect, useRef } from "react";
 import { useFrame, useThree } from "@react-three/fiber";
@@ -14,13 +14,14 @@ import {
 } from "three";
 import { getGPUTier } from "detect-gpu";
 import { layout } from "@/lib/world/layout";
+import { entryCamera, FIRST_PERSON_CAMERA } from "@/lib/world/entry-camera";
 import { pointInPolygon } from "@/lib/world/geometry";
 import { CapsuleCollision } from "@/lib/world/physics";
 import { createNavigation } from "@/lib/world/navigation";
 import { percentile, sampledTier } from "@/lib/world/quality";
 import { exerciseIdForEquipment } from "@/lib/world/equipment-exercise";
 import { useWorld } from "./world-context";
-import type { Vec3 } from "@/lib/world/types";
+import type { Vec3, ViewMode, WorldCanvasProps } from "@/lib/world/types";
 const KEY_CODES: Record<string, string> = {
   KeyW: "w",
   KeyA: "a",
@@ -38,7 +39,11 @@ const KEY_CODES: Record<string, string> = {
   Escape: "escape",
 };
 
-export function PlayerController() {
+export function PlayerController({
+  interactive = true,
+  nickname,
+  gender,
+}: WorldCanvasProps) {
   const { camera, gl, scene, size } = useThree();
   const { runtime, store } = useWorld();
   const avatar = useRef<Group>(null);
@@ -53,11 +58,18 @@ export function PlayerController() {
   const scratch = useRef({
     eye: new Vector3(),
     desired: new Vector3(),
+    focus: new Vector3(),
     ray: new Raycaster(),
     forward: new Vector3(),
     euler: new Euler(0, 0, 0, "YXZ"),
     orbit: 0.7,
     orbitDistance: 35,
+    indoorMin: new Vector3(0.35, 0.35, 0.35),
+    indoorMax: new Vector3(
+      layout.building.width - 0.35,
+      layout.building.ceiling - 0.3,
+      layout.building.depth - 0.35,
+    ),
   });
   useEffect(() => {
     let cancelled = false;
@@ -74,7 +86,9 @@ export function PlayerController() {
         runtime.navigation = nav;
         store.setState({
           ready: true,
-          status: "바닥을 누르거나 방향키로 걸어 보세요.",
+          status: mobile
+            ? "조이스틱으로 천천히 걸어 보세요."
+            : "WASD 또는 방향키로 천천히 걸어 보세요.",
         });
       })
       .catch((error) => {
@@ -122,11 +136,14 @@ export function PlayerController() {
 
   useEffect(() => {
     const canvas = gl.domElement;
-    canvas.tabIndex = 0;
+    canvas.tabIndex = interactive ? 0 : -1;
     canvas.setAttribute(
       "aria-label",
-      "가상 헬스장 3D 화면. 방향키 이동, V 시점 전환, M 전체 보기, Escape 마우스 해제",
+      interactive
+        ? "가상 헬스장 3D 화면. WASD 이동, 드래그 시점, 휠 확대와 축소, V 시점 전환, M 전체 보기"
+        : "입구에서 인포데스크를 바라보는 헬스장 미리보기",
     );
+    if (interactive) canvas.focus({ preventScroll: true });
     const pointers = new Map<
       number,
       { x: number; y: number; startX: number; startY: number; type: string }
@@ -151,7 +168,7 @@ export function PlayerController() {
     };
     const requestLock = () => {
       if (
-        store.getState().view !== "dollhouse" &&
+        store.getState().view === "first" &&
         !store.getState().mobile &&
         document.pointerLockElement !== canvas
       )
@@ -187,13 +204,14 @@ export function PlayerController() {
         store.setState({ selected: ids[hit.instanceId ?? 0] });
         return;
       }
-      if (hit?.object.userData.floor) {
+      if (hit?.object.userData.floor && store.getState().clickToMove) {
         if (store.getState().view === "dollhouse")
           store.setState({ status: "입장한 뒤 바닥을 눌러 이동할 수 있어요." });
         else runtime.requestMove([hit.point.x, 0, hit.point.z], store);
       }
     };
     const down = (event: PointerEvent) => {
+      if (!interactive) return;
       if (event.button !== 0 && event.button !== 2) return;
       canvas.focus({ preventScroll: true });
       pointers.set(event.pointerId, {
@@ -207,6 +225,7 @@ export function PlayerController() {
         canvas.setPointerCapture(event.pointerId);
     };
     const move = (event: PointerEvent) => {
+      if (!interactive) return;
       const current = pointers.get(event.pointerId);
       const locked = document.pointerLockElement === canvas;
       if (!locked && !current) return;
@@ -216,12 +235,12 @@ export function PlayerController() {
         current.x = event.clientX;
         current.y = event.clientY;
       }
-      if (pointers.size === 2) {
+      if (pointers.size === 2 && store.getState().view === "third") {
         const [a, b] = [...pointers.values()],
           distance = Math.hypot(a.x - b.x, a.y - b.y);
         if (pinchDistance)
           runtime.zoom = Math.max(
-            1.3,
+            1.5,
             Math.min(6, runtime.zoom - (distance - pinchDistance) * 0.015),
           );
         pinchDistance = distance;
@@ -238,6 +257,7 @@ export function PlayerController() {
       );
     };
     const up = (event: PointerEvent) => {
+      if (!interactive) return;
       const current = pointers.get(event.pointerId);
       pointers.delete(event.pointerId);
       pinchDistance = 0;
@@ -259,15 +279,16 @@ export function PlayerController() {
       runtime.stick = { x: 0, y: 0 };
     };
     const wheel = (event: WheelEvent) => {
+      if (!interactive) return;
       event.preventDefault();
       if (store.getState().view === "dollhouse")
         scratch.current.orbitDistance = Math.max(
           27,
           Math.min(55, scratch.current.orbitDistance + event.deltaY * 0.02),
         );
-      else
+      else if (store.getState().view === "third")
         runtime.zoom = Math.max(
-          1.3,
+          1.5,
           Math.min(6, runtime.zoom + event.deltaY * 0.005),
         );
     };
@@ -276,6 +297,7 @@ export function PlayerController() {
       KEY_CODES[event.code] ?? event.key.toLowerCase();
     const keydown = (event: KeyboardEvent) => {
       if (
+        !interactive ||
         editable(event.target) ||
         !(
           canvas === document.activeElement ||
@@ -362,14 +384,14 @@ export function PlayerController() {
     canvas.addEventListener("webglcontextrestored", contextRestored);
     // V1 배선: T08 패널의 "이 기구 위치 안내" → 해당 운동의 기구까지 걸어간다(내비메시 최근접점).
     const navigateToEquipment = (event: Event) => {
+      if (!interactive) return;
       const id = (event as CustomEvent<{ exerciseId?: string }>).detail
         ?.exerciseId;
       if (!id) return;
       const candidates = layout.equipment.filter(
         (e) => exerciseIdForEquipment(e) === id,
       );
-      const target =
-        candidates.find((e) => e.interactive) ?? candidates[0];
+      const target = candidates.find((e) => e.interactive) ?? candidates[0];
       if (!target) return;
       const moved = runtime.requestMove(
         [target.pos[0], 0, target.pos[2]],
@@ -385,6 +407,16 @@ export function PlayerController() {
       "mind-gym:navigate-to-equipment",
       navigateToEquipment,
     );
+    const setView = (event: Event) => {
+      if (!interactive) return;
+      const view = (event as CustomEvent<ViewMode>).detail;
+      if (!["first", "third", "dollhouse"].includes(view)) return;
+      runtime.stop();
+      store.setState({ view });
+      if (document.pointerLockElement === canvas) document.exitPointerLock();
+      canvas.focus({ preventScroll: true });
+    };
+    window.addEventListener("mind-gym:set-view", setView);
     window.addEventListener("keydown", keydown);
     window.addEventListener("keyup", keyup);
     window.addEventListener("blur", clear);
@@ -396,6 +428,13 @@ export function PlayerController() {
         snapshot: () => ({
           ...store.getState(),
           zoom: runtime.zoom,
+          camera: {
+            position: camera.position.toArray(),
+            direction: camera.getWorldDirection(new Vector3()).toArray(),
+            fov: camera instanceof PerspectiveCamera ? camera.fov : null,
+            near: camera.near,
+            far: camera.far,
+          },
           rendererInfo: {
             geometries: gl.info.memory.geometries,
             textures: gl.info.memory.textures,
@@ -408,7 +447,7 @@ export function PlayerController() {
         }),
         navigateTo: (id: string) => {
           const p = layout.waypoints[id];
-          return !!p && runtime.requestMove(p, store);
+          return interactive && !!p && runtime.requestMove(p, store);
         },
         // V1 E2E: 기구 선택 → 호스트 onEquipmentSelect(기구 패널) 경로를 결정적으로 검사한다.
         selectEquipment: (id: string) => {
@@ -439,6 +478,7 @@ export function PlayerController() {
         "mind-gym:navigate-to-equipment",
         navigateToEquipment,
       );
+      window.removeEventListener("mind-gym:set-view", setView);
       window.removeEventListener("keydown", keydown);
       window.removeEventListener("keyup", keyup);
       window.removeEventListener("blur", clear);
@@ -448,7 +488,7 @@ export function PlayerController() {
       if (process.env.NODE_ENV === "development")
         delete (window as unknown as Record<string, unknown>).__MIND_GYM__;
     };
-  }, [camera, gl, runtime, scene, store]);
+  }, [camera, gl, interactive, runtime, scene, store]);
 
   useFrame((_, rawDelta) => {
     if (document.hidden || store.getState().contextLost) return;
@@ -461,13 +501,18 @@ export function PlayerController() {
       runtime.flyProgress = state.reducedMotion ? 1 : 0;
       runtime.flyStart.copy(camera.position);
       runtime.position.set(...layout.spawn.pos);
-      runtime.yaw = 0;
+      runtime.yaw = entryCamera(layout).yaw;
       runtime.pitch = 0;
       store.setState({ view: "first", flying: !state.reducedMotion });
       if (state.reducedMotion) runtime.onEntered?.();
     }
     let moving = false;
-    if (state.ready && state.view !== "dollhouse" && !state.flying) {
+    if (
+      interactive &&
+      state.ready &&
+      state.view !== "dollhouse" &&
+      !state.flying
+    ) {
       const forward =
         (runtime.keys.has("w") || runtime.keys.has("arrowup") ? 1 : 0) -
         (runtime.keys.has("s") || runtime.keys.has("arrowdown") ? 1 : 0) -
@@ -483,13 +528,14 @@ export function PlayerController() {
         const speed =
           ((runtime.keys.has("shift") ? 4.8 : 2.6) * delta) /
           Math.max(1, magnitude);
-        runtime.physics?.move(
-          runtime.position,
+        const dx =
           (-Math.sin(runtime.yaw) * forward + Math.cos(runtime.yaw) * right) *
-            speed,
+          speed;
+        const dz =
           (-Math.cos(runtime.yaw) * forward - Math.sin(runtime.yaw) * right) *
-            speed,
-        );
+          speed;
+        runtime.avatarYaw = Math.atan2(dx, dz);
+        runtime.physics?.move(runtime.position, dx, dz);
         moving = true;
       } else if (runtime.path.length) {
         const target = runtime.path[0];
@@ -500,6 +546,7 @@ export function PlayerController() {
           runtime.path.shift();
         } else {
           const step = Math.min(distance, delta * 2.8);
+          runtime.avatarYaw = Math.atan2(dx, dz);
           t.last.copy(runtime.position);
           runtime.physics?.move(
             runtime.position,
@@ -548,42 +595,49 @@ export function PlayerController() {
       runtime.flyProgress = Math.min(1, runtime.flyProgress + delta / 2.2);
       const p = runtime.flyProgress,
         ease = p * p * (3 - 2 * p);
-      s.eye.set(runtime.position.x, 1.65, runtime.position.z);
-      camera.position.lerpVectors(runtime.flyStart, s.eye, ease);
-      s.desired.set(
-        16 + (runtime.position.x - 16) * ease,
-        0.8 + 0.85 * ease,
-        8,
+      s.eye.set(
+        runtime.position.x,
+        FIRST_PERSON_CAMERA.eyeHeight,
+        runtime.position.z,
       );
+      camera.position.lerpVectors(runtime.flyStart, s.eye, ease);
+      s.desired.set(...layout.waypoints.reception);
+      s.desired.y = FIRST_PERSON_CAMERA.eyeHeight;
       camera.lookAt(s.desired);
       if (p === 1) {
         store.setState({
           flying: false,
-          status: "어서 오세요. 바닥을 눌러 걸어 보세요.",
+          status: "어서 오세요. WASD 또는 조이스틱으로 걸어 보세요.",
         });
         runtime.onEntered?.();
       }
     } else {
       s.eye.copy(runtime.position);
-      s.eye.y += 1.65;
+      s.eye.y += FIRST_PERSON_CAMERA.eyeHeight;
       s.euler.set(runtime.pitch, runtime.yaw, 0);
       camera.quaternion.setFromEuler(s.euler);
       if (state.view === "third") {
         s.forward.set(0, 0, 1).applyEuler(s.euler);
-        s.desired.copy(s.eye).addScaledVector(s.forward, runtime.zoom);
+        s.focus.copy(s.eye);
+        s.focus.x += Math.cos(runtime.yaw) * 0.6;
+        s.focus.z -= Math.sin(runtime.yaw) * 0.6;
+        s.desired.copy(s.focus).addScaledVector(s.forward, runtime.zoom);
+        s.desired.y += 0.25;
+        s.desired.clamp(s.indoorMin, s.indoorMax);
+        s.forward.copy(s.desired).sub(s.eye).normalize();
         s.ray.set(s.eye, s.forward);
         const wall = runtime.physics?.bvh.raycastFirst(
           s.ray.ray,
           DoubleSide,
           0.05,
-          runtime.zoom,
+          s.eye.distanceTo(s.desired),
         );
         if (wall)
           s.desired
             .copy(s.eye)
-            .addScaledVector(s.forward, Math.max(0.35, wall.distance - 0.18));
+            .addScaledVector(s.forward, Math.max(0.05, wall.distance - 0.18));
         camera.position.copy(s.desired);
-        camera.lookAt(s.eye);
+        camera.lookAt(s.focus);
       } else camera.position.copy(s.eye);
     }
     if (camera instanceof PerspectiveCamera) {
@@ -597,7 +651,7 @@ export function PlayerController() {
     if (state.view !== "first") camera.layers.enable(1);
     if (avatar.current) {
       avatar.current.position.copy(runtime.position);
-      avatar.current.rotation.y = runtime.yaw;
+      avatar.current.rotation.y = runtime.avatarYaw;
     }
     t.ui += delta;
     t.sample += rawDelta;
@@ -638,19 +692,9 @@ export function PlayerController() {
     // 반사 패스까지 합친 이전 프레임 통계를 읽은 뒤 새 프레임을 시작한다.
     gl.info.reset();
   });
-  useEffect(() => {
-    avatar.current?.traverse((object) => object.layers.set(1));
-  }, []);
   return (
     <group ref={avatar} name="visitor-placeholder">
-      <mesh position={[0, 0.85, 0]} castShadow>
-        <capsuleGeometry args={[0.23, 0.85, 4, 10]} />
-        <WorldMaterial color="#b8e567" roughness={0.8} />
-      </mesh>
-      <mesh position={[0, 1.5, 0]} castShadow>
-        <sphereGeometry args={[0.18, 12, 8]} />
-        <WorldMaterial color="#edcab0" roughness={0.9} />
-      </mesh>
+      <VisitorAvatar nickname={nickname} gender={gender} />
     </group>
   );
 }

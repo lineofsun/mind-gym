@@ -1,0 +1,284 @@
+{
+  "config": {
+    "argv": [
+      "C:\\Users\\dohwa\\.cache\\codex-runtimes\\codex-primary-runtime\\dependencies\\node\\bin\\node.exe",
+      "C:\\Users\\dohwa\\Desktop\\MIND GYM\\web\\node_modules\\@playwright\\test\\cli.js",
+      "test",
+      "-c",
+      "playwright.t12.config.ts"
+    ],
+    "configFile": "C:\\Users\\dohwa\\Desktop\\MIND GYM\\web\\playwright.t12.config.ts",
+    "rootDir": "C:/Users/dohwa/Desktop/MIND GYM/web/tests/e2e",
+    "failOnFlakyTests": false,
+    "forbidOnly": false,
+    "fullyParallel": false,
+    "globalSetup": null,
+    "globalTeardown": null,
+    "globalTimeout": 0,
+    "grep": {},
+    "grepInvert": null,
+    "maxFailures": 0,
+    "metadata": {
+      "actualWorkers": 1
+    },
+    "preserveOutput": "always",
+    "projects": [
+      {
+        "outputDir": "C:/Users/dohwa/Desktop/MIND GYM/docs/qa/T12/test-results",
+        "repeatEach": 1,
+        "retries": 0,
+        "metadata": {
+          "actualWorkers": 1
+        },
+        "id": "desktop-chromium",
+        "name": "desktop-chromium",
+        "testDir": "C:/Users/dohwa/Desktop/MIND GYM/web/tests/e2e",
+        "testIgnore": [],
+        "testMatch": [
+          "/t12-gameview\\.spec\\.ts$/"
+        ],
+        "timeout": 60000
+      },
+      {
+        "outputDir": "C:/Users/dohwa/Desktop/MIND GYM/docs/qa/T12/test-results",
+        "repeatEach": 1,
+        "retries": 0,
+        "metadata": {
+          "actualWorkers": 1
+        },
+        "id": "mobile-chromium",
+        "name": "mobile-chromium",
+        "testDir": "C:/Users/dohwa/Desktop/MIND GYM/web/tests/e2e",
+        "testIgnore": [],
+        "testMatch": [
+          "/t12-gameview\\.spec\\.ts$/"
+        ],
+        "timeout": 60000
+      }
+    ],
+    "filteredProjects": [
+      {
+        "grep": {},
+        "grepInvert": null,
+        "outputDir": "C:\\Users\\dohwa\\Desktop\\MIND GYM\\docs\\qa\\T12\\test-results",
+        "repeatEach": 1,
+        "retries": 0,
+        "metadata": {
+          "actualWorkers": 1
+        },
+        "name": "desktop-chromium",
+        "testDir": "C:\\Users\\dohwa\\Desktop\\MIND GYM\\web\\tests\\e2e",
+        "snapshotDir": "C:\\Users\\dohwa\\Desktop\\MIND GYM\\web\\tests\\e2e",
+        "testIgnore": [],
+        "testMatch": {},
+        "timeout": 60000,
+        "use": {
+          "baseURL": "http://localhost:3512",
+          "trace": "retain-on-failure",
+          "screenshot": "only-on-failure",
+          "launchOptions": {
+            "args": [
+              "--use-angle=swiftshader",
+              "--enable-unsafe-swiftshader"
+            ]
+          },
+          "actionTimeout": 15000,
+          "navigationTimeout": 60000,
+          "userAgent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/156.0.8078.4 Safari/537.36",
+          "viewport": {
+            "width": 1440,
+            "height": 900
+          },
+          "screen": {
+            "width": 1920,
+            "height": 1080
+          },
+          "deviceScaleFactor": 1,
+          "isMobile": false,
+          "hasTouch": false,
+          "defaultBrowserType": "chromium"
+        },
+        "dependencies": [],
+        "ignoreSnapshots": false,
+        "__projectId": "desktop-chromium"
+      },
+      {
+        "grep": {},
+        "grepInvert": null,
+        "outputDir": "C:\\Users\\dohwa\\Desktop\\MIND GYM\\docs\\qa\\T12\\test-results",
+        "repeatEach": 1,
+        "retries": 0,
+        "metadata": {
+          "actualWorkers": 1
+        },
+        "name": "mobile-chromium",
+        "testDir": "C:\\Users\\dohwa\\Desktop\\MIND GYM\\web\\tests\\e2e",
+        "snapshotDir": "C:\\Users\\dohwa\\Desktop\\MIND GYM\\web\\tests\\e2e",
+        "testIgnore": [],
+        "testMatch": {},
+        "timeout": 60000,
+        "use": {
+          "baseURL": "http://localhost:3512",
+          "trace": "retain-on-failure",
+          "screenshot": "only-on-failure",
+          "launchOptions": {
+            "args": [
+              "--use-angle=swiftshader",
+              "--enable-unsafe-swiftshader"
+            ]
+          },
+          "actionTimeout": 15000,
+          "navigationTimeout": 60000,
+          "userAgent": "Mozilla/5.0 (Linux; Android 14; Pixel 7) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/156.0.8078.4 Mobile Safari/537.36",
+          "viewport": {
+            "width": 375,
+            "height": 812
+          },
+          "screen": {
+            "width": 412,
+            "height": 915
+          },
+          "deviceScaleFactor": 1,
+          "isMobile": true,
+          "hasTouch": true,
+          "defaultBrowserType": "chromium"
+        },
+        "dependencies": [],
+        "ignoreSnapshots": false,
+        "__projectId": "mobile-chromium"
+      }
+    ],
+    "quiet": false,
+    "reporter": [
+      [
+        "list",
+        null
+      ],
+      [
+        "json",
+        {
+          "outputFile": "../docs/qa/T12/e2e-results.json"
+        }
+      ]
+    ],
+    "reportSlowTests": {
+      "max": 5,
+      "threshold": 300000
+    },
+    "shard": null,
+    "tags": [],
+    "updateSnapshots": "default",
+    "updateSourceMethod": "patch",
+    "version": "1.64.1",
+    "workers": 1,
+    "webServer": {
+      "command": "pnpm dev --hostname 127.0.0.1 --port 3512",
+      "url": "http://localhost:3512",
+      "reuseExistingServer": false,
+      "timeout": 120000,
+      "env": {
+        "NEXT_TELEMETRY_DISABLED": "1",
+        "NEXT_PUBLIC_API_MODE": "mock"
+      }
+    }
+  },
+  "suites": [
+    {
+      "title": "t12-gameview.spec.ts",
+      "file": "t12-gameview.spec.ts",
+      "column": 0,
+      "line": 0,
+      "specs": [
+        {
+          "title": "입구 근접 시점·랜딩 크기·WASD 및 터치 조작",
+          "ok": true,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 180000,
+              "annotations": [],
+              "expectedStatus": "passed",
+              "projectId": "desktop-chromium",
+              "projectName": "desktop-chromium",
+              "results": [
+                {
+                  "workerIndex": 0,
+                  "parallelIndex": 0,
+                  "status": "passed",
+                  "duration": 30321,
+                  "errors": [],
+                  "stdout": [],
+                  "stderr": [],
+                  "retry": 0,
+                  "startTime": "2026-11-04T08:44:22.262Z",
+                  "annotations": [],
+                  "attachments": [
+                    {
+                      "name": "camera-and-movement",
+                      "contentType": "application/json",
+                      "body": "ewogICJlbnRlcmVkIjogewogICAgInZpZXciOiAidGhpcmQiLAogICAgInF1YWxpdHkiOiAibG93IiwKICAgICJxdWFsaXR5TW9kZSI6ICJhdXRvIiwKICAgICJtb2JpbGUiOiBmYWxzZSwKICAgICJyZWFkeSI6IHRydWUsCiAgICAibG9ja2VkIjogZmFsc2UsCiAgICAiZmx5aW5nIjogZmFsc2UsCiAgICAibW92aW5nIjogZmFsc2UsCiAgICAicmVkdWNlZE1vdGlvbiI6IGZhbHNlLAogICAgInN0YXR1cyI6ICJXQVNEIOuYkOuKlCDrsKntlqXtgqTroZwg7LKc7LKc7Z6IIOqxuOyWtCDrs7TshLjsmpQuIiwKICAgICJzZWxlY3RlZCI6IG51bGwsCiAgICAiem9uZSI6ICJmcmVlIiwKICAgICJwb3NpdGlvbiI6IFsKICAgICAgMjMsCiAgICAgIDAsCiAgICAgIDE1LjUKICAgIF0sCiAgICAieWF3IjogMS40ODM1Mjk4NjQxOTUxODAyLAogICAgImZwcyI6IDkuNjA3MTE5MzgwODY3NjIzLAogICAgImZyYW1lUDk1IjogMjM5LjcwMDAwMDA0NzY4MzcyLAogICAgImNhbGxzIjogMTQwLAogICAgInRyaWFuZ2xlcyI6IDMyODY4LAogICAgInJlbmRlcmVyIjogIkFOR0xFIChHb29nbGUsIFZ1bGthbiAxLjMuMCAoU3dpZnRTaGFkZXIgRGV2aWNlIChTdWJ6ZXJvKSAoMHgwMDAwQzBERSkpLCBTd2lmdFNoYWRlciBkcml2ZXIpIiwKICAgICJmb3YiOiA3MiwKICAgICJ2aWduZXR0ZSI6IHRydWUsCiAgICAiY29udGV4dExvc3QiOiBmYWxzZSwKICAgICJjbGlja1RvTW92ZSI6IGZhbHNlLAogICAgInpvb20iOiAzLAogICAgImNhbWVyYSI6IHsKICAgICAgInBvc2l0aW9uIjogWwogICAgICAgIDI2LjA0MDg3NzUzOTkyMzgzLAogICAgICAgIDEuOSwKICAgICAgICAxNS4xNjM3NTA0MDkzODc5MjcKICAgICAgXSwKICAgICAgImRpcmVjdGlvbiI6IFsKICAgICAgICAtMC45OTI3NTM2MDA3NjkzNjc1LAogICAgICAgIC0wLjA4MzA0NTQ3OTg1MzczOTk3LAogICAgICAgIC0wLjA4Njg1NDY4NTc0MTg2MDg0CiAgICAgIF0sCiAgICAgICJmb3YiOiA3MiwKICAgICAgIm5lYXIiOiAwLjA1LAogICAgICAiZmFyIjogMTYwCiAgICB9LAogICAgInJlbmRlcmVySW5mbyI6IHsKICAgICAgImdlb21ldHJpZXMiOiAxMzgsCiAgICAgICJ0ZXh0dXJlcyI6IDEwNSwKICAgICAgInBpeGVsUmF0aW8iOiAwLjc1LAogICAgICAiZHJhd2luZ0J1ZmZlciI6IFsKICAgICAgICAxMDgwLAogICAgICAgIDY3NQogICAgICBdCiAgICB9LAogICAgInBhdGhMZW5ndGgiOiAwLAogICAgInNhbXBsZXMiOiBbCiAgICAgIDQyMC42OTk5OTk5ODgwNzkwNywKICAgICAgMzI2LjgwMDAwMDAxMTkyMDkzLAogICAgICA2NS4xOTk5OTk5ODgwNzkwNywKICAgICAgNTYuMTAwMDAwMDIzODQxODYsCiAgICAgIDIxLjMwMDAwMDAxMTkyMDkzLAogICAgICAxMjcuNTk5OTk5OTY0MjM3MjEsCiAgICAgIDM5LjMwMDAwMDAxMTkyMDkzLAogICAgICA3Ni4xMDAwMDAwMjM4NDE4NiwKICAgICAgMTEuMTk5OTk5OTg4MDc5MDcxLAogICAgICA0OC4xMDAwMDAwMjM4NDE4NiwKICAgICAgMTUuNSwKICAgICAgMTMxLjI5OTk5OTk1MjMxNjI4LAogICAgICAxMzcuNSwKICAgICAgMjQsCiAgICAgIDk1LjgwMDAwMDAxMTkyMDkzLAogICAgICAzNS41LAogICAgICA5Ny44MDAwMDAwMTE5MjA5MywKICAgICAgMjA0LAogICAgICAyMzgsCiAgICAgIDMzMi4zMDAwMDAwMTE5MjA5MywKICAgICAgNTYuMTk5OTk5OTg4MDc5MDcsCiAgICAgIDIxOC42MDAwMDAwMjM4NDE4NiwKICAgICAgNzkuMTk5OTk5OTg4MDc5MDcsCiAgICAgIDE0Ni44OTk5OTk5NzYxNTgxNCwKICAgICAgMTE5LjMwMDAwMDAxMTkyMDkzLAogICAgICAyMTQuMTk5OTk5OTg4MDc5MDcsCiAgICAgIDk4LjkwMDAwMDAzNTc2Mjc5LAogICAgICAxMjkuMzk5OTk5OTc2MTU4MTQsCiAgICAgIDExMC4zMDAwMDAwMTE5MjA5MywKICAgICAgMTEwLjA5OTk5OTk2NDIzNzIxLAogICAgICAxNjEuNSwKICAgICAgMzMuNjAwMDAwMDIzODQxODYsCiAgICAgIDg3LjM5OTk5OTk3NjE1ODE0LAogICAgICA1MC44MDAwMDAwMTE5MjA5MywKICAgICAgMTM2LjY5OTk5OTk4ODA3OTA3LAogICAgICA0OC44MDAwMDAwMTE5MjA5MywKICAgICAgMTExLjY5OTk5OTk4ODA3OTA3LAogICAgICA5Ny43MDAwMDAwNDc2ODM3MiwKICAgICAgOTQuNzk5OTk5OTUyMzE2MjgsCiAgICAgIDgyLjIwMDAwMDA0NzY4MzcyLAogICAgICA5NiwKICAgICAgMTQuNzk5OTk5OTUyMzE2Mjg0LAogICAgICA0MS45MDAwMDAwMzU3NjI3OSwKICAgICAgOS44MDAwMDAwMTE5MjA5MjksCiAgICAgIDE4OSwKICAgICAgOTcuNzk5OTk5OTUyMzE2MjgsCiAgICAgIDE5MC4yMDAwMDAwNDc2ODM3MiwKICAgICAgMTAxLjg5OTk5OTk3NjE1ODE0LAogICAgICAxMjMuNSwKICAgICAgMTAzLjEwMDAwMDAyMzg0MTg2LAogICAgICAxMDUuMzk5OTk5OTc2MTU4MTQsCiAgICAgIDEwMC41LAogICAgICAxNTguMzAwMDAwMDExOTIwOTMsCiAgICAgIDc4NC4wOTk5OTk5NjQyMzcyLAogICAgICAyMzkuNzAwMDAwMDQ3NjgzNzIsCiAgICAgIDI0LjY5OTk5OTk4ODA3OTA3LAogICAgICAxMDYuMzAwMDAwMDExOTIwOTMsCiAgICAgIDI2Mi41LAogICAgICAxMTAuODk5OTk5OTc2MTU4MTQsCiAgICAgIDIxOS42OTk5OTk5ODgwNzkwNywKICAgICAgMjMuMTAwMDAwMDIzODQxODU4LAogICAgICAxMDcuODk5OTk5OTc2MTU4MTQsCiAgICAgIDkuNSwKICAgICAgNDkuODAwMDAwMDExOTIwOTMsCiAgICAgIDU3Ljg5OTk5OTk3NjE1ODE0LAogICAgICA2MC44MDAwMDAwMTE5MjA5MywKICAgICAgMTY5LjEwMDAwMDAyMzg0MTg2LAogICAgICA1Ny4zOTk5OTk5NzYxNTgxNCwKICAgICAgMjA2LjE5OTk5OTk4ODA3OTA3LAogICAgICA5MS4yMDAwMDAwNDc2ODM3MiwKICAgICAgMTE5LjUsCiAgICAgIDEzNCwKICAgICAgODksCiAgICAgIDEwMSwKICAgICAgMjIuNTk5OTk5OTY0MjM3MjEzLAogICAgICA3MC4zMDAwMDAwMTE5MjA5MywKICAgICAgMTYuNQogICAgXQogIH0sCiAgIm1vdmVkIjogewogICAgInZpZXciOiAidGhpcmQiLAogICAgInF1YWxpdHkiOiAibG93IiwKICAgICJxdWFsaXR5TW9kZSI6ICJhdXRvIiwKICAgICJtb2JpbGUiOiBmYWxzZSwKICAgICJyZWFkeSI6IHRydWUsCiAgICAibG9ja2VkIjogZmFsc2UsCiAgICAiZmx5aW5nIjogZmFsc2UsCiAgICAibW92aW5nIjogZmFsc2UsCiAgICAicmVkdWNlZE1vdGlvbiI6IGZhbHNlLAogICAgInN0YXR1cyI6ICJXQVNEIOuYkOuKlCDrsKntlqXtgqTroZwg7LKc7LKc7Z6IIOqxuOyWtCDrs7TshLjsmpQuIiwKICAgICJzZWxlY3RlZCI6IG51bGwsCiAgICAiem9uZSI6ICJmcmVlIiwKICAgICJwb3NpdGlvbiI6IFsKICAgICAgMjEuNDEwNzEwODI2NTQ0OTgsCiAgICAgIDAsCiAgICAgIDE1LjM2MDk1NTIxNDI1ODIwMQogICAgXSwKICAgICJ5YXciOiAxLjI4MzUyOTg2NDE5NTE4MSwKICAgICJmcHMiOiA5LjYwNzExOTM4MDg2NzYyMywKICAgICJmcmFtZVA5NSI6IDIzOS43MDAwMDAwNDc2ODM3MiwKICAgICJjYWxscyI6IDE0MCwKICAgICJ0cmlhbmdsZXMiOiAzMjg2OCwKICAgICJyZW5kZXJlciI6ICJBTkdMRSAoR29vZ2xlLCBWdWxrYW4gMS4zLjAgKFN3aWZ0U2hhZGVyIERldmljZSAoU3ViemVybykgKDB4MDAwMEMwREUpKSwgU3dpZnRTaGFkZXIgZHJpdmVyKSIsCiAgICAiZm92IjogNzIsCiAgICAidmlnbmV0dGUiOiB0cnVlLAogICAgImNvbnRleHRMb3N0IjogZmFsc2UsCiAgICAiY2xpY2tUb01vdmUiOiBmYWxzZSwKICAgICJ6b29tIjogMywKICAgICJjYW1lcmEiOiB7CiAgICAgICJwb3NpdGlvbiI6IFsKICAgICAgICAyNC40NTc3NzU3NTE4Nzk0NDIsCiAgICAgICAgMS45LAogICAgICAgIDE1LjYzNTUzNzMzNDU3MjkwNgogICAgICBdLAogICAgICAiZGlyZWN0aW9uIjogWwogICAgICAgIC0wLjk1NTcwOTI2MTg1Mjg1MzksCiAgICAgICAgLTAuMDgzMDQ1NDc5ODUzNzM5OTUsCiAgICAgICAgLTAuMjgyMzUzMDY4MTMzNzM4NTYKICAgICAgXSwKICAgICAgImZvdiI6IDcyLAogICAgICAibmVhciI6IDAuMDUsCiAgICAgICJmYXIiOiAxNjAKICAgIH0sCiAgICAicmVuZGVyZXJJbmZvIjogewogICAgICAiZ2VvbWV0cmllcyI6IDEzOSwKICAgICAgInRleHR1cmVzIjogMTA1LAogICAgICAicGl4ZWxSYXRpbyI6IDAuNzUsCiAgICAgICJkcmF3aW5nQnVmZmVyIjogWwogICAgICAgIDEwODAsCiAgICAgICAgNjc1CiAgICAgIF0KICAgIH0sCiAgICAicGF0aExlbmd0aCI6IDAsCiAgICAic2FtcGxlcyI6IFsKICAgICAgNDIwLjY5OTk5OTk4ODA3OTA3LAogICAgICAzMjYuODAwMDAwMDExOTIwOTMsCiAgICAgIDY1LjE5OTk5OTk4ODA3OTA3LAogICAgICA1Ni4xMDAwMDAwMjM4NDE4NiwKICAgICAgMjEuMzAwMDAwMDExOTIwOTMsCiAgICAgIDEyNy41OTk5OTk5NjQyMzcyMSwKICAgICAgMzkuMzAwMDAwMDExOTIwOTMsCiAgICAgIDc2LjEwMDAwMDAyMzg0MTg2LAogICAgICAxMS4xOTk5OTk5ODgwNzkwNzEsCiAgICAgIDQ4LjEwMDAwMDAyMzg0MTg2LAogICAgICAxNS41LAogICAgICAxMzEuMjk5OTk5OTUyMzE2MjgsCiAgICAgIDEzNy41LAogICAgICAyNCwKICAgICAgOTUuODAwMDAwMDExOTIwOTMsCiAgICAgIDM1LjUsCiAgICAgIDk3LjgwMDAwMDAxMTkyMDkzLAogICAgICAyMDQsCiAgICAgIDIzOCwKICAgICAgMzMyLjMwMDAwMDAxMTkyMDkzLAogICAgICA1Ni4xOTk5OTk5ODgwNzkwNywKICAgICAgMjE4LjYwMDAwMDAyMzg0MTg2LAogICAgICA3OS4xOTk5OTk5ODgwNzkwNywKICAgICAgMTQ2Ljg5OTk5OTk3NjE1ODE0LAogICAgICAxMTkuMzAwMDAwMDExOTIwOTMsCiAgICAgIDIxNC4xOTk5OTk5ODgwNzkwNywKICAgICAgOTguOTAwMDAwMDM1NzYyNzksCiAgICAgIDEyOS4zOTk5OTk5NzYxNTgxNCwKICAgICAgMTEwLjMwMDAwMDAxMTkyMDkzLAogICAgICAxMTAuMDk5OTk5OTY0MjM3MjEsCiAgICAgIDE2MS41LAogICAgICAzMy42MDAwMDAwMjM4NDE4NiwKICAgICAgODcuMzk5OTk5OTc2MTU4MTQsCiAgICAgIDUwLjgwMDAwMDAxMTkyMDkzLAogICAgICAxMzYuNjk5OTk5OTg4MDc5MDcsCiAgICAgIDQ4LjgwMDAwMDAxMTkyMDkzLAogICAgICAxMTEuNjk5OTk5OTg4MDc5MDcsCiAgICAgIDk3LjcwMDAwMDA0NzY4MzcyLAogICAgICA5NC43OTk5OTk5NTIzMTYyOCwKICAgICAgODIuMjAwMDAwMDQ3NjgzNzIsCiAgICAgIDk2LAogICAgICAxNC43OTk5OTk5NTIzMTYyODQsCiAgICAgIDQxLjkwMDAwMDAzNTc2Mjc5LAogICAgICA5LjgwMDAwMDAxMTkyMDkyOSwKICAgICAgMTg5LAogICAgICA5Ny43OTk5OTk5NTIzMTYyOCwKICAgICAgMTkwLjIwMDAwMDA0NzY4MzcyLAogICAgICAxMDEuODk5OTk5OTc2MTU4MTQsCiAgICAgIDEyMy41LAogICAgICAxMDMuMTAwMDAwMDIzODQxODYsCiAgICAgIDEwNS4zOTk5OTk5NzYxNTgxNCwKICAgICAgMTAwLjUsCiAgICAgIDE1OC4zMDAwMDAwMTE5MjA5MywKICAgICAgNzg0LjA5OTk5OTk2NDIzNzIsCiAgICAgIDIzOS43MDAwMDAwNDc2ODM3MiwKICAgICAgMjQuNjk5OTk5OTg4MDc5MDcsCiAgICAgIDEwNi4zMDAwMDAwMTE5MjA5MywKICAgICAgMjYyLjUsCiAgICAgIDExMC44OTk5OTk5NzYxNTgxNCwKICAgICAgMjE5LjY5OTk5OTk4ODA3OTA3LAogICAgICAyMy4xMDAwMDAwMjM4NDE4NTgsCiAgICAgIDEwNy44OTk5OTk5NzYxNTgxNCwKICAgICAgOS41LAogICAgICA0OS44MDAwMDAwMTE5MjA5MywKICAgICAgNTcuODk5OTk5OTc2MTU4MTQsCiAgICAgIDYwLjgwMDAwMDAxMTkyMDkzLAogICAgICAxNjkuMTAwMDAwMDIzODQxODYsCiAgICAgIDU3LjM5OTk5OTk3NjE1ODE0LAogICAgICAyMDYuMTk5OTk5OTg4MDc5MDcsCiAgICAgIDkxLjIwMDAwMDA0NzY4MzcyLAogICAgICAxMTkuNSwKICAgICAgMTM0LAogICAgICA4OSwKICAgICAgMTAxLAogICAgICAyMi41OTk5OTk5NjQyMzcyMTMsCiAgICAgIDcwLjMwMDAwMDAxMTkyMDkzLAogICAgICAxNi41LAogICAgICAzNS42OTk5OTk5ODgwNzkwNywKICAgICAgMzguNjAwMDAwMDIzODQxODYsCiAgICAgIDQxLjMwMDAwMDAxMTkyMDkzLAogICAgICAzNS42OTk5OTk5ODgwNzkwNywKICAgICAgNDAuODk5OTk5OTc2MTU4MTQsCiAgICAgIDEzLjE5OTk5OTk4ODA3OTA3MSwKICAgICAgMTYuNSwKICAgICAgMTYuMzAwMDAwMDExOTIwOTMsCiAgICAgIDI1LjEwMDAwMDAyMzg0MTg1OCwKICAgICAgOS42OTk5OTk5ODgwNzkwNzEsCiAgICAgIDI5LjM5OTk5OTk3NjE1ODE0MiwKICAgICAgMjUuNzAwMDAwMDQ3NjgzNzE2LAogICAgICAxMC4zOTk5OTk5NzYxNTgxNDIsCiAgICAgIDU1LjY5OTk5OTk4ODA3OTA3LAogICAgICAzOC41LAogICAgICA3LjQwMDAwMDAzNTc2Mjc4NywKICAgICAgMTUuNjk5OTk5OTg4MDc5MDczLAogICAgICAyMCwKICAgICAgMTMuMDk5OTk5OTY0MjM3MjEzLAogICAgICAxMjcuNzAwMDAwMDQ3NjgzNzMsCiAgICAgIDYzLjY5OTk5OTk4ODA3OTA3LAogICAgICAzNi4wOTk5OTk5NjQyMzcyMSwKICAgICAgNTUuNDAwMDAwMDM1NzYyNzksCiAgICAgIDIwNy4zMDAwMDAwMTE5MjA5MywKICAgICAgMTMzLjc5OTk5OTk1MjMxNjI4LAogICAgICA3My4xMDAwMDAwMjM4NDE4NiwKICAgICAgNzguODk5OTk5OTc2MTU4MTQsCiAgICAgIDY1LjEwMDAwMDAyMzg0MTg2LAogICAgICAxMDkuMzAwMDAwMDExOTIwOTMsCiAgICAgIDQ4LjY5OTk5OTk4ODA3OTA3LAogICAgICA3Mi4xOTk5OTk5ODgwNzkwNywKICAgICAgMjYwLjQwMDAwMDAzNTc2MjgsCiAgICAgIDEwNy41OTk5OTk5NjQyMzcyMSwKICAgICAgMTEuODAwMDAwMDExOTIwOTI5LAogICAgICAyNDUuMzAwMDAwMDExOTIwOTMsCiAgICAgIDY4LjU5OTk5OTk2NDIzNzIxLAogICAgICAxNy43MDAwMDAwNDc2ODM3MTYsCiAgICAgIDQuNSwKICAgICAgMTEuNzk5OTk5OTUyMzE2Mjg0LAogICAgICAxMDcuMTAwMDAwMDIzODQxODYsCiAgICAgIDQyLjE5OTk5OTk4ODA3OTA3LAogICAgICA1MQogICAgXQogIH0KfQ=="
+                    }
+                  ]
+                }
+              ],
+              "status": "expected"
+            }
+          ],
+          "id": "8e553ff37ead145df573-c616e21f95a5c99fb14f",
+          "file": "t12-gameview.spec.ts",
+          "line": 4,
+          "column": 5
+        },
+        {
+          "title": "입구 근접 시점·랜딩 크기·WASD 및 터치 조작",
+          "ok": true,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 180000,
+              "annotations": [],
+              "expectedStatus": "passed",
+              "projectId": "mobile-chromium",
+              "projectName": "mobile-chromium",
+              "results": [
+                {
+                  "workerIndex": 1,
+                  "parallelIndex": 0,
+                  "status": "passed",
+                  "duration": 19909,
+                  "errors": [],
+                  "stdout": [],
+                  "stderr": [],
+                  "retry": 0,
+                  "startTime": "2026-11-04T08:44:55.501Z",
+                  "annotations": [],
+                  "attachments": [
+                    {
+                      "name": "camera-and-movement",
+                      "contentType": "application/json",
+                      "body": "ewogICJlbnRlcmVkIjogewogICAgInZpZXciOiAidGhpcmQiLAogICAgInF1YWxpdHkiOiAibG93IiwKICAgICJxdWFsaXR5TW9kZSI6ICJhdXRvIiwKICAgICJtb2JpbGUiOiB0cnVlLAogICAgInJlYWR5IjogdHJ1ZSwKICAgICJsb2NrZWQiOiBmYWxzZSwKICAgICJmbHlpbmciOiBmYWxzZSwKICAgICJtb3ZpbmciOiBmYWxzZSwKICAgICJyZWR1Y2VkTW90aW9uIjogZmFsc2UsCiAgICAic3RhdHVzIjogIuyhsOydtOyKpO2LseycvOuhnCDsspzsspztnogg6rG47Ja0IOuztOyEuOyalC4iLAogICAgInNlbGVjdGVkIjogbnVsbCwKICAgICJ6b25lIjogImZyZWUiLAogICAgInBvc2l0aW9uIjogWwogICAgICAyMywKICAgICAgMCwKICAgICAgMTUuNQogICAgXSwKICAgICJ5YXciOiAxLjQ4MzUyOTg2NDE5NTE4MDIsCiAgICAiZnBzIjogMTguMTcwNDkxMTIxOTY3MzgsCiAgICAiZnJhbWVQOTUiOiAxNzYuNSwKICAgICJjYWxscyI6IDEwOSwKICAgICJ0cmlhbmdsZXMiOiAyOTcxNywKICAgICJyZW5kZXJlciI6ICJBTkdMRSAoR29vZ2xlLCBWdWxrYW4gMS4zLjAgKFN3aWZ0U2hhZGVyIERldmljZSAoU3ViemVybykgKDB4MDAwMEMwREUpKSwgU3dpZnRTaGFkZXIgZHJpdmVyKSIsCiAgICAiZm92IjogNzIsCiAgICAidmlnbmV0dGUiOiB0cnVlLAogICAgImNvbnRleHRMb3N0IjogZmFsc2UsCiAgICAiY2xpY2tUb01vdmUiOiBmYWxzZSwKICAgICJ6b29tIjogMywKICAgICJjYW1lcmEiOiB7CiAgICAgICJwb3NpdGlvbiI6IFsKICAgICAgICAyNi4wNDA4Nzc1Mzk5MjM4MywKICAgICAgICAxLjksCiAgICAgICAgMTUuMTYzNzUwNDA5Mzg3OTI3CiAgICAgIF0sCiAgICAgICJkaXJlY3Rpb24iOiBbCiAgICAgICAgLTAuOTkyNzUzNjAwNzY5MzY3NSwKICAgICAgICAtMC4wODMwNDU0Nzk4NTM3Mzk5NywKICAgICAgICAtMC4wODY4NTQ2ODU3NDE4NjA4NAogICAgICBdLAogICAgICAiZm92IjogNzIsCiAgICAgICJuZWFyIjogMC4wNSwKICAgICAgImZhciI6IDE2MAogICAgfSwKICAgICJyZW5kZXJlckluZm8iOiB7CiAgICAgICJnZW9tZXRyaWVzIjogMTEzLAogICAgICAidGV4dHVyZXMiOiA2MCwKICAgICAgInBpeGVsUmF0aW8iOiAwLjc1LAogICAgICAiZHJhd2luZ0J1ZmZlciI6IFsKICAgICAgICAyODEsCiAgICAgICAgNjA5CiAgICAgIF0KICAgIH0sCiAgICAicGF0aExlbmd0aCI6IDAsCiAgICAic2FtcGxlcyI6IFsKICAgICAgNTIyLjE5OTk5OTk4ODA3OTEsCiAgICAgIDI1NiwKICAgICAgNTMuOTAwMDAwMDM1NzYyNzksCiAgICAgIDQwLjg5OTk5OTk3NjE1ODE0LAogICAgICAxNCwKICAgICAgMTI2LjQwMDAwMDAzNTc2Mjc5LAogICAgICA4LjM5OTk5OTk3NjE1ODE0MiwKICAgICAgNDQsCiAgICAgIDIyLjUsCiAgICAgIDkuMTAwMDAwMDIzODQxODU4LAogICAgICAxNy4xOTk5OTk5ODgwNzkwNywKICAgICAgNTIuMTk5OTk5OTg4MDc5MDcsCiAgICAgIDg5LAogICAgICAyMzMsCiAgICAgIDgxLjgwMDAwMDAxMTkyMDkzLAogICAgICAzMS41LAogICAgICAxNjQsCiAgICAgIDMwOC41OTk5OTk5NjQyMzcyLAogICAgICA4Ni4zMDAwMDAwMTE5MjA5MywKICAgICAgNC40MDAwMDAwMzU3NjI3ODcsCiAgICAgIDY5Ljc5OTk5OTk1MjMxNjI4LAogICAgICAxMTQsCiAgICAgIDEyMS45MDAwMDAwMzU3NjI3OSwKICAgICAgMTc2LjUsCiAgICAgIDE0Mi41OTk5OTk5NjQyMzcyLAogICAgICAxMS4xMDAwMDAwMjM4NDE4NTgsCiAgICAgIDEyLjMwMDAwMDAxMTkyMDkyOSwKICAgICAgMTYuNTk5OTk5OTY0MjM3MjEzLAogICAgICAxNi40MDAwMDAwMzU3NjI3ODcsCiAgICAgIDE3LjMwMDAwMDAxMTkyMDkzLAogICAgICAxNywKICAgICAgMTYuODk5OTk5OTc2MTU4MTQyLAogICAgICAxNS44OTk5OTk5NzYxNTgxNDIsCiAgICAgIDUwLjcwMDAwMDA0NzY4MzcxNiwKICAgICAgNC4xOTk5OTk5ODgwNzkwNzEsCiAgICAgIDEyLjUsCiAgICAgIDE1LjgwMDAwMDAxMTkyMDkyNywKICAgICAgMTYuMDk5OTk5OTY0MjM3MjEzLAogICAgICAxNywKICAgICAgMTcuMTk5OTk5OTg4MDc5MDcsCiAgICAgIDE2LjMwMDAwMDAxMTkyMDkzLAogICAgICAxNi42MDAwMDAwMjM4NDE4NTgsCiAgICAgIDE2LjUsCiAgICAgIDE3LjM5OTk5OTk3NjE1ODE0MiwKICAgICAgMjYuMTAwMDAwMDIzODQxODU4LAogICAgICA2LjMwMDAwMDAxMTkyMDkyOSwKICAgICAgMTcuNzk5OTk5OTUyMzE2Mjg0LAogICAgICAyNSwKICAgICAgNy4zMDAwMDAwMTE5MjA5MjksCiAgICAgIDE3LjMwMDAwMDAxMTkyMDkzLAogICAgICAxNi41LAogICAgICAxNi4zMDAwMDAwMTE5MjA5MywKICAgICAgMTcuMzk5OTk5OTc2MTU4MTQyLAogICAgICAxNi40MDAwMDAwMzU3NjI3ODcsCiAgICAgIDE3LjUsCiAgICAgIDIxLjU5OTk5OTk2NDIzNzIxMywKICAgICAgMjQuNjk5OTk5OTg4MDc5MDcsCiAgICAgIDMwLjkwMDAwMDAzNTc2Mjc4NywKICAgICAgNy4xOTk5OTk5ODgwNzkwNzEsCiAgICAgIDE0LjMwMDAwMDAxMTkyMDkyOSwKICAgICAgMTYuNTk5OTk5OTY0MjM3MjEzCiAgICBdCiAgfSwKICAibW92ZWQiOiB7CiAgICAidmlldyI6ICJ0aGlyZCIsCiAgICAicXVhbGl0eSI6ICJsb3ciLAogICAgInF1YWxpdHlNb2RlIjogImF1dG8iLAogICAgIm1vYmlsZSI6IHRydWUsCiAgICAicmVhZHkiOiB0cnVlLAogICAgImxvY2tlZCI6IGZhbHNlLAogICAgImZseWluZyI6IGZhbHNlLAogICAgIm1vdmluZyI6IGZhbHNlLAogICAgInJlZHVjZWRNb3Rpb24iOiBmYWxzZSwKICAgICJzdGF0dXMiOiAi7KGw7J207Iqk7Yux7Jy866GcIOyynOyynO2eiCDqsbjslrQg67O07IS47JqULiIsCiAgICAic2VsZWN0ZWQiOiBudWxsLAogICAgInpvbmUiOiAiZnJlZSIsCiAgICAicG9zaXRpb24iOiBbCiAgICAgIDIwLjkzMDI0NjEyMzUwMDk1NywKICAgICAgMCwKICAgICAgMTUuMzE4OTE5OTk5NTE3NTA2CiAgICBdLAogICAgInlhdyI6IDEuMzMzNTI5ODY0MTk1MTgwMywKICAgICJmcHMiOiAxOC4xNzA0OTExMjE5NjczOCwKICAgICJmcmFtZVA5NSI6IDE3Ni41LAogICAgImNhbGxzIjogMTA5LAogICAgInRyaWFuZ2xlcyI6IDI5NzE3LAogICAgInJlbmRlcmVyIjogIkFOR0xFIChHb29nbGUsIFZ1bGthbiAxLjMuMCAoU3dpZnRTaGFkZXIgRGV2aWNlIChTdWJ6ZXJvKSAoMHgwMDAwQzBERSkpLCBTd2lmdFNoYWRlciBkcml2ZXIpIiwKICAgICJmb3YiOiA3MiwKICAgICJ2aWduZXR0ZSI6IHRydWUsCiAgICAiY29udGV4dExvc3QiOiBmYWxzZSwKICAgICJjbGlja1RvTW92ZSI6IGZhbHNlLAogICAgInpvb20iOiAzLAogICAgImNhbWVyYSI6IHsKICAgICAgInBvc2l0aW9uIjogWwogICAgICAgIDIzLjk4NzIyNjM5NzM4OTAyMywKICAgICAgICAxLjksCiAgICAgICAgMTUuNDQwODY5MTg5OTk5NTgzCiAgICAgIF0sCiAgICAgICJkaXJlY3Rpb24iOiBbCiAgICAgICAgLTAuOTY4NjI2NjQ1OTIzNzcsCiAgICAgICAgLTAuMDgzMDQ1NDc5ODUzNzQwMDEsCiAgICAgICAgLTAuMjM0MjM0NjQ1MzUwMTkxMjgKICAgICAgXSwKICAgICAgImZvdiI6IDcyLAogICAgICAibmVhciI6IDAuMDUsCiAgICAgICJmYXIiOiAxNjAKICAgIH0sCiAgICAicmVuZGVyZXJJbmZvIjogewogICAgICAiZ2VvbWV0cmllcyI6IDEyMSwKICAgICAgInRleHR1cmVzIjogNjcsCiAgICAgICJwaXhlbFJhdGlvIjogMC43NSwKICAgICAgImRyYXdpbmdCdWZmZXIiOiBbCiAgICAgICAgMjgxLAogICAgICAgIDYwOQogICAgICBdCiAgICB9LAogICAgInBhdGhMZW5ndGgiOiAwLAogICAgInNhbXBsZXMiOiBbCiAgICAgIDUyMi4xOTk5OTk5ODgwNzkxLAogICAgICAyNTYsCiAgICAgIDUzLjkwMDAwMDAzNTc2Mjc5LAogICAgICA0MC44OTk5OTk5NzYxNTgxNCwKICAgICAgMTQsCiAgICAgIDEyNi40MDAwMDAwMzU3NjI3OSwKICAgICAgOC4zOTk5OTk5NzYxNTgxNDIsCiAgICAgIDQ0LAogICAgICAyMi41LAogICAgICA5LjEwMDAwMDAyMzg0MTg1OCwKICAgICAgMTcuMTk5OTk5OTg4MDc5MDcsCiAgICAgIDUyLjE5OTk5OTk4ODA3OTA3LAogICAgICA4OSwKICAgICAgMjMzLAogICAgICA4MS44MDAwMDAwMTE5MjA5MywKICAgICAgMzEuNSwKICAgICAgMTY0LAogICAgICAzMDguNTk5OTk5OTY0MjM3MiwKICAgICAgODYuMzAwMDAwMDExOTIwOTMsCiAgICAgIDQuNDAwMDAwMDM1NzYyNzg3LAogICAgICA2OS43OTk5OTk5NTIzMTYyOCwKICAgICAgMTE0LAogICAgICAxMjEuOTAwMDAwMDM1NzYyNzksCiAgICAgIDE3Ni41LAogICAgICAxNDIuNTk5OTk5OTY0MjM3MiwKICAgICAgMTEuMTAwMDAwMDIzODQxODU4LAogICAgICAxMi4zMDAwMDAwMTE5MjA5MjksCiAgICAgIDE2LjU5OTk5OTk2NDIzNzIxMywKICAgICAgMTYuNDAwMDAwMDM1NzYyNzg3LAogICAgICAxNy4zMDAwMDAwMTE5MjA5MywKICAgICAgMTcsCiAgICAgIDE2Ljg5OTk5OTk3NjE1ODE0MiwKICAgICAgMTUuODk5OTk5OTc2MTU4MTQyLAogICAgICA1MC43MDAwMDAwNDc2ODM3MTYsCiAgICAgIDQuMTk5OTk5OTg4MDc5MDcxLAogICAgICAxMi41LAogICAgICAxNS44MDAwMDAwMTE5MjA5MjcsCiAgICAgIDE2LjA5OTk5OTk2NDIzNzIxMywKICAgICAgMTcsCiAgICAgIDE3LjE5OTk5OTk4ODA3OTA3LAogICAgICAxNi4zMDAwMDAwMTE5MjA5MywKICAgICAgMTYuNjAwMDAwMDIzODQxODU4LAogICAgICAxNi41LAogICAgICAxNy4zOTk5OTk5NzYxNTgxNDIsCiAgICAgIDI2LjEwMDAwMDAyMzg0MTg1OCwKICAgICAgNi4zMDAwMDAwMTE5MjA5MjksCiAgICAgIDE3Ljc5OTk5OTk1MjMxNjI4NCwKICAgICAgMjUsCiAgICAgIDcuMzAwMDAwMDExOTIwOTI5LAogICAgICAxNy4zMDAwMDAwMTE5MjA5MywKICAgICAgMTYuNSwKICAgICAgMTYuMzAwMDAwMDExOTIwOTMsCiAgICAgIDE3LjM5OTk5OTk3NjE1ODE0MiwKICAgICAgMTYuNDAwMDAwMDM1NzYyNzg3LAogICAgICAxNy41LAogICAgICAyMS41OTk5OTk5NjQyMzcyMTMsCiAgICAgIDI0LjY5OTk5OTk4ODA3OTA3LAogICAgICAzMC45MDAwMDAwMzU3NjI3ODcsCiAgICAgIDcuMTk5OTk5OTg4MDc5MDcxLAogICAgICAxNC4zMDAwMDAwMTE5MjA5MjksCiAgICAgIDE2LjU5OTk5OTk2NDIzNzIxMywKICAgICAgMTcsCiAgICAgIDY1LjUsCiAgICAgIDY2LjcwMDAwMDA0NzY4MzcyLAogICAgICA2LjM5OTk5OTk3NjE1ODE0MiwKICAgICAgMTEuODAwMDAwMDExOTIwOTI5LAogICAgICAxNi4wOTk5OTk5NjQyMzcyMTMsCiAgICAgIDE3LjEwMDAwMDAyMzg0MTg1OCwKICAgICAgMTYuNjAwMDAwMDIzODQxODU4LAogICAgICAyMS4xOTk5OTk5ODgwNzkwNywKICAgICAgMzMuNjk5OTk5OTg4MDc5MDcsCiAgICAgIDI4LjgwMDAwMDAxMTkyMDkzLAogICAgICAzNS42OTk5OTk5ODgwNzkwNywKICAgICAgMzYuMzAwMDAwMDExOTIwOTMsCiAgICAgIDI2LAogICAgICAzNi4wOTk5OTk5NjQyMzcyMSwKICAgICAgMjkuMjAwMDAwMDQ3NjgzNzE2LAogICAgICA5Ny44OTk5OTk5NzYxNTgxNCwKICAgICAgMjIuNjk5OTk5OTg4MDc5MDcsCiAgICAgIDE2LjEwMDAwMDAyMzg0MTg1OCwKICAgICAgMTYuMTk5OTk5OTg4MDc5MDcsCiAgICAgIDE2LjYwMDAwMDAyMzg0MTg1OCwKICAgICAgMTYuMzk5OTk5OTc2MTU4MTQyLAogICAgICAxNi44MDAwMDAwMTE5MjA5MywKICAgICAgMTcuMTk5OTk5OTg4MDc5MDcsCiAgICAgIDE3LjE5OTk5OTk4ODA3OTA3LAogICAgICAxNi40MDAwMDAwMzU3NjI3ODcsCiAgICAgIDE1LjM5OTk5OTk3NjE1ODE0MiwKICAgICAgMTcsCiAgICAgIDE2Ljg5OTk5OTk3NjE1ODE0MiwKICAgICAgMTYuNSwKICAgICAgMTcuMjAwMDAwMDQ3NjgzNzE2LAogICAgICA1NS4yOTk5OTk5NTIzMTYyODQsCiAgICAgIDI0LjYwMDAwMDAyMzg0MTg1OCwKICAgICAgNDkuNjk5OTk5OTg4MDc5MDcsCiAgICAgIDI1LjEwMDAwMDAyMzg0MTg1OCwKICAgICAgNDYsCiAgICAgIDI2Ljg5OTk5OTk3NjE1ODE0MiwKICAgICAgNDkuMTAwMDAwMDIzODQxODYsCiAgICAgIDE2LjgwMDAwMDAxMTkyMDkzLAogICAgICAyOS4xOTk5OTk5ODgwNzkwNywKICAgICAgNDQuNTk5OTk5OTY0MjM3MjEsCiAgICAgIDQ1LjYwMDAwMDAyMzg0MTg2LAogICAgICAzMiwKICAgICAgMTguMTk5OTk5OTg4MDc5MDcsCiAgICAgIDMuNSwKICAgICAgMjEuNSwKICAgICAgMTIuMTk5OTk5OTg4MDc5MDcxLAogICAgICAyMC4yMDAwMDAwNDc2ODM3MTYsCiAgICAgIDUwLjUsCiAgICAgIDEyLjUsCiAgICAgIDI0LjA5OTk5OTk2NDIzNzIxMwogICAgXQogIH0KfQ=="
+                    }
+                  ]
+                }
+              ],
+              "status": "expected"
+            }
+          ],
+          "id": "8e553ff37ead145df573-5ea72b2a5c07a1b54660",
+          "file": "t12-gameview.spec.ts",
+          "line": 4,
+          "column": 5
+        }
+      ]
+    }
+  ],
+  "errors": [],
+  "stats": {
+    "startTime": "2026-11-04T08:44:14.793Z",
+    "duration": 62482.9,
+    "expected": 2,
+    "skipped": 0,
+    "unexpected": 0,
+    "flaky": 0
+  }
+}

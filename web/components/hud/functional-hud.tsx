@@ -48,6 +48,7 @@ import { WorkoutPanel } from "@/components/panels/workout-panel";
 import { GrowthPanel } from "@/components/panels/growth-panel";
 import { EquipmentPanel } from "@/components/panels/equipment-panel";
 import { getExercise } from "@/lib/content";
+import type { ViewMode } from "@/lib/world/types";
 import type { SimSummary } from "@/lib/sim";
 import { InquiryPanel } from "@/components/panels/inquiry-panel";
 import {
@@ -70,12 +71,15 @@ function subscribeViewport(onChange: () => void) {
   return () => media.removeEventListener("change", onChange);
 }
 export interface HudWorldActions {
+  nickname?: string;
+  gender?: "male" | "female";
   onEquipmentSelect: (exerciseId: string) => void;
   onTrainerSelect: (trainerId: string) => void;
   onExperienceComplete: (result: WorkoutInput) => void;
 }
 export interface HudShellProps {
   nickname: string;
+  gender?: "male" | "female";
   api: ClientApi;
   onLogout: () => void;
   children?: ReactNode;
@@ -108,6 +112,7 @@ function experienceToWorkout(summary: SimSummary): WorkoutInput {
 }
 export function HudShell({
   nickname,
+  gender = "male",
   api,
   onLogout,
   children,
@@ -124,7 +129,7 @@ export function HudShell({
     [settingsOpen, setSettingsOpen] = useState(false);
   const [sound, setSound] = useState(false),
     [night, setNight] = useState(false),
-    [overview, setOverview] = useState(true),
+    [worldView, setWorldView] = useState<ViewMode>("third"),
     [notice, setNotice] = useState("");
   const [revision, setRevision] = useState(0),
     [exerciseId, setExerciseId] = useState("back_squat"),
@@ -150,6 +155,12 @@ export function HudShell({
     settingsTrigger = useRef<HTMLButtonElement | null>(null),
     hintTrigger = useRef<HTMLButtonElement | null>(null);
   const changed = useCallback(() => setRevision((n) => n + 1), []);
+  useEffect(() => {
+    const changed = (event: Event) =>
+      setWorldView((event as CustomEvent<ViewMode>).detail);
+    window.addEventListener("mind-gym:view-changed", changed);
+    return () => window.removeEventListener("mind-gym:view-changed", changed);
+  }, []);
   const inquiryUpdates = useInquiryUpdates(api, changed);
   useEffect(() => {
     let active = true;
@@ -314,6 +325,8 @@ export function HudShell({
     openPanel("honeyram");
   }
   const actions: HudWorldActions = {
+    nickname,
+    gender,
     onEquipmentSelect: openEquipment,
     onTrainerSelect: (id) => {
       if (id === "ai_honeyram" || id === "ai_honeyram_holo") openHoneyram(id);
@@ -471,7 +484,7 @@ export function HudShell({
     <main
       className="mg-hud"
       data-lighting={night ? "night" : "day"}
-      data-view={overview ? "overview" : "eye-level"}
+      data-view={worldView === "dollhouse" ? "overview" : "eye-level"}
     >
       <h1 className="sr-only">MIND GYM 가상 헬스장 미리보기</h1>
       <div className="mg-hud-world">
@@ -523,11 +536,21 @@ export function HudShell({
           <button
             className="mg-icon-button"
             type="button"
-            aria-label={overview ? "눈높이 시점 선택" : "전체 보기 시점 선택"}
-            aria-pressed={!overview}
+            aria-label={
+              worldView === "third" ? "1인칭 시점 선택" : "근접 시점 선택"
+            }
+            aria-pressed={worldView === "first"}
             onClick={() => {
-              setOverview((v) => !v);
-              setNotice("시점을 선택했어요. 공간 이동은 연결 전이에요.");
+              const next = worldView === "third" ? "first" : "third";
+              setWorldView(next);
+              window.dispatchEvent(
+                new CustomEvent("mind-gym:set-view", { detail: next }),
+              );
+              setNotice(
+                next === "first"
+                  ? "눈높이로 둘러봐요."
+                  : "내 아바타 뒤에서 둘러봐요.",
+              );
             }}
           >
             <View size={20} />

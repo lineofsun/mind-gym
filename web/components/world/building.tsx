@@ -1,7 +1,14 @@
 "use client";
 import { WorldMaterial } from "./world-material";
-import { useEffect, useMemo } from "react";
-import { CanvasTexture, Object3D, SRGBColorSpace } from "three";
+import { useEffect, useMemo, useRef } from "react";
+import { useFrame } from "@react-three/fiber";
+import {
+  CanvasTexture,
+  Object3D,
+  SRGBColorSpace,
+  Sprite,
+  Vector3,
+} from "three";
 import { layout } from "@/lib/world/layout";
 import type { Vec3 } from "@/lib/world/types";
 import { useWorldValue } from "./world-context";
@@ -77,6 +84,15 @@ export function Sign({
   position: Vec3;
   width?: number;
 }) {
+  const sprite = useRef<Sprite>(null);
+  const target = useRef(new Vector3(...position));
+  const view = useWorldValue((s) => s.view);
+  useFrame(({ camera }) => {
+    if (sprite.current)
+      sprite.current.visible =
+        view === "dollhouse" ||
+        camera.position.distanceTo(target.current) <= 12;
+  });
   const texture = useMemo(() => {
     const canvas = document.createElement("canvas");
     canvas.width = 768;
@@ -98,7 +114,7 @@ export function Sign({
   }, [text, subtitle, color]);
   useEffect(() => () => texture.dispose(), [texture]);
   return (
-    <sprite position={position} scale={[width, width / 4, 1]}>
+    <sprite ref={sprite} position={position} scale={[width, width / 4, 1]}>
       <spriteMaterial map={texture} toneMapped={false} depthTest />
     </sprite>
   );
@@ -196,7 +212,7 @@ export function Building() {
               ]}
             />
             <WorldMaterial
-              color={wall.material === "glass" ? "#a5ced8" : "#1a222b"}
+              color={wall.material === "glass" ? "#a5ced8" : "#687984"}
               transparent={wall.material === "glass"}
               opacity={wall.material === "glass" ? 0.15 : 1}
               depthWrite={wall.material !== "glass"}
@@ -210,7 +226,7 @@ export function Building() {
         <group name="exposed-ceiling">
           <mesh position={[16, 4.25, 10]}>
             <boxGeometry args={[32, 0.1, 20]} />
-            <WorldMaterial color="#11171d" />
+            <WorldMaterial color="#45545e" />
           </mesh>
           <StaticBoxes boxes={beams} />
           <StaticBoxes boxes={leds} unlit />

@@ -134,8 +134,9 @@ export function WorldControls() {
     calls = useWorldValue((s) => s.calls),
     moving = useWorldValue((s) => s.moving),
     vignette = useWorldValue((s) => s.vignette);
+  const clickToMove = useWorldValue((s) => s.clickToMove);
   const [settings, setSettings] = useState(false),
-    [map, setMap] = useState(true),
+    [map, setMap] = useState(false),
     [zone, setZone] = useState("reception");
   const unlock = () => {
     if (document.pointerLockElement) document.exitPointerLock();
@@ -163,7 +164,7 @@ export function WorldControls() {
                 store.setState({ view: "dollhouse" });
               }}
             >
-              전체 보기 <kbd>M</kbd>
+              전체 지도 <kbd>M</kbd>
             </button>
           )}
           {view !== "dollhouse" && (
@@ -173,7 +174,7 @@ export function WorldControls() {
                 store.setState({ view: view === "first" ? "third" : "first" });
               }}
             >
-              {view === "first" ? "내 모습" : "눈높이"} <kbd>V</kbd>
+              {view === "first" ? "근접 시점" : "1인칭"} <kbd>V</kbd>
             </button>
           )}
           <button aria-pressed={map} onClick={() => setMap(!map)}>
@@ -234,6 +235,16 @@ export function WorldControls() {
           <p>
             시점 흔들림 없이 이동해요. 기기의 ‘움직임 줄이기’ 설정을 따릅니다.
           </p>
+          <label>
+            <input
+              type="checkbox"
+              checked={clickToMove}
+              onChange={(e) =>
+                store.setState({ clickToMove: e.target.checked })
+              }
+            />
+            바닥 클릭·탭으로 이동 (보조)
+          </label>
           <label>
             둘러볼 구역{" "}
             <select value={zone} onChange={(e) => setZone(e.target.value)}>
@@ -305,10 +316,10 @@ export function WorldControls() {
           {view === "dollhouse"
             ? "드래그로 돌려 보고, 입장해서 천천히 걸어 보세요."
             : mobile
-              ? "왼쪽 조이스틱 이동 · 오른쪽 드래그 시점 · 바닥 탭 이동"
+              ? "조이스틱 이동 · 드래그로 둘러보기 · 핀치로 확대/축소"
               : locked
                 ? "WASD / 방향키 이동 · Shift 빠르게 · E 기구 선택 · Esc 마우스 해제"
-                : "바닥 클릭 이동 · 드래그 시점 · 캔버스 클릭으로 마우스 잠금"}
+                : "WASD 이동 · 드래그로 둘러보기 · 휠로 확대/축소"}
         </small>
       </div>
       {process.env.NODE_ENV === "development" && (

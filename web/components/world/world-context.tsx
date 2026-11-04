@@ -4,6 +4,7 @@ import { createStore, type StoreApi } from "zustand/vanilla";
 import { useStore } from "zustand";
 import { Vector3 } from "three";
 import { layout } from "@/lib/world/layout";
+import { entryCamera, FIRST_PERSON_CAMERA } from "@/lib/world/entry-camera";
 import type { CapsuleCollision } from "@/lib/world/physics";
 import type { WorldNavigation } from "@/lib/world/navigation";
 import type { QualityTier, Vec3, ViewMode } from "@/lib/world/types";
@@ -31,6 +32,7 @@ export interface WorldState {
   fov: number;
   vignette: boolean;
   contextLost: boolean;
+  clickToMove: boolean;
 }
 export function makeWorldStore(initialView: ViewMode) {
   return createStore<WorldState>(() => ({
@@ -45,24 +47,26 @@ export function makeWorldStore(initialView: ViewMode) {
     reducedMotion: false,
     status: "걸을 수 있는 바닥을 준비하고 있어요.",
     selected: null,
-    zone: "posing",
+    zone: "entrance",
     position: [...layout.spawn.pos],
-    yaw: Math.PI,
+    yaw: entryCamera(layout).yaw,
     fps: 0,
     frameP95: 0,
     calls: 0,
     triangles: 0,
     renderer: "",
-    fov: 72,
+    fov: FIRST_PERSON_CAMERA.fov,
     vignette: true,
     contextLost: false,
+    clickToMove: false,
   }));
 }
 export class WorldRuntime {
   position = new Vector3(...layout.spawn.pos);
-  yaw = 0;
+  yaw = entryCamera(layout).yaw;
+  avatarYaw = this.yaw + Math.PI;
   pitch = 0;
-  zoom = 3.4;
+  zoom = 3;
   keys = new Set<string>();
   stick = { x: 0, y: 0 };
   path: Vector3[] = [];

@@ -3,6 +3,7 @@
 import { Canvas } from "@react-three/fiber";
 import { useEffect, useRef, useState } from "react";
 import { layout } from "@/lib/world/layout";
+import { entryCamera, FIRST_PERSON_CAMERA } from "@/lib/world/entry-camera";
 import { QUALITY_PRESETS } from "@/lib/world/quality";
 import { useReducedMotion } from "@/lib/world/use-reduced-motion";
 import type { WorldCanvasProps } from "@/lib/world/types";
@@ -25,13 +26,27 @@ import { NpcProvider, useNpc } from "../npc/npc-context";
 import { NpcLayer } from "../npc/npc-layer";
 import { NpcOverlay } from "../npc/npc-overlay";
 
-function SceneCanvas() {
+function SceneCanvas({
+  interactive = true,
+  nickname,
+  gender,
+}: WorldCanvasProps) {
   const quality = useWorldValue((s) => s.quality),
     view = useWorldValue((s) => s.view);
+  // 포징룸 북쪽 통로는 입구입니다. 방의 실제 벽(17.3m) 안에서만 전용 아바타로 전환합니다.
+  const inPosingRoom = useWorldValue(
+    (s) => s.position[0] >= 24.5 && s.position[2] >= 17.3,
+  );
   const preset = QUALITY_PRESETS[quality];
   return (
     <Canvas
-      camera={{ position: [40, 32, 40], fov: 48, near: 0.08, far: 160 }}
+      camera={{
+        position: entryCamera(layout).position,
+        rotation: [0, entryCamera(layout).yaw, 0],
+        fov: FIRST_PERSON_CAMERA.fov,
+        near: FIRST_PERSON_CAMERA.near,
+        far: FIRST_PERSON_CAMERA.far,
+      }}
       dpr={preset.dpr}
       shadows={false}
       onCreated={({ gl }) => {
@@ -51,9 +66,12 @@ function SceneCanvas() {
         </div>
       }
     >
-      <color attach="background" args={["#728e9c"]} />
+      <color
+        attach="background"
+        args={[view === "dollhouse" ? "#728e9c" : "#233741"]}
+      />
       <fog attach="fog" args={["#728e9c", 50, 130]} />
-      <ambientLight intensity={1.5} />
+      <ambientLight intensity={1.7} />
       <hemisphereLight args={["#d9f1ff", "#30322c", 1.6]} />
       <directionalLight
         position={[-8, 20, -6]}
@@ -66,12 +84,16 @@ function SceneCanvas() {
         shadow-camera-bottom={-22}
         shadow-bias={-0.001}
       />
-      <CityBackdrop />
+      {view === "dollhouse" && <CityBackdrop />}
       <Building />
       <EquipmentProxies />
-      <PlayerController />
+      <PlayerController
+        interactive={interactive}
+        nickname={nickname}
+        gender={gender}
+      />
       <NpcLayer />
-      <PosingRoomLayer />
+      {inPosingRoom && <PosingRoomLayer />}
       <PosingMirrors />
       {view !== "dollhouse" && (
         <mesh
@@ -92,6 +114,8 @@ function SceneSurface({
   className,
   showControls = true,
   interactive = true,
+  nickname,
+  gender,
 }: WorldCanvasProps) {
   const { store, runtime } = useWorld();
   const { api } = useNpc();
@@ -105,15 +129,22 @@ function SceneSurface({
     store.setState({ reducedMotion });
   }, [reducedMotion, store]);
   useEffect(() => {
+    if (interactive)
+      window.dispatchEvent(
+        new CustomEvent("mind-gym:view-changed", { detail: view }),
+      );
+  }, [interactive, view]);
+  useEffect(() => {
     runtime.onEntered = onEntered;
   }, [onEntered, runtime]);
   useEffect(() => {
     if (!entered) entryHandled.current = false;
     if (entered && ready && !entryHandled.current) {
       entryHandled.current = true;
-      runtime.flyRequested = true;
+      if (store.getState().view === "dollhouse") runtime.flyRequested = true;
+      else runtime.onEntered?.();
     }
-  }, [entered, ready, runtime]);
+  }, [entered, ready, runtime, store]);
   // V1 리뷰(H2): 인라인 콜백이 부모 재렌더마다 effect를 다시 실행하지 않도록 ref로 보관한다.
   const selectRef = useRef(onEquipmentSelect);
   useEffect(() => {
@@ -129,10 +160,17 @@ function SceneSurface({
       data-testid="mind-gym-world"
       data-world-ready={ready}
       data-world-view={view}
+      data-world-interactive={interactive}
+      data-visitor-name={nickname ?? "방문자"}
+      data-visitor-gender={gender ?? "male"}
       style={!interactive ? { pointerEvents: "none" } : undefined}
     >
-      <SceneCanvas />
-      {showControls && <WorldControls />}
+      <SceneCanvas
+        interactive={interactive}
+        nickname={nickname}
+        gender={gender}
+      />
+      {interactive && showControls && <WorldControls />}
       {interactive && <NpcOverlay />}
       {interactive && <PosingPanel api={api} />}
       {contextLost && (
@@ -147,7 +185,7 @@ function SceneSurface({
   );
 }
 export default function WorldScene(props: WorldCanvasProps) {
-  const [store] = useState(() => makeWorldStore(props.initialView ?? "first"));
+  const [store] = useState(() => makeWorldStore(props.initialView ?? "third"));
   const [runtime] = useState(() => new WorldRuntime());
   return (
     <WorldContext.Provider value={{ store, runtime }}>
