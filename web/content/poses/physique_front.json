@@ -1,0 +1,51 @@
+{
+  "id": "physique_front",
+  "nameKo": "피지크 프론트",
+  "nameEn": "Physique Front Pose",
+  "divisions": ["physique", "sports_model"],
+  "descriptionKo": [
+    "거울을 정면으로 보고 바르게 서서 한 발만 옆으로 살짝 벌려요.",
+    "한 손은 엉덩이 옆(골반)에 얹어요. 네 손가락은 몸 앞쪽에 둬요.",
+    "다른 팔은 몸 옆으로 자연스럽게 내리되 팔꿈치를 살짝 굽히고 손가락을 가지런히 펴요.",
+    "복근과 광배에 '살짝'만 힘을 줘 허리는 가늘게, 어깨는 넓게 보여 줘요.",
+    "고개를 들고 미소! 3초 유지해요."
+  ],
+  "keyTipsKo": [
+    "보디빌딩처럼 최대로 조이지 않아요. 자연스럽고 여유 있는 V라인이 포인트예요.",
+    "주먹 대신 손을 펴요. 피지크는 손끝과 표정까지 보는 '무대 표현' 종목이에요.",
+    "웃는 얼굴이 기본이에요. 자신감 있는 표정도 심사에 들어가요."
+  ],
+  "commonMistakesKo": [
+    "주먹을 쥐고 팔에 힘을 꽉 준다 → 손을 펴고 팔은 편안하게 내려요.",
+    "광배를 보디빌더처럼 최대로 펼친다 → 광배는 자연스럽게 살짝만 넓혀요.",
+    "두 손을 모두 몸 옆에 늘어뜨린다 → 한 손은 꼭 엉덩이에 얹어요. 보디빌딩과 구분되는 기준이에요."
+  ],
+  "holdSec": 3,
+  "demoBy": "trainer_upper",
+  "animationClip": "physique_front",
+  "sources": [
+    "src_ifbb_mp_2024",
+    "src_wnbf_2026",
+    "src_npc_mp",
+    "src_ifbbprokorea_mp",
+    "src_unmo_physique",
+    "src_unmo_sm_m"
+  ],
+  "set": "basic",
+  "order": 6,
+  "facing": "front",
+  "aliasesKo": ["피지크 프런트", "프론트 포즈", "멘즈 피지크 프론트"],
+  "judgingFocusKo": "어깨·가슴·복근으로 이어지는 V자 비율, 가는 허리, 피부 톤, 자신감 있는 무대 표현까지 전체 인상을 봐요. 근육이 지나치게 크거나 갈라져 보이면 오히려 감점이에요.",
+  "variantsKo": [
+    "국내 WNGP·MUSA 계열 피지크·스포츠모델 규정 포즈의 프론트는 두 손을 모두 허리에 얹고 팔꿈치를 바깥으로 벌려요."
+  ],
+  "sourceLocators": {
+    "src_ifbb_mp_2024": "Appendix 1 – Front position (한 손 엉덩이·네 손가락 앞, 다른 손은 편 손으로 내림, 한 다리 옆으로); Art. 5.2-5 (광배는 자연스럽게); Appendix 2 (과도한 근육 감점)",
+    "src_wnbf_2026": "2.2.3 Men's Physique – Front Pose (한 손 엉덩이 필수, 주먹·과한 수축 비선호, 미소); Individual Stage Walk (포즈당 3초 이내, 30초)",
+    "src_npc_mp": "Judging – front and back turns(최대 30초), 'not a bodybuilding contest'",
+    "src_ifbbprokorea_mp": "프리젠테이션 – 프론트 포즈·백 포즈, 30초 이내",
+    "src_unmo_physique": "PHYSIQUE(피지크 규정포즈) 이미지 – 프론트(두 손 허리) → 쿼터턴 → 백 → 쿼터턴 → 프론트",
+    "src_unmo_sm_m": "SPORTS MODEL MAN(규정포즈) 이미지 – 프론트(두 손 허리)"
+  },
+  "reviewStatus": "draft"
+}

@@ -1,0 +1,53 @@
+{
+  "id": "abs_and_thighs",
+  "nameKo": "앱도미널 앤 사이",
+  "nameEn": "Abdominals and Thighs",
+  "divisions": ["bodybuilding", "classic_physique"],
+  "descriptionKo": [
+    "거울을 정면으로 보고 한 발을 앞으로 살짝 내밀어요.",
+    "두 손을 머리 뒤로 보내고 팔꿈치를 옆으로 활짝 벌려요.",
+    "상체를 아주 살짝 앞으로 말아(크런치) 복근을 꽉 조여요.",
+    "앞으로 내민 다리의 앞 허벅지(대퇴사두)에 힘을 줘 근육 결을 보여 줘요.",
+    "5초 유지해요. 원하면 다리를 바꿔 반대쪽도 보여 줄 수 있어요."
+  ],
+  "keyTipsKo": [
+    "팔꿈치를 넓게 벌리고 이두에도 힘을 주면 상체 V라인이 살아나요.",
+    "상체는 '살짝'만 말아요. 복근은 조이되 허리를 숙이지 않아요.",
+    "이름 그대로 복근과 허벅지를 동시에 조이는 포즈예요."
+  ],
+  "commonMistakesKo": [
+    "허리를 크게 숙여 복근이 접힌다 → 가슴은 들고 상체는 살짝만 말아요.",
+    "팔꿈치를 얼굴 앞으로 모은다 → 팔꿈치를 옆으로 벌려 광배를 펼쳐요.",
+    "앞에 둔 다리에 힘이 빠져 있다 → 그 다리의 허벅지를 꽉 조여요."
+  ],
+  "holdSec": 5,
+  "demoBy": "trainer_lower",
+  "animationClip": "abs_and_thighs",
+  "sources": [
+    "src_ifbb_bb_2026",
+    "src_ifbb_cp_2019",
+    "src_wnbf_2026",
+    "src_npc_bb",
+    "src_ifbbprokorea_bb",
+    "src_unmo_bb",
+    "src_unmo_cp"
+  ],
+  "set": "basic",
+  "order": 5,
+  "facing": "front",
+  "aliasesKo": ["앱도미널스 앤 싸이", "업도미널 앤 타이", "애브도미널 앤 사이", "복근과 허벅지"],
+  "judgingFocusKo": "복근과 허벅지(특히 앞에 둔 다리)를 먼저 보고 머리부터 발끝까지 전체를 확인해요.",
+  "variantsKo": [
+    "클래식피지크(WNBF)에서는 이 포즈를 하면서 배큠을 함께 해도 돼요(선택)."
+  ],
+  "sourceLocators": {
+    "src_ifbb_bb_2026": "Appendix 1, 1.1-7 Abdominals and Thighs (두 팔 머리 뒤, 한 다리 앞, 상체를 살짝 크런치); Art. 8-5 규정 포즈 7번",
+    "src_ifbb_cp_2019": "Art. 8-6(j); Appendix 1, 1.1-6 Abdominals and Thighs",
+    "src_wnbf_2026": "2.2.1 Men's Bodybuilding – Abdominal & Thighs (다리 바꿔 수축 허용, 팔꿈치 넓게 팁); 2.2.2 Abdominals and Thighs(배큠 선택)",
+    "src_npc_bb": "Judging – 규정 포즈 8종 중 7번",
+    "src_ifbbprokorea_bb": "규정 포즈 7. 앱도미널스 앤 싸이",
+    "src_unmo_bb": "보디빌딩 규정포즈 이미지 7번째(앱도미널 앤 사이)",
+    "src_unmo_cp": "클래식피지크 규정포즈 이미지 4번째(앱도미널 앤 사이)"
+  },
+  "reviewStatus": "draft"
+}

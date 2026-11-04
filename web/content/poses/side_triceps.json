@@ -1,0 +1,52 @@
+{
+  "id": "side_triceps",
+  "nameKo": "사이드 트라이셉스",
+  "nameEn": "Side Triceps",
+  "divisions": ["bodybuilding", "classic_physique"],
+  "descriptionKo": [
+    "자신 있는 팔 쪽 옆구리가 거울을 향하도록 옆으로 서요.",
+    "두 팔을 등 뒤로 보내 뒤쪽 손으로 앞쪽 팔의 손목을 잡아요(깍지를 껴도 돼요).",
+    "앞쪽 팔을 쭉 펴고 아래로 누르듯 힘을 줘 삼두를 조여요.",
+    "거울 쪽 다리는 무릎을 살짝 굽혀 발바닥 전체로, 뒤쪽 다리는 무릎을 굽혀 앞꿈치로 서요.",
+    "가슴을 들고 복근·허벅지·종아리까지 조인 채 5초 유지해요."
+  ],
+  "keyTipsKo": [
+    "잡은 손목을 서로 밀어내듯 버티면 삼두가 또렷하게 갈라져요.",
+    "배는 집어넣거나 복근에 힘을 주고, 상체를 거울 쪽으로 살짝 틀어 V라인을 지켜요."
+  ],
+  "commonMistakesKo": [
+    "앞쪽 팔을 굽힌다 → 팔꿈치를 끝까지 펴야 삼두가 수축해요.",
+    "가슴이 꺼지고 배가 나온다 → 가슴을 들고 배를 조여요.",
+    "두 다리를 쭉 펴고 선다 → 무릎을 굽혀 허벅지와 종아리를 옆모습으로 보여 줘요."
+  ],
+  "holdSec": 5,
+  "demoBy": "trainer_lower",
+  "animationClip": "side_triceps",
+  "sources": [
+    "src_ifbb_bb_2026",
+    "src_ifbb_cp_2019",
+    "src_wnbf_2026",
+    "src_npc_bb",
+    "src_ifbbprokorea_bb",
+    "src_unmo_bb"
+  ],
+  "set": "extended",
+  "order": 8,
+  "facing": "side",
+  "canonicalSide": "left_side",
+  "aliasesKo": ["사이드 트라이셉", "사이드 삼두"],
+  "judgingFocusKo": "삼두를 먼저 보고, 허벅지와 종아리를 옆모습으로 비교하며 머리부터 발끝까지 확인해요.",
+  "variantsKo": [
+    "클래식피지크(WNBF)는 정면 쪽으로 더 돌아선 '클래식 사이드 트라이셉스'로 거울 쪽 허벅지를 보여 줘요.",
+    "다리 위치는 연맹마다 조금 달라요. IFBB는 거울 쪽 발을 바닥에 붙이고, WNBF는 거울 쪽 뒤꿈치를 들어 종아리를 보여 줘요."
+  ],
+  "sourceLocators": {
+    "src_ifbb_bb_2026": "Appendix 1, 1.1-6 Side Triceps (두 팔 등 뒤, 앞다리 발바닥·뒷다리 앞꿈치, 앞팔을 눌러 삼두 수축); Art. 8-5 규정 포즈 6번",
+    "src_ifbb_cp_2019": "Art. 8-6(h); Appendix 1, 1.1-4 Side Triceps",
+    "src_wnbf_2026": "2.2.1 Men's Bodybuilding – Side Triceps (팔 완전히 펴기, 배 집어넣기 팁); 2.2.2 Classic Side Triceps",
+    "src_npc_bb": "Judging – 규정 포즈 8종 중 6번",
+    "src_ifbbprokorea_bb": "규정 포즈 6. 사이드 트라이셉스",
+    "src_unmo_bb": "보디빌딩 규정포즈 이미지 6번째(사이드 트라이셉스)"
+  },
+  "reviewStatus": "draft"
+}

@@ -1,7 +1,7 @@
 "use client";
 import dynamic from "next/dynamic";
 import Link from "next/link";
-import { useRef, useState, type FormEvent } from "react";
+import { useEffect, useRef, useState, type FormEvent } from "react";
 import {
   ArrowUpRight,
   Dumbbell,
@@ -19,6 +19,7 @@ import {
 import { Button, Input, SegmentedControl, Toast } from "@/components/ui/kit";
 import { HudShell } from "@/components/hud/hud-shell";
 import { LoadingScreen } from "@/components/hud/loading-screen";
+import type { ClientApi } from "@/lib/client-api";
 const LandingScene = dynamic(() => import("./landing-scene"), {
   ssr: false,
   loading: () => (
@@ -36,24 +37,68 @@ export default function LandingClient() {
   const [showPassword, setShowPassword] = useState(false);
   const [pending, setPending] = useState(false);
   const [visitor, setVisitor] = useState<Visitor | null>(null);
+  const [clientApi, setClientApi] = useState<ClientApi | null>(null);
   const [error, setError] = useState("");
+  useEffect(() => {
+    let active = true;
+    try {
+      const auth = authRef.current ?? new MockAuthClient(window.localStorage);
+      authRef.current = auth;
+      auth.api.auth
+        .session()
+        .then((user) => {
+          if (active) {
+            setClientApi(auth.api);
+            if (user) setVisitor(user);
+          }
+        })
+        .catch(() => {
+          if (active)
+            setError(
+              "체험 데이터를 읽지 못했어요. 브라우저 저장소 설정을 확인해 주세요.",
+            );
+        });
+    } catch {
+      Promise.resolve().then(() => {
+        if (active)
+          setError(
+            "브라우저 저장소를 사용할 수 없어요. 저장소 설정을 확인해 주세요.",
+          );
+      });
+    }
+    return () => {
+      active = false;
+    };
+  }, []);
   async function submit(event: FormEvent<HTMLFormElement>) {
     event.preventDefault();
     setError("");
     const form = new FormData(event.currentTarget);
     const nickname = String(form.get("nickname") || "").trim(),
       password = String(form.get("password") || "");
+    if (mode === "signup" && form.get("ageConfirmed") !== "on") {
+      setError(
+        "만 14세 이상인 분만 가입할 수 있어요. 연령 확인을 체크해 주세요.",
+      );
+      return;
+    }
     if (mode === "signup" && password !== String(form.get("confirm") || "")) {
       setError("두 비밀번호가 같지 않아요. 다시 확인해 주세요.");
       return;
     }
     setPending(true);
     try {
-      const auth = new MockAuthClient(window.localStorage);
+      const auth = authRef.current ?? new MockAuthClient(window.localStorage);
       authRef.current = auth;
+      setClientApi(auth.api);
       const user =
         mode === "signup"
-          ? await auth.signUp({ nickname, password, gender })
+          ? await auth.signUp({
+              nickname,
+              password,
+              gender,
+              ageConfirmed: true,
+            })
           : await auth.signIn({ nickname, password });
       setVisitor(user);
     } catch (e) {
@@ -66,10 +111,11 @@ export default function LandingClient() {
       setPending(false);
     }
   }
-  if (visitor)
+  if (visitor && clientApi)
     return (
       <>
         <HudShell
+          api={clientApi}
           nickname={visitor.nickname}
           onLogout={async () => {
             try {
@@ -190,6 +236,27 @@ export default function LandingClient() {
                 {error}
               </p>
             )}
+            {mode === "signup" && (
+              <label className="flex min-h-11 cursor-pointer items-start gap-3 rounded-xl border border-white/15 px-3 py-3 text-sm leading-6">
+                <input
+                  type="checkbox"
+                  name="ageConfirmed"
+                  required
+                  className="mt-1 h-5 w-5 shrink-0 accent-[var(--mg-lime)]"
+                  aria-describedby="entry-age-note"
+                />
+                <span>
+                  <span className="font-semibold">만 14세 이상입니다</span>
+                  <span className="ml-1 text-[var(--mg-muted)]">(필수)</span>
+                  <span
+                    id="entry-age-note"
+                    className="block text-xs text-[var(--mg-muted)]"
+                  >
+                    만 14세 미만은 가입할 수 없어요.
+                  </span>
+                </span>
+              </label>
+            )}
             <Button
               type="submit"
               disabled={pending}
@@ -199,7 +266,7 @@ export default function LandingClient() {
               <MoveUpRight size={18} aria-hidden />
             </Button>
             <p className="mg-entry-help">
-              회원가입 양식 없이 · 닉네임과 비밀번호만
+              닉네임으로 가볍게 시작하는 운동 기록
             </p>
             <button
               type="button"
@@ -219,6 +286,27 @@ export default function LandingClient() {
             <br />
             다른 서비스에서 쓰지 않는 비밀번호를 사용해 주세요.
           </p>
+          <nav
+            aria-label="서비스 정책"
+            className="mt-3 flex flex-wrap gap-2 text-xs text-[var(--mg-muted)]"
+          >
+            <Link
+              className="inline-flex min-h-11 items-center px-2 underline underline-offset-4"
+              href="/privacy"
+              target="_blank"
+              rel="noopener noreferrer"
+            >
+              개인정보 처리방침
+            </Link>
+            <Link
+              className="inline-flex min-h-11 items-center px-2 underline underline-offset-4"
+              href="/terms"
+              target="_blank"
+              rel="noopener noreferrer"
+            >
+              이용약관
+            </Link>
+          </nav>
         </section>
         <section
           className="mg-landing-visual"

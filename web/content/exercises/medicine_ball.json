@@ -1,0 +1,84 @@
+{
+  "id": "medicine_ball",
+  "nameKo": "메디신볼 (슬램 & 코어 로테이션)",
+  "nameEn": "Medicine Ball Slam & Core Rotation",
+  "zone": "free",
+  "category": "functional",
+  "equipmentType": "medicine_ball_set",
+  "difficulty": "beginner",
+  "primaryMuscles": [
+    "rectus_abdominis",
+    "latissimus_dorsi",
+    "external_obliques"
+  ],
+  "secondaryMuscles": [
+    "anterior_deltoid",
+    "gluteus_maximus",
+    "quadriceps",
+    "triceps_brachii"
+  ],
+  "setup": [
+    "튀어 오르지 않는 슬램볼(또는 적당한 무게의 메디신볼 3~6kg)을 양손으로 잡고 발을 어깨너비로 벌려 선다",
+    "앞쪽 바닥 30cm 지점에 공을 내려칠 공간이 비어 있는지 확인한다",
+    "복부와 둔근에 힘을 주어 허리 중립을 잡는다"
+  ],
+  "execution": [
+    {
+      "phase": "eccentric",
+      "cueKo": "숨을 들이마시며 양손으로 메디신볼을 머리 위로 높이 들어 올려 전신을 길게 늘린다(허리가 뒤로 꺾이지 않게 복부를 잡는다)",
+      "tempoSec": 1.2,
+      "breath": "in"
+    },
+    {
+      "phase": "concentric",
+      "cueKo": "숨을 강하게 내쉬며 복근과 광배근을 동시에 수축해 엉덩이를 뒤로 접으면서 발 앞 바닥을 향해 0.6초 만에 힘껏 공을 내려친다",
+      "tempoSec": 0.6,
+      "breath": "out"
+    },
+    {
+      "phase": "bottom",
+      "cueKo": "스쿼트 자세로 낮게 앉아 공을 안전하게 주워 들며 다시 시작 자세로 이어간다",
+      "tempoSec": 1.2,
+      "breath": "in"
+    }
+  ],
+  "commonMistakes": [
+    {
+      "id": "rounding_back_only_no_hip_hinge",
+      "mistakeKo": "다리와 엉덩이는 가만히 두고 허리만 둥글게 접어 공을 던지고 주워 올린다",
+      "fixKo": "내려칠 때 엉덩이와 무릎을 함께 낮추고, 주워 올릴 때도 스쿼트 자세로 다리 힘을 써서 들어 올린다"
+    },
+    {
+      "id": "overarching_spine_at_top",
+      "mistakeKo": "공을 머리 위로 들 때 허리를 뒤로 과도하게 젖혀 요추에 부담을 준다",
+      "fixKo": "둔근과 복근을 조여 갈비뼈가 들리지 않는 범위까지만 팔을 머리 위로 뻗는다"
+    }
+  ],
+  "safety": [
+    "고탄성 고무 메디신볼을 바닥에 강하게 내리치면 얼굴로 튀어 올라 다칠 수 있으므로, 바닥에 내리칠 때는 모래가 든 무반동 슬램볼인지 먼저 확인하고 얼굴을 숙이지 않는다",
+    "일반 메디신볼은 가슴 앞에서 좌우로 돌리는 스탠딩/시티드 코어 로테이션(러시안 트위스트)으로 안전하게 활용할 수 있다"
+  ],
+  "beginnerPrescription": {
+    "sets": "3",
+    "reps": "10-12",
+    "restSec": [
+      60,
+      75
+    ],
+    "rir": 3,
+    "loadGuideKo": "3~6kg의 가벼운 메디신볼로 전신 협응과 코어 수축 리듬 익히기"
+  },
+  "alternatives": [
+    "battle_rope",
+    "functional_trainer",
+    "kettlebell_swing"
+  ],
+  "sources": [
+    "src_nsca_2016_essentials",
+    "src_ace_exercise_lib",
+    "src_nasm_opt_guide",
+    "src_acsm_2026_rt"
+  ],
+  "consensusNotes": "NSCA 플라이오메트릭·메디신볼 가이드와 ACE·NASM 모두 오버헤드 메디신볼 슬램에서 ① 상단 요추 과신전 방지 ② 복직근·광배근·고관절 동시 굴곡 파워 ③ 공 회수 시 스쿼트 정렬 유지를 핵심으로 일치.",
+  "reviewStatus": "draft"
+}

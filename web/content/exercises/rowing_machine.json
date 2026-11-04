@@ -1,0 +1,79 @@
+{
+  "id": "rowing_machine",
+  "nameKo": "로잉 머신 (실내 조정 에르고미터)",
+  "nameEn": "Rowing Machine / Indoor Rower",
+  "zone": "cardio",
+  "category": "cardio",
+  "equipmentType": "air_flywheel_rowing_ergometer",
+  "difficulty": "beginner",
+  "primaryMuscles": [
+    "quadriceps",
+    "latissimus_dorsi",
+    "gluteus_maximus",
+    "hamstrings"
+  ],
+  "secondaryMuscles": [
+    "erector_spinae",
+    "rhomboids",
+    "biceps_brachii",
+    "core_stabilizers"
+  ],
+  "setup": [
+    "플라이휠 옆의 댐퍼(Damper) 레버를 초보자에게 적합한 3~5(물 위 보트 느낌)로 맞춘다(10으로 높이면 근육이 먼저 지쳐 비효율적이다)",
+    "슬라이딩 시트에 앉아 발판 스트랩이 발바닥의 가장 넓은 부분(엄지발가락 뿌리 선)을 지나도록 높이를 조절하고 단단히 조인다",
+    "핸들을 양손 오버핸드 그립으로 가볍게 잡고 정강이가 바닥과 수직이 되도록 무릎을 굽힌 시작 자세(Catch)를 취한다"
+  ],
+  "execution": [
+    {
+      "phase": "concentric",
+      "cueKo": "[Drive] 숨을 내쉬며 ① 다리로 발판을 먼저 강하게 밀고 → ② 다리가 거의 펴질 때 고관절을 살짝 뒤로 열며(11시 방향) → ③ 마지막에 핸들을 명치 아래(갈비뼈 하단)로 1초간 당긴다",
+      "tempoSec": 1,
+      "breath": "out"
+    },
+    {
+      "phase": "eccentric",
+      "cueKo": "[Recovery] 숨을 들이마시며 역순으로 ① 팔을 먼저 앞으로 뻗고 → ② 상체를 고관절부터 앞으로 숙인 뒤(1시 방향) → ③ 핸들이 무릎을 지나면 무릎을 굽혀 2초간 천천히 슬라이딩해 돌아간다",
+      "tempoSec": 2,
+      "breath": "in"
+    }
+  ],
+  "commonMistakes": [
+    {
+      "id": "bending_knees_too_early_on_recovery",
+      "mistakeKo": "돌아올 때 팔을 뻗기 전에 무릎부터 먼저 굽혀 핸들이 무릎 위로 덜컹거리며 넘어간다",
+      "fixKo": "당길 때는 [다리→몸통→팔], 돌아올 때는 반드시 [팔→몸통→다리] 순서를 지킨다"
+    },
+    {
+      "id": "pulling_with_arms_damper_10",
+      "mistakeKo": "댐퍼를 10에 놓고 시작부터 팔과 허리 힘으로만 당기거나 등이 둥글게 말린다",
+      "fixKo": "댐퍼는 3~5로 두고 로잉 힘의 60%는 하체 밀기(레그 드라이브)에서 나온다는 점을 기억한다"
+    }
+  ],
+  "safety": [
+    "세트 종료 시 핸들을 갑자기 놓으면 체인이 플라이휠 안으로 강하게 빨려 들어가 파손·부상 위험이 있으므로 끝까지 잡고 거치대에 걸어둔다",
+    "당기는 구간(1초)보다 돌아오는 회복 구간(2초)을 두 배 길게 가져가며(1:2 리듬) 허리 중립을 유지한다"
+  ],
+  "beginnerPrescription": {
+    "sets": "1",
+    "reps": "10-15분 (댐퍼 3~5, 분당 20~24 스트로크 SPM)",
+    "restSec": [
+      0,
+      0
+    ],
+    "rir": 3,
+    "loadGuideKo": "분당 스트로크 수(20~24 SPM)는 낮게 유지하되 다리 밀기와 팔-몸통-다리 복귀 순서를 정확히 지키는 강도"
+  },
+  "alternatives": [
+    "elliptical",
+    "upright_bike",
+    "seated_row"
+  ],
+  "sources": [
+    "src_concept2_technique",
+    "src_nasm_opt_guide",
+    "src_ace_exercise_lib",
+    "src_acsm_2026_rt"
+  ],
+  "consensusNotes": "Concept2 공식 가이드와 NASM·ACE 모두 실내 로잉의 핵심으로 ① 댐퍼 3~5 설정 ② 힘의 분배(하체 60%·코어/고관절 20%·상체 당기기 20%) ③ Drive(다리→몸통→팔)와 Recovery(팔→몸통→다리)의 분절 순서 및 1:2 템포 비율에 완벽히 일치. [C02 Claude 검증 2026-11-04] Concept2 기술 페이지(드라이브 다리→몸통→팔, 리커버리 역순, 캐치에서 정강이 수직, 피니시에서 핸들을 갈비뼈 아래)와 'Damper Setting 101'(초보 댐퍼 3~5 권장, 너무 높이면 근육이 먼저 지침) 대조 일치. 1:2 리듬과 힘 배분(하체 60%·몸통 20%·팔 20%)은 코칭 관례 수치로 Concept2 페이지에는 명시되지 않음.",
+  "reviewStatus": "claude_reviewed"
+}

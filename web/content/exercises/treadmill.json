@@ -1,0 +1,68 @@
+{
+  "id": "treadmill",
+  "nameKo": "트레드밀 (러닝머신)",
+  "nameEn": "Treadmill",
+  "zone": "cardio",
+  "category": "cardio",
+  "equipmentType": "motorized_treadmill",
+  "difficulty": "beginner",
+  "primaryMuscles": ["quadriceps", "hamstrings", "gastrocnemius", "gluteus_maximus"],
+  "secondaryMuscles": ["tibialis_anterior", "core_stabilizers", "iliopsoas"],
+  "setup": [
+    "벨트가 멈춰 있는지 확인하고 양옆 사이드 레일(발판 테두리) 위에 올라선다",
+    "비상 정지 안전 클립(Safety Key) 집게를 상의 옷자락에 반드시 끼운다",
+    "시작 버튼을 눌러 저속(시속 2.5~3.0km)으로 벨트가 움직이면 벨트 중앙으로 한 발씩 올라서서 속도를 서서히 올린다"
+  ],
+  "execution": [
+    {
+      "phase": "warmup_walk",
+      "cueKo": "처음 3~5분간은 시속 4.5~5.5km의 가벼운 걸음으로 시선을 정면에 두고 팔을 자연스럽게(약 90도) 흔들며 걷는다",
+      "tempoSec": 1,
+      "breath": "regular"
+    },
+    {
+      "phase": "main_pace",
+      "cueKo": "가슴을 펴고 상체를 곧게 세운 채 발뒤꿈치~발바닥 중앙으로 부드럽게 착지하며 목표 속도(빠른 걸음 5.5~6.5km/h 또는 가벼운 조깅 7.5~9.0km/h)를 유지한다",
+      "tempoSec": 1,
+      "breath": "regular"
+    },
+    {
+      "phase": "cooldown_walk",
+      "cueKo": "종료 전 3~5분간 속도를 시속 3.5~4.5km로 낮춰 심박수를 서서히 안정시킨 뒤 벨트가 완전히 멈추면 내려온다",
+      "tempoSec": 1,
+      "breath": "regular"
+    }
+  ],
+  "commonMistakes": [
+    {
+      "id": "holding_handrails_slouching",
+      "mistakeKo": "경사나 속도를 높여 놓고 손잡이에 체중을 실어 매달리거나 고개를 숙여 발밑만 본다",
+      "fixKo": "손잡이를 잡지 않고도 바른 자세로 걸을 수 있는 속도·경사도로 낮추고 시선은 정면 콘솔 위를 바라본다"
+    },
+    {
+      "id": "overstriding_heavy_heel_strike",
+      "mistakeKo": "보폭을 너무 크게 뻗어 몸보다 훨씬 앞에서 뒤꿈치로 쿵쿵 찍으며 착지한다",
+      "fixKo": "보폭을 줄이고 분당 걸음 수(케이던스)를 유지해 무게중심(골반) 바로 아래에 가깝게 가볍게 착지한다"
+    }
+  ],
+  "safety": [
+    "벨트가 빠르게 돌아가는 상태에서 갑자기 뛰어내리거나 올라타지 않는다",
+    "어지럼증이나 흉통이 느껴지면 즉시 비상 정지 버튼(또는 안전 클립 분리)을 누르고 사이드 레일로 발을 옮긴다"
+  ],
+  "beginnerPrescription": {
+    "sets": "1",
+    "reps": "20-30분 (준비 5분 + 본운동 15~20분 + 정리 5분)",
+    "restSec": [0, 0],
+    "rir": 3,
+    "loadGuideKo": "경사도 0~2%, 속도 5.0~6.0km/h (대화는 가능하지만 숨이 살짝 차는 중강도 RPE 5~6)"
+  },
+  "alternatives": ["elliptical", "upright_bike", "recumbent_bike"],
+  "sources": [
+    "src_acsm_2026_rt",
+    "src_who_2020_pa",
+    "src_nasm_opt_guide",
+    "src_kspo_nfa100"
+  ],
+  "consensusNotes": "ACSM·WHO·KSPO 국민체력100 모두 성인 건강 및 체지방 관리를 위해 주 150~300분 중강도 유산소(대화 가능한 수준, RPE 5~6)와 전후 5분 준비·정리운동을 권고. NASM은 손잡이에 기대어 체중을 지지하는 보상작용이 운동 효과를 낮추고 정렬을 무너뜨리므로 손잡이 미지지 직립 보행을 핵심 큐로 제시. [C02 Claude 검증 2026-11-04] 주 150~300분 중강도 권고는 WHO(2020)·질병관리청 국가건강정보포털(한국인을 위한 신체활동 지침서 2023) 수치와 일치 확인. 안전 클립·비상 정지·손잡이 미지지 큐 적절.",
+  "reviewStatus": "claude_reviewed"
+}

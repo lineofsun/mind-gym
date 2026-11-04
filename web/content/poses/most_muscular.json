@@ -1,0 +1,54 @@
+{
+  "id": "most_muscular",
+  "nameKo": "모스트 머스큘러",
+  "nameEn": "Most Muscular",
+  "divisions": ["bodybuilding"],
+  "descriptionKo": [
+    "거울을 정면으로 보고 한 발을 살짝 앞으로 내밀어요.",
+    "두 팔을 몸 앞으로 둥글게 모아 이두를 굽히고, 두 주먹을 배꼽 높이에서 마주 대요.",
+    "상체를 아주 살짝 앞으로 기울여 승모·어깨·가슴·팔을 한꺼번에 꽉 조여요.",
+    "앞에 둔 다리의 허벅지까지 힘을 줘 온몸의 근육을 최대로 드러내요.",
+    "복근이 가려지지 않게 가슴을 든 채 5초 유지해요."
+  ],
+  "keyTipsKo": [
+    "'가장 근육이 많이 보이는' 포즈예요. 승모와 어깨, 팔, 가슴을 동시에 조여요.",
+    "기울기는 살짝만! 너무 숙이면 복근이 가려져요.",
+    "두 손을 허리에 얹는 '핸즈 온 힙' 방식도 정식 변형이에요."
+  ],
+  "commonMistakesKo": [
+    "상체를 깊이 숙여 복근이 가려진다 → 가슴을 들고 살짝만 기울여요.",
+    "팔에만 힘을 주고 다리가 풀린다 → 앞에 둔 다리의 허벅지까지 함께 조여요.",
+    "클래식피지크 무대에서 이 포즈를 한다 → 클래식피지크에서는 모스트 머스큘러가 금지예요(보디빌딩 전용)."
+  ],
+  "holdSec": 5,
+  "demoBy": "trainer_free",
+  "animationClip": "most_muscular",
+  "sources": [
+    "src_npc_bb",
+    "src_ifbbpro_rules",
+    "src_wnbf_2026",
+    "src_anbf_bb",
+    "src_unmo_bb",
+    "src_ifbb_cp_2019",
+    "src_ifbb_bb_2026"
+  ],
+  "set": "extended",
+  "order": 9,
+  "facing": "front",
+  "aliasesKo": ["모스트 머스큘라", "크랩 모스트 머스큘러", "크랩 포즈"],
+  "judgingFocusKo": "전신의 근육량을 한눈에 비교해요. 승모·삼각근·가슴·팔과 복근, 허벅지까지 가장 많은 근육이 보여야 해요.",
+  "variantsKo": [
+    "핸즈 온 힙 모스트 머스큘러: 두 손을 엉덩이에 얹고(손을 아래로 돌려) 복근을 조인 채 살짝 앞으로 기울여요.",
+    "IFBB 아마추어 보디빌딩 규정(7포즈)에는 없고 NPC·IFBB Pro League·WNBF·국내 WNGP 계열 보디빌딩에서 8번째 규정 포즈로 써요."
+  ],
+  "sourceLocators": {
+    "src_npc_bb": "Judging – 규정 포즈 8종 중 8번 Most Muscular",
+    "src_ifbbpro_rules": "Men's Open/212 Bodybuilding – Judging 규정 포즈 8번 Most Muscular; Classic Physique – no most muscular",
+    "src_wnbf_2026": "2.2.1 Men's Bodybuilding – Hands on Hips Most Muscular, Crab Most Muscular (살짝 앞으로 기울이기, 복근 가리지 않기 팁); 2.2.2 Note(클래식 자유 포즈에 모스트 머스큘러 불가)",
+    "src_anbf_bb": "Muscularity Poses – Most Muscular Crab(팔을 앞으로 굽혀 허리 높이, 가슴 수축, 한 다리 앞) / Hands on Hip",
+    "src_unmo_bb": "보디빌딩 규정포즈 이미지 8번째(크랩형 모스트 머스큘러)",
+    "src_ifbb_cp_2019": "Appendix 1, 1.1-7 Classic Pose – 'Most Muscular' 제외 규정(클래식피지크 금지 근거)",
+    "src_ifbb_bb_2026": "Art. 8-5 Round 1 규정 포즈 7종 – 모스트 머스큘러 없음(IFBB 아마추어 기준)"
+  },
+  "reviewStatus": "draft"
+}

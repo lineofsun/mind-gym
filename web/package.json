@@ -10,7 +10,8 @@
     "typecheck": "tsc --noEmit",
     "test": "vitest run",
     "test:e2e": "playwright test",
-    "content:validate": "node scripts/content-validate.ts"
+    "content:sync": "node scripts/content-sync.ts",
+    "content:validate": "node scripts/content-sync.ts --check"
   },
   "dependencies": {
     "@anthropic-ai/sdk": "1.4.0",

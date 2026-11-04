@@ -1,0 +1,51 @@
+{
+  "id": "front_lat_spread",
+  "nameKo": "프론트 랫 스프레드",
+  "nameEn": "Front Lat Spread",
+  "divisions": ["bodybuilding"],
+  "descriptionKo": [
+    "거울을 정면으로 보고 두 발을 15cm 정도만 벌려 나란히 서요.",
+    "주먹(또는 편 손)을 옆구리 허리선 바로 위, 갈비뼈 아래에 대요.",
+    "숨을 들이마셔 가슴을 들고, 팔꿈치를 앞으로 밀면서 광배를 옆으로 활짝 펼쳐요.",
+    "앞 허벅지(대퇴사두)에 힘을 줘 다리 근육 결까지 보여 줘요.",
+    "어깨는 내린 채로 5초 유지해요."
+  ],
+  "keyTipsKo": [
+    "광배를 넓게 펴고 허리는 조여요. V자 상체가 이 포즈의 주인공이에요.",
+    "가슴에 공기를 채워 들어 올리면 상체가 더 넓고 두꺼워 보여요.",
+    "다리도 쉬지 않아요. 대퇴사두를 함께 조이면 정면 실루엣이 완성돼요."
+  ],
+  "commonMistakesKo": [
+    "어깨를 귀 쪽으로 으쓱 올린다 → 어깨는 내리고 팔꿈치와 광배만 앞으로 밀어요.",
+    "상체를 뒤로 젖힌다 → 몸통은 곧게 세우고 가슴만 들어요.",
+    "트렁크(바지)를 위로 끌어올린다 → 대회에서 금지된 동작이에요. 손은 허리에만 둬요."
+  ],
+  "holdSec": 5,
+  "demoBy": "trainer_lower",
+  "animationClip": "front_lat_spread",
+  "sources": [
+    "src_ifbb_bb_2026",
+    "src_ifbb_cbb_2026",
+    "src_wnbf_2026",
+    "src_npc_bb",
+    "src_ifbbprokorea_bb",
+    "src_unmo_bb"
+  ],
+  "set": "basic",
+  "order": 2,
+  "facing": "front",
+  "aliasesKo": ["프런트 랫 스프레드", "프론트 랫스프레드"],
+  "judgingFocusKo": "광배가 얼마나 넓게 펴져 V자 상체를 만드는지 먼저 보고, 머리부터 발끝까지 전체를 훑어봐요.",
+  "variantsKo": [
+    "손은 편 손이나 주먹 모두 허용돼요(IFBB). 다리는 나란히 두거나 한쪽을 살짝 내밀어 대퇴사두를 보여 줄 수 있어요(WNBF)."
+  ],
+  "sourceLocators": {
+    "src_ifbb_bb_2026": "Appendix 1, 1.1-2 Front Lat Spread (발 간격 15cm 이내, 트렁크 당기기 금지); Art. 8-5 규정 포즈 2번",
+    "src_ifbb_cbb_2026": "Appendix 1, 2. Front Lat Spread (동일 규정 교차 확인)",
+    "src_wnbf_2026": "2.2.1 Men's Bodybuilding – Front Lat Spread (어깨 으쓱 금지, 뒤로 젖히지 않기 팁)",
+    "src_npc_bb": "Judging – 규정 포즈 8종 중 2번",
+    "src_ifbbprokorea_bb": "규정 포즈 2. 프론트 랫 스프레드; 복장 – 랫 스프레드에서 트렁크 당기기 금지",
+    "src_unmo_bb": "보디빌딩 규정포즈 이미지 2번째(프론트 랫 스프레드)"
+  },
+  "reviewStatus": "draft"
+}

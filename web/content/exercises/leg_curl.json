@@ -1,0 +1,68 @@
+{
+  "id": "leg_curl",
+  "nameKo": "시티드 레그 컬",
+  "nameEn": "Seated Leg Curl",
+  "zone": "lower",
+  "category": "machine",
+  "equipmentType": "selectorized_machine",
+  "difficulty": "beginner",
+  "primaryMuscles": ["hamstrings"],
+  "secondaryMuscles": ["gastrocnemius", "gracilis", "sartorius"],
+  "setup": [
+    "등받이를 조절해 무릎 관절이 기구의 회전축(피벗 마커)과 나란히 정렬되게 앉는다",
+    "다리를 뻗어 발목 패드가 아킬레스건 바로 위(발목 뒤쪽 하단)에 오도록 맞추고, 허벅지 위 고정 패드(Thigh Pad)를 내려 허벅지를 단단히 눌러 고정한다",
+    "양손으로 허벅지 패드 손잡이를 잡고 발끝을 몸 쪽으로 당긴(배측굴곡) 상태로 준비한다"
+  ],
+  "execution": [
+    {
+      "phase": "concentric",
+      "cueKo": "숨을 내쉬며 허벅지 뒤쪽(햄스트링) 힘으로 패드를 엉덩이 아래쪽으로 1.5초 동안 깊게 당겨 구부린다",
+      "tempoSec": 1.5,
+      "breath": "out"
+    },
+    {
+      "phase": "bottom",
+      "cueKo": "무릎이 약 90도 이상 구부러진 최대 수축 지점에서 0.5초간 햄스트링을 조인다",
+      "tempoSec": 0.5,
+      "breath": "hold"
+    },
+    {
+      "phase": "eccentric",
+      "cueKo": "숨을 들이마시며 허벅지가 들리지 않게 통제하면서 3초간 천천히 다리를 펴 시작 위치로 돌아간다",
+      "tempoSec": 3,
+      "breath": "in"
+    }
+  ],
+  "commonMistakes": [
+    {
+      "id": "thigh_pad_loose_hip_shift",
+      "mistakeKo": "허벅지 고정 패드를 느슨하게 두어 당길 때 허벅지와 엉덩이가 위로 들린다",
+      "fixKo": "허벅지 고정 패드를 빈틈없이 내려 잠그고 양손으로 손잡이를 밀어 골반을 등받이에 고정한다"
+    },
+    {
+      "id": "hyperextending_low_back",
+      "mistakeKo": "무거운 무게를 당기려고 허리를 과도하게 꺾거나 상체를 앞으로 숙인다",
+      "fixKo": "복부에 힘을 주어 등과 엉덩이를 등받이에 붙이고 햄스트링만으로 구부릴 수 있는 무게로 낮춘다"
+    }
+  ],
+  "safety": [
+    "다리를 완전히 펴는 시작 위치에서 무릎이 과신전(뒤로 꺾임)되지 않도록 시작 각도 조절 레버를 살짝 구부러진 위치에 맞춘다",
+    "세트 종료 후 허벅지 고정 패드를 올릴 때 레버를 잡고 천천히 들어 올린다"
+  ],
+  "beginnerPrescription": {
+    "sets": "2-3",
+    "reps": "12-15",
+    "restSec": [60, 75],
+    "rir": 3,
+    "loadGuideKo": "허리가 뜨지 않고 끝까지 당겨 0.5초 멈출 수 있는 무게(15~25kg)"
+  },
+  "alternatives": ["romanian_deadlift", "glute_machine"],
+  "sources": [
+    "src_lifefitness_manual",
+    "src_technogym_manual",
+    "src_ace_exercise_lib",
+    "src_nsca_2016_essentials"
+  ],
+  "consensusNotes": "Life Fitness·Technogym 매뉴얼과 ACE·NSCA 모두 시티드 레그컬에서 허벅지 고정 패드(Thigh Stabilization Pad) 밀착을 핵심 요소로 꼽음. 시티드 방식은 고관절이 굴곡된 상태에서 수행되어 햄스트링 신장률이 높고 초보자가 요추 정렬을 유지하기 쉬워 기본 머신으로 채택. [C02 Claude 검증 2026-11-04] 허벅지 고정 패드·피벗 정렬·시작 각도 과신전 방지 큐가 제조사 매뉴얼·NSCA 표준과 일치. 처방(2~3×12~15, RIR 3) ACSM(2009) 입문 권고 범위 내.",
+  "reviewStatus": "claude_reviewed"
+}

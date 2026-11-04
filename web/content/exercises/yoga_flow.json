@@ -1,0 +1,89 @@
+{
+  "id": "yoga_flow",
+  "nameKo": "요가·명상 3분 호흡·정렬 플로우 (다운독·전사2·나무·아기·좌선)",
+  "nameEn": "3-Minute Yoga & Breath Alignment Flow",
+  "zone": "yoga",
+  "category": "yoga",
+  "equipmentType": "yoga_mat_block_bolster",
+  "difficulty": "beginner",
+  "primaryMuscles": [
+    "core_stabilizers",
+    "gluteus_medius",
+    "hamstrings",
+    "erector_spinae"
+  ],
+  "secondaryMuscles": [
+    "quadriceps",
+    "latissimus_dorsi",
+    "deltoids",
+    "iliopsoas"
+  ],
+  "setup": [
+    "요가·명상 Zone의 요가매트 중앙에 맨발로 서고, 손이 바닥에 닿기 힘들다면 매트 앞쪽에 요가 블록과 명상 쿠션(볼스터)을 준비한다",
+    "어깨의 긴장을 내려놓고 코로 4초간 숨을 들이마시고 코(또는 입)로 6초간 길게 내쉬며 호흡 리듬부터 맞춘다"
+  ],
+  "execution": [
+    {
+      "phase": "pose_1_downdog",
+      "cueKo": "[1. 다운독 (견상 자세)] 양손으로 매트를 밀어 꼬리뼈를 천장으로 높이 보내며 몸을 거꾸로 된 V자로 만든다(햄스트링이 당기면 무릎을 살짝 굽혀 척추부터 펴준다, 30초)",
+      "tempoSec": 30,
+      "breath": "regular"
+    },
+    {
+      "phase": "pose_2_warrior2",
+      "cueKo": "[2. 전사 2 자세] 오른발을 앞으로 크게 디뎌 앞무릎을 90도로 굽히고(무릎이 두 번째 발가락 방향), 양팔을 수평으로 넓게 뻗어 시선은 앞손 끝을 바라본다(좌우 각 30초)",
+      "tempoSec": 60,
+      "breath": "regular"
+    },
+    {
+      "phase": "pose_3_tree",
+      "cueKo": "[3. 나무 자세] 한 발로 서서 반대쪽 발바닥을 종아리 안쪽(또는 허벅지 안쪽, 무릎 관절 옆은 피함)에 붙이고 가슴 앞에서 합장해 균형을 잡는다(좌우 각 20초)",
+      "tempoSec": 40,
+      "breath": "regular"
+    },
+    {
+      "phase": "pose_4_child_to_meditation",
+      "cueKo": "[4. 아기 자세 → 5. 좌선 호흡] 무릎을 꿇고 앉아 이마를 매트에 대고 등을 이완한 뒤(20초), 명상 쿠션에 바르게 앉아 눈을 감고 30초간 호흡에 집중하며 마무리한다",
+      "tempoSec": 50,
+      "breath": "regular"
+    }
+  ],
+  "commonMistakes": [
+    {
+      "id": "rounding_back_in_downdog",
+      "mistakeKo": "다운독에서 뒤꿈치를 바닥에 억지로 붙이려고 등이 둥글게 말리고 어깨가 손목 앞으로 쏠린다",
+      "fixKo": "뒤꿈치를 살짝 들고 무릎을 구부려서라도 손바닥으로 바닥을 밀어 등과 허리부터 곧게 펴준다"
+    },
+    {
+      "id": "foot_on_knee_joint_in_tree",
+      "mistakeKo": "나무 자세에서 올린 발바닥으로 지지하는 다리의 무릎 관절 옆면을 직접 세게 누른다",
+      "fixKo": "무릎 관절 보호를 위해 발바닥은 반드시 무릎보다 아래(종아리 안쪽) 또는 무릎보다 위(허벅지 안쪽)에 둔다"
+    }
+  ],
+  "safety": [
+    "유연성은 경쟁이 아니므로 호흡이 멈추거나 통증이 느껴지면 즉시 요가 블록을 짚거나 가동범위를 줄인다",
+    "매시 정각과 30분에 진행되는 헐크호건 트레이너의 3분 정시 클래스에 참여하면 호흡 카운트와 함께 따라 할 수 있다"
+  ],
+  "beginnerPrescription": {
+    "sets": "1",
+    "reps": "3분 연속 플로우 (5개 자세 순환)",
+    "restSec": [
+      0,
+      0
+    ],
+    "rir": 4,
+    "loadGuideKo": "맨몸 및 요가 블록·쿠션 보조 (4초 들숨 - 6초 날숨의 일정한 호흡 유지)"
+  },
+  "alternatives": [
+    "stretch_station",
+    "foam_roller"
+  ],
+  "sources": [
+    "src_who_2020_pa",
+    "src_acsm_2026_rt",
+    "src_ace_exercise_lib",
+    "src_kspo_nfa100"
+  ],
+  "consensusNotes": "WHO(2020)·ACSM·ACE·KSPO 모두 유연성·균형성(나무 자세 등 단발 균형)·호흡 이완이 결합된 마인드바디(요가) 수련이 관절 가동성과 자율신경 안정, 부상 예방에 기여함을 확인. 초보자 안전을 위해 다운독 무릎 굴곡 허용과 나무 자세 시 슬관절 측면 회피를 필수 큐로 채택.",
+  "reviewStatus": "draft"
+}

@@ -1,0 +1,55 @@
+{
+  "id": "quarter_turn",
+  "nameKo": "쿼터 턴",
+  "nameEn": "Quarter Turn",
+  "divisions": ["physique", "classic_physique", "bodybuilding"],
+  "descriptionKo": [
+    "정면 자세에서 오른쪽으로 90도 돌아, 왼쪽 옆구리가 거울을 향하게 서요.",
+    "골반은 옆을 향한 채 상체만 거울 쪽으로 살짝(최대 약 35도) 틀고 얼굴은 거울을 봐요.",
+    "거울 쪽 손은 엉덩이에 얹고, 반대 팔은 몸 앞쪽으로 자연스럽게 내려 손을 펴요.",
+    "거울 쪽 다리는 무릎을 살짝 굽혀 발바닥 전체로, 뒤쪽 다리는 뒤로 빼 뒤꿈치를 들어 종아리를 세워요.",
+    "3초 유지한 뒤 다시 오른쪽으로 돌아 백 → 반대 옆 → 정면 순서로 이어 가요."
+  ],
+  "keyTipsKo": [
+    "쿼터 턴은 늘 오른쪽으로! 정면 → 옆 → 뒤 → 반대 옆 → 정면 순서예요.",
+    "옆모습에서도 V라인이 보이게 상체를 거울 쪽으로 살짝 틀어요. 단, 과하게 틀지 않아요.",
+    "돌아서 서 있는 자세도 심사 대상이에요. 턴하는 동안에도 자세를 무너뜨리지 않아요."
+  ],
+  "commonMistakesKo": [
+    "왼쪽으로 돈다 → 쿼터 턴은 항상 오른쪽으로 돌아요.",
+    "골반까지 정면으로 돌려 옆모습이 사라진다 → 골반은 옆, 상체만 살짝 틀어요.",
+    "종목과 다른 팔 자세를 한다 → 피지크는 한 손을 엉덩이에, 보디빌딩·클래식피지크는 두 팔을 몸 옆에 내려요."
+  ],
+  "holdSec": 3,
+  "demoBy": "trainer_upper",
+  "animationClip": "quarter_turn",
+  "sources": [
+    "src_ifbb_mp_2024",
+    "src_ifbb_cp_2019",
+    "src_wnbf_2026",
+    "src_ifbb_mensfit_2026",
+    "src_ifbbpro_rules",
+    "src_unmo_physique",
+    "src_unmo_bb"
+  ],
+  "set": "extended",
+  "order": 12,
+  "facing": "side",
+  "canonicalSide": "left_side",
+  "aliasesKo": ["쿼터턴", "1/4 턴", "사이드 포즈"],
+  "judgingFocusKo": "앞·옆·뒤 네 방향에서 전체 균형과 비율(상·하체 길이, 어깨·허리·골반 너비)을 비교해요. 바르지 않은 자세는 경고 뒤 감점될 수 있어요.",
+  "variantsKo": [
+    "보디빌딩·클래식피지크(IFBB) 쿼터 턴: 뒤꿈치를 붙이고 발끝은 30도 바깥, 무릎을 붙여 펴고, 두 팔은 몸 옆에 살짝 굽혀 주먹을 쥐며, 머리와 시선은 몸이 향한 방향을 봐요.",
+    "두 번째 옆 자세(오른쪽 옆구리가 거울 쪽)는 손과 다리를 좌우 반대로 해요."
+  ],
+  "sourceLocators": {
+    "src_ifbb_mp_2024": "Art. 5.2-4 (Quarter Turn Right → Back → Right → Front); Appendix 1 – Quarter Turn Right (상체 살짝 심사위원 쪽, 얼굴은 심사위원, 가까운 손 엉덩이, 먼 다리 뒤로 앞꿈치); Appendix 2 (비율 평가)",
+    "src_ifbb_cp_2019": "Art. 8-6(a~d); Appendix 2 Description of the Quarter Turns (뒤꿈치 붙이고 발 30도, 비틀기는 과장 금지, 자세 불량 시 경고 후 감점)",
+    "src_wnbf_2026": "2.2.3 Men's Physique – Side Poses (골반은 옆, 상체 최대 35도, 한 손 엉덩이, 뒷발 뒤꿈치 들기); 2.2.1 Symmetry Round(오른쪽 쿼터 턴)",
+    "src_ifbb_mensfit_2026": "Mandatory poses – Front/Back/Side positions (입문자용 신설 종목의 쿼터 턴 자세)",
+    "src_ifbbpro_rules": "각 종목 Judging – 쿼터 턴 후 규정 포즈 비교",
+    "src_unmo_physique": "PHYSIQUE(피지크 규정포즈) 이미지 – 프론트 → 쿼터턴 → 백 → 쿼터턴 → 프론트",
+    "src_unmo_bb": "BODY BUILDING(쿼터턴) 이미지 – 정면 → 옆 → 뒤 → 옆 → 정면"
+  },
+  "reviewStatus": "draft"
+}

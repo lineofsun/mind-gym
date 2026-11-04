@@ -1,0 +1,66 @@
+$ playwright test
+[WebServer] (node:57576) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+[WebServer] (Use `node --trace-warnings ...` to show where the warning was created)
+[WebServer] $ next dev "--hostname" "127.0.0.1" "--port" "3100"
+[WebServer] (node:43104) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+[WebServer] (Use `node --trace-warnings ...` to show where the warning was created)
+[WebServer] (node:39772) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+[WebServer] (Use `node --trace-warnings ...` to show where the warning was created)
+[WebServer] (node:61536) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+[WebServer] (Use `node --trace-warnings ...` to show where the warning was created)
+
+Running 40 tests using 1 worker
+
+(node:59840) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+(Use `node --trace-warnings ...` to show where the warning was created)
+[WebServer] [browser] THREE.Clock: This module has been deprecated. Please use THREE.Timer instead.
+[WebServer] [browser] THREE.Clock: This module has been deprecated. Please use THREE.Timer instead.
+  ok  1 [desktop-chromium] › tests\e2e\home.spec.ts:4:5 › 홈에서 WebGL 장면을 표시하고 회전과 동작 줄이기를 지원한다 (7.6s)
+  ok  2 [desktop-chromium] › tests\e2e\t01b-keyboard.spec.ts:47:5 › 대화상자는 키보드 초점을 가두고 Esc로 시작 버튼에 돌아간다 (3.2s)
+  ok  3 [desktop-chromium] › tests\e2e\t01b-keyboard.spec.ts:70:5 › 바텀시트 높이를 키보드로 바꾸고 25%에서도 입력에 접근한다 (3.5s)
+  ok  4 [desktop-chromium] › tests\e2e\t01b-keyboard.spec.ts:122:5 › 토글·라디오·탭은 키보드로 선택되고 PIN의 앞자리 0이 유지된다 (2.6s)
+  ok  5 [desktop-chromium] › tests\e2e\t01b-ui.spec.ts:7:7 › T01b 375px (12.5s)
+  ok  6 [desktop-chromium] › tests\e2e\t01b-ui.spec.ts:7:7 › T01b 768px (11.2s)
+  ok  7 [desktop-chromium] › tests\e2e\t01b-ui.spec.ts:7:7 › T01b 1024px (11.9s)
+  ok  8 [desktop-chromium] › tests\e2e\t01b-ui.spec.ts:7:7 › T01b 1440px (11.2s)
+  ok  9 [desktop-chromium] › tests\e2e\t08-features.spec.ts:121:7 › T08 기록·문의·안내 375px (50.6s)
+  ok 10 [desktop-chromium] › tests\e2e\t08-features.spec.ts:121:7 › T08 기록·문의·안내 768px (1.0m)
+  ok 11 [desktop-chromium] › tests\e2e\t08-features.spec.ts:121:7 › T08 기록·문의·안내 1024px (1.2m)
+  ok 12 [desktop-chromium] › tests\e2e\t08-features.spec.ts:121:7 › T08 기록·문의·안내 1440px (48.2s)
+  ok 13 [desktop-chromium] › tests\e2e\t08-features.spec.ts:321:5 › D10 AI 처리에 동의하지 않아도 관리자 직접 답변으로 접수할 수 있다 (7.9s)
+  ok 14 [desktop-chromium] › tests\e2e\t08-features.spec.ts:375:5 › D10 브리지 오프라인은 대기열 상태를 표시하고 외부 AI 요청을 보내지 않는다 (10.2s)
+  ok 15 [desktop-chromium] › tests\e2e\t08-features.spec.ts:408:5 › D10 AI 답변은 PIN 뒤에 출처·관리자 검토 상태를 표시하고 철회된 본문을 숨긴다 (32.6s)
+  ok 16 [desktop-chromium] › tests\e2e\t08-features.spec.ts:497:7 › D10 정책 페이지 안내·접근성 375px (6.6s)
+  ok 17 [desktop-chromium] › tests\e2e\t08-features.spec.ts:497:7 › D10 정책 페이지 안내·접근성 768px (4.7s)
+  ok 18 [desktop-chromium] › tests\e2e\t08-features.spec.ts:497:7 › D10 정책 페이지 안내·접근성 1024px (4.3s)
+  ok 19 [desktop-chromium] › tests\e2e\t08-features.spec.ts:497:7 › D10 정책 페이지 안내·접근성 1440px (3.8s)
+  ok 20 [desktop-chromium] › tests\e2e\t08-features.spec.ts:558:5 › 문의 PIN은 5회 실패하면 새로고침 후에도 잠긴다 (13.6s)
+(node:47816) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+(Use `node --trace-warnings ...` to show where the warning was created)
+[WebServer] [browser] THREE.Clock: This module has been deprecated. Please use THREE.Timer instead.
+[WebServer] [browser] THREE.Clock: This module has been deprecated. Please use THREE.Timer instead.
+  ok 21 [mobile-chromium] › tests\e2e\home.spec.ts:4:5 › 홈에서 WebGL 장면을 표시하고 회전과 동작 줄이기를 지원한다 (6.0s)
+  ok 22 [mobile-chromium] › tests\e2e\t01b-keyboard.spec.ts:47:5 › 대화상자는 키보드 초점을 가두고 Esc로 시작 버튼에 돌아간다 (3.1s)
+  ok 23 [mobile-chromium] › tests\e2e\t01b-keyboard.spec.ts:70:5 › 바텀시트 높이를 키보드로 바꾸고 25%에서도 입력에 접근한다 (3.0s)
+  ok 24 [mobile-chromium] › tests\e2e\t01b-keyboard.spec.ts:122:5 › 토글·라디오·탭은 키보드로 선택되고 PIN의 앞자리 0이 유지된다 (2.3s)
+  -  25 [mobile-chromium] › tests\e2e\t01b-ui.spec.ts:7:7 › T01b 375px
+  -  26 [mobile-chromium] › tests\e2e\t01b-ui.spec.ts:7:7 › T01b 768px
+  -  27 [mobile-chromium] › tests\e2e\t01b-ui.spec.ts:7:7 › T01b 1024px
+  -  28 [mobile-chromium] › tests\e2e\t01b-ui.spec.ts:7:7 › T01b 1440px
+  -  29 [mobile-chromium] › tests\e2e\t08-features.spec.ts:121:7 › T08 기록·문의·안내 375px
+  -  30 [mobile-chromium] › tests\e2e\t08-features.spec.ts:121:7 › T08 기록·문의·안내 768px
+  -  31 [mobile-chromium] › tests\e2e\t08-features.spec.ts:121:7 › T08 기록·문의·안내 1024px
+  -  32 [mobile-chromium] › tests\e2e\t08-features.spec.ts:121:7 › T08 기록·문의·안내 1440px
+  -  33 [mobile-chromium] › tests\e2e\t08-features.spec.ts:321:5 › D10 AI 처리에 동의하지 않아도 관리자 직접 답변으로 접수할 수 있다
+  -  34 [mobile-chromium] › tests\e2e\t08-features.spec.ts:375:5 › D10 브리지 오프라인은 대기열 상태를 표시하고 외부 AI 요청을 보내지 않는다
+  -  35 [mobile-chromium] › tests\e2e\t08-features.spec.ts:408:5 › D10 AI 답변은 PIN 뒤에 출처·관리자 검토 상태를 표시하고 철회된 본문을 숨긴다
+  -  36 [mobile-chromium] › tests\e2e\t08-features.spec.ts:497:7 › D10 정책 페이지 안내·접근성 375px
+  -  37 [mobile-chromium] › tests\e2e\t08-features.spec.ts:497:7 › D10 정책 페이지 안내·접근성 768px
+  -  38 [mobile-chromium] › tests\e2e\t08-features.spec.ts:497:7 › D10 정책 페이지 안내·접근성 1024px
+  -  39 [mobile-chromium] › tests\e2e\t08-features.spec.ts:497:7 › D10 정책 페이지 안내·접근성 1440px
+  -  40 [mobile-chromium] › tests\e2e\t08-features.spec.ts:558:5 › 문의 PIN은 5회 실패하면 새로고침 후에도 잠긴다
+
+  Slow test file: [desktop-chromium] › tests\e2e\t08-features.spec.ts (5.3m)
+  Consider running tests from slow files in parallel. See: https://playwright.dev/docs/test-parallel
+  16 skipped
+  24 passed (7.3m)

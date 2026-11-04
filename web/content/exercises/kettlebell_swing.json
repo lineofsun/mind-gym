@@ -1,0 +1,82 @@
+{
+  "id": "kettlebell_swing",
+  "nameKo": "케틀벨 스윙 (러시안 스윙)",
+  "nameEn": "Russian Kettlebell Swing",
+  "zone": "free",
+  "category": "functional",
+  "equipmentType": "kettlebell_set",
+  "difficulty": "intermediate",
+  "primaryMuscles": [
+    "gluteus_maximus",
+    "hamstrings"
+  ],
+  "secondaryMuscles": [
+    "erector_spinae",
+    "core_stabilizers",
+    "latissimus_dorsi",
+    "anterior_deltoid"
+  ],
+  "setup": [
+    "양발을 어깨너비보다 약간 넓게 벌리고 케틀벨을 발 앞 약 30cm 바닥에 놓는다",
+    "엉덩이를 뒤로 빼는 힙 힌지 자세로 숙여 양손으로 케틀벨 손잡이를 잡고, 광배근에 힘을 줘 케틀벨을 몸 쪽으로 살짝 기울인다",
+    "시선은 전방 바닥 3m 앞을 보며 목과 허리를 곧게 편다"
+  ],
+  "execution": [
+    {
+      "phase": "eccentric",
+      "cueKo": "[Hike & Hinge] 숨을 들이마시며 케틀벨을 다리 사이(사타구니 바로 아래 높은 위치)로 뒤로 보내며 고관절을 빠르게 접는다",
+      "tempoSec": 0.8,
+      "breath": "in"
+    },
+    {
+      "phase": "concentric",
+      "cueKo": "[Hip Snap] 숨을 강하게 내쉬며 팔로 들지 말고 엉덩이와 무릎을 폭발적으로 펴는 반동으로 케틀벨이 가슴 높이까지 떠오르게 한다",
+      "tempoSec": 0.7,
+      "breath": "out"
+    },
+    {
+      "phase": "top",
+      "cueKo": "케틀벨이 가슴 높이에 뜬 순간 온몸을 서서 하는 플랭크처럼 단단히 조인다(허리를 뒤로 꺾지 않는다)",
+      "tempoSec": 0.2,
+      "breath": "hold"
+    }
+  ],
+  "commonMistakes": [
+    {
+      "id": "squatting_and_arm_lifting",
+      "mistakeKo": "엉덩이를 뒤로 접는 대신 무릎을 깊게 굽혀 스쿼트를 하고 팔과 어깨 힘으로 케틀벨을 들어 올린다",
+      "fixKo": "팔은 밧줄처럼 힘만 빼서 연결하고 오직 고관절을 접었다 펴는 둔근의 탄성으로 스윙한다"
+    },
+    {
+      "id": "early_hinge_lumbar_hyperextension",
+      "mistakeKo": "케틀벨이 아직 높은데 허리부터 미리 숙이거나 상단에서 허리를 뒤로 과도하게 젖힌다",
+      "fixKo": "팔뚝이 골반에 닿기 직전까지 기다렸다 힙 힌지를 시작하고 상단에서는 둔근만 조여 수직으로 선다"
+    }
+  ],
+  "safety": [
+    "초보자는 머리 위로 올리는 아메리칸 스윙 대신 어깨에 안전한 가슴 높이(러시안 스윙)까지만 올린다",
+    "멈출 때는 갑자기 놓지 말고 다리 사이로 한 번 더 받아 감속시킨 뒤 시작 위치 바닥에 안전하게 내려놓는다"
+  ],
+  "beginnerPrescription": {
+    "sets": "3",
+    "reps": "12-15",
+    "restSec": [
+      60,
+      90
+    ],
+    "rir": 3,
+    "loadGuideKo": "여성 8~12kg, 남성 12~16kg 케틀벨 (루마니안 데드리프트 숙달 후 진행 권장)"
+  },
+  "alternatives": [
+    "romanian_deadlift",
+    "glute_machine"
+  ],
+  "sources": [
+    "src_nsca_2016_essentials",
+    "src_ace_exercise_lib",
+    "src_nasm_opt_guide",
+    "src_martinfuentes_2020_deadlift"
+  ],
+  "consensusNotes": "NSCA·ACE·NASM 모두 탄도성(Ballistic) 운동인 케틀벨 스윙에서 ① 스쿼트가 아닌 힙 힌지 패턴 ② 견관절 보호를 위한 가슴 높이(러시안 스윙) 상한 ③ 상단 스탠딩 플랭크 브레이싱을 표준으로 일치.",
+  "reviewStatus": "draft"
+}

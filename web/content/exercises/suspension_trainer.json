@@ -1,0 +1,84 @@
+{
+  "id": "suspension_trainer",
+  "nameKo": "서스펜션 트레이너 (TRX 인버티드 로우)",
+  "nameEn": "Suspension Trainer Inverted Row",
+  "zone": "free",
+  "category": "functional",
+  "equipmentType": "suspension_straps_trx",
+  "difficulty": "beginner",
+  "primaryMuscles": [
+    "latissimus_dorsi",
+    "rhomboids",
+    "middle_trapezius"
+  ],
+  "secondaryMuscles": [
+    "posterior_deltoid",
+    "biceps_brachii",
+    "core_stabilizers",
+    "gluteus_maximus"
+  ],
+  "setup": [
+    "서스펜션 스트랩이 튼튼하게 고정되었는지 당겨서 확인하고 양손으로 핸들을 마주 보게(뉴트럴 그립) 잡는다",
+    "앵커 포인트를 바라보고 서서 팔을 뻗은 채 발을 앞으로 한두 걸음 옮겨 몸을 뒤로 기울인다(발이 앞으로 갈수록 난이도가 높아진다)",
+    "머리부터 어깨, 엉덩이, 무릎, 발목까지 널빤지(플랭크)처럼 일직선이 되도록 복부와 엉덩이에 힘을 준다"
+  ],
+  "execution": [
+    {
+      "phase": "concentric",
+      "cueKo": "숨을 내쉬며 몸통 일직선을 유지한 채 날개뼈를 먼저 모으고 팔꿈치를 옆구리 뒤로 당겨 가슴을 핸들 위치까지 1.5초간 끌어올린다",
+      "tempoSec": 1.5,
+      "breath": "out"
+    },
+    {
+      "phase": "peak",
+      "cueKo": "상단에서 등이 조여지고 스트랩이 여전히 팽팽한 상태로 0.5초간 멈춘다",
+      "tempoSec": 0.5,
+      "breath": "hold"
+    },
+    {
+      "phase": "eccentric",
+      "cueKo": "숨을 들이마시며 엉덩이가 아래로 처지지 않게 버티면서 3초간 천천히 팔을 펴 내려간다",
+      "tempoSec": 3,
+      "breath": "in"
+    }
+  ],
+  "commonMistakes": [
+    {
+      "id": "hips_sagging_breaking_plank",
+      "mistakeKo": "올라갈 때 엉덩이가 아래로 축 처지거나 반대로 배만 먼저 내밀어 허리를 꺾는다",
+      "fixKo": "발뒤꿈치로 바닥을 지지하고 둔근과 복근을 조여 머리~발목 일직선 플랭크를 끝까지 유지한다"
+    },
+    {
+      "id": "slack_in_straps_shrugging",
+      "mistakeKo": "상단에서 손목으로만 당겨 스트랩이 느슨해지거나 어깨가 귀까지 올라간다",
+      "fixKo": "어깨를 아래로 내리고 스트랩에 항상 내 체중이 실려 팽팽한 긴장(No Slack)이 유지되게 한다"
+    }
+  ],
+  "safety": [
+    "초보자는 발을 뒤쪽으로 두어 몸통 각도를 완만하게(약 60도) 세워서 시작하고, 익숙해지면 발을 앞으로 옮겨 각도를 낮춘다",
+    "스트랩을 활용한 어시스트 스쿼트(손잡이를 잡고 앉았다 일어나기)는 무릎이 약한 입문자의 스쿼트 연습에도 매우 유용하다"
+  ],
+  "beginnerPrescription": {
+    "sets": "3",
+    "reps": "10-15",
+    "restSec": [
+      60,
+      75
+    ],
+    "rir": 3,
+    "loadGuideKo": "몸통 플랭크가 무너지지 않고 12회 가능한 발 위치(초보는 완만한 경사 각도부터)"
+  },
+  "alternatives": [
+    "seated_row",
+    "lat_pulldown",
+    "functional_rig"
+  ],
+  "sources": [
+    "src_nsca_2016_essentials",
+    "src_ace_exercise_lib",
+    "src_nasm_opt_guide",
+    "src_kspo_nfa100"
+  ],
+  "consensusNotes": "NSCA·ACE·NASM 서스펜션 트레이닝 가이드 모두 ① 전신 플랭크 정렬 유지(고관절 처짐 금지) ② 전 구간 스트랩 장력 유지(No Slack) ③ 스탠스 위치 조절을 통한 점진적 강도 설정을 핵심 원칙으로 일치.",
+  "reviewStatus": "draft"
+}

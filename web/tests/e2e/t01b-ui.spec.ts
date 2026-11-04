@@ -61,6 +61,7 @@ for (const width of [375, 768, 1024, 1440]) {
     await page
       .getByLabel("비밀번호 확인", { exact: false })
       .fill("demo-password-123");
+    await page.getByRole("checkbox", { name: "만 14세 이상입니다" }).check();
     await page.getByRole("button", { name: "MIND GYM 입장하기" }).click();
     await expect(
       page.getByRole("heading", { name: "MIND GYM 가상 헬스장 미리보기" }),

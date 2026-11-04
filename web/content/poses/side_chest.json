@@ -1,0 +1,56 @@
+{
+  "id": "side_chest",
+  "nameKo": "사이드 체스트",
+  "nameEn": "Side Chest",
+  "divisions": ["bodybuilding", "classic_physique"],
+  "descriptionKo": [
+    "자신 있는 쪽 옆구리가 거울을 향하도록 옆으로 서요.",
+    "거울 쪽(앞) 팔을 직각으로 굽혀 주먹을 쥐고, 뒤쪽 손으로 그 손목을 잡아요.",
+    "거울 쪽 다리는 무릎을 굽혀 앞꿈치로 서고, 발끝으로 바닥을 눌러 종아리를 세워요.",
+    "숨을 들이마셔 가슴을 크게 펴고, 잡은 손목을 위로 끌어올리듯 이두를 조여요.",
+    "허벅지 뒤(햄스트링)까지 힘을 준 채 5초 유지해요."
+  ],
+  "keyTipsKo": [
+    "가슴을 활짝 열고 갈비뼈를 들어 올려요. 가슴 두께와 갈비뼈 아치를 보는 포즈예요.",
+    "체중을 앞꿈치에 실으면 종아리와 허벅지가 옆모습으로 또렷해져요.",
+    "상체를 거울 쪽으로 살짝 틀어 어깨 너비와 V라인도 함께 보여 줘요."
+  ],
+  "commonMistakesKo": [
+    "다리를 쭉 펴고 발바닥 전체로 선다 → 앞 무릎을 굽히고 앞꿈치로 서야 종아리가 살아나요.",
+    "가슴은 그대로 두고 팔만 조인다 → 먼저 가슴을 들고 그다음 이두를 조여요.",
+    "몸이 완전히 옆을 향해 상체가 좁아 보인다 → 상체를 거울 쪽으로 조금 틀어요."
+  ],
+  "holdSec": 5,
+  "demoBy": "trainer_lower",
+  "animationClip": "side_chest",
+  "sources": [
+    "src_ifbb_bb_2026",
+    "src_ifbb_cp_2019",
+    "src_wnbf_2026",
+    "src_npc_bb",
+    "src_ifbbprokorea_bb",
+    "src_ifbbprokorea_cp",
+    "src_unmo_bb",
+    "src_unmo_cp"
+  ],
+  "set": "basic",
+  "order": 3,
+  "facing": "side",
+  "canonicalSide": "left_side",
+  "aliasesKo": ["사이드체스트"],
+  "judgingFocusKo": "가슴 근육과 갈비뼈 아치, 이두, 허벅지 뒤(햄스트링)와 종아리를 옆모습으로 비교해요.",
+  "variantsKo": [
+    "좌우 어느 쪽으로 해도 돼요(더 자신 있는 팔 쪽). 클래식피지크(WNBF)는 손목을 꺾어 두 주먹을 맞대고 엉덩이에 붙이는 방식도 써요."
+  ],
+  "sourceLocators": {
+    "src_ifbb_bb_2026": "Appendix 1, 1.1-3 Side Chest (앞 팔 직각, 뒷손으로 손목 잡기, 앞다리 앞꿈치); Art. 8-5 규정 포즈 3번",
+    "src_ifbb_cp_2019": "Art. 8-6(f); Appendix 1, 1.1-2 Side Chest",
+    "src_wnbf_2026": "2.2.1 Men's Bodybuilding – Side Chest (V라인 보이게 틀기 팁); 2.2.2 Side Chest Fists Touching Hip",
+    "src_npc_bb": "Judging – 규정 포즈 8종 중 3번",
+    "src_ifbbprokorea_bb": "규정 포즈 3. 사이드 체스트",
+    "src_ifbbprokorea_cp": "규정 포즈 – 사이드 체스트",
+    "src_unmo_bb": "보디빌딩 규정포즈 이미지 3번째(사이드 체스트)",
+    "src_unmo_cp": "클래식피지크 규정포즈 이미지 2번째(사이드 체스트)"
+  },
+  "reviewStatus": "draft"
+}

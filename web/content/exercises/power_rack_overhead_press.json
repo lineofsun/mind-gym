@@ -1,0 +1,77 @@
+{
+  "id": "power_rack_overhead_press",
+  "nameKo": "바벨 오버헤드 프레스 (밀리터리 프레스)",
+  "nameEn": "Barbell Overhead Press",
+  "zone": "free",
+  "category": "free_weight",
+  "equipmentType": "power_rack_barbell",
+  "difficulty": "intermediate",
+  "primaryMuscles": [
+    "anterior_deltoid",
+    "lateral_deltoid",
+    "triceps_brachii"
+  ],
+  "secondaryMuscles": [
+    "upper_trapezius",
+    "serratus_anterior",
+    "core_stabilizers",
+    "gluteus_maximus"
+  ],
+  "setup": [
+    "파워랙 J-컵 높이를 가슴 상단(쇄골 높이)에 맞추고, 바벨을 어깨너비보다 주먹 하나 정도 넓게 풀그립으로 잡는다",
+    "바벨을 쇄골 위 전면 어깨에 얹고 팔꿈치가 바벨 바로 아래(또는 살짝 앞)에 오도록 세운 뒤 언랙해 한 걸음 물러선다",
+    "양발을 어깨너비로 딛고 엉덩이와 복부에 동시에 강한 힘을 주어 하체부터 몸통까지 기둥처럼 단단히 고정한다"
+  ],
+  "execution": [
+    {
+      "phase": "concentric",
+      "cueKo": "숨을 참고 복압을 유지한 채 턱을 살짝 뒤로 당기며 바벨을 코앞을 스치듯 수직으로 밀어 올리고, 바가 이마를 지나면 머리를 살짝 앞으로 넣어 어깨 수직 위에서 1.5초 만에 락아웃하며 숨을 내쉰다",
+      "tempoSec": 1.5,
+      "breath": "out"
+    },
+    {
+      "phase": "eccentric",
+      "cueKo": "숨을 들이마시며 턱을 살짝 뒤로 빼고 허리가 꺾이지 않게 코어를 잡은 채 쇄골 위까지 2.5초간 천천히 내린다",
+      "tempoSec": 2.5,
+      "breath": "in"
+    }
+  ],
+  "commonMistakes": [
+    {
+      "id": "excessive_lumbar_lean_back",
+      "mistakeKo": "무게를 밀어 올릴 때 복압이 풀려 허리를 활처럼 뒤로 크게 꺾는다",
+      "fixKo": "엉덩이(둔근)를 강하게 조이고 갈비뼈를 아래로 닫아 허리 중립을 유지한다"
+    },
+    {
+      "id": "pressing_forward_arc",
+      "mistakeKo": "얼굴을 피하려고 바벨을 몸 앞쪽으로 멀리 둥글게 밀어 올려 어깨에 부담이 쏠린다",
+      "fixKo": "턱만 살짝 뒤로 당겨 바벨이 발바닥 중앙 수직선을 따라 곧게 올라가게 한다"
+    }
+  ],
+  "safety": [
+    "파워랙 안에서 세이프티 바를 어깨 아래 높이에 걸어 두고 수행하며, 초보자는 빈 봉(20kg) 또는 가벼운 이지바(10~15kg)로 시작한다",
+    "손목이 뒤로 꺾이지 않도록 바벨을 손바닥 아랫부분(생명선 위)에 얹고 전완과 일직선을 유지한다"
+  ],
+  "beginnerPrescription": {
+    "sets": "3",
+    "reps": "8-10",
+    "restSec": [
+      90,
+      120
+    ],
+    "rir": 3,
+    "loadGuideKo": "빈 올림픽 바벨(20kg) 또는 덤벨 숄더프레스(한 손 4~8kg)로 시작"
+  },
+  "alternatives": [
+    "shoulder_press",
+    "incline_chest_press"
+  ],
+  "sources": [
+    "src_nsca_2016_essentials",
+    "src_ace_exercise_lib",
+    "src_nasm_opt_guide",
+    "src_hammer_strength_manual"
+  ],
+  "consensusNotes": "NSCA·ACE·NASM 모두 스탠딩 오버헤드 프레스에서 둔근·복근 동시 수축(브레이싱)을 통한 요추 과신전 방지와 미드풋 수직 바 경로(턱 후인 → 바 통과 후 머리 복귀)를 핵심 기술로 일치.",
+  "reviewStatus": "draft"
+}

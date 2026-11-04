@@ -1,0 +1,108 @@
+{
+  "decision": "D10",
+  "viewportWidths": [
+    375,
+    768,
+    1024,
+    1440
+  ],
+  "screenTypes": [
+    "attendance",
+    "diet",
+    "workout",
+    "inquiry",
+    "honeyram",
+    "design-request",
+    "routine",
+    "equipment",
+    "growth"
+  ],
+  "expectedCombinations": 36,
+  "screenshots": 36,
+  "axeReports": 36,
+  "violations": 0,
+  "serious": 0,
+  "critical": 0,
+  "perViewport": [
+    {
+      "width": 375,
+      "height": 1000,
+      "screenTypes": 9,
+      "screenshots": 9,
+      "axeReports": 9,
+      "violations": 0,
+      "serious": 0,
+      "critical": 0
+    },
+    {
+      "width": 768,
+      "height": 1000,
+      "screenTypes": 9,
+      "screenshots": 9,
+      "axeReports": 9,
+      "violations": 0,
+      "serious": 0,
+      "critical": 0
+    },
+    {
+      "width": 1024,
+      "height": 1000,
+      "screenTypes": 9,
+      "screenshots": 9,
+      "axeReports": 9,
+      "violations": 0,
+      "serious": 0,
+      "critical": 0
+    },
+    {
+      "width": 1440,
+      "height": 1000,
+      "screenTypes": 9,
+      "screenshots": 9,
+      "axeReports": 9,
+      "violations": 0,
+      "serious": 0,
+      "critical": 0
+    }
+  ],
+  "policies": {
+    "screenshots": 8,
+    "axeReports": 8,
+    "violations": 0
+  },
+  "onboarding": {
+    "screenshots": 4,
+    "ageCheckboxDefaultChecked": false
+  },
+  "totals": {
+    "screenshots": 48,
+    "axeReports": 44
+  },
+  "unit": {
+    "testFilesPassed": 7,
+    "testsPassed": 75,
+    "maxWorkers": 1,
+    "fileParallelism": false
+  },
+  "e2e": {
+    "testsDeclared": 40,
+    "passed": 24,
+    "skipped": 16,
+    "failed": 0,
+    "workers": 1
+  },
+  "content": {
+    "exercises": 46,
+    "routines": 44,
+    "poses": 12,
+    "idempotencyUnchangedFiles": 108
+  },
+  "visuallyInspectedScreenshots": [
+    "honeyram-375.png",
+    "equipment-1440.png",
+    "policies/privacy-375.png",
+    "onboarding/entry-375.png"
+  ],
+  "clientApiCommit": "e1f5c30a84390e77134d6b40573131453f72b2c8",
+  "legacyQaPreserved": true
+}

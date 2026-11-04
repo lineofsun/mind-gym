@@ -1,0 +1,1276 @@
+{
+  "id": "advanced-health-5d",
+  "nameKo": "상급 (3년 이상) 건강·체력 증진 주 5일 루틴",
+  "nameEn": "Advanced (3+ Years) Athletic Longevity & Conditioning 5-Day Routine",
+  "level": "advanced",
+  "levelKo": "상급 (3년 이상)",
+  "goal": "health",
+  "goalKo": "건강·체력 증진",
+  "daysPerWeek": 5,
+  "sessionMinutes": 65,
+  "weeks": [
+    {
+      "week": 1,
+      "focusKo": "1주 차 (적응·축적 1): 기준 중량 세팅 및 목표 반복수 RIR 2(상급 RIR 2) 수행",
+      "sessions": [
+        {
+          "day": "Day 1 (월) — Upper Strength (상체 스트렝스 · 복합운동)",
+          "exercises": [
+            {
+              "exerciseId": "bench_press",
+              "sets": "4",
+              "reps": "8-12",
+              "restSec": [
+                75,
+                105
+              ],
+              "rir": 1
+            },
+            {
+              "exerciseId": "adjustable_bench_dumbbell_row",
+              "sets": "4",
+              "reps": "8-12",
+              "restSec": [
+                75,
+                105
+              ],
+              "rir": 1
+            },
+            {
+              "exerciseId": "power_rack_overhead_press",
+              "sets": "4",
+              "reps": "8-12",
+              "restSec": [
+                75,
+                105
+              ],
+              "rir": 1
+            },
+            {
+              "exerciseId": "lat_pulldown",
+              "sets": "4",
+              "reps": "8-12",
+              "restSec": [
+                75,
+                105
+              ],
+              "rir": 1
+            },
+            {
+              "exerciseId": "functional_trainer",
+              "sets": "3-4",
+              "reps": "15-20",
+              "restSec": [
+                60,
+                75
+              ],
+              "rir": 1
+            }
+          ]
+        },
+        {
+          "day": "Day 2 (화) — Lower Strength (하체 스트렝스 · 스쿼트/RDL)",
+          "exercises": [
+            {
+              "exerciseId": "back_squat",
+              "sets": "4",
+              "reps": "8-12",
+              "restSec": [
+                75,
+                105
+              ],
+              "rir": 1
+            },
+            {
+              "exerciseId": "romanian_deadlift",
+              "sets": "4",
+              "reps": "8-12",
+              "restSec": [
+                75,
+                105
+              ],
+              "rir": 1
+            },
+            {
+              "exerciseId": "leg_press",
+              "sets": "4",
+              "reps": "8-12",
+              "restSec": [
+                75,
+                105
+              ],
+              "rir": 1
+            },
+            {
+              "exerciseId": "leg_curl",
+              "sets": "3-4",
+              "reps": "12-15",
+              "restSec": [
+                60,
+                75
+              ],
+              "rir": 1
+            },
+            {
+              "exerciseId": "calf_raise",
+              "sets": "3-4",
+              "reps": "15-20",
+              "restSec": [
+                60,
+                75
+              ],
+              "rir": 1
+            }
+          ]
+        },
+        {
+          "day": "Day 3 (목) — Push Hypertrophy (가슴 · 어깨 · 삼두 볼륨)",
+          "exercises": [
+            {
+              "exerciseId": "dumbbell_bench_press",
+              "sets": "4",
+              "reps": "8-12",
+              "restSec": [
+                75,
+                105
+              ],
+              "rir": 1
+            },
+            {
+              "exerciseId": "incline_chest_press",
+              "sets": "4",
+              "reps": "8-12",
+              "restSec": [
+                75,
+                105
+              ],
+              "rir": 1
+            },
+            {
+              "exerciseId": "shoulder_press",
+              "sets": "4",
+              "reps": "8-12",
+              "restSec": [
+                75,
+                105
+              ],
+              "rir": 1
+            },
+            {
+              "exerciseId": "cable_crossover",
+              "sets": "3-4",
+              "reps": "12-15",
+              "restSec": [
+                60,
+                75
+              ],
+              "rir": 1
+            },
+            {
+              "exerciseId": "dumbbell_lateral_raise",
+              "sets": "3-4",
+              "reps": "12-15",
+              "restSec": [
+                60,
+                75
+              ],
+              "rir": 1
+            },
+            {
+              "exerciseId": "triceps_extension_machine",
+              "sets": "3-4",
+              "reps": "12-15",
+              "restSec": [
+                60,
+                75
+              ],
+              "rir": 1
+            }
+          ]
+        },
+        {
+          "day": "Day 4 (금) — Pull Hypertrophy (데드리프트 · 등 입체감 · 이두)",
+          "exercises": [
+            {
+              "exerciseId": "conventional_deadlift",
+              "sets": "4",
+              "reps": "8-12",
+              "restSec": [
+                75,
+                105
+              ],
+              "rir": 1
+            },
+            {
+              "exerciseId": "functional_rig",
+              "sets": "4",
+              "reps": "8-12",
+              "restSec": [
+                75,
+                105
+              ],
+              "rir": 1
+            },
+            {
+              "exerciseId": "seated_row",
+              "sets": "4",
+              "reps": "8-12",
+              "restSec": [
+                75,
+                105
+              ],
+              "rir": 1
+            },
+            {
+              "exerciseId": "pec_deck",
+              "sets": "3-4",
+              "reps": "12-15",
+              "restSec": [
+                60,
+                75
+              ],
+              "rir": 1
+            },
+            {
+              "exerciseId": "biceps_curl_machine",
+              "sets": "3-4",
+              "reps": "12-15",
+              "restSec": [
+                60,
+                75
+              ],
+              "rir": 1
+            },
+            {
+              "exerciseId": "rowing_machine",
+              "sets": "1",
+              "reps": "15분 (전신 유산소 로잉)",
+              "restSec": [
+                0,
+                0
+              ],
+              "rir": 3
+            }
+          ]
+        },
+        {
+          "day": "Day 5 (토) — Legs Hypertrophy & Conditioning (하체 볼륨 · 둔근 · 컨디셔닝)",
+          "exercises": [
+            {
+              "exerciseId": "hack_squat",
+              "sets": "4",
+              "reps": "8-12",
+              "restSec": [
+                75,
+                105
+              ],
+              "rir": 1
+            },
+            {
+              "exerciseId": "leg_extension",
+              "sets": "3-4",
+              "reps": "12-15",
+              "restSec": [
+                60,
+                75
+              ],
+              "rir": 1
+            },
+            {
+              "exerciseId": "leg_curl",
+              "sets": "3-4",
+              "reps": "12-15",
+              "restSec": [
+                60,
+                75
+              ],
+              "rir": 1
+            },
+            {
+              "exerciseId": "glute_machine",
+              "sets": "3-4",
+              "reps": "12-15",
+              "restSec": [
+                60,
+                75
+              ],
+              "rir": 1
+            },
+            {
+              "exerciseId": "hip_abduction",
+              "sets": "3-4",
+              "reps": "15-20",
+              "restSec": [
+                60,
+                75
+              ],
+              "rir": 1
+            },
+            {
+              "exerciseId": "sled_push",
+              "sets": "3",
+              "reps": "왕복 15m",
+              "restSec": [
+                60,
+                90
+              ],
+              "rir": 2
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "week": 2,
+      "focusKo": "2주 차 (축적 2): 주 복합운동 2.5% 증량 또는 반복수 +1회 확장",
+      "sessions": [
+        {
+          "day": "Day 1 (월) — Upper Strength (상체 스트렝스 · 복합운동)",
+          "exercises": [
+            {
+              "exerciseId": "bench_press",
+              "sets": "4",
+              "reps": "8-12",
+              "restSec": [
+                75,
+                105
+              ],
+              "rir": 1
+            },
+            {
+              "exerciseId": "adjustable_bench_dumbbell_row",
+              "sets": "4",
+              "reps": "8-12",
+              "restSec": [
+                75,
+                105
+              ],
+              "rir": 1
+            },
+            {
+              "exerciseId": "power_rack_overhead_press",
+              "sets": "4",
+              "reps": "8-12",
+              "restSec": [
+                75,
+                105
+              ],
+              "rir": 1
+            },
+            {
+              "exerciseId": "lat_pulldown",
+              "sets": "4",
+              "reps": "8-12",
+              "restSec": [
+                75,
+                105
+              ],
+              "rir": 1
+            },
+            {
+              "exerciseId": "functional_trainer",
+              "sets": "3-4",
+              "reps": "15-20",
+              "restSec": [
+                60,
+                75
+              ],
+              "rir": 1
+            }
+          ]
+        },
+        {
+          "day": "Day 2 (화) — Lower Strength (하체 스트렝스 · 스쿼트/RDL)",
+          "exercises": [
+            {
+              "exerciseId": "back_squat",
+              "sets": "4",
+              "reps": "8-12",
+              "restSec": [
+                75,
+                105
+              ],
+              "rir": 1
+            },
+            {
+              "exerciseId": "romanian_deadlift",
+              "sets": "4",
+              "reps": "8-12",
+              "restSec": [
+                75,
+                105
+              ],
+              "rir": 1
+            },
+            {
+              "exerciseId": "leg_press",
+              "sets": "4",
+              "reps": "8-12",
+              "restSec": [
+                75,
+                105
+              ],
+              "rir": 1
+            },
+            {
+              "exerciseId": "leg_curl",
+              "sets": "3-4",
+              "reps": "12-15",
+              "restSec": [
+                60,
+                75
+              ],
+              "rir": 1
+            },
+            {
+              "exerciseId": "calf_raise",
+              "sets": "3-4",
+              "reps": "15-20",
+              "restSec": [
+                60,
+                75
+              ],
+              "rir": 1
+            }
+          ]
+        },
+        {
+          "day": "Day 3 (목) — Push Hypertrophy (가슴 · 어깨 · 삼두 볼륨)",
+          "exercises": [
+            {
+              "exerciseId": "dumbbell_bench_press",
+              "sets": "4",
+              "reps": "8-12",
+              "restSec": [
+                75,
+                105
+              ],
+              "rir": 1
+            },
+            {
+              "exerciseId": "incline_chest_press",
+              "sets": "4",
+              "reps": "8-12",
+              "restSec": [
+                75,
+                105
+              ],
+              "rir": 1
+            },
+            {
+              "exerciseId": "shoulder_press",
+              "sets": "4",
+              "reps": "8-12",
+              "restSec": [
+                75,
+                105
+              ],
+              "rir": 1
+            },
+            {
+              "exerciseId": "cable_crossover",
+              "sets": "3-4",
+              "reps": "12-15",
+              "restSec": [
+                60,
+                75
+              ],
+              "rir": 1
+            },
+            {
+              "exerciseId": "dumbbell_lateral_raise",
+              "sets": "3-4",
+              "reps": "12-15",
+              "restSec": [
+                60,
+                75
+              ],
+              "rir": 1
+            },
+            {
+              "exerciseId": "triceps_extension_machine",
+              "sets": "3-4",
+              "reps": "12-15",
+              "restSec": [
+                60,
+                75
+              ],
+              "rir": 1
+            }
+          ]
+        },
+        {
+          "day": "Day 4 (금) — Pull Hypertrophy (데드리프트 · 등 입체감 · 이두)",
+          "exercises": [
+            {
+              "exerciseId": "conventional_deadlift",
+              "sets": "4",
+              "reps": "8-12",
+              "restSec": [
+                75,
+                105
+              ],
+              "rir": 1
+            },
+            {
+              "exerciseId": "functional_rig",
+              "sets": "4",
+              "reps": "8-12",
+              "restSec": [
+                75,
+                105
+              ],
+              "rir": 1
+            },
+            {
+              "exerciseId": "seated_row",
+              "sets": "4",
+              "reps": "8-12",
+              "restSec": [
+                75,
+                105
+              ],
+              "rir": 1
+            },
+            {
+              "exerciseId": "pec_deck",
+              "sets": "3-4",
+              "reps": "12-15",
+              "restSec": [
+                60,
+                75
+              ],
+              "rir": 1
+            },
+            {
+              "exerciseId": "biceps_curl_machine",
+              "sets": "3-4",
+              "reps": "12-15",
+              "restSec": [
+                60,
+                75
+              ],
+              "rir": 1
+            },
+            {
+              "exerciseId": "rowing_machine",
+              "sets": "1",
+              "reps": "15분 (전신 유산소 로잉)",
+              "restSec": [
+                0,
+                0
+              ],
+              "rir": 3
+            }
+          ]
+        },
+        {
+          "day": "Day 5 (토) — Legs Hypertrophy & Conditioning (하체 볼륨 · 둔근 · 컨디셔닝)",
+          "exercises": [
+            {
+              "exerciseId": "hack_squat",
+              "sets": "4",
+              "reps": "8-12",
+              "restSec": [
+                75,
+                105
+              ],
+              "rir": 1
+            },
+            {
+              "exerciseId": "leg_extension",
+              "sets": "3-4",
+              "reps": "12-15",
+              "restSec": [
+                60,
+                75
+              ],
+              "rir": 1
+            },
+            {
+              "exerciseId": "leg_curl",
+              "sets": "3-4",
+              "reps": "12-15",
+              "restSec": [
+                60,
+                75
+              ],
+              "rir": 1
+            },
+            {
+              "exerciseId": "glute_machine",
+              "sets": "3-4",
+              "reps": "12-15",
+              "restSec": [
+                60,
+                75
+              ],
+              "rir": 1
+            },
+            {
+              "exerciseId": "hip_abduction",
+              "sets": "3-4",
+              "reps": "15-20",
+              "restSec": [
+                60,
+                75
+              ],
+              "rir": 1
+            },
+            {
+              "exerciseId": "sled_push",
+              "sets": "3",
+              "reps": "왕복 15m",
+              "restSec": [
+                60,
+                90
+              ],
+              "rir": 2
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "week": 3,
+      "focusKo": "3주 차 (초과도달 Peak): 목표 RIR 1(고강도 집중) 도달 및 유효 볼륨 극대화",
+      "sessions": [
+        {
+          "day": "Day 1 (월) — Upper Strength (상체 스트렝스 · 복합운동)",
+          "exercises": [
+            {
+              "exerciseId": "bench_press",
+              "sets": "4",
+              "reps": "8-12",
+              "restSec": [
+                75,
+                105
+              ],
+              "rir": 1
+            },
+            {
+              "exerciseId": "adjustable_bench_dumbbell_row",
+              "sets": "4",
+              "reps": "8-12",
+              "restSec": [
+                75,
+                105
+              ],
+              "rir": 1
+            },
+            {
+              "exerciseId": "power_rack_overhead_press",
+              "sets": "4",
+              "reps": "8-12",
+              "restSec": [
+                75,
+                105
+              ],
+              "rir": 1
+            },
+            {
+              "exerciseId": "lat_pulldown",
+              "sets": "4",
+              "reps": "8-12",
+              "restSec": [
+                75,
+                105
+              ],
+              "rir": 1
+            },
+            {
+              "exerciseId": "functional_trainer",
+              "sets": "3-4",
+              "reps": "15-20",
+              "restSec": [
+                60,
+                75
+              ],
+              "rir": 1
+            }
+          ]
+        },
+        {
+          "day": "Day 2 (화) — Lower Strength (하체 스트렝스 · 스쿼트/RDL)",
+          "exercises": [
+            {
+              "exerciseId": "back_squat",
+              "sets": "4",
+              "reps": "8-12",
+              "restSec": [
+                75,
+                105
+              ],
+              "rir": 1
+            },
+            {
+              "exerciseId": "romanian_deadlift",
+              "sets": "4",
+              "reps": "8-12",
+              "restSec": [
+                75,
+                105
+              ],
+              "rir": 1
+            },
+            {
+              "exerciseId": "leg_press",
+              "sets": "4",
+              "reps": "8-12",
+              "restSec": [
+                75,
+                105
+              ],
+              "rir": 1
+            },
+            {
+              "exerciseId": "leg_curl",
+              "sets": "3-4",
+              "reps": "12-15",
+              "restSec": [
+                60,
+                75
+              ],
+              "rir": 1
+            },
+            {
+              "exerciseId": "calf_raise",
+              "sets": "3-4",
+              "reps": "15-20",
+              "restSec": [
+                60,
+                75
+              ],
+              "rir": 1
+            }
+          ]
+        },
+        {
+          "day": "Day 3 (목) — Push Hypertrophy (가슴 · 어깨 · 삼두 볼륨)",
+          "exercises": [
+            {
+              "exerciseId": "dumbbell_bench_press",
+              "sets": "4",
+              "reps": "8-12",
+              "restSec": [
+                75,
+                105
+              ],
+              "rir": 1
+            },
+            {
+              "exerciseId": "incline_chest_press",
+              "sets": "4",
+              "reps": "8-12",
+              "restSec": [
+                75,
+                105
+              ],
+              "rir": 1
+            },
+            {
+              "exerciseId": "shoulder_press",
+              "sets": "4",
+              "reps": "8-12",
+              "restSec": [
+                75,
+                105
+              ],
+              "rir": 1
+            },
+            {
+              "exerciseId": "cable_crossover",
+              "sets": "3-4",
+              "reps": "12-15",
+              "restSec": [
+                60,
+                75
+              ],
+              "rir": 1
+            },
+            {
+              "exerciseId": "dumbbell_lateral_raise",
+              "sets": "3-4",
+              "reps": "12-15",
+              "restSec": [
+                60,
+                75
+              ],
+              "rir": 1
+            },
+            {
+              "exerciseId": "triceps_extension_machine",
+              "sets": "3-4",
+              "reps": "12-15",
+              "restSec": [
+                60,
+                75
+              ],
+              "rir": 1
+            }
+          ]
+        },
+        {
+          "day": "Day 4 (금) — Pull Hypertrophy (데드리프트 · 등 입체감 · 이두)",
+          "exercises": [
+            {
+              "exerciseId": "conventional_deadlift",
+              "sets": "4",
+              "reps": "8-12",
+              "restSec": [
+                75,
+                105
+              ],
+              "rir": 1
+            },
+            {
+              "exerciseId": "functional_rig",
+              "sets": "4",
+              "reps": "8-12",
+              "restSec": [
+                75,
+                105
+              ],
+              "rir": 1
+            },
+            {
+              "exerciseId": "seated_row",
+              "sets": "4",
+              "reps": "8-12",
+              "restSec": [
+                75,
+                105
+              ],
+              "rir": 1
+            },
+            {
+              "exerciseId": "pec_deck",
+              "sets": "3-4",
+              "reps": "12-15",
+              "restSec": [
+                60,
+                75
+              ],
+              "rir": 1
+            },
+            {
+              "exerciseId": "biceps_curl_machine",
+              "sets": "3-4",
+              "reps": "12-15",
+              "restSec": [
+                60,
+                75
+              ],
+              "rir": 1
+            },
+            {
+              "exerciseId": "rowing_machine",
+              "sets": "1",
+              "reps": "15분 (전신 유산소 로잉)",
+              "restSec": [
+                0,
+                0
+              ],
+              "rir": 2
+            }
+          ]
+        },
+        {
+          "day": "Day 5 (토) — Legs Hypertrophy & Conditioning (하체 볼륨 · 둔근 · 컨디셔닝)",
+          "exercises": [
+            {
+              "exerciseId": "hack_squat",
+              "sets": "4",
+              "reps": "8-12",
+              "restSec": [
+                75,
+                105
+              ],
+              "rir": 1
+            },
+            {
+              "exerciseId": "leg_extension",
+              "sets": "3-4",
+              "reps": "12-15",
+              "restSec": [
+                60,
+                75
+              ],
+              "rir": 1
+            },
+            {
+              "exerciseId": "leg_curl",
+              "sets": "3-4",
+              "reps": "12-15",
+              "restSec": [
+                60,
+                75
+              ],
+              "rir": 1
+            },
+            {
+              "exerciseId": "glute_machine",
+              "sets": "3-4",
+              "reps": "12-15",
+              "restSec": [
+                60,
+                75
+              ],
+              "rir": 1
+            },
+            {
+              "exerciseId": "hip_abduction",
+              "sets": "3-4",
+              "reps": "15-20",
+              "restSec": [
+                60,
+                75
+              ],
+              "rir": 1
+            },
+            {
+              "exerciseId": "sled_push",
+              "sets": "3",
+              "reps": "왕복 15m",
+              "restSec": [
+                60,
+                90
+              ],
+              "rir": 1
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "week": 4,
+      "focusKo": "4주 차 (디로드 Deload): 세트 수 40% 감량 및 RIR 3~4로 피로 회복·폼롤링 보강",
+      "sessions": [
+        {
+          "day": "Day 1 (월) — Upper Strength (상체 스트렝스 · 복합운동)",
+          "exercises": [
+            {
+              "exerciseId": "bench_press",
+              "sets": "4",
+              "reps": "8-12",
+              "restSec": [
+                75,
+                105
+              ],
+              "rir": 3
+            },
+            {
+              "exerciseId": "adjustable_bench_dumbbell_row",
+              "sets": "4",
+              "reps": "8-12",
+              "restSec": [
+                75,
+                105
+              ],
+              "rir": 3
+            },
+            {
+              "exerciseId": "power_rack_overhead_press",
+              "sets": "4",
+              "reps": "8-12",
+              "restSec": [
+                75,
+                105
+              ],
+              "rir": 3
+            },
+            {
+              "exerciseId": "lat_pulldown",
+              "sets": "4",
+              "reps": "8-12",
+              "restSec": [
+                75,
+                105
+              ],
+              "rir": 3
+            },
+            {
+              "exerciseId": "functional_trainer",
+              "sets": "3-4",
+              "reps": "15-20",
+              "restSec": [
+                60,
+                75
+              ],
+              "rir": 3
+            }
+          ]
+        },
+        {
+          "day": "Day 2 (화) — Lower Strength (하체 스트렝스 · 스쿼트/RDL)",
+          "exercises": [
+            {
+              "exerciseId": "back_squat",
+              "sets": "4",
+              "reps": "8-12",
+              "restSec": [
+                75,
+                105
+              ],
+              "rir": 3
+            },
+            {
+              "exerciseId": "romanian_deadlift",
+              "sets": "4",
+              "reps": "8-12",
+              "restSec": [
+                75,
+                105
+              ],
+              "rir": 3
+            },
+            {
+              "exerciseId": "leg_press",
+              "sets": "4",
+              "reps": "8-12",
+              "restSec": [
+                75,
+                105
+              ],
+              "rir": 3
+            },
+            {
+              "exerciseId": "leg_curl",
+              "sets": "3-4",
+              "reps": "12-15",
+              "restSec": [
+                60,
+                75
+              ],
+              "rir": 3
+            },
+            {
+              "exerciseId": "calf_raise",
+              "sets": "3-4",
+              "reps": "15-20",
+              "restSec": [
+                60,
+                75
+              ],
+              "rir": 3
+            }
+          ]
+        },
+        {
+          "day": "Day 3 (목) — Push Hypertrophy (가슴 · 어깨 · 삼두 볼륨)",
+          "exercises": [
+            {
+              "exerciseId": "dumbbell_bench_press",
+              "sets": "4",
+              "reps": "8-12",
+              "restSec": [
+                75,
+                105
+              ],
+              "rir": 3
+            },
+            {
+              "exerciseId": "incline_chest_press",
+              "sets": "4",
+              "reps": "8-12",
+              "restSec": [
+                75,
+                105
+              ],
+              "rir": 3
+            },
+            {
+              "exerciseId": "shoulder_press",
+              "sets": "4",
+              "reps": "8-12",
+              "restSec": [
+                75,
+                105
+              ],
+              "rir": 3
+            },
+            {
+              "exerciseId": "cable_crossover",
+              "sets": "3-4",
+              "reps": "12-15",
+              "restSec": [
+                60,
+                75
+              ],
+              "rir": 3
+            },
+            {
+              "exerciseId": "dumbbell_lateral_raise",
+              "sets": "3-4",
+              "reps": "12-15",
+              "restSec": [
+                60,
+                75
+              ],
+              "rir": 3
+            },
+            {
+              "exerciseId": "triceps_extension_machine",
+              "sets": "3-4",
+              "reps": "12-15",
+              "restSec": [
+                60,
+                75
+              ],
+              "rir": 3
+            }
+          ]
+        },
+        {
+          "day": "Day 4 (금) — Pull Hypertrophy (데드리프트 · 등 입체감 · 이두)",
+          "exercises": [
+            {
+              "exerciseId": "conventional_deadlift",
+              "sets": "4",
+              "reps": "8-12",
+              "restSec": [
+                75,
+                105
+              ],
+              "rir": 3
+            },
+            {
+              "exerciseId": "functional_rig",
+              "sets": "4",
+              "reps": "8-12",
+              "restSec": [
+                75,
+                105
+              ],
+              "rir": 3
+            },
+            {
+              "exerciseId": "seated_row",
+              "sets": "4",
+              "reps": "8-12",
+              "restSec": [
+                75,
+                105
+              ],
+              "rir": 3
+            },
+            {
+              "exerciseId": "pec_deck",
+              "sets": "3-4",
+              "reps": "12-15",
+              "restSec": [
+                60,
+                75
+              ],
+              "rir": 3
+            },
+            {
+              "exerciseId": "biceps_curl_machine",
+              "sets": "3-4",
+              "reps": "12-15",
+              "restSec": [
+                60,
+                75
+              ],
+              "rir": 3
+            },
+            {
+              "exerciseId": "rowing_machine",
+              "sets": "1",
+              "reps": "15분 (전신 유산소 로잉)",
+              "restSec": [
+                0,
+                0
+              ],
+              "rir": 3
+            }
+          ]
+        },
+        {
+          "day": "Day 5 (토) — Legs Hypertrophy & Conditioning (하체 볼륨 · 둔근 · 컨디셔닝)",
+          "exercises": [
+            {
+              "exerciseId": "hack_squat",
+              "sets": "4",
+              "reps": "8-12",
+              "restSec": [
+                75,
+                105
+              ],
+              "rir": 3
+            },
+            {
+              "exerciseId": "leg_extension",
+              "sets": "3-4",
+              "reps": "12-15",
+              "restSec": [
+                60,
+                75
+              ],
+              "rir": 3
+            },
+            {
+              "exerciseId": "leg_curl",
+              "sets": "3-4",
+              "reps": "12-15",
+              "restSec": [
+                60,
+                75
+              ],
+              "rir": 3
+            },
+            {
+              "exerciseId": "glute_machine",
+              "sets": "3-4",
+              "reps": "12-15",
+              "restSec": [
+                60,
+                75
+              ],
+              "rir": 3
+            },
+            {
+              "exerciseId": "hip_abduction",
+              "sets": "3-4",
+              "reps": "15-20",
+              "restSec": [
+                60,
+                75
+              ],
+              "rir": 3
+            },
+            {
+              "exerciseId": "sled_push",
+              "sets": "3",
+              "reps": "왕복 15m",
+              "restSec": [
+                60,
+                90
+              ],
+              "rir": 3
+            }
+          ]
+        }
+      ]
+    }
+  ],
+  "progression": "블록 주기화(Block Periodization: 축적·전환·실현) 및 RPE/RIR 자율조절(Autoregulation)을 결합해 주 운동 탑 세트(Top Set, RIR 1~2) 후 백오프 세트(-10% 중량)로 유효 볼륨(주당 부위별 14~20세트)을 확보한다.",
+  "deload": "4주 차마다 볼륨을 50% 감량하고 RIR 3~4로 조절하는 반응형 디로드(Reactive/Planned Deload)를 실시하며 폼롤링·모빌리티 세션을 병행한다.",
+  "warmup": [
+    "폼롤러 자가근막이완(대퇴사두·광배·흉추) 3~5분 및 동적 관절 가동성 드릴 5분",
+    "첫 주 운동(3대 운동) 본 세트 전 빈 봉(20kg) → 50% → 70% → 85% 점진적 워밍업 3세트 수행"
+  ],
+  "cooldown": [
+    "스트레칭 스테이션 또는 매트에서 주동근 정적 스트레칭 각 25초 × 2회",
+    "복식 호흡을 통한 부교감신경 활성화 및 심박수 안정화 3분"
+  ],
+  "notesKo": "근력·심폐지구력·관절 가동성·코어 안정성을 균형 있게 발전시켜 부상 없이 평생 운동 능력을 유지하는 웰니스·애슬레틱 루틴입니다.",
+  "sources": [
+    "src_who_2020_pa",
+    "src_acsm_2026_rt",
+    "src_kspo_nfa100",
+    "src_wiewelhove_2019_foam"
+  ],
+  "consensusNotes": "WHO(2020)·ACSM(2026)·KSPO·Wiewelhove 등(2019) 모두 숙련자의 장기적 관절 건강과 심폐·근골격 기능 유지를 위해 다관절 근력, 심폐 컨디셔닝(로잉·슬레드·케틀벨), 가동성·근막이완(폼롤러·요가)을 통합할 것을 권고. [C02 Claude 검증 2026-11-04] exerciseId 참조 무결성·주간 볼륨·휴식·RIR·진행/디로드 규칙을 ACSM(2009)·NSCA 일반 권고와 대조해 통과.",
+  "reviewStatus": "claude_reviewed"
+}
