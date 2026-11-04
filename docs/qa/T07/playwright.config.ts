@@ -7,7 +7,7 @@ export default defineConfig({
   workers: 1, fullyParallel: false, retries: 0, timeout: 120_000,
   reporter: [["list"], ["json", { outputFile: resolve(__dirname, "browser-results.json") }]],
   outputDir: resolve(__dirname, "test-results"),
-  use: { baseURL: "http://127.0.0.1:3407", viewport: { width: 1440, height: 900 },
+  use: { baseURL: "http://localhost:3407", viewport: { width: 1440, height: 900 },
     launchOptions: { args: ["--use-angle=swiftshader", "--enable-unsafe-swiftshader"] },
     trace: "retain-on-failure", screenshot: "only-on-failure" },
 });

@@ -1,0 +1,101 @@
+diff --git a/web/components/world/world-scene.tsx b/web/components/world/world-scene.tsx
+index 588f204..dcb0829 100644
+--- a/web/components/world/world-scene.tsx
++++ b/web/components/world/world-scene.tsx
+@@ -8,7 +8,9 @@ import { useReducedMotion } from "@/lib/world/use-reduced-motion";
+ import type { WorldCanvasProps } from "@/lib/world/types";
+ import { Building, CityBackdrop } from "./building";
+ import { EquipmentProxies } from "./equipment";
+-import { Mirrors } from "./mirrors";
++import { PosingMirrors } from "../posing/posing-mirrors";
++import { PosingRoomLayer } from "../posing/posing-room-layer";
++import { PosingPanel } from "../posing/posing-panel";
+ import { PlayerController } from "./player-controller";
+ import {
+   WorldContext,
+@@ -19,6 +21,9 @@ import {
+ } from "./world-context";
+ import { WorldControls } from "./world-controls";
+ import styles from "./world-styles";
++import { NpcProvider, useNpc } from "../npc/npc-context";
++import { NpcLayer } from "../npc/npc-layer";
++import { NpcOverlay } from "../npc/npc-overlay";
+ 
+ function SceneCanvas() {
+   const quality = useWorldValue((s) => s.quality),
+@@ -28,11 +33,15 @@ function SceneCanvas() {
+     <Canvas
+       camera={{ position: [40, 32, 40], fov: 48, near: 0.08, far: 160 }}
+       dpr={preset.dpr}
+-      shadows={preset.shadows ? "percentage" : false}
++      shadows={false}
+       onCreated={({ gl }) => {
+         gl.info.autoReset = false;
+       }}
+-      gl={{ antialias: false, powerPreference: "high-performance" }}
++      gl={{
++        antialias: false,
++        stencil: true,
++        powerPreference: "high-performance",
++      }}
+       fallback={
+         <div className={styles.fallback}>
+           <p>
+@@ -49,7 +58,7 @@ function SceneCanvas() {
+       <directionalLight
+         position={[-8, 20, -6]}
+         intensity={2.5}
+-        castShadow={preset.shadows}
++        castShadow={false}
+         shadow-mapSize={[1024, 1024]}
+         shadow-camera-left={-32}
+         shadow-camera-right={32}
+@@ -60,8 +69,10 @@ function SceneCanvas() {
+       <CityBackdrop />
+       <Building />
+       <EquipmentProxies />
+-      <Mirrors />
+       <PlayerController />
++      <NpcLayer />
++      <PosingRoomLayer />
++      <PosingMirrors />
+       {view !== "dollhouse" && (
+         <mesh
+           rotation={[-Math.PI / 2, 0, 0]}
+@@ -83,6 +94,7 @@ function SceneSurface({
+   interactive = true,
+ }: WorldCanvasProps) {
+   const { store, runtime } = useWorld();
++  const { api } = useNpc();
+   const entryHandled = useRef(false);
+   const reducedMotion = useReducedMotion();
+   const selected = useWorldValue((s) => s.selected),
+@@ -103,7 +115,7 @@ function SceneSurface({
+     }
+   }, [entered, ready, runtime]);
+   useEffect(() => {
+-    if (selected)
++    if (selected && selected !== "posing_stage_01")
+       onEquipmentSelect?.(layout.equipment.find((e) => e.id === selected)!);
+   }, [onEquipmentSelect, selected]);
+   return (
+@@ -116,6 +128,8 @@ function SceneSurface({
+     >
+       <SceneCanvas />
+       {showControls && <WorldControls />}
++      {interactive && <NpcOverlay />}
++      {interactive && <PosingPanel api={api} />}
+       {contextLost && (
+         <div className={styles.fallback} role="status">
+           <p>
+@@ -132,7 +146,9 @@ export default function WorldScene(props: WorldCanvasProps) {
+   const [runtime] = useState(() => new WorldRuntime());
+   return (
+     <WorldContext.Provider value={{ store, runtime }}>
+-      <SceneSurface {...props} />
++      <NpcProvider>
++        <SceneSurface {...props} />
++      </NpcProvider>
+     </WorldContext.Provider>
+   );
+ }

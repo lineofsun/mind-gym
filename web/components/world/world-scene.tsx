@@ -37,7 +37,11 @@ function SceneCanvas() {
       onCreated={({ gl }) => {
         gl.info.autoReset = false;
       }}
-      gl={{ antialias: false, stencil: true, powerPreference: "high-performance" }}
+      gl={{
+        antialias: false,
+        stencil: true,
+        powerPreference: "high-performance",
+      }}
       fallback={
         <div className={styles.fallback}>
           <p>
@@ -142,7 +146,9 @@ export default function WorldScene(props: WorldCanvasProps) {
   const [runtime] = useState(() => new WorldRuntime());
   return (
     <WorldContext.Provider value={{ store, runtime }}>
-      <NpcProvider><SceneSurface {...props} /></NpcProvider>
+      <NpcProvider>
+        <SceneSurface {...props} />
+      </NpcProvider>
     </WorldContext.Provider>
   );
 }

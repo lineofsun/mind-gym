@@ -1,0 +1,6 @@
+{
+  "stage": "boot",
+  "exitCode": 0,
+  "command": "pnpm -C web exec node ../docs/qa/T07/npc-boot.mjs",
+  "finished": "2026-11-04T15:11:10.6746094+09:00"
+}

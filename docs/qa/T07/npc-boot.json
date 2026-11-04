@@ -1,0 +1,56 @@
+{
+  "url": "http://localhost:3407/dev/npc",
+  "ready": true,
+  "errors": [],
+  "consoleErrors": [
+    "Failed to load resource: the server responded with a status of 404 (Not Found)",
+    "Failed to load resource: the server responded with a status of 404 (Not Found)",
+    "Failed to load resource: the server responded with a status of 404 (Not Found)",
+    "Failed to load resource: the server responded with a status of 404 (Not Found)"
+  ],
+  "world": {
+    "view": "third",
+    "quality": "medium",
+    "qualityMode": "auto",
+    "mobile": false,
+    "ready": true,
+    "locked": false,
+    "flying": false,
+    "moving": false,
+    "reducedMotion": false,
+    "status": "바닥을 누르거나 방향키로 걸어 보세요.",
+    "selected": null,
+    "zone": "posing",
+    "position": [
+      26,
+      0,
+      19
+    ],
+    "yaw": 0,
+    "fps": 0,
+    "frameP95": 0,
+    "calls": 0,
+    "triangles": 0,
+    "renderer": "ANGLE (Google, Vulkan 1.3.0 (SwiftShader Device (Subzero) (0x0000C0DE)), SwiftShader driver)",
+    "fov": 72,
+    "vignette": true,
+    "contextLost": false,
+    "zoom": 3.4,
+    "rendererInfo": {
+      "geometries": 115,
+      "textures": 14,
+      "pixelRatio": 1,
+      "drawingBuffer": [
+        1280,
+        800
+      ]
+    },
+    "pathLength": 0,
+    "samples": [
+      651.6000000238419,
+      488.69999998807907,
+      91,
+      185.30000001192093
+    ]
+  }
+}

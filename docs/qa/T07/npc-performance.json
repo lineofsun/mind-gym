@@ -1,0 +1,407 @@
+{
+  "note": "Chromium SwiftShader에서 측정한 개발 빌드 표본이며 실제 모바일 성능을 증명하지 않음",
+  "cpu": "12th Gen Intel(R) Core(TM) i7-12700H",
+  "platform": "win32",
+  "results": [
+    {
+      "quality": "low",
+      "samples": [
+        {
+          "logicWindowPeakMs": 0.19999998807907104,
+          "fps": 5.886585126538631,
+          "frameP95": 749.5,
+          "calls": 129,
+          "triangles": 14248,
+          "renderer": "ANGLE (Google, Vulkan 1.3.0 (SwiftShader Device (Subzero) (0x0000C0DE)), SwiftShader driver)"
+        },
+        {
+          "logicWindowPeakMs": 0.40000003576278687,
+          "fps": 5.886585126538631,
+          "frameP95": 749.5,
+          "calls": 129,
+          "triangles": 14248,
+          "renderer": "ANGLE (Google, Vulkan 1.3.0 (SwiftShader Device (Subzero) (0x0000C0DE)), SwiftShader driver)"
+        },
+        {
+          "logicWindowPeakMs": 0.09999996423721313,
+          "fps": 5.886585126538631,
+          "frameP95": 749.5,
+          "calls": 129,
+          "triangles": 14248,
+          "renderer": "ANGLE (Google, Vulkan 1.3.0 (SwiftShader Device (Subzero) (0x0000C0DE)), SwiftShader driver)"
+        },
+        {
+          "logicWindowPeakMs": 2.299999952316284,
+          "fps": 13.95812562313061,
+          "frameP95": 202.10000002384186,
+          "calls": 129,
+          "triangles": 14248,
+          "renderer": "ANGLE (Google, Vulkan 1.3.0 (SwiftShader Device (Subzero) (0x0000C0DE)), SwiftShader driver)"
+        },
+        {
+          "logicWindowPeakMs": 0.3999999761581421,
+          "fps": 13.95812562313061,
+          "frameP95": 202.10000002384186,
+          "calls": 129,
+          "triangles": 14248,
+          "renderer": "ANGLE (Google, Vulkan 1.3.0 (SwiftShader Device (Subzero) (0x0000C0DE)), SwiftShader driver)"
+        },
+        {
+          "logicWindowPeakMs": 0.10000002384185791,
+          "fps": 13.95812562313061,
+          "frameP95": 202.10000002384186,
+          "calls": 129,
+          "triangles": 14248,
+          "renderer": "ANGLE (Google, Vulkan 1.3.0 (SwiftShader Device (Subzero) (0x0000C0DE)), SwiftShader driver)"
+        },
+        {
+          "logicWindowPeakMs": 0.19999998807907104,
+          "fps": 13.95812562313061,
+          "frameP95": 202.10000002384186,
+          "calls": 129,
+          "triangles": 14248,
+          "renderer": "ANGLE (Google, Vulkan 1.3.0 (SwiftShader Device (Subzero) (0x0000C0DE)), SwiftShader driver)"
+        },
+        {
+          "logicWindowPeakMs": 0.40000003576278687,
+          "fps": 13.95812562313061,
+          "frameP95": 202.10000002384186,
+          "calls": 129,
+          "triangles": 14248,
+          "renderer": "ANGLE (Google, Vulkan 1.3.0 (SwiftShader Device (Subzero) (0x0000C0DE)), SwiftShader driver)"
+        },
+        {
+          "logicWindowPeakMs": 0.10000002384185791,
+          "fps": 13.95812562313061,
+          "frameP95": 202.10000002384186,
+          "calls": 129,
+          "triangles": 14248,
+          "renderer": "ANGLE (Google, Vulkan 1.3.0 (SwiftShader Device (Subzero) (0x0000C0DE)), SwiftShader driver)"
+        },
+        {
+          "logicWindowPeakMs": 0.10000002384185791,
+          "fps": 13.95812562313061,
+          "frameP95": 202.10000002384186,
+          "calls": 129,
+          "triangles": 14248,
+          "renderer": "ANGLE (Google, Vulkan 1.3.0 (SwiftShader Device (Subzero) (0x0000C0DE)), SwiftShader driver)"
+        },
+        {
+          "logicWindowPeakMs": 0.19999998807907104,
+          "fps": 13.95812562313061,
+          "frameP95": 202.10000002384186,
+          "calls": 129,
+          "triangles": 14248,
+          "renderer": "ANGLE (Google, Vulkan 1.3.0 (SwiftShader Device (Subzero) (0x0000C0DE)), SwiftShader driver)"
+        },
+        {
+          "logicWindowPeakMs": 0.10000002384185791,
+          "fps": 22.92739657750457,
+          "frameP95": 72.30000001192093,
+          "calls": 129,
+          "triangles": 14248,
+          "renderer": "ANGLE (Google, Vulkan 1.3.0 (SwiftShader Device (Subzero) (0x0000C0DE)), SwiftShader driver)"
+        },
+        {
+          "logicWindowPeakMs": 0.10000002384185791,
+          "fps": 22.92739657750457,
+          "frameP95": 72.30000001192093,
+          "calls": 129,
+          "triangles": 14248,
+          "renderer": "ANGLE (Google, Vulkan 1.3.0 (SwiftShader Device (Subzero) (0x0000C0DE)), SwiftShader driver)"
+        },
+        {
+          "logicWindowPeakMs": 0.10000002384185791,
+          "fps": 22.92739657750457,
+          "frameP95": 72.30000001192093,
+          "calls": 129,
+          "triangles": 14248,
+          "renderer": "ANGLE (Google, Vulkan 1.3.0 (SwiftShader Device (Subzero) (0x0000C0DE)), SwiftShader driver)"
+        },
+        {
+          "logicWindowPeakMs": 0.30000001192092896,
+          "fps": 22.92739657750457,
+          "frameP95": 72.30000001192093,
+          "calls": 129,
+          "triangles": 14248,
+          "renderer": "ANGLE (Google, Vulkan 1.3.0 (SwiftShader Device (Subzero) (0x0000C0DE)), SwiftShader driver)"
+        },
+        {
+          "logicWindowPeakMs": 0.10000002384185791,
+          "fps": 22.92739657750457,
+          "frameP95": 72.30000001192093,
+          "calls": 129,
+          "triangles": 14248,
+          "renderer": "ANGLE (Google, Vulkan 1.3.0 (SwiftShader Device (Subzero) (0x0000C0DE)), SwiftShader driver)"
+        },
+        {
+          "logicWindowPeakMs": 0.20000004768371582,
+          "fps": 22.92739657750457,
+          "frameP95": 72.30000001192093,
+          "calls": 129,
+          "triangles": 14248,
+          "renderer": "ANGLE (Google, Vulkan 1.3.0 (SwiftShader Device (Subzero) (0x0000C0DE)), SwiftShader driver)"
+        },
+        {
+          "logicWindowPeakMs": 0.3999999761581421,
+          "fps": 22.92739657750457,
+          "frameP95": 72.30000001192093,
+          "calls": 129,
+          "triangles": 14248,
+          "renderer": "ANGLE (Google, Vulkan 1.3.0 (SwiftShader Device (Subzero) (0x0000C0DE)), SwiftShader driver)"
+        },
+        {
+          "logicWindowPeakMs": 0.19999998807907104,
+          "fps": 22.92739657750457,
+          "frameP95": 72.30000001192093,
+          "calls": 129,
+          "triangles": 14248,
+          "renderer": "ANGLE (Google, Vulkan 1.3.0 (SwiftShader Device (Subzero) (0x0000C0DE)), SwiftShader driver)"
+        },
+        {
+          "logicWindowPeakMs": 0.10000002384185791,
+          "fps": 22.92739657750457,
+          "frameP95": 72.30000001192093,
+          "calls": 129,
+          "triangles": 14248,
+          "renderer": "ANGLE (Google, Vulkan 1.3.0 (SwiftShader Device (Subzero) (0x0000C0DE)), SwiftShader driver)"
+        },
+        {
+          "logicWindowPeakMs": 0.19999998807907104,
+          "fps": 22.92739657750457,
+          "frameP95": 72.30000001192093,
+          "calls": 129,
+          "triangles": 14248,
+          "renderer": "ANGLE (Google, Vulkan 1.3.0 (SwiftShader Device (Subzero) (0x0000C0DE)), SwiftShader driver)"
+        },
+        {
+          "logicWindowPeakMs": 0.2999999523162842,
+          "fps": 23.742003561580518,
+          "frameP95": 78.60000002384186,
+          "calls": 129,
+          "triangles": 14248,
+          "renderer": "ANGLE (Google, Vulkan 1.3.0 (SwiftShader Device (Subzero) (0x0000C0DE)), SwiftShader driver)"
+        },
+        {
+          "logicWindowPeakMs": 0.10000002384185791,
+          "fps": 23.742003561580518,
+          "frameP95": 78.60000002384186,
+          "calls": 129,
+          "triangles": 14248,
+          "renderer": "ANGLE (Google, Vulkan 1.3.0 (SwiftShader Device (Subzero) (0x0000C0DE)), SwiftShader driver)"
+        },
+        {
+          "logicWindowPeakMs": 0.19999998807907104,
+          "fps": 23.742003561580518,
+          "frameP95": 78.60000002384186,
+          "calls": 129,
+          "triangles": 14248,
+          "renderer": "ANGLE (Google, Vulkan 1.3.0 (SwiftShader Device (Subzero) (0x0000C0DE)), SwiftShader driver)"
+        }
+      ],
+      "meanFps": 17.909364034352002,
+      "logicP95Ms": 0.40000003576278687,
+      "logicMaxMs": 2.299999952316284
+    },
+    {
+      "quality": "medium",
+      "samples": [
+        {
+          "logicWindowPeakMs": 0.09999996423721313,
+          "fps": 15.287535779161228,
+          "frameP95": 155.39999997615814,
+          "calls": 129,
+          "triangles": 14248,
+          "renderer": "ANGLE (Google, Vulkan 1.3.0 (SwiftShader Device (Subzero) (0x0000C0DE)), SwiftShader driver)"
+        },
+        {
+          "logicWindowPeakMs": 0,
+          "fps": 15.287535779161228,
+          "frameP95": 155.39999997615814,
+          "calls": 129,
+          "triangles": 14248,
+          "renderer": "ANGLE (Google, Vulkan 1.3.0 (SwiftShader Device (Subzero) (0x0000C0DE)), SwiftShader driver)"
+        },
+        {
+          "logicWindowPeakMs": 0.10000002384185791,
+          "fps": 15.287535779161228,
+          "frameP95": 155.39999997615814,
+          "calls": 129,
+          "triangles": 14248,
+          "renderer": "ANGLE (Google, Vulkan 1.3.0 (SwiftShader Device (Subzero) (0x0000C0DE)), SwiftShader driver)"
+        },
+        {
+          "logicWindowPeakMs": 0.09999996423721313,
+          "fps": 15.287535779161228,
+          "frameP95": 155.39999997615814,
+          "calls": 129,
+          "triangles": 14248,
+          "renderer": "ANGLE (Google, Vulkan 1.3.0 (SwiftShader Device (Subzero) (0x0000C0DE)), SwiftShader driver)"
+        },
+        {
+          "logicWindowPeakMs": 2.300000011920929,
+          "fps": 15.287535779161228,
+          "frameP95": 155.39999997615814,
+          "calls": 129,
+          "triangles": 14248,
+          "renderer": "ANGLE (Google, Vulkan 1.3.0 (SwiftShader Device (Subzero) (0x0000C0DE)), SwiftShader driver)"
+        },
+        {
+          "logicWindowPeakMs": 0.19999998807907104,
+          "fps": 8.747772557913494,
+          "frameP95": 198.80000001192093,
+          "calls": 129,
+          "triangles": 14248,
+          "renderer": "ANGLE (Google, Vulkan 1.3.0 (SwiftShader Device (Subzero) (0x0000C0DE)), SwiftShader driver)"
+        },
+        {
+          "logicWindowPeakMs": 0.09999996423721313,
+          "fps": 8.747772557913494,
+          "frameP95": 198.80000001192093,
+          "calls": 129,
+          "triangles": 14248,
+          "renderer": "ANGLE (Google, Vulkan 1.3.0 (SwiftShader Device (Subzero) (0x0000C0DE)), SwiftShader driver)"
+        },
+        {
+          "logicWindowPeakMs": 1.4000000357627869,
+          "fps": 8.747772557913494,
+          "frameP95": 198.80000001192093,
+          "calls": 129,
+          "triangles": 14248,
+          "renderer": "ANGLE (Google, Vulkan 1.3.0 (SwiftShader Device (Subzero) (0x0000C0DE)), SwiftShader driver)"
+        },
+        {
+          "logicWindowPeakMs": 0.20000004768371582,
+          "fps": 8.747772557913494,
+          "frameP95": 198.80000001192093,
+          "calls": 129,
+          "triangles": 14248,
+          "renderer": "ANGLE (Google, Vulkan 1.3.0 (SwiftShader Device (Subzero) (0x0000C0DE)), SwiftShader driver)"
+        },
+        {
+          "logicWindowPeakMs": 0,
+          "fps": 8.747772557913494,
+          "frameP95": 198.80000001192093,
+          "calls": 129,
+          "triangles": 14248,
+          "renderer": "ANGLE (Google, Vulkan 1.3.0 (SwiftShader Device (Subzero) (0x0000C0DE)), SwiftShader driver)"
+        },
+        {
+          "logicWindowPeakMs": 0.09999996423721313,
+          "fps": 8.747772557913494,
+          "frameP95": 198.80000001192093,
+          "calls": 129,
+          "triangles": 14248,
+          "renderer": "ANGLE (Google, Vulkan 1.3.0 (SwiftShader Device (Subzero) (0x0000C0DE)), SwiftShader driver)"
+        },
+        {
+          "logicWindowPeakMs": 0.10000002384185791,
+          "fps": 8.747772557913494,
+          "frameP95": 198.80000001192093,
+          "calls": 129,
+          "triangles": 14248,
+          "renderer": "ANGLE (Google, Vulkan 1.3.0 (SwiftShader Device (Subzero) (0x0000C0DE)), SwiftShader driver)"
+        },
+        {
+          "logicWindowPeakMs": 0.10000002384185791,
+          "fps": 10.18229594350468,
+          "frameP95": 201.80000001192093,
+          "calls": 129,
+          "triangles": 14248,
+          "renderer": "ANGLE (Google, Vulkan 1.3.0 (SwiftShader Device (Subzero) (0x0000C0DE)), SwiftShader driver)"
+        },
+        {
+          "logicWindowPeakMs": 0,
+          "fps": 10.18229594350468,
+          "frameP95": 201.80000001192093,
+          "calls": 129,
+          "triangles": 14248,
+          "renderer": "ANGLE (Google, Vulkan 1.3.0 (SwiftShader Device (Subzero) (0x0000C0DE)), SwiftShader driver)"
+        },
+        {
+          "logicWindowPeakMs": 0.10000002384185791,
+          "fps": 10.18229594350468,
+          "frameP95": 201.80000001192093,
+          "calls": 129,
+          "triangles": 14248,
+          "renderer": "ANGLE (Google, Vulkan 1.3.0 (SwiftShader Device (Subzero) (0x0000C0DE)), SwiftShader driver)"
+        },
+        {
+          "logicWindowPeakMs": 0,
+          "fps": 10.18229594350468,
+          "frameP95": 201.80000001192093,
+          "calls": 129,
+          "triangles": 14248,
+          "renderer": "ANGLE (Google, Vulkan 1.3.0 (SwiftShader Device (Subzero) (0x0000C0DE)), SwiftShader driver)"
+        },
+        {
+          "logicWindowPeakMs": 0.3999999761581421,
+          "fps": 10.18229594350468,
+          "frameP95": 201.80000001192093,
+          "calls": 129,
+          "triangles": 14248,
+          "renderer": "ANGLE (Google, Vulkan 1.3.0 (SwiftShader Device (Subzero) (0x0000C0DE)), SwiftShader driver)"
+        },
+        {
+          "logicWindowPeakMs": 0.09999996423721313,
+          "fps": 10.18229594350468,
+          "frameP95": 201.80000001192093,
+          "calls": 129,
+          "triangles": 14248,
+          "renderer": "ANGLE (Google, Vulkan 1.3.0 (SwiftShader Device (Subzero) (0x0000C0DE)), SwiftShader driver)"
+        },
+        {
+          "logicWindowPeakMs": 0,
+          "fps": 10.18229594350468,
+          "frameP95": 201.80000001192093,
+          "calls": 129,
+          "triangles": 14248,
+          "renderer": "ANGLE (Google, Vulkan 1.3.0 (SwiftShader Device (Subzero) (0x0000C0DE)), SwiftShader driver)"
+        },
+        {
+          "logicWindowPeakMs": 0.09999996423721313,
+          "fps": 10.18229594350468,
+          "frameP95": 201.80000001192093,
+          "calls": 129,
+          "triangles": 14248,
+          "renderer": "ANGLE (Google, Vulkan 1.3.0 (SwiftShader Device (Subzero) (0x0000C0DE)), SwiftShader driver)"
+        },
+        {
+          "logicWindowPeakMs": 0.10000002384185791,
+          "fps": 10.18229594350468,
+          "frameP95": 201.80000001192093,
+          "calls": 129,
+          "triangles": 14248,
+          "renderer": "ANGLE (Google, Vulkan 1.3.0 (SwiftShader Device (Subzero) (0x0000C0DE)), SwiftShader driver)"
+        },
+        {
+          "logicWindowPeakMs": 0.10000002384185791,
+          "fps": 8.61821315720434,
+          "frameP95": 240.69999998807907,
+          "calls": 129,
+          "triangles": 14248,
+          "renderer": "ANGLE (Google, Vulkan 1.3.0 (SwiftShader Device (Subzero) (0x0000C0DE)), SwiftShader driver)"
+        },
+        {
+          "logicWindowPeakMs": 0.09999996423721313,
+          "fps": 8.61821315720434,
+          "frameP95": 240.69999998807907,
+          "calls": 129,
+          "triangles": 14248,
+          "renderer": "ANGLE (Google, Vulkan 1.3.0 (SwiftShader Device (Subzero) (0x0000C0DE)), SwiftShader driver)"
+        },
+        {
+          "logicWindowPeakMs": 0,
+          "fps": 8.61821315720434,
+          "frameP95": 240.69999998807907,
+          "calls": 129,
+          "triangles": 14248,
+          "renderer": "ANGLE (Google, Vulkan 1.3.0 (SwiftShader Device (Subzero) (0x0000C0DE)), SwiftShader driver)"
+        }
+      ],
+      "meanFps": 10.63197457351482,
+      "logicP95Ms": 1.4000000357627869,
+      "logicMaxMs": 2.300000011920929
+    }
+  ]
+}

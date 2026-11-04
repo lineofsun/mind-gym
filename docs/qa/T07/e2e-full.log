@@ -1,0 +1,13 @@
+
+Running 4 tests using 1 worker
+
+(node:4996) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+(Use `node --trace-warnings ...` to show where the warning was created)
+  ok 1 tests\e2e\npc-beta.spec.ts:42:5 › NPC profiles, keyboard focus, exact careers and UI bridge (49.6s)
+  ok 2 tests\e2e\npc-beta.spec.ts:89:5 › KST reminder to full yoga attendance records one workout and growth (1.4m)
+  ok 3 tests\e2e\npc-beta.spec.ts:143:5 › upper trainer gag and posing arrival use visible state machine (2.3m)
+  ok 4 tests\e2e\npc-beta.spec.ts:208:5 › Low and Medium NPC logic and frame metrics are captured (1.0m)
+
+  Slow test file: tests\e2e\npc-beta.spec.ts (5.6m)
+  Consider running tests from slow files in parallel. See: https://playwright.dev/docs/test-parallel
+  4 passed (5.8m)
