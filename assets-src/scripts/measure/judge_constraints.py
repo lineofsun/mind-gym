@@ -154,7 +154,7 @@ def render_markdown(constraints, reports, rule_results, per_char) -> str:
     lines.append("")
     lines.append("## 지표 요약")
     lines.append("")
-    cols = ["stature", "shoulder_width", "waist_width", "hip_width", "thigh_width", "calf_width", "neck_width",
+    cols = ["stature", "shoulder_width", "waist_width", "hip_width", "thigh_width", "calf_width", "neck_width", "neck_min_width",
             "chest_depth", "forearm_width", "volume_m3", "shoulder_to_waist", "shoulder_to_hip", "thigh_to_waist"]
     lines.append("| subject | " + " | ".join(METRIC_LABELS.get(c, c) for c in cols) + " | 랜드마크 |")
     lines.append("|---|" + "---:|" * len(cols) + "---|")

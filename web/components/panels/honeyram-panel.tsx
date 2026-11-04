@@ -12,6 +12,12 @@ import { Button, Input, Pill } from "@/components/ui/kit";
 import type { ClientApi, InquiryCategory, InquiryMeta } from "@/lib/client-api";
 import { getExercise, getSource, type Routine } from "@/lib/content";
 import { allRoutines, getRoutine } from "@/lib/content/routines";
+import {
+  routineLevels,
+  resolveRoutineExercise,
+  type UserLevel,
+} from "@/lib/content/routines";
+import type { HoneyramView } from "@/lib/npc-ui-bridge";
 
 export interface TrainerRequest {
   category: InquiryCategory;
@@ -23,13 +29,14 @@ export interface TrainerRequest {
 export interface HoneyramPanelProps {
   api: ClientApi;
   mode?: "ai_honeyram" | "ai_honeyram_holo";
+  initialView?: HoneyramView;
   onNavigateToEquipment: (exerciseId: string) => void;
   onRequestTrainer: (draft: TrainerRequest) => void;
 }
 
 const muted = "text-sm leading-relaxed text-[var(--mg-muted)]";
 const box = "rounded-2xl border border-[var(--mg-border)] bg-white/5 p-4";
-const levelLabels: Record<Routine["level"], string> = {
+const levelLabels: Record<UserLevel, string> = {
   novice: "입문",
   beginner: "초급",
   intermediate: "중급",
@@ -93,11 +100,12 @@ const faq = [
 export function HoneyramPanel({
   api,
   mode = "ai_honeyram",
+  initialView = "profile",
   onNavigateToEquipment,
   onRequestTrainer,
 }: HoneyramPanelProps) {
   const [view, setView] = useState<"profile" | "tour" | "faq" | "routines">(
-    "profile",
+    initialView,
   );
   const [tourIndex, setTourIndex] = useState(0);
   const [availability, setAvailability] = useState<Awaited<
@@ -203,9 +211,7 @@ export function HoneyramPanel({
       {view === "profile" && (
         <>
           <div className="grid grid-cols-2 gap-2" aria-label="하니램봇 메뉴">
-            <Button onClick={() => request("diet_plan")}>
-              식단 설계 요청
-            </Button>
+            <Button onClick={() => request("diet_plan")}>식단 설계 요청</Button>
             <Button variant="secondary" onClick={() => request("routine_plan")}>
               루틴 설계 요청
             </Button>
@@ -331,14 +337,22 @@ function RoutineBrowser({
       (routine) =>
         (!query.trim() ||
           routine.nameKo.toLowerCase().includes(query.trim().toLowerCase())) &&
-        (!level || routine.level === level) &&
+        (!level || routineLevels(routine.level).includes(level as UserLevel)) &&
         (!goal || routine.goal === goal) &&
         (!days || routine.daysPerWeek === Number(days)),
     )
     .sort(
       (a, b) =>
-        Object.keys(levelLabels).indexOf(a.level) -
-        Object.keys(levelLabels).indexOf(b.level),
+        Math.min(
+          ...routineLevels(a.level).map((item) =>
+            Object.keys(levelLabels).indexOf(item),
+          ),
+        ) -
+        Math.min(
+          ...routineLevels(b.level).map((item) =>
+            Object.keys(levelLabels).indexOf(item),
+          ),
+        ),
     );
   useEffect(() => {
     heading.current?.focus({ preventScroll: true });
@@ -358,6 +372,7 @@ function RoutineBrowser({
           <RoutineDetail
             key={selected.id}
             routine={selected}
+            initialUserLevel={(level as UserLevel) || "beginner"}
             onNavigateToEquipment={onNavigateToEquipment}
           />
           <Button variant="secondary" onClick={() => setSelectedId(null)}>
@@ -438,8 +453,10 @@ function RoutineBrowser({
                   {routine.nameKo}
                 </p>
                 <p className={`${muted} mt-2`}>
-                  {levelLabels[routine.level]} · 주 {routine.daysPerWeek}일 ·
-                  회당 {routine.sessionMinutes}분
+                  {routineLevels(routine.level)
+                    .map((item) => levelLabels[item])
+                    .join("·")}{" "}
+                  · 주 {routine.daysPerWeek}일 · 회당 {routine.sessionMinutes}분
                 </p>
                 <Button
                   className="mt-3 w-full"
@@ -472,18 +489,25 @@ function RoutineBrowser({
 
 function RoutineDetail({
   routine,
+  initialUserLevel,
   onNavigateToEquipment,
 }: {
   routine: Routine;
+  initialUserLevel: UserLevel;
   onNavigateToEquipment: (exerciseId: string) => void;
 }) {
   const [weekIndex, setWeekIndex] = useState(0);
+  const [userLevel, setUserLevel] = useState<UserLevel>(initialUserLevel);
   const selectId = useId();
   const week = routine.weeks[weekIndex];
   return (
     <div className="grid min-w-0 gap-4">
       <div className="flex flex-wrap gap-2">
-        <Pill>{levelLabels[routine.level]}</Pill>
+        <Pill>
+          {routineLevels(routine.level)
+            .map((item) => levelLabels[item])
+            .join("·")}
+        </Pill>
         <Pill>주 {routine.daysPerWeek}일</Pill>
         <Pill>
           {routine.reviewStatus === "trainer_approved"
@@ -494,6 +518,24 @@ function RoutineDetail({
         </Pill>
       </div>
       <p className={muted}>{routine.notesKo}</p>
+      <label className="mg-field">
+        <span>내 운동 경력</span>
+        <select
+          className="mg-input"
+          value={userLevel}
+          onChange={(event) => setUserLevel(event.target.value as UserLevel)}
+        >
+          {Object.entries(levelLabels).map(([value, label]) => (
+            <option key={value} value={value}>
+              {label}
+            </option>
+          ))}
+        </select>
+        <small>
+          경력을 정하지 않으면 초급으로 표시해요. 수준별 값이 없는 항목은 확인이
+          필요하다고 안내해요.
+        </small>
+      </label>
       <label className="mg-field" htmlFor={selectId}>
         <span>주차 선택</span>
         <select
@@ -514,35 +556,48 @@ function RoutineDetail({
         <div key={`${session.day}-${sessionIndex}`} className={box}>
           <h5 className="mb-3 font-semibold leading-relaxed">{session.day}</h5>
           <ul className="grid gap-3">
-            {session.exercises.map((exercise, index) => (
-              <li
-                key={`${exercise.exerciseId}-${index}`}
-                className="rounded-xl bg-black/15 p-3"
-              >
-                <p className="font-medium">
-                  {getExercise(exercise.exerciseId)?.nameKo ??
-                    exercise.exerciseId}
-                </p>
-                <p className={`${muted} mt-2`}>
-                  {exercise.sets}세트 · {exercise.reps} · 휴식{" "}
-                  {exercise.restSec.join("~")}초
-                </p>
-                <p className={`${muted} mt-1`}>
-                  남길 수 있는 반복 수(RIR): {exercise.rir}
-                </p>
-                <Button
-                  variant="secondary"
-                  className="mt-3 w-full"
-                  onClick={() => onNavigateToEquipment(exercise.exerciseId)}
+            {session.exercises.map((original, index) => {
+              const exercise = resolveRoutineExercise(original, userLevel);
+              return (
+                <li
+                  key={`${exercise.exerciseId}-${index}`}
+                  className="rounded-xl bg-black/15 p-3"
                 >
-                  <MapPin size={16} aria-hidden /> 위치 안내{" "}
-                  <span className="sr-only">
+                  <p className="font-medium">
                     {getExercise(exercise.exerciseId)?.nameKo ??
                       exercise.exerciseId}
-                  </span>
-                </Button>
-              </li>
-            ))}
+                  </p>
+                  <p className={`${muted} mt-2`}>
+                    {exercise.sets === undefined
+                      ? "세트 확인 필요"
+                      : `${exercise.sets}세트`}{" "}
+                    · {exercise.reps ?? "반복 수 확인 필요"} · 휴식{" "}
+                    {exercise.restSec
+                      ? `${exercise.restSec.join("~")}초`
+                      : "확인 필요"}
+                  </p>
+                  <p className={`${muted} mt-1`}>
+                    남길 수 있는 반복 수(RIR): {exercise.rir ?? "확인 필요"}
+                  </p>
+                  {exercise.tempo && (
+                    <p className={`${muted} mt-1`}>
+                      동작 속도: {exercise.tempo}
+                    </p>
+                  )}
+                  <Button
+                    variant="secondary"
+                    className="mt-3 w-full"
+                    onClick={() => onNavigateToEquipment(exercise.exerciseId)}
+                  >
+                    <MapPin size={16} aria-hidden /> 위치 안내{" "}
+                    <span className="sr-only">
+                      {getExercise(exercise.exerciseId)?.nameKo ??
+                        exercise.exerciseId}
+                    </span>
+                  </Button>
+                </li>
+              );
+            })}
           </ul>
         </div>
       ))}

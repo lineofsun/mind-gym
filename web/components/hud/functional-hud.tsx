@@ -30,6 +30,10 @@ import {
   type ReactNode,
 } from "react";
 import { SettingsPanel } from "./settings-panel";
+import { GraphicsBoundary } from "./graphics-boundary";
+import { graphicsPolicy } from "@/lib/graphics";
+import { useGraphicsStore } from "@/lib/graphics-store";
+import { subscribeNpcUiActions, type HoneyramView } from "@/lib/npc-ui-bridge";
 import { Button } from "@/components/ui/kit";
 import type {
   ClientApi,
@@ -109,6 +113,11 @@ export function HudShell({
   renderWorld: WorldContent,
   onNavigateToEquipment,
 }: HudShellProps) {
+  const graphics = useGraphicsStore();
+  const spatialControls =
+    graphics.capabilities &&
+    !graphics.failure &&
+    !graphicsPolicy(graphics.capabilities, graphics.preferences).simple;
   const [panel, setPanel] = useState<PanelId | null>(null),
     [sheetHeight, setSheetHeight] = useState(60),
     [settingsOpen, setSettingsOpen] = useState(false);
@@ -128,6 +137,8 @@ export function HudShell({
   const [unread, setUnread] = useState(0),
     [arrivalError, setArrivalError] = useState("");
   const [growth, setGrowth] = useState<GrowthStatus | null>(null);
+  const [honeyramView, setHoneyramView] = useState<HoneyramView>("profile");
+  const [honeyramVisit, setHoneyramVisit] = useState(0);
   const previousLevel = useRef<number | null>(null);
   const compact = useSyncExternalStore(
     subscribeViewport,
@@ -213,6 +224,30 @@ export function HudShell({
           : null);
     setPanel(id);
   }, []);
+  useEffect(
+    () =>
+      subscribeNpcUiActions((route) => {
+        setSettingsOpen(false);
+        if (route.type === "inquiry") {
+          setInquiryDraft(route.draft);
+          setDraftId((n) => n + 1);
+          openPanel("inquiries");
+        } else if (route.type === "honeyram") {
+          setHoneyramMode(route.mode);
+          setHoneyramView(route.view);
+          setHoneyramVisit((n) => n + 1);
+          openPanel("honeyram");
+        } else {
+          setTrainerId(route.npcId);
+          openPanel("trainer");
+          if (route.type === "classReminder")
+            setNotice(
+              "3분 호흡 클래스는 매시 정각과 30분에 시작해요. 요가 Zone에서 참여할 수 있어요.",
+            );
+        }
+      }),
+    [openPanel],
+  );
   useEffect(() => {
     function keydown(event: KeyboardEvent) {
       if (
@@ -268,6 +303,8 @@ export function HudShell({
   }
   function openHoneyram(mode: "ai_honeyram" | "ai_honeyram_holo") {
     setHoneyramMode(mode);
+    setHoneyramView("profile");
+    setHoneyramVisit((n) => n + 1);
     openPanel("honeyram");
   }
   const actions: HudWorldActions = {
@@ -321,8 +358,10 @@ export function HudShell({
     if (panel === "honeyram")
       return (
         <HoneyramPanel
+          key={honeyramVisit}
           api={api}
           mode={honeyramMode}
+          initialView={honeyramView}
           onNavigateToEquipment={navigate}
           onRequestTrainer={requestTrainer}
         />
@@ -343,13 +382,21 @@ export function HudShell({
         <section className="mt-5 grid gap-4">
           <div className="rounded-2xl border border-white/15 bg-white/5 p-4">
             <p className="text-xs text-[var(--mg-muted)]">
-              담당자 프로필 연결 전 · 문의 체험
+              {trainerId === "trainer_yoga"
+                ? "헐크호건 · 요가·명상"
+                : trainerId === "trainer_lower"
+                  ? "하체 트레이너"
+                  : trainerId === "trainer_upper"
+                    ? "상체 트레이너"
+                    : "프리웨이트 트레이너"}
             </p>
             <h3 className="mt-2 text-xl font-semibold">
               편하게 질문해 주세요.
             </h3>
             <p className="mt-2 text-sm text-[var(--mg-muted)]">
-              실제 담당자에게 전달되지 않는 로컬 체험이에요.
+              {api.demo
+                ? "실제 담당자에게 전달되지 않는 로컬 체험이에요."
+                : "담당자에게 질문을 남기고 내 문의에서 답변을 확인해 주세요."}
             </p>
           </div>
           {(
@@ -372,7 +419,7 @@ export function HudShell({
               className="rounded-2xl bg-[var(--mg-violet)]/20 p-4 text-sm"
               role="status"
             >
-              체험 답변이 도착했어요! 내 문의에서 PIN으로 확인해 주세요.
+              답변이 도착했어요! 내 문의에서 PIN으로 확인해 주세요.
             </p>
           )}
         </section>
@@ -402,8 +449,9 @@ export function HudShell({
         <details className="mg-hud-help">
           <summary>체험 공간 안내</summary>
           <p className="mt-3 text-sm leading-relaxed text-[var(--mg-muted)]">
-            이 브라우저에서 가입·출석·기록·문의 흐름을 체험해요. 실제 상담
-            전달과 가상 공간 이동은 연결 전이에요.
+            {api.demo
+              ? "이 브라우저에서 가입·출석·기록·문의 흐름을 체험해요. 실제 상담 전달은 연결 전이에요."
+              : "출석·식단·운동 기록을 모으고, 담당자에게 문의를 남길 수 있어요. 답변은 내 문의에서 PIN으로 확인해 주세요."}
           </p>
         </details>
         <Button variant="ghost" onClick={onLogout}>
@@ -420,17 +468,19 @@ export function HudShell({
     >
       <h1 className="sr-only">MIND GYM 가상 헬스장 미리보기</h1>
       <div className="mg-hud-world">
-        {WorldContent ? (
-          <WorldContent {...actions} />
-        ) : (
-          (children ?? (
-            <div className="mg-hud-world-placeholder">
-              <div className="mg-hud-room-floor" />
-              <div className="mg-hud-room-wall" />
-              <p>나만의 속도로, MIND GYM</p>
-            </div>
-          ))
-        )}
+        <GraphicsBoundary onOpenGuide={() => openPanel("menu")}>
+          {WorldContent ? (
+            <WorldContent {...actions} />
+          ) : (
+            (children ?? (
+              <div className="mg-hud-world-placeholder">
+                <div className="mg-hud-room-floor" />
+                <div className="mg-hud-room-wall" />
+                <p>나만의 속도로, MIND GYM</p>
+              </div>
+            ))
+          )}
+        </GraphicsBoundary>
       </div>
       <header className="mg-hud-top">
         <div className="mg-pill mg-glass mg-hud-instance">
@@ -511,18 +561,22 @@ export function HudShell({
           </button>
         ))}
       </nav>
-      <div className="mg-hud-reticle" aria-hidden />
-      <button
-        ref={hintTrigger}
-        className="mg-hud-hint mg-pill mg-glass"
-        type="button"
-        onClick={(event) => openPanel("menu", event.currentTarget)}
-      >
-        <span className="mg-hud-key" aria-hidden>
-          E
-        </span>{" "}
-        공간 안내 보기
-      </button>
+      {spatialControls && (
+        <>
+          <div className="mg-hud-reticle" aria-hidden />
+          <button
+            ref={hintTrigger}
+            className="mg-hud-hint mg-pill mg-glass"
+            type="button"
+            onClick={(event) => openPanel("menu", event.currentTarget)}
+          >
+            <span className="mg-hud-key" aria-hidden>
+              E
+            </span>{" "}
+            공간 안내 보기
+          </button>
+        </>
+      )}
       <aside className="mg-hud-context mg-glass" aria-label="주변 공간 안내">
         <p>인포데스크 · 체험</p>
         <h2>어디부터 둘러볼까요?</h2>
@@ -617,8 +671,9 @@ export function HudShell({
               if (!settingsOpen)
                 (returnFocus.current?.isConnected
                   ? returnFocus.current
-                  : hintTrigger.current
+                  : (hintTrigger.current ?? settingsTrigger.current)
                 )?.focus();
+              returnFocus.current = null;
             }}
             onInteractOutside={(event) => {
               if (!compact) event.preventDefault();
@@ -634,7 +689,9 @@ export function HudShell({
               </Dialog.Close>
             </div>
             <Dialog.Description className="mg-hud-demo-note">
-              로컬 체험 · 기록과 문의는 이 브라우저에만 저장돼요.
+              {api.demo
+                ? "로컬 체험 · 기록과 문의는 이 브라우저에만 저장돼요."
+                : "내 계정의 기록과 문의를 확인해요."}
             </Dialog.Description>
             <div
               className="mg-hud-sheet-sizes"

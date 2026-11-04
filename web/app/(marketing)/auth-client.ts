@@ -7,6 +7,14 @@ import {
 } from "@/lib/client-api";
 export { validateCredentials } from "@/lib/client-api";
 export type { Credentials, Gender, Visitor } from "@/lib/client-api";
+export type RecoveryInput = {
+  nickname: string;
+  recoveryCode: string;
+  password: string;
+};
+export interface RecoverableApi extends ClientApi {
+  recover?: (input: RecoveryInput) => Promise<void>;
+}
 
 /** T01b compatibility adapter; all auth behavior now belongs to ClientApi. */
 export interface AuthClient {
@@ -14,11 +22,14 @@ export interface AuthClient {
   signUp(input: SignupInput): Promise<Visitor>;
   signIn(input: Credentials): Promise<Visitor>;
   signOut(): Promise<void>;
+  recover?: (input: RecoveryInput) => Promise<void>;
 }
-export class MockAuthClient implements AuthClient {
+export class ApiAuthClient implements AuthClient {
   readonly api: ClientApi;
-  constructor(storage: Pick<Storage, "getItem" | "setItem">) {
-    this.api = createMockClientApi({ storage });
+  readonly recover?: (input: RecoveryInput) => Promise<void>;
+  constructor(api: RecoverableApi) {
+    this.api = api;
+    this.recover = api.recover?.bind(api);
   }
   signUp(input: SignupInput) {
     return this.api.auth.signup(input);
@@ -28,5 +39,10 @@ export class MockAuthClient implements AuthClient {
   }
   signOut() {
     return this.api.auth.logout();
+  }
+}
+export class MockAuthClient extends ApiAuthClient {
+  constructor(storage: Pick<Storage, "getItem" | "setItem">) {
+    super(createMockClientApi({ storage }));
   }
 }

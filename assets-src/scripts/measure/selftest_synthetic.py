@@ -28,13 +28,13 @@ import measure_body as MB  # noqa: E402
 import mgqa_common as C  # noqa: E402
 
 COMPARE_KEYS = ["stature", "shoulder_width", "waist_width", "hip_width", "thigh_width", "calf_width",
-                "neck_width", "chest_depth", "crotch_above_floor", "forearm_circumference"]
+                "neck_width", "neck_min_width", "chest_depth", "crotch_above_floor", "forearm_circumference"]
 
 
 def extract(report: dict) -> dict:
     out = {"stature": report["stature_m"]}
-    for k in ("shoulder_width", "waist_width", "hip_width", "thigh_width", "calf_width", "neck_width", "chest_depth",
-              "forearm_circumference"):
+    for k in ("shoulder_width", "waist_width", "hip_width", "thigh_width", "calf_width", "neck_width", "neck_min_width",
+              "chest_depth", "forearm_circumference"):
         out[k] = report["measurements"].get(k, {}).get("value_m")
     out["crotch_above_floor"] = report["landmarks"]["crotch"]["z"] - report["z_floor"]
     return out
@@ -132,6 +132,41 @@ def run_numpy_cases(tol: float, step: float) -> list:
     rep = MB.measure_mesh(v2, t2, bones=None, step=step)
     rep["elapsed_s"] = time.time() - t0
     results.append(compare("A2 numpy/proportions 키 1.62", rep, spec2["truth"], tol, expect_forearm=False))
+    # E(C03b): 허벅지 맞닿음 — 다리 간격을 줄여 허벅지 플래토(반폭 0.09)가 1 cm 겹치는 바디.
+    #   가랑이가 무릎 쪽으로 내려가지 않고(중심선 두께 조건 + 본 타당 범위), 한쪽 허벅지 폭은 중심선 기준 반폭(leg_x+0.09)
+    spec3 = bm.synthetic_body_spec(1.80, leg_x=0.087)
+    v3, t3 = bm.build_synthetic_body(spec3, segments=96)
+    for label, bones in (("E numpy/thigh-touch bones(허벅지 맞닿음, 본)", bones_from_spec(spec3)),
+                         ("E2 numpy/thigh-touch proportions(허벅지 맞닿음, 폴백)", None)):
+        t0 = time.time()
+        rep = MB.measure_mesh(v3, t3, bones=bones, step=step)
+        rep["elapsed_s"] = time.time() - t0
+        res = compare(label, rep, spec3["truth"], tol, expect_forearm=bones is not None)
+        tw = rep["measurements"]["thigh_width"]
+        res["thigh_merged"] = bool(tw.get("merged"))
+        res["crotch"] = rep["landmarks"]["crotch"]
+        if not tw.get("merged"):
+            res["pass"] = False
+            res["warnings"] = list(res["warnings"]) + ["허벅지 맞닿음 사례인데 merged 플래그가 없음"]
+        if not str(rep["landmarks"]["crotch"]["source"]).startswith("geometry"):
+            res["pass"] = False
+            res["warnings"] = list(res["warnings"]) + [f"가랑이가 기하 탐지로 잡히지 않음: {rep['landmarks']['crotch']['source']}"]
+        results.append(res)
+    # E3(C03b/D11): 가랑이 폴백 — 골반 바닥을 고관절 바로 아래(−0.03)로 올려 탐지 띠(고관절 −0.05~−0.15) 안에 중앙 성분이 없게 하면
+    #   고관절 − 0.09 폴백이 쓰이고 crotch_fallback 경고가 나며, 허벅지 플래토는 여전히 창 안에서 잡힌다
+    spec4 = bm.synthetic_body_spec(1.80, leg_x=0.087, torso_bottom=0.924)
+    v4, t4 = bm.build_synthetic_body(spec4, segments=96)
+    t0 = time.time()
+    rep = MB.measure_mesh(v4, t4, bones=bones_from_spec(spec4), step=step)
+    rep["elapsed_s"] = time.time() - t0
+    truth3 = dict(spec4["truth"])
+    truth3["crotch_z"] = 0.954 - MB.CROTCH_FALLBACK_BELOW_HIP   # 폴백 = 고관절 − 0.09
+    res = compare("E3 numpy/crotch-fallback(띠 안에 가랑이 없음 → 고관절−0.09 = 0.864)", rep, truth3, tol, expect_forearm=True)
+    res["crotch"] = rep["landmarks"]["crotch"]
+    if "crotch_fallback" not in " ".join(rep["warnings"]):
+        res["pass"] = False
+        res["warnings"] = list(res["warnings"]) + ["crotch_fallback 경고가 없음"]
+    results.append(res)
     return results
 
 

@@ -10,12 +10,15 @@ const tips = [
   "쉬는 동안 기구를 같이 써도 되는지 먼저 물어보세요.",
 ];
 
-export function LoadingScreen({ progress }: { progress: number }) {
+export function LoadingScreen({ progress }: { progress?: number }) {
   const [tipIndex, setTipIndex] = useState(0);
   const [paused, setPaused] = useState(false);
-  const percent = Number.isFinite(progress)
-    ? Math.max(0, Math.min(100, Math.round(progress)))
-    : 0;
+  const percent =
+    progress === undefined
+      ? undefined
+      : Number.isFinite(progress)
+        ? Math.max(0, Math.min(100, Math.round(progress)))
+        : 0;
 
   useEffect(() => {
     if (paused) return;
@@ -41,7 +44,9 @@ export function LoadingScreen({ progress }: { progress: number }) {
           </Dialog.Description>
           <div className="mg-loading-progress">
             <progress aria-label="입장 준비 진행률" value={percent} max={100} />
-            <span>{percent}%</span>
+            <span>
+              {percent === undefined ? "입장 준비 중" : `${percent}%`}
+            </span>
           </div>
           <div className="mg-loading-tip">
             <p>함께 쓰는 공간의 작은 약속</p>

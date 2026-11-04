@@ -1,7 +1,7 @@
 {
   "tool": "selftest_synthetic.py",
   "toolkit_version": "0.2.0",
-  "timestamp": "2026-11-04T12:55:24+0900",
+  "timestamp": "2026-11-04T14:08:34+0900",
   "env": "python 3.14.5",
   "numpy": "2.5.2",
   "tol_pct": 2.0,
@@ -62,6 +62,13 @@
           "status": "PASS"
         },
         {
+          "metric": "neck_min_width",
+          "truth": 0.14,
+          "measured": 0.14,
+          "err_pct": 0.0,
+          "status": "PASS"
+        },
+        {
           "metric": "chest_depth",
           "truth": 0.25,
           "measured": 0.25,
@@ -70,9 +77,9 @@
         },
         {
           "metric": "crotch_above_floor",
-          "truth": 0.8,
-          "measured": 0.80022,
-          "err_pct": 0.027499999999999747,
+          "truth": 0.86,
+          "measured": 0.8602200000000001,
+          "err_pct": 0.025581395348849886,
           "status": "PASS"
         },
         {
@@ -86,7 +93,7 @@
       "landmark_method": "proportions",
       "warnings": [],
       "n_tris": 18432,
-      "elapsed_s": 4.475110769271851
+      "elapsed_s": 2.9036736488342285
     },
     {
       "case": "B numpy/bones(Mixamo 본 랜드마크)",
@@ -142,6 +149,13 @@
           "status": "PASS"
         },
         {
+          "metric": "neck_min_width",
+          "truth": 0.14,
+          "measured": 0.14,
+          "err_pct": 0.0,
+          "status": "PASS"
+        },
+        {
           "metric": "chest_depth",
           "truth": 0.25,
           "measured": 0.25,
@@ -150,9 +164,9 @@
         },
         {
           "metric": "crotch_above_floor",
-          "truth": 0.8,
-          "measured": 0.80022,
-          "err_pct": 0.027499999999999747,
+          "truth": 0.86,
+          "measured": 0.86022,
+          "err_pct": 0.025581395348836973,
           "status": "PASS"
         },
         {
@@ -166,7 +180,7 @@
       "landmark_method": "bones",
       "warnings": [],
       "n_tris": 18432,
-      "elapsed_s": 3.784451484680176
+      "elapsed_s": 2.8640739917755127
     },
     {
       "case": "A3 numpy/split-vertices(삼각형별 정점 복제 → 용접)",
@@ -222,6 +236,13 @@
           "status": "PASS"
         },
         {
+          "metric": "neck_min_width",
+          "truth": 0.14,
+          "measured": 0.14,
+          "err_pct": 0.0,
+          "status": "PASS"
+        },
+        {
           "metric": "chest_depth",
           "truth": 0.25,
           "measured": 0.25,
@@ -230,9 +251,9 @@
         },
         {
           "metric": "crotch_above_floor",
-          "truth": 0.8,
-          "measured": 0.80022,
-          "err_pct": 0.027499999999999747,
+          "truth": 0.86,
+          "measured": 0.86022,
+          "err_pct": 0.025581395348836973,
           "status": "PASS"
         },
         {
@@ -246,8 +267,39 @@
       "landmark_method": "bones",
       "warnings": [],
       "n_tris": 18432,
-      "elapsed_s": 3.827735662460327,
+      "elapsed_s": 3.464062452316284,
       "n_verts_raw": 55296
+    },
+    {
+      "case": "A4 numpy/volume(닫힌 구 r=0.25, 128x64)",
+      "pass": true,
+      "landmark_method": "n/a",
+      "n_tris": 16128,
+      "elapsed_s": null,
+      "warnings": [],
+      "rows": [
+        {
+          "metric": "volume_m3",
+          "truth": 0.06544984694978735,
+          "measured": 0.06538416299479897,
+          "err_pct": -0.10035769073496724,
+          "status": "PASS"
+        },
+        {
+          "metric": "watertight",
+          "truth": 1.0,
+          "measured": 1.0,
+          "err_pct": 0.0,
+          "status": "PASS"
+        },
+        {
+          "metric": "n_islands",
+          "truth": 1.0,
+          "measured": 1.0,
+          "err_pct": 0.0,
+          "status": "PASS"
+        }
+      ]
     },
     {
       "case": "A2 numpy/proportions 키 1.62",
@@ -303,6 +355,13 @@
           "status": "PASS"
         },
         {
+          "metric": "neck_min_width",
+          "truth": 0.12600000000000003,
+          "measured": 0.12600000000000003,
+          "err_pct": 0.0,
+          "status": "PASS"
+        },
+        {
           "metric": "chest_depth",
           "truth": 0.225,
           "measured": 0.225,
@@ -311,9 +370,9 @@
         },
         {
           "metric": "crotch_above_floor",
-          "truth": 0.7200000000000001,
-          "measured": 0.72022,
-          "err_pct": 0.030555555555539852,
+          "truth": 0.774,
+          "measured": 0.7748200000000001,
+          "err_pct": 0.10594315245478592,
           "status": "PASS"
         },
         {
@@ -327,7 +386,327 @@
       "landmark_method": "proportions",
       "warnings": [],
       "n_tris": 18432,
-      "elapsed_s": 2.5519590377807617
+      "elapsed_s": 2.636934995651245
+    },
+    {
+      "case": "E numpy/thigh-touch bones(허벅지 맞닿음, 본)",
+      "pass": true,
+      "rows": [
+        {
+          "metric": "stature",
+          "truth": 1.8,
+          "measured": 1.8,
+          "err_pct": 0.0,
+          "status": "PASS"
+        },
+        {
+          "metric": "shoulder_width",
+          "truth": 0.5,
+          "measured": 0.5,
+          "err_pct": 0.0,
+          "status": "PASS"
+        },
+        {
+          "metric": "waist_width",
+          "truth": 0.29,
+          "measured": 0.29,
+          "err_pct": 0.0,
+          "status": "PASS"
+        },
+        {
+          "metric": "hip_width",
+          "truth": 0.39,
+          "measured": 0.39,
+          "err_pct": 0.0,
+          "status": "PASS"
+        },
+        {
+          "metric": "thigh_width",
+          "truth": 0.177,
+          "measured": 0.177,
+          "err_pct": 0.0,
+          "status": "PASS"
+        },
+        {
+          "metric": "calf_width",
+          "truth": 0.13,
+          "measured": 0.13,
+          "err_pct": 0.0,
+          "status": "PASS"
+        },
+        {
+          "metric": "neck_width",
+          "truth": 0.14,
+          "measured": 0.14,
+          "err_pct": 0.0,
+          "status": "PASS"
+        },
+        {
+          "metric": "neck_min_width",
+          "truth": 0.14,
+          "measured": 0.14,
+          "err_pct": 0.0,
+          "status": "PASS"
+        },
+        {
+          "metric": "chest_depth",
+          "truth": 0.25,
+          "measured": 0.25,
+          "err_pct": 0.0,
+          "status": "PASS"
+        },
+        {
+          "metric": "crotch_above_floor",
+          "truth": 0.86,
+          "measured": 0.86022,
+          "err_pct": 0.025581395348836973,
+          "status": "PASS"
+        },
+        {
+          "metric": "forearm_circumference",
+          "truth": 0.25132741228718347,
+          "measured": 0.25128255607124084,
+          "err_pct": -0.017847721239169473,
+          "status": "PASS"
+        }
+      ],
+      "landmark_method": "bones",
+      "warnings": [
+        "thigh_width: 창 안에서 좌우가 한 성분(허벅지 맞닿음) → 중심선 기준 한쪽 폭 0.1770 사용"
+      ],
+      "n_tris": 18432,
+      "elapsed_s": 2.9992544651031494,
+      "thigh_merged": true,
+      "crotch": {
+        "geometry_z": 0.86022,
+        "valid_range": [
+          0.8039999999999999,
+          0.9039999999999999
+        ],
+        "estimate_z": 0.864,
+        "hip_joint_z": 0.954,
+        "fallback_below_hip": 0.09,
+        "chord": {
+          "min_chord_ratio": 0.35,
+          "rejected_merged_levels": 2,
+          "chord_ratio_at_crotch": 1.0
+        },
+        "z": 0.86022,
+        "source": "geometry:lowest z in band hip_joint-[0.15,0.05] with central component (chord>=0.35x depth) [bones hip_joint]"
+      }
+    },
+    {
+      "case": "E2 numpy/thigh-touch proportions(허벅지 맞닿음, 폴백)",
+      "pass": true,
+      "rows": [
+        {
+          "metric": "stature",
+          "truth": 1.8,
+          "measured": 1.8,
+          "err_pct": 0.0,
+          "status": "PASS"
+        },
+        {
+          "metric": "shoulder_width",
+          "truth": 0.5,
+          "measured": 0.5,
+          "err_pct": 0.0,
+          "status": "PASS"
+        },
+        {
+          "metric": "waist_width",
+          "truth": 0.29,
+          "measured": 0.29,
+          "err_pct": 0.0,
+          "status": "PASS"
+        },
+        {
+          "metric": "hip_width",
+          "truth": 0.39,
+          "measured": 0.39,
+          "err_pct": 0.0,
+          "status": "PASS"
+        },
+        {
+          "metric": "thigh_width",
+          "truth": 0.177,
+          "measured": 0.177,
+          "err_pct": 0.0,
+          "status": "PASS"
+        },
+        {
+          "metric": "calf_width",
+          "truth": 0.13,
+          "measured": 0.13,
+          "err_pct": 0.0,
+          "status": "PASS"
+        },
+        {
+          "metric": "neck_width",
+          "truth": 0.14,
+          "measured": 0.14,
+          "err_pct": 0.0,
+          "status": "PASS"
+        },
+        {
+          "metric": "neck_min_width",
+          "truth": 0.14,
+          "measured": 0.14,
+          "err_pct": 0.0,
+          "status": "PASS"
+        },
+        {
+          "metric": "chest_depth",
+          "truth": 0.25,
+          "measured": 0.25,
+          "err_pct": 0.0,
+          "status": "PASS"
+        },
+        {
+          "metric": "crotch_above_floor",
+          "truth": 0.86,
+          "measured": 0.8602200000000001,
+          "err_pct": 0.025581395348849886,
+          "status": "PASS"
+        },
+        {
+          "metric": "forearm_circumference",
+          "truth": 0.25132741228718347,
+          "measured": null,
+          "err_pct": null,
+          "status": "n/a (본 없음)"
+        }
+      ],
+      "landmark_method": "proportions",
+      "warnings": [
+        "thigh_width: 창 안에서 좌우가 한 성분(허벅지 맞닿음) → 중심선 기준 한쪽 폭 0.1770 사용"
+      ],
+      "n_tris": 18432,
+      "elapsed_s": 1.6704421043395996,
+      "thigh_merged": true,
+      "crotch": {
+        "geometry_z": 0.8602200000000001,
+        "valid_range": [
+          0.804,
+          0.904
+        ],
+        "estimate_z": 0.8640000000000001,
+        "hip_joint_z": 0.9540000000000001,
+        "fallback_below_hip": 0.09,
+        "chord": {
+          "min_chord_ratio": 0.35,
+          "rejected_merged_levels": 2,
+          "chord_ratio_at_crotch": 1.0
+        },
+        "z": 0.8602200000000001,
+        "source": "geometry:lowest z in band hip_joint-[0.15,0.05] with central component (chord>=0.35x depth) [ratio hip_joint]"
+      }
+    },
+    {
+      "case": "E3 numpy/crotch-fallback(띠 안에 가랑이 없음 → 고관절−0.09 = 0.864)",
+      "pass": true,
+      "rows": [
+        {
+          "metric": "stature",
+          "truth": 1.8,
+          "measured": 1.8,
+          "err_pct": 0.0,
+          "status": "PASS"
+        },
+        {
+          "metric": "shoulder_width",
+          "truth": 0.5,
+          "measured": 0.5,
+          "err_pct": 0.0,
+          "status": "PASS"
+        },
+        {
+          "metric": "waist_width",
+          "truth": 0.29,
+          "measured": 0.29,
+          "err_pct": 0.0,
+          "status": "PASS"
+        },
+        {
+          "metric": "hip_width",
+          "truth": 0.39,
+          "measured": 0.39,
+          "err_pct": 0.0,
+          "status": "PASS"
+        },
+        {
+          "metric": "thigh_width",
+          "truth": 0.177,
+          "measured": 0.177,
+          "err_pct": 0.0,
+          "status": "PASS"
+        },
+        {
+          "metric": "calf_width",
+          "truth": 0.13,
+          "measured": 0.13,
+          "err_pct": 0.0,
+          "status": "PASS"
+        },
+        {
+          "metric": "neck_width",
+          "truth": 0.14,
+          "measured": 0.14,
+          "err_pct": 0.0,
+          "status": "PASS"
+        },
+        {
+          "metric": "neck_min_width",
+          "truth": 0.14,
+          "measured": 0.14,
+          "err_pct": 0.0,
+          "status": "PASS"
+        },
+        {
+          "metric": "chest_depth",
+          "truth": 0.25,
+          "measured": 0.25,
+          "err_pct": 0.0,
+          "status": "PASS"
+        },
+        {
+          "metric": "crotch_above_floor",
+          "truth": 0.864,
+          "measured": 0.864,
+          "err_pct": 0.0,
+          "status": "PASS"
+        },
+        {
+          "metric": "forearm_circumference",
+          "truth": 0.25132741228718347,
+          "measured": 0.25128255607124084,
+          "err_pct": -0.017847721239169473,
+          "status": "PASS"
+        }
+      ],
+      "landmark_method": "bones",
+      "warnings": [
+        "crotch_fallback: 고관절 아래 0.05~0.15 m 띠 [0.804, 0.904] 에서 기하 가랑이를 찾지 못함 → 고관절 0.954 − 0.09 = 0.864 사용",
+        "thigh_width: 창 안에서 좌우가 한 성분(허벅지 맞닿음) → 중심선 기준 한쪽 폭 0.1770 사용"
+      ],
+      "n_tris": 18432,
+      "elapsed_s": 1.6177630424499512,
+      "crotch": {
+        "geometry_z": null,
+        "valid_range": [
+          0.8039999999999999,
+          0.9039999999999999
+        ],
+        "estimate_z": 0.864,
+        "hip_joint_z": 0.954,
+        "fallback_below_hip": 0.09,
+        "chord": {
+          "min_chord_ratio": 0.35,
+          "rejected_merged_levels": 10
+        },
+        "z": 0.864,
+        "source": "bones:hip_joint-0.09 (geometry=none)"
+      }
     }
   ]
 }

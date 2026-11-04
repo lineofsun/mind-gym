@@ -1,0 +1,132 @@
+{
+  "rows": [
+    {
+      "character": "trainer_free CP1 (free-d8-mass)",
+      "version": "이전",
+      "file": "before_measure-cp1.json",
+      "tool_version": "0.2.0",
+      "crotch": 0.6576656307507306,
+      "thigh": 0.15655066891837408,
+      "thigh_z": 0.5776656307507306,
+      "calf": 0.1749304796935498,
+      "calf_z": 0.3423536529541016,
+      "hip": 0.3451943363019151,
+      "waist": 0.29331970109164984,
+      "shoulder": 0.6389257477823362,
+      "neck": 0.36577081623452024,
+      "neck_min": null,
+      "shoulder_to_waist": 2.1782571896958918,
+      "shoulder_to_hip": 1.850916079988974,
+      "thigh_to_waist": 0.5337202660978394,
+      "calf_to_thigh": 1.1174048689933034,
+      "warnings": [],
+      "crotch_info": {
+        "z": 0.6576656307507306,
+        "source": "geometry:lowest z with central component"
+      }
+    },
+    {
+      "character": "trainer_free CP1 (free-d8-mass)",
+      "version": "이후",
+      "file": "after_measure-cp1.json",
+      "tool_version": "0.3.0",
+      "crotch": 0.858193325252533,
+      "thigh": 0.22308266132980126,
+      "thigh_z": 0.738193325252533,
+      "calf": 0.1749304796935498,
+      "calf_z": 0.3423536529541016,
+      "hip": 0.3451943363019151,
+      "waist": 0.29331970109164984,
+      "shoulder": 0.6389257477823362,
+      "neck": 0.36577081623452024,
+      "neck_min": 0.13695717549666453,
+      "shoulder_to_waist": 2.1782571896958918,
+      "shoulder_to_hip": 1.850916079988974,
+      "thigh_to_waist": 0.7605444179151727,
+      "calf_to_thigh": 0.7841509449940434,
+      "warnings": [
+        "thigh_width: 창 안에서 좌우가 한 성분(허벅지 맞닿음) → 중심선 기준 한쪽 폭 0.2231 사용"
+      ],
+      "crotch_info": {
+        "geometry_z": 0.858193325252533,
+        "valid_range": [
+          0.7829733252525329,
+          0.8829733252525329
+        ],
+        "estimate_z": 0.842973325252533,
+        "hip_joint_z": 0.932973325252533,
+        "fallback_below_hip": 0.09,
+        "chord": {
+          "min_chord_ratio": 0.35,
+          "rejected_merged_levels": 4,
+          "chord_ratio_at_crotch": 0.3694266099447333
+        },
+        "z": 0.858193325252533,
+        "source": "geometry:lowest z in band hip_joint-[0.15,0.05] with central component (chord>=0.35x depth) [bones hip_joint]"
+      }
+    },
+    {
+      "character": "visitor_male Lv1",
+      "version": "이전",
+      "file": "before_measure-lv1.json",
+      "tool_version": "0.2.0",
+      "crotch": 0.8272200129604669,
+      "thigh": 0.17463426027588602,
+      "thigh_z": 0.7472200129604669,
+      "calf": 0.12705097315559927,
+      "calf_z": 0.3490497796535492,
+      "hip": 0.3490590496422627,
+      "waist": 0.2960008513970211,
+      "shoulder": 0.5296682430299815,
+      "neck": 0.14737670280599058,
+      "neck_min": null,
+      "shoulder_to_waist": 1.7894145929990795,
+      "shoulder_to_hip": 1.517417306821921,
+      "thigh_to_waist": 0.589978912059452,
+      "calf_to_thigh": 0.7275260476087854,
+      "warnings": [],
+      "crotch_info": {
+        "z": 0.8272200129604669,
+        "source": "geometry:lowest z with central component"
+      }
+    },
+    {
+      "character": "visitor_male Lv1",
+      "version": "이후",
+      "file": "after_measure-lv1.json",
+      "tool_version": "0.3.0",
+      "crotch": 0.8328795678329468,
+      "thigh": 0.1750949840383981,
+      "thigh_z": 0.7528795678329467,
+      "calf": 0.12705097315559927,
+      "calf_z": 0.3490497796535492,
+      "hip": 0.3490590496422627,
+      "waist": 0.2960008513970211,
+      "shoulder": 0.5296682430299815,
+      "neck": 0.14737670280599058,
+      "neck_min": 0.11515808950419681,
+      "shoulder_to_waist": 1.7894145929990795,
+      "shoulder_to_hip": 1.517417306821921,
+      "thigh_to_waist": 0.5915354067801178,
+      "calf_to_thigh": 0.725611723564492,
+      "warnings": [],
+      "crotch_info": {
+        "geometry_z": 0.8328795678329468,
+        "valid_range": [
+          0.7686595678329468,
+          0.8686595678329467
+        ],
+        "estimate_z": 0.8286595678329468,
+        "hip_joint_z": 0.9186595678329468,
+        "fallback_below_hip": 0.09,
+        "chord": {
+          "min_chord_ratio": 0.35,
+          "rejected_merged_levels": 1,
+          "chord_ratio_at_crotch": 0.3842551316527978
+        },
+        "z": 0.8328795678329468,
+        "source": "geometry:lowest z in band hip_joint-[0.15,0.05] with central component (chord>=0.35x depth) [bones hip_joint]"
+      }
+    }
+  ]
+}
