@@ -16,7 +16,7 @@
 ## characters/ (원본: `02.캐릭터 구상/`, .jfif → .jpg)
 체형·근육량·분위기 참고용. 복제·image-to-image 입력 금지(마스터 §5.0).
 
-| 사본 | 원본 | 매핑(추정, 사용자 확인 필요) |
+| 사본 | 원본 | 매핑(확정 — Fable 결정, `docs/decisions/ADR-002-character-refs-cardio-npc-3d-path.md`) |
 |---|---|---|
 | `characters/char-ref-3.jpg` | `images (3).jfif` | 하체 트레이너 |
 | `characters/char-ref-4.jpg` | `images (4).jfif` | 상체 트레이너 |
