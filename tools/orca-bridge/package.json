@@ -1,0 +1,19 @@
+{
+  "name": "mind-gym-orca-bridge",
+  "version": "0.1.0",
+  "private": true,
+  "description": "하니램봇 bot_jobs 대기열을 Orca 작업자(agy → Codex → Claude)에게 연결하는 브리지 (T11)",
+  "type": "module",
+  "engines": {
+    "node": ">=24 <25"
+  },
+  "scripts": {
+    "start": "node src/main.ts",
+    "start:once": "node src/main.ts --once",
+    "mock:server": "node mock/server.ts --port 8787 --seed",
+    "test": "node --test \"test/**/*.test.ts\"",
+    "e2e:mock": "node scripts/e2e-mock.ts",
+    "smoke:orca": "node scripts/orca-smoke.ts",
+    "typecheck": "node ../../web/node_modules/typescript/bin/tsc -p tsconfig.json"
+  }
+}
