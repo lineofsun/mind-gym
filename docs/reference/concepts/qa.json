@@ -2,7 +2,31 @@
   "taskId": "task_aff2bc623b03",
   "dispatchId": "ctx_9bee60e53db2",
   "generationTool": "image_gen (built-in)",
-  "inputReferenceImages": [],
+  "inputReferenceImages": [
+    "assets-src/characters/trainer_upper/concept/concept-sheet-v1-stringer.png",
+    "assets-src/characters/ai_honeyram/concept/concept-sheet-v1-original.png",
+    "assets-src/characters/trainer_lower/concept/concept-sheet-v1-curly.png"
+  ],
+  "inputReferenceImagePolicy": "최초 7종은 텍스트만 생성. 사용자 직접 수정 3종은 자체 생성 시트만 편집 대상으로 사용; 저작권 레퍼런스·실존 인물 사진 입력 없음.",
+  "revision": {
+    "authority": "direct-user-request",
+    "date": "2026-11-04",
+    "changes": [
+      {
+        "characterId": "trainer_upper",
+        "description": "검정 스트링어를 흰색 긴팔 컴프레션으로 변경"
+      },
+      {
+        "characterId": "ai_honeyram",
+        "description": "더 넓은 어깨와 흉곽, 굴곡이 줄어든 허리·골반의 듬직한 남성형 로봇"
+      },
+      {
+        "characterId": "trainer_lower",
+        "description": "하체 볼륨 소폭 축소, 짧은 숏컷과 굵은 눈썹·선명한 턱선의 남성적인 얼굴"
+      }
+    ],
+    "originalDispatchAlreadySettled": true
+  },
   "conceptSets": 7,
   "npcSilhouettes": 5,
   "assembly": "원본 생성 시트 정면 추출, 등방 확대·축소, 배열, 외곽 마스크",
@@ -29,23 +53,22 @@
       ],
       "frontSize": [
         406,
-        881
+        880
       ],
-      "bodyPixelHeight": 865,
+      "bodyPixelHeight": 864,
       "contentBoundsWithinCrop": [
         14,
-        10,
+        12,
         404,
-        875
-      ],
-      "silhouetteAreaPixels": 150006,
-      "silhouetteAreaPerHeightSquared": 0.20048,
-      "excludedBaselineRows": [
-        875,
         876
       ],
-      "conceptSha256": "008aee7ff6cee3a92bf23b9aab600e9533dded5fb3b7eceb891f09c680103426",
-      "frontSha256": "6cf1daf5b5f5b09c231c524b0b7bd4a47f17cd8ef8c306e4685259b0a1a94c43",
+      "silhouetteAreaPixels": 144864,
+      "silhouetteAreaPerHeightSquared": 0.19406,
+      "excludedBaselineRows": [
+        876
+      ],
+      "conceptSha256": "d29ec768f501e1de94ba88dc95cdf013bc58a278584c0a5da7dd904b4ee877ad",
+      "frontSha256": "cbab457ce56512a487fb7c04e04a0c998f41a25a9fcaefbdbfe321c278866c89",
       "aspectRatioPreserved": true,
       "bodyRatiosMeasured": false
     },
@@ -62,21 +85,21 @@
         941
       ],
       "frontSize": [
-        407,
-        879
+        408,
+        880
       ],
-      "bodyPixelHeight": 863,
+      "bodyPixelHeight": 864,
       "contentBoundsWithinCrop": [
-        12,
+        11,
         4,
         403,
-        867
+        868
       ],
-      "silhouetteAreaPixels": 140073,
-      "silhouetteAreaPerHeightSquared": 0.18808,
+      "silhouetteAreaPixels": 140906,
+      "silhouetteAreaPerHeightSquared": 0.18876,
       "excludedBaselineRows": [],
-      "conceptSha256": "ce6ef1af9c91dd18a3375dff565cc7bcfea048412c10e65581c0c002bd531464",
-      "frontSha256": "af8042fc4094d03538a2c5c95580a9c1f294551b81fb385ec43654d171e0e8fa",
+      "conceptSha256": "e9e67dabe156a12b664d11f6e234991f2c6b4315ba20144cb254fbf651d944e6",
+      "frontSha256": "a09cf8807b9b3bd25ffcec1ee14f6514c2da33297d46b0a7b0771ec4a8742e45",
       "aspectRatioPreserved": true,
       "bodyRatiosMeasured": false
     },
@@ -155,21 +178,21 @@
         966
       ],
       "frontSize": [
-        413,
-        873
+        419,
+        879
       ],
-      "bodyPixelHeight": 820,
+      "bodyPixelHeight": 821,
       "contentBoundsWithinCrop": [
-        10,
         7,
-        407,
+        1,
+        410,
         864
       ],
-      "silhouetteAreaPixels": 111439,
-      "silhouetteAreaPerHeightSquared": 0.16573,
+      "silhouetteAreaPixels": 143902,
+      "silhouetteAreaPerHeightSquared": 0.21349,
       "excludedBaselineRows": [],
-      "conceptSha256": "c60622fa5be9a57aa175bf0620ecab0e5a00aaa8a68a5d117f75e0e97ef49a94",
-      "frontSha256": "4a445e8fa16458956e5813c70f891ab6f627d2a1ccbbd012f69b22620dccdeac",
+      "conceptSha256": "c6d6f8e6d311b376762db689b487ad75ad16d6db8d31fcd69f9ca1f988bd347a",
+      "frontSha256": "145835a8b2440d0c95856c480541f947d13a23bac251af66a8474e0a1309300d",
       "aspectRatioPreserved": true,
       "bodyRatiosMeasured": false
     },
@@ -241,13 +264,13 @@
       3500,
       1400
     ],
-    "sha256": "783124ed9cca78165472469c97a3339a6bc13d46916151afed84b4fd8ffd02b2"
+    "sha256": "3b3389b240877a86b821f73a8f67156059a133274ada95a990237c8df66c550b"
   },
   "silhouettes": {
     "size": [
       2600,
       1400
     ],
-    "sha256": "cff684a68220ecdc6fb7aaf5dd30be93a1000a5293ec33c00be273370469ab94"
+    "sha256": "5d4a1fe0d680e527b48132c8c93dbe585ef1c6dfe36636557bcaeca0d3c3ddfa"
   }
 }

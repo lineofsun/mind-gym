@@ -2,7 +2,11 @@
   "taskId": "task_aff2bc623b03",
   "dispatchId": "ctx_9bee60e53db2",
   "generationTool": "image_gen (built-in)",
-  "referenceImages": [],
+  "referenceImages": [
+    "assets-src/characters/trainer_upper/concept/concept-sheet-v1-stringer.png",
+    "assets-src/characters/ai_honeyram/concept/concept-sheet-v1-original.png",
+    "assets-src/characters/trainer_lower/concept/concept-sheet-v1-curly.png"
+  ],
   "assemblyAuthorization": "코디네이터 ask 응답: 생성 결과의 정면 크롭·배열·흑백 실루엣 마스크를 Pillow로 제작 승인",
   "approvalGate": "G1 pending",
   "characters": [
@@ -13,9 +17,9 @@
       "weightKg": 90,
       "bodyFatPercent": 8,
       "shoulderWaistTarget": 1.55,
-      "thighWaistTarget": 0.8,
+      "thighWaistTarget": 0.72,
       "source": "마스터 §5.2 NPC-1",
-      "silhouette": "굵은 기둥 다리의 X자",
+      "silhouette": "균형을 조정한 굵은 하체의 X자",
       "silhouetteCode": "A",
       "frontCrop": [
         8,
@@ -23,10 +27,16 @@
         418,
         934
       ],
-      "generatedSourceFile": "exec-7187f736-f6c2-477b-8de9-2b04ebbc4f67.png",
-      "generatedSourceSha256": "008aee7ff6cee3a92bf23b9aab600e9533dded5fb3b7eceb891f09c680103426",
+      "generatedSourceFile": "exec-43cb9c5f-67f3-408c-9087-ed6e81265dd3.png",
+      "generatedSourceSha256": "d29ec768f501e1de94ba88dc95cdf013bc58a278584c0a5da7dd904b4ee877ad",
       "conceptPath": "assets-src/characters/trainer_lower/concept/concept-sheet.png",
-      "promptsPath": "assets-src/characters/trainer_lower/concept/prompts.md"
+      "promptsPath": "assets-src/characters/trainer_lower/concept/prompts.md",
+      "previousVersion": {
+        "path": "assets-src/characters/trainer_lower/concept/concept-sheet-v1-curly.png",
+        "sha256": "008aee7ff6cee3a92bf23b9aab600e9533dded5fb3b7eceb891f09c680103426",
+        "generatedSourceFile": "exec-7187f736-f6c2-477b-8de9-2b04ebbc4f67.png"
+      },
+      "revisionNote": "하체 볼륨 소폭 축소, 짧은 숏컷과 굵은 눈썹·선명한 턱선의 남성적인 얼굴"
     },
     {
       "id": "trainer_upper",
@@ -45,10 +55,16 @@
         416,
         941
       ],
-      "generatedSourceFile": "exec-a83190c3-19d4-4bc9-b91d-a9a12974daef.png",
-      "generatedSourceSha256": "ce6ef1af9c91dd18a3375dff565cc7bcfea048412c10e65581c0c002bd531464",
+      "generatedSourceFile": "exec-d6674452-1b67-4a1f-9855-b65d09796d65.png",
+      "generatedSourceSha256": "e9e67dabe156a12b664d11f6e234991f2c6b4315ba20144cb254fbf651d944e6",
       "conceptPath": "assets-src/characters/trainer_upper/concept/concept-sheet.png",
-      "promptsPath": "assets-src/characters/trainer_upper/concept/prompts.md"
+      "promptsPath": "assets-src/characters/trainer_upper/concept/prompts.md",
+      "previousVersion": {
+        "path": "assets-src/characters/trainer_upper/concept/concept-sheet-v1-stringer.png",
+        "sha256": "ce6ef1af9c91dd18a3375dff565cc7bcfea048412c10e65581c0c002bd531464",
+        "generatedSourceFile": "exec-a83190c3-19d4-4bc9-b91d-a9a12974daef.png"
+      },
+      "revisionNote": "검정 스트링어를 흰색 긴팔 컴프레션으로 변경"
     },
     {
       "id": "trainer_free",
@@ -103,7 +119,7 @@
       "shoulderWaistTarget": 1.4,
       "thighWaistTarget": 0.5,
       "source": "마스터 §5.2 NPC-5",
-      "silhouette": "둥근 헤드·안테나·분절 관절",
+      "silhouette": "넓은 어깨·직선형 코어·분절 관절",
       "silhouetteCode": "E",
       "frontCrop": [
         10,
@@ -111,10 +127,16 @@
         420,
         966
       ],
-      "generatedSourceFile": "exec-b99ed80a-9fa8-4644-865a-5433db5372c3.png",
-      "generatedSourceSha256": "c60622fa5be9a57aa175bf0620ecab0e5a00aaa8a68a5d117f75e0e97ef49a94",
+      "generatedSourceFile": "exec-1fac3205-5a57-45ee-b7a9-8ab8202702c6.png",
+      "generatedSourceSha256": "c6d6f8e6d311b376762db689b487ad75ad16d6db8d31fcd69f9ca1f988bd347a",
       "conceptPath": "assets-src/characters/ai_honeyram/concept/concept-sheet.png",
-      "promptsPath": "assets-src/characters/ai_honeyram/concept/prompts.md"
+      "promptsPath": "assets-src/characters/ai_honeyram/concept/prompts.md",
+      "previousVersion": {
+        "path": "assets-src/characters/ai_honeyram/concept/concept-sheet-v1-original.png",
+        "sha256": "c60622fa5be9a57aa175bf0620ecab0e5a00aaa8a68a5d117f75e0e97ef49a94",
+        "generatedSourceFile": "exec-b99ed80a-9fa8-4644-865a-5433db5372c3.png"
+      },
+      "revisionNote": "더 넓은 어깨와 흉곽, 굴곡이 줄어든 허리·골반의 듬직한 남성형 로봇"
     },
     {
       "id": "visitor_male",
@@ -160,5 +182,25 @@
       "conceptPath": "assets-src/characters/visitor_female/concept/concept-sheet.png",
       "promptsPath": "assets-src/characters/visitor_female/concept/prompts.md"
     }
-  ]
+  ],
+  "referenceImagePolicy": "최초 7종은 텍스트만 생성. 사용자 직접 수정 3종은 자체 생성 시트만 편집 대상으로 사용; 저작권 레퍼런스·실존 인물 사진 입력 없음.",
+  "revision": {
+    "authority": "direct-user-request",
+    "date": "2026-11-04",
+    "changes": [
+      {
+        "characterId": "trainer_upper",
+        "description": "검정 스트링어를 흰색 긴팔 컴프레션으로 변경"
+      },
+      {
+        "characterId": "ai_honeyram",
+        "description": "더 넓은 어깨와 흉곽, 굴곡이 줄어든 허리·골반의 듬직한 남성형 로봇"
+      },
+      {
+        "characterId": "trainer_lower",
+        "description": "하체 볼륨 소폭 축소, 짧은 숏컷과 굵은 눈썹·선명한 턱선의 남성적인 얼굴"
+      }
+    ],
+    "originalDispatchAlreadySettled": true
+  }
 }
