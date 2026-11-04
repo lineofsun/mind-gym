@@ -1,0 +1,51 @@
+[
+  {
+    "name": "install",
+    "command": "pnpm -C web install --frozen-lockfile",
+    "exitCode": 0,
+    "started": "2026-11-04T14:05:13.3196050+09:00",
+    "seconds": 7.2
+  },
+  {
+    "name": "content-validate",
+    "command": "pnpm -C web content:validate",
+    "exitCode": 0,
+    "started": "2026-11-04T14:05:20.5541920+09:00",
+    "seconds": 2.9
+  },
+  {
+    "name": "lint",
+    "command": "pnpm -C web lint",
+    "exitCode": 0,
+    "started": "2026-11-04T14:05:23.5016974+09:00",
+    "seconds": 46.0
+  },
+  {
+    "name": "typecheck",
+    "command": "pnpm -C web typecheck",
+    "exitCode": 0,
+    "started": "2026-11-04T14:06:09.5240190+09:00",
+    "seconds": 90.5
+  },
+  {
+    "name": "unit",
+    "command": "pnpm -C web exec vitest run --no-file-parallelism --maxWorkers=1",
+    "exitCode": 0,
+    "started": "2026-11-04T14:07:40.0047490+09:00",
+    "seconds": 204.9
+  },
+  {
+    "name": "unit-world",
+    "command": "pnpm -C web exec vitest run --config lib/world/vitest.config.mts --pool=threads --maxWorkers=1",
+    "exitCode": 0,
+    "started": "2026-11-04T14:11:04.9090602+09:00",
+    "seconds": 6.2
+  },
+  {
+    "name": "build",
+    "command": "pnpm -C web build",
+    "exitCode": 0,
+    "started": "2026-11-04T14:11:11.1499674+09:00",
+    "seconds": 43.3
+  }
+]

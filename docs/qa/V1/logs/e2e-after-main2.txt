@@ -1,0 +1,52 @@
+$ pnpm -C web exec playwright test -c playwright.v1.config.ts --project=desktop-chromium --project=mobile-chromium --reporter=list tests/e2e/t08b-graphics.spec.ts tests/e2e/v1-core-flow.spec.ts tests/e2e/t01b-keyboard.spec.ts  [2026-11-04T15:22:53]
+[WebServer] (node:51124) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+[WebServer] (Use `node --trace-warnings ...` to show where the warning was created)
+[WebServer] $ next dev "--hostname" "127.0.0.1" "--port" "3310"
+[WebServer] (node:55856) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+[WebServer] (Use `node --trace-warnings ...` to show where the warning was created)
+[WebServer] (node:55412) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+[WebServer] (Use `node --trace-warnings ...` to show where the warning was created)
+[WebServer] (node:62460) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+[WebServer] (Use `node --trace-warnings ...` to show where the warning was created)
+
+Running 16 tests using 1 worker
+
+(node:61408) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+(Use `node --trace-warnings ...` to show where the warning was created)
+  ok  1 [desktop-chromium] › tests\e2e\t01b-keyboard.spec.ts:47:5 › 대화상자는 키보드 초점을 가두고 Esc로 시작 버튼에 돌아간다 (4.5s)
+  ok  2 [desktop-chromium] › tests\e2e\t01b-keyboard.spec.ts:70:5 › 바텀시트 높이를 키보드로 바꾸고 25%에서도 입력에 접근한다 (5.2s)
+  ok  3 [desktop-chromium] › tests\e2e\t01b-keyboard.spec.ts:122:5 › 토글·라디오·탭은 키보드로 선택되고 PIN의 앞자리 0이 유지된다 (2.6s)
+[WebServer] [browser] THREE.Clock: This module has been deprecated. Please use THREE.Timer instead.
+[WebServer] [browser] THREE.Clock: This module has been deprecated. Please use THREE.Timer instead.
+  ok  4 [desktop-chromium] › tests\e2e\t08b-graphics.spec.ts:44:5 › PC Medium·휴대폰 Low 기본과 간편 보기 설정이 새로고침 후 유지된다 (12.8s)
+  ok  5 [desktop-chromium] › tests\e2e\t08b-graphics.spec.ts:87:5 › WebGL이 없어도 가입·자동 출석·문의 패널을 사용할 수 있다 (5.7s)
+  ok  6 [desktop-chromium] › tests\e2e\t08b-graphics.spec.ts:137:5 › D9 루틴 처방이 기본 초급에서 중급으로 선택한 경력을 따라 바뀐다 (4.4s)
+[WebServer] [browser] THREE.Clock: This module has been deprecated. Please use THREE.Timer instead.
+[WebServer] [browser] THREE.Clock: This module has been deprecated. Please use THREE.Timer instead.
+[WebServer] [browser] THREE.Clock: This module has been deprecated. Please use THREE.Timer instead.
+  ok  7 [desktop-chromium] › tests\e2e\v1-core-flow.spec.ts:21:7 › V1 핵심 흐름 › 입장 → 이동 → 기구 → 시연 → 체험 (20.8s)
+[WebServer] [browser] THREE.Clock: This module has been deprecated. Please use THREE.Timer instead.
+[WebServer] [browser] THREE.Clock: This module has been deprecated. Please use THREE.Timer instead.
+  ok  8 [desktop-chromium] › tests\e2e\v1-core-flow.spec.ts:77:7 › V1 핵심 흐름 › 문의 목 흐름: 새 문의 작성 → PIN 설정 → 접수 → PIN 열람 (10.0s)
+(node:56864) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+(Use `node --trace-warnings ...` to show where the warning was created)
+  ok  9 [mobile-chromium] › tests\e2e\t01b-keyboard.spec.ts:47:5 › 대화상자는 키보드 초점을 가두고 Esc로 시작 버튼에 돌아간다 (3.7s)
+  ok 10 [mobile-chromium] › tests\e2e\t01b-keyboard.spec.ts:70:5 › 바텀시트 높이를 키보드로 바꾸고 25%에서도 입력에 접근한다 (2.8s)
+  ok 11 [mobile-chromium] › tests\e2e\t01b-keyboard.spec.ts:122:5 › 토글·라디오·탭은 키보드로 선택되고 PIN의 앞자리 0이 유지된다 (1.6s)
+[WebServer] [browser] THREE.Clock: This module has been deprecated. Please use THREE.Timer instead.
+[WebServer] [browser] THREE.Clock: This module has been deprecated. Please use THREE.Timer instead.
+  ok 12 [mobile-chromium] › tests\e2e\t08b-graphics.spec.ts:44:5 › PC Medium·휴대폰 Low 기본과 간편 보기 설정이 새로고침 후 유지된다 (8.7s)
+  ok 13 [mobile-chromium] › tests\e2e\t08b-graphics.spec.ts:87:5 › WebGL이 없어도 가입·자동 출석·문의 패널을 사용할 수 있다 (5.0s)
+  -  14 [mobile-chromium] › tests\e2e\t08b-graphics.spec.ts:137:5 › D9 루틴 처방이 기본 초급에서 중급으로 선택한 경력을 따라 바뀐다
+[WebServer] [browser] THREE.Clock: This module has been deprecated. Please use THREE.Timer instead.
+[WebServer] [browser] THREE.Clock: This module has been deprecated. Please use THREE.Timer instead.
+[WebServer] [browser] THREE.Clock: This module has been deprecated. Please use THREE.Timer instead.
+[WebServer] [browser] THREE.Clock: This module has been deprecated. Please use THREE.Timer instead.
+  ok 15 [mobile-chromium] › tests\e2e\v1-core-flow.spec.ts:21:7 › V1 핵심 흐름 › 입장 → 이동 → 기구 → 시연 → 체험 (17.0s)
+[WebServer] [browser] THREE.Clock: This module has been deprecated. Please use THREE.Timer instead.
+[WebServer] [browser] THREE.Clock: This module has been deprecated. Please use THREE.Timer instead.
+  ok 16 [mobile-chromium] › tests\e2e\v1-core-flow.spec.ts:77:7 › V1 핵심 흐름 › 문의 목 흐름: 새 문의 작성 → PIN 설정 → 접수 → PIN 열람 (7.7s)
+
+  1 skipped
+  15 passed (2.3m)
+exit=0 seconds=143.7 freeMB=1188

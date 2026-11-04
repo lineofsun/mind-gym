@@ -1,0 +1,13 @@
+﻿$ powershell -NoProfile -ExecutionPolicy Bypass -File docs/qa/V1/run-perf-screens.ps1  [2026-11-04T15:29:19]
+[perf] fps-desktop-swiftshader exit=1
+[perf] fps-mobile-emulation exit=1
+[perf] fps-desktop-gpu exit=1
+
+name                    exitCode seconds
+----                    -------- -------
+fps-desktop-swiftshader        1     0.3
+fps-mobile-emulation           1     0.2
+fps-desktop-gpu                1     0.3
+
+
+

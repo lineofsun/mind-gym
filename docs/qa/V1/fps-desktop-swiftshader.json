@@ -1,0 +1,84 @@
+{
+  "url": "http://127.0.0.1:3311",
+  "mode": "headless (SwiftShader software)",
+  "device": "desktop 1920x1080",
+  "note": "JSON은 /dev/sim 이동 시 networkidle 30초 초과로 스크립트가 중단돼 logs/fps-desktop-swiftshader.txt의 측정 줄에서 복원함(월드 3티어 측정은 완료).",
+  "gpu": {
+    "renderer": "ANGLE (Google, Vulkan 1.3.0 (SwiftShader Device (Subzero) (0x0000C0DE)), SwiftShader driver)",
+    "devicePixelRatio": 1
+  },
+  "autoTier": {
+    "quality": "low",
+    "qualityMode": "auto",
+    "calls": 42,
+    "triangles": 9230,
+    "buffer": [
+      1440,
+      810
+    ],
+    "dpr": 0.75,
+    "overlayFps": 25.43296596771857
+  },
+  "world": [
+    {
+      "tier": "low",
+      "quality": "low",
+      "qualityMode": "low",
+      "calls": 42,
+      "triangles": 9230,
+      "buffer": [
+        1440,
+        810
+      ],
+      "dpr": 0.75,
+      "overlayFps": 11.506744230558606,
+      "frames": 92,
+      "seconds": 8.07,
+      "avgFps": 11.4,
+      "p50ms": 83.3,
+      "p95ms": 166.7,
+      "maxMs": 266.7
+    },
+    {
+      "tier": "medium",
+      "quality": "medium",
+      "qualityMode": "medium",
+      "calls": 42,
+      "triangles": 9230,
+      "buffer": [
+        1920,
+        1080
+      ],
+      "dpr": 1,
+      "overlayFps": 4.71961213371788,
+      "frames": 36,
+      "seconds": 8.13,
+      "avgFps": 4.43,
+      "p50ms": 233.3,
+      "p95ms": 449.9,
+      "maxMs": 483.3
+    },
+    {
+      "tier": "high",
+      "quality": "high",
+      "qualityMode": "high",
+      "calls": 99,
+      "triangles": 25396,
+      "buffer": [
+        2880,
+        1620
+      ],
+      "dpr": 1.5,
+      "overlayFps": 6.158324935658612,
+      "frames": 19,
+      "seconds": 8.03,
+      "avgFps": 2.37,
+      "p50ms": 216.7,
+      "p95ms": 2599.9,
+      "maxMs": 2599.9
+    }
+  ],
+  "sim": null,
+  "pageErrors": [],
+  "startedAt": "2026-11-04T15:34:50+09:00"
+}

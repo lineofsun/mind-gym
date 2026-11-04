@@ -1,0 +1,11 @@
+﻿$ pnpm -C web exec vitest run --config lib/world/vitest.config.mts --pool=threads --maxWorkers=1  [2026-11-04T15:28:43]
+
+ RUN  v5.1.0 C:/Users/dohwa/orca/workspaces/MIND GYM/mg-verify/web
+
+
+ Test Files  1 passed (1)
+      Tests  3 passed (3)
+   Start at  15:28:44
+   Duration  693ms (import 49%, tests 37%, transform 11%, worker 2%)
+
+exit=0 seconds=2.7 freeMB=813
