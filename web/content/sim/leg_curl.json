@@ -1,0 +1,233 @@
+{
+  "id": "leg_curl",
+  "machineModel": "/models/equipment/leg_curl.glb",
+  "rig": {
+    "movingParts": [
+      {
+        "node": "CurlArm",
+        "type": "rotate",
+        "axis": [
+          1,
+          0,
+          0
+        ],
+        "range": [
+          0,
+          -88
+        ],
+        "noteKo": "`rotate` X축 `0° → -88°`"
+      },
+      {
+        "node": "WeightStackPlate",
+        "type": "translate",
+        "axis": [
+          0,
+          1,
+          0
+        ],
+        "range": [
+          0,
+          0.26
+        ],
+        "noteKo": "`translate` Y `0 → 0.26m`"
+      }
+    ],
+    "adjustable": [
+      {
+        "node": "ThighPad",
+        "noteKo": "셋업 고정"
+      }
+    ]
+  },
+  "avatar": {
+    "basePose": "seated_upright",
+    "anchors": {
+      "pelvis": "SeatAnchor",
+      "spineLower": "SeatAnchor",
+      "leftFoot": "AnklePad_L",
+      "rightFoot": "AnklePad_R",
+      "leftHand": "ThighPadHandle_L",
+      "rightHand": "ThighPadHandle_R"
+    },
+    "ik": [
+      "leftLeg",
+      "rightLeg",
+      "leftArm",
+      "rightArm",
+      "spine"
+    ],
+    "keyAngles": [
+      {
+        "joint": "knee",
+        "from": 10,
+        "to": 98
+      },
+      {
+        "joint": "hip",
+        "from": 90,
+        "to": 90
+      }
+    ],
+    "keyAnglesKo": "무릎 굴곡 `10°(시작 소프트락) → 98°(수축)`, 고관절 굴곡 `90°`(고정)."
+  },
+  "phases": [
+    {
+      "name": "setup",
+      "captionKo": "허벅지 패드를 고정하고 발목을 패드 위에",
+      "t": [
+        0,
+        0
+      ],
+      "role": "setup",
+      "cueKo": "등받이를 조절해 무릎 관절이 기구의 회전축(피벗 마커)과 나란히 정렬되게 앉는다 / 다리를 뻗어 발목 패드가 아킬레스건 바로 위(발목 뒤쪽 하단)에 오도록 맞추고, 허벅지 위 고정 패드(Thigh Pad)를 내려 허벅지를 단단히 눌러 고정한다 / 양손으로 허벅지 패드 손잡이를 잡고 발끝을 몸 쪽으로 당긴(배측굴곡) 상태로 준비한다"
+    },
+    {
+      "name": "concentric",
+      "captionKo": "1.5초 동안 발뒤꿈치를 당겨요 (내쉬기)",
+      "t": [
+        0,
+        1
+      ],
+      "durationSec": 1.5,
+      "breath": "out",
+      "role": "concentric",
+      "cueKo": "숨을 내쉬며 허벅지 뒤쪽(햄스트링) 힘으로 패드를 엉덩이 아래쪽으로 1.5초 동안 깊게 당겨 구부린다"
+    },
+    {
+      "name": "bottom",
+      "captionKo": "최대 수축에서 0.5초 유지",
+      "t": [
+        1,
+        1
+      ],
+      "durationSec": 0.5,
+      "breath": "hold",
+      "role": "pause",
+      "cueKo": "무릎이 약 90도 이상 구부러진 최대 수축 지점에서 0.5초간 햄스트링을 조인다"
+    },
+    {
+      "name": "eccentric",
+      "captionKo": "3초간 천천히 펴요 (들이마시기)",
+      "t": [
+        1,
+        0
+      ],
+      "durationSec": 3,
+      "breath": "in",
+      "role": "eccentric",
+      "cueKo": "숨을 들이마시며 허벅지가 들리지 않게 통제하면서 3초간 천천히 다리를 펴 시작 위치로 돌아간다"
+    }
+  ],
+  "muscleHighlight": {
+    "primary": [
+      "hamstrings"
+    ],
+    "secondary": [
+      "gastrocnemius",
+      "gracilis",
+      "sartorius"
+    ]
+  },
+  "mistakes": [
+    {
+      "id": "thigh_pad_loose_hip_shift",
+      "labelKo": "허벅지 고정 패드를 느슨하게 두어 당길 때 허벅지와…",
+      "poseDelta": {
+        "pelvisLiftM": 0.05
+      },
+      "mistakeKo": "허벅지 고정 패드를 느슨하게 두어 당길 때 허벅지와 엉덩이가 위로 들린다",
+      "fixKo": "허벅지 고정 패드를 빈틈없이 내려 잠그고 양손으로 손잡이를 밀어 골반을 등받이에 고정한다",
+      "phase": "bottom"
+    },
+    {
+      "id": "hyperextending_low_back",
+      "labelKo": "무거운 무게를 당기려고 허리를 과도하게 꺾거나 상체를…",
+      "poseDelta": {
+        "lumbarExtensionDeg": 18,
+        "bounce": 1,
+        "thoracicFlexionDeg": 15
+      },
+      "mistakeKo": "무거운 무게를 당기려고 허리를 과도하게 꺾거나 상체를 앞으로 숙인다",
+      "fixKo": "복부에 힘을 주어 등과 엉덩이를 등받이에 붙이고 햄스트링만으로 구부릴 수 있는 무게로 낮춘다",
+      "phase": "bottom"
+    }
+  ],
+  "camera": {
+    "demo": [
+      {
+        "pos": [
+          2.2,
+          1.4,
+          1.6
+        ],
+        "target": "SeatAnchor",
+        "fov": 45
+      }
+    ],
+    "experience": "third_person_side"
+  },
+  "experience": {
+    "inputs": [
+      "hold",
+      "drag"
+    ],
+    "tempo": {
+      "concentric": 1.5,
+      "pause": 0.5,
+      "eccentric": 3
+    },
+    "defaultSets": 2,
+    "defaultReps": 12,
+    "loadOptionsKg": [
+      10,
+      15,
+      20,
+      25,
+      30,
+      40
+    ],
+    "beginnerLoadKg": 20,
+    "restSec": 60,
+    "loadKind": "pin_stack",
+    "loadUnit": "kg",
+    "loadGuideKo": "허리가 뜨지 않고 끝까지 당겨 0.5초 멈출 수 있는 무게(15~25kg)"
+  },
+  "nameKo": "시티드 레그 컬",
+  "nameEn": "Seated Leg Curl",
+  "zone": "lower",
+  "category": "machine",
+  "equipmentType": "selectorized_machine",
+  "difficulty": "beginner",
+  "movement": "rep",
+  "trainerId": "trainer_lower",
+  "research": {
+    "setup": [
+      "등받이를 조절해 무릎 관절이 기구의 회전축(피벗 마커)과 나란히 정렬되게 앉는다",
+      "다리를 뻗어 발목 패드가 아킬레스건 바로 위(발목 뒤쪽 하단)에 오도록 맞추고, 허벅지 위 고정 패드(Thigh Pad)를 내려 허벅지를 단단히 눌러 고정한다",
+      "양손으로 허벅지 패드 손잡이를 잡고 발끝을 몸 쪽으로 당긴(배측굴곡) 상태로 준비한다"
+    ],
+    "safety": [
+      "다리를 완전히 펴는 시작 위치에서 무릎이 과신전(뒤로 꺾임)되지 않도록 시작 각도 조절 레버를 살짝 구부러진 위치에 맞춘다",
+      "세트 종료 후 허벅지 고정 패드를 올릴 때 레버를 잡고 천천히 들어 올린다"
+    ],
+    "beginnerPrescription": {
+      "sets": "2-3",
+      "reps": "12-15",
+      "restSec": [
+        60,
+        75
+      ],
+      "rir": 3,
+      "loadGuideKo": "허리가 뜨지 않고 끝까지 당겨 0.5초 멈출 수 있는 무게(15~25kg)"
+    },
+    "consensusNotes": "Life Fitness·Technogym 매뉴얼과 ACE·NSCA 모두 시티드 레그컬에서 허벅지 고정 패드(Thigh Stabilization Pad) 밀착을 핵심 요소로 꼽음. 시티드 방식은 고관절이 굴곡된 상태에서 수행되어 햄스트링 신장률이 높고 초보자가 요추 정렬을 유지하기 쉬워 기본 머신으로 채택."
+  },
+  "sources": [
+    "src_lifefitness_manual",
+    "src_technogym_manual",
+    "src_ace_exercise_lib",
+    "src_nsca_2016_essentials"
+  ],
+  "reviewStatus": "draft",
+  "generatedBy": "web/scripts/build-sim-specs.ts"
+}

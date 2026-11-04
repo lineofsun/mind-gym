@@ -1,0 +1,15 @@
+{
+  "errors": [],
+  "desktop": {
+    "engine": "three.js r187",
+    "rigReady": "back_squat",
+    "boneCount": "22",
+    "fps": "55.89",
+    "calls": "42",
+    "triangles": "2880",
+    "geometries": "4",
+    "ikError": "0",
+    "frameP95": "24.400000035762787"
+  },
+  "mobileOverflow": false
+}

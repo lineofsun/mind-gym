@@ -1,0 +1,233 @@
+{
+  "id": "incline_chest_press",
+  "machineModel": "/models/equipment/incline_chest_press.glb",
+  "rig": {
+    "movingParts": [
+      {
+        "node": "InclineArm_L",
+        "type": "rotate",
+        "axis": [
+          0,
+          0.7071,
+          0.7071
+        ],
+        "range": [
+          0,
+          36
+        ],
+        "noteKo": "`rotate` 사선 축 `0° → 36°`"
+      },
+      {
+        "node": "InclineArm_R",
+        "type": "rotate",
+        "axis": [
+          0,
+          0.7071,
+          0.7071
+        ],
+        "range": [
+          0,
+          36
+        ],
+        "noteKo": "`rotate` 사선 축 `0° → 36°`"
+      },
+      {
+        "node": "WeightStackPlate",
+        "type": "translate",
+        "axis": [
+          0,
+          1,
+          0
+        ],
+        "range": [
+          0,
+          0.28
+        ],
+        "noteKo": "`translate` Y `0 → 0.28m`"
+      }
+    ]
+  },
+  "avatar": {
+    "basePose": "seated_incline",
+    "anchors": {
+      "pelvis": "InclineBackrestAnchor",
+      "spineUpper": "InclineBackrestAnchor",
+      "leftFoot": "FloorFoot_L",
+      "rightFoot": "FloorFoot_R",
+      "leftHand": "InclineHandle_L",
+      "rightHand": "InclineHandle_R"
+    },
+    "ik": [
+      "leftLeg",
+      "rightLeg",
+      "leftArm",
+      "rightArm",
+      "spine"
+    ],
+    "keyAngles": [
+      {
+        "joint": "shoulderFlexion",
+        "from": 35,
+        "to": 115
+      },
+      {
+        "joint": "elbow",
+        "from": 95,
+        "to": 12
+      },
+      {
+        "joint": "shoulderAbduction",
+        "from": 60,
+        "to": 60
+      }
+    ],
+    "keyAnglesKo": "어깨 굴곡/수평내전 `35° → 115°`, 팔꿈치 굴곡 `95° → 12°`, 상완 외전 `55°~65°`."
+  },
+  "phases": [
+    {
+      "name": "setup",
+      "captionKo": "핸들이 쇄골 아래 높이, 등은 패드에",
+      "t": [
+        0,
+        0
+      ],
+      "role": "setup",
+      "cueKo": "시트 높이를 조절해 양쪽 손잡이가 윗가슴(쇄골 바로 아래~유두선 위) 높이에 오도록 맞춘다 / 등받이에 엉덩이와 등 상부를 밀착하고 견갑골을 뒤로 모아 아래로 내린다(후인·하강) / 양발을 바닥에 단단히 딛고 팔꿈치가 어깨보다 살짝 낮은 각도(약 45~65도)가 되게 손잡이를 잡는다"
+    },
+    {
+      "name": "concentric",
+      "captionKo": "사선 위로 1.5초 밀어요 (내쉬기)",
+      "t": [
+        0,
+        1
+      ],
+      "durationSec": 1.5,
+      "breath": "out",
+      "role": "concentric",
+      "cueKo": "숨을 내쉬며 윗가슴을 모아 올리는 느낌으로 사선 위쪽 방향을 따라 1.5초간 손잡이를 밀어 올린다"
+    },
+    {
+      "name": "eccentric",
+      "captionKo": "3초간 천천히 돌아와요 (들이마시기)",
+      "t": [
+        1,
+        0
+      ],
+      "durationSec": 3,
+      "breath": "in",
+      "role": "eccentric",
+      "cueKo": "숨을 들이마시며 어깨가 들리지 않게 통제하면서 손잡이가 윗가슴 옆선에 올 때까지 3초간 천천히 내린다"
+    }
+  ],
+  "muscleHighlight": {
+    "primary": [
+      "pectoralis_major",
+      "anterior_deltoid"
+    ],
+    "secondary": [
+      "triceps_brachii",
+      "serratus_anterior"
+    ]
+  },
+  "mistakes": [
+    {
+      "id": "seat_too_high_flat_press",
+      "labelKo": "시트가 너무 높아 손잡이가 아랫가슴에 위치해 윗가슴 자극이…",
+      "poseDelta": {
+        "seatOffsetM": 0.08
+      },
+      "mistakeKo": "시트가 너무 높아 손잡이가 아랫가슴에 위치해 윗가슴 자극이 줄어든다",
+      "fixKo": "시트를 한두 칸 낮춰 손잡이가 쇄골 바로 아래 윗가슴 선과 일치하게 조절한다",
+      "phase": "setup"
+    },
+    {
+      "id": "shoulder_shrug_arch",
+      "labelKo": "밀어 올릴 때 어깨가 귀 쪽으로 으쓱 올라가거나 허리를…",
+      "poseDelta": {
+        "shoulderElevationM": 0.05,
+        "lumbarExtensionDeg": 18
+      },
+      "mistakeKo": "밀어 올릴 때 어깨가 귀 쪽으로 으쓱 올라가거나 허리를 과도하게 띄운다",
+      "fixKo": "날개뼈를 아래로 누른 채 명치만 살짝 들어 윗가슴 각도를 고정한다",
+      "phase": "concentric"
+    }
+  ],
+  "camera": {
+    "demo": [
+      {
+        "pos": [
+          2.2,
+          1.4,
+          1.6
+        ],
+        "target": "InclineBackrestAnchor",
+        "fov": 45
+      }
+    ],
+    "experience": "third_person_side"
+  },
+  "experience": {
+    "inputs": [
+      "hold",
+      "drag"
+    ],
+    "tempo": {
+      "concentric": 1.5,
+      "pause": 0,
+      "eccentric": 3
+    },
+    "defaultSets": 2,
+    "defaultReps": 10,
+    "loadOptionsKg": [
+      10,
+      15,
+      20,
+      25,
+      30,
+      40
+    ],
+    "beginnerLoadKg": 20,
+    "restSec": 60,
+    "loadKind": "pin_stack",
+    "loadUnit": "kg",
+    "loadGuideKo": "어깨 으쓱함 없이 윗가슴 수축을 느끼며 12회 가능한 무게(10~25kg)"
+  },
+  "nameKo": "인클라인 체스트 프레스 머신",
+  "nameEn": "Incline Chest Press Machine",
+  "zone": "upper",
+  "category": "machine",
+  "equipmentType": "selectorized_or_plate_loaded_incline",
+  "difficulty": "beginner",
+  "movement": "rep",
+  "trainerId": "trainer_upper",
+  "research": {
+    "setup": [
+      "시트 높이를 조절해 양쪽 손잡이가 윗가슴(쇄골 바로 아래~유두선 위) 높이에 오도록 맞춘다",
+      "등받이에 엉덩이와 등 상부를 밀착하고 견갑골을 뒤로 모아 아래로 내린다(후인·하강)",
+      "양발을 바닥에 단단히 딛고 팔꿈치가 어깨보다 살짝 낮은 각도(약 45~65도)가 되게 손잡이를 잡는다"
+    ],
+    "safety": [
+      "시작 위치가 등 뒤로 너무 깊으면 전면 어깨에 부담이 크므로 풋 어시스트 레버나 시작 각도 핀을 활용한다",
+      "팔꿈치를 상단에서 완전히 튕기듯 잠그지 않고 살짝 여유를 남긴다"
+    ],
+    "beginnerPrescription": {
+      "sets": "3",
+      "reps": "10-15",
+      "restSec": [
+        60,
+        90
+      ],
+      "rir": 3,
+      "loadGuideKo": "어깨 으쓱함 없이 윗가슴 수축을 느끼며 12회 가능한 무게(10~25kg)"
+    },
+    "consensusNotes": "ACE·NASM·Life Fitness·Hammer Strength 모두 윗가슴(대흉근 쇄골두) 타깃 시 30~45도 상방 사선 궤적과 견갑 하강 유지를 핵심으로 제시. 60도 이상 경사는 전면 삼각근 개입이 우세해지므로 머신 표준 35~45도 궤적을 채택."
+  },
+  "sources": [
+    "src_ace_exercise_lib",
+    "src_nasm_opt_guide",
+    "src_lifefitness_manual",
+    "src_hammer_strength_manual"
+  ],
+  "reviewStatus": "draft",
+  "generatedBy": "web/scripts/build-sim-specs.ts"
+}

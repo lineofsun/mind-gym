@@ -1,0 +1,220 @@
+{
+  "id": "upright_bike",
+  "machineModel": "/models/equipment/upright_bike.glb",
+  "rig": {
+    "movingParts": [
+      {
+        "node": "CrankAxle",
+        "type": "rotate",
+        "axis": [
+          1,
+          0,
+          0
+        ],
+        "range": [
+          0,
+          360
+        ],
+        "noteKo": "`rotate` X축 연속"
+      },
+      {
+        "node": "Pedal_L",
+        "type": "rotate",
+        "axis": [
+          1,
+          0,
+          0
+        ],
+        "range": [
+          0,
+          360
+        ],
+        "noteKo": "크랭크 회전(페달 수평 유지)"
+      },
+      {
+        "node": "Pedal_R",
+        "type": "rotate",
+        "axis": [
+          1,
+          0,
+          0
+        ],
+        "range": [
+          180,
+          540
+        ],
+        "noteKo": "180° 위상차"
+      }
+    ],
+    "adjustable": [
+      {
+        "node": "SeatPost",
+        "noteKo": "높이 프리셋"
+      }
+    ]
+  },
+  "avatar": {
+    "basePose": "cycling_upright",
+    "anchors": {
+      "pelvis": "SaddleAnchor",
+      "leftFoot": "Pedal_L",
+      "rightFoot": "Pedal_R",
+      "leftHand": "Handlebar_L",
+      "rightHand": "Handlebar_R"
+    },
+    "ik": [
+      "leftLeg",
+      "rightLeg",
+      "leftArm",
+      "rightArm"
+    ],
+    "keyAngles": [
+      {
+        "joint": "knee",
+        "from": 12,
+        "to": 105
+      },
+      {
+        "joint": "trunkLean",
+        "from": 20,
+        "to": 20
+      }
+    ],
+    "keyAnglesKo": "무릎 굴곡 `12°(6시 하사점) ↔ 105°(12시 상사점)`, 몸통 전경사 `20°`."
+  },
+  "phases": [
+    {
+      "name": "setup",
+      "captionKo": "안장 높이: 6시 방향에서 무릎이 살짝 굽혀지게",
+      "t": [
+        0,
+        0
+      ],
+      "role": "setup",
+      "cueKo": "자전거 옆에 섰을 때 안장 높이가 골반 뼈(대전자) 높이에 오도록 조절하고, 앉아서 페달이 가장 아래(6시 방향)에 있을 때 무릎이 약 5~15도 살짝 구부러지는지 확인한다 / 발바닥 가장 넓은 앞부분(중족골두)이 페달 중심에 오도록 발 스트랩을 맞게 조인다 / 가슴을 펴고 어깨에 힘을 뺀 채 팔꿈치를 살짝 구부려 핸들바를 가볍게 잡는다"
+    },
+    {
+      "name": "continuous_pedal",
+      "captionKo": "60~75 RPM으로 부드럽게 페달링",
+      "t": [
+        0,
+        1
+      ],
+      "durationSec": 60,
+      "role": "stage",
+      "cycleSec": 0.85,
+      "cueKo": "무릎이 정면(두 번째 발가락 방향)을 향하도록 유지하며 발바닥으로 밀어 내리고 끌어 올리는 부드러운 원형 페달링을 분당 60~80회(RPM)로 이어간다"
+    }
+  ],
+  "muscleHighlight": {
+    "primary": [
+      "quadriceps",
+      "hamstrings",
+      "gastrocnemius"
+    ],
+    "secondary": [
+      "gluteus_maximus",
+      "tibialis_anterior"
+    ]
+  },
+  "mistakes": [
+    {
+      "id": "seat_too_low_or_high",
+      "labelKo": "안장이 너무 낮아 무릎이 과도하게 굽혀지거나 너무 높아…",
+      "poseDelta": {
+        "seatOffsetM": -0.12
+      },
+      "mistakeKo": "안장이 너무 낮아 무릎이 과도하게 굽혀지거나 너무 높아 페달을 밟을 때 골반이 좌우로 흔들린다",
+      "fixKo": "페달 최저점(6시)에서 무릎이 거의 펴지되 살짝(5~15도) 굽혀지는 높이로 안장을 다시 맞춘다",
+      "phase": "continuous_pedal"
+    },
+    {
+      "id": "rounding_back_knees_flaring",
+      "labelKo": "등을 둥글게 말아 핸들에 체중을 싣거나 페달을 밟을 때…",
+      "poseDelta": {
+        "thoracicFlexionDeg": 22,
+        "kneeOut": 1
+      },
+      "mistakeKo": "등을 둥글게 말아 핸들에 체중을 싣거나 페달을 밟을 때 무릎이 바깥/안쪽으로 벌어진다",
+      "fixKo": "척추를 길게 세우고 무릎이 페달 중심 위에서 일직선으로 위아래 움직이게 정렬한다",
+      "phase": "continuous_pedal"
+    }
+  ],
+  "camera": {
+    "demo": [
+      {
+        "pos": [
+          2.6,
+          1.6,
+          2.2
+        ],
+        "target": "SaddleAnchor",
+        "fov": 45
+      }
+    ],
+    "experience": "third_person_rear_quarter"
+  },
+  "experience": {
+    "inputs": [
+      "hold"
+    ],
+    "tempo": {
+      "concentric": 0.425,
+      "pause": 0,
+      "eccentric": 0.425
+    },
+    "defaultSets": 1,
+    "defaultReps": 71,
+    "loadOptionsKg": [
+      2,
+      3,
+      4,
+      5,
+      6,
+      7
+    ],
+    "beginnerLoadKg": 4,
+    "restSec": 0,
+    "loadKind": "cardio_level",
+    "loadUnit": "level",
+    "loadGuideKo": "RPE 5~6 (허벅지에 적당한 탄력이 느껴지면서 20분 이상 일정한 속도를 유지할 수 있는 저항)",
+    "cadencePerMin": 70
+  },
+  "nameKo": "업라이트 바이크 (좌식 실내 자전거)",
+  "nameEn": "Upright Stationary Bike",
+  "zone": "cardio",
+  "category": "cardio",
+  "equipmentType": "upright_cycle_ergometer",
+  "difficulty": "beginner",
+  "movement": "cyclic",
+  "research": {
+    "setup": [
+      "자전거 옆에 섰을 때 안장 높이가 골반 뼈(대전자) 높이에 오도록 조절하고, 앉아서 페달이 가장 아래(6시 방향)에 있을 때 무릎이 약 5~15도 살짝 구부러지는지 확인한다",
+      "발바닥 가장 넓은 앞부분(중족골두)이 페달 중심에 오도록 발 스트랩을 맞게 조인다",
+      "가슴을 펴고 어깨에 힘을 뺀 채 팔꿈치를 살짝 구부려 핸들바를 가볍게 잡는다"
+    ],
+    "safety": [
+      "안장 높이 조절 핀이 딸깍 소리가 나며 완전히 잠겼는지 반드시 확인한 후 안장에 앉는다",
+      "페달을 멈출 때는 갑자기 다리에 힘을 빼지 말고 속도를 서서히 줄여 멈춘다"
+    ],
+    "beginnerPrescription": {
+      "sets": "1",
+      "reps": "20-30분 (저항 레벨 4~7, 65~80 RPM)",
+      "restSec": [
+        0,
+        0
+      ],
+      "rir": 3,
+      "loadGuideKo": "RPE 5~6 (허벅지에 적당한 탄력이 느껴지면서 20분 이상 일정한 속도를 유지할 수 있는 저항)"
+    },
+    "consensusNotes": "NASM·ACSM·ACE·Life Fitness 모두 실내 사이클 세팅의 제1원칙으로 페달 하사점(Bottom Dead Center, 6시 방향)에서 무릎 굴곡 5~15도(약 25~30도 슬관절 외각)가 되는 안장 높이를 제시."
+  },
+  "sources": [
+    "src_nasm_opt_guide",
+    "src_acsm_2026_rt",
+    "src_ace_exercise_lib",
+    "src_lifefitness_manual"
+  ],
+  "reviewStatus": "draft",
+  "generatedBy": "web/scripts/build-sim-specs.ts"
+}

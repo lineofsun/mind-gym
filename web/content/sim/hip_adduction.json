@@ -1,0 +1,241 @@
+{
+  "id": "hip_adduction",
+  "machineModel": "/models/equipment/hip_adduction.glb",
+  "rig": {
+    "movingParts": [
+      {
+        "node": "AdductionArm_L",
+        "type": "rotate",
+        "axis": [
+          0,
+          1,
+          0
+        ],
+        "range": [
+          38,
+          6
+        ],
+        "noteKo": "`rotate` Y `+38° → +6°`"
+      },
+      {
+        "node": "AdductionArm_R",
+        "type": "rotate",
+        "axis": [
+          0,
+          1,
+          0
+        ],
+        "range": [
+          -38,
+          -6
+        ],
+        "noteKo": "`rotate` Y `-38° → -6°`"
+      },
+      {
+        "node": "WeightStackPlate",
+        "type": "translate",
+        "axis": [
+          0,
+          1,
+          0
+        ],
+        "range": [
+          0,
+          0.22
+        ],
+        "noteKo": "`translate` Y `0 → 0.22m`"
+      }
+    ]
+  },
+  "avatar": {
+    "basePose": "seated_upright",
+    "anchors": {
+      "pelvis": "SeatAnchor",
+      "spineLower": "SeatAnchor",
+      "leftFoot": "FootPeg_L",
+      "rightFoot": "FootPeg_R",
+      "leftHand": "SideHandle_L",
+      "rightHand": "SideHandle_R"
+    },
+    "ik": [
+      "leftLeg",
+      "rightLeg",
+      "leftArm",
+      "rightArm",
+      "spine"
+    ],
+    "keyAngles": [
+      {
+        "joint": "hipAbduction",
+        "from": 38,
+        "to": 6
+      },
+      {
+        "joint": "knee",
+        "from": 90,
+        "to": 90
+      }
+    ],
+    "keyAnglesKo": "고관절 외전/내전 `38°(시작 열림) → 6°(내전 수축)`, 무릎 굴곡 `90°`."
+  },
+  "phases": [
+    {
+      "name": "setup",
+      "captionKo": "무릎 안쪽을 패드에, 편한 시작 각도로",
+      "t": [
+        0,
+        0
+      ],
+      "role": "setup",
+      "cueKo": "무릎 패드가 안쪽을 향하도록 돌려 시트에 앉은 뒤 양다리를 패드 바깥쪽에 걸친다 / 조절 레버를 당겨 허벅지 안쪽(내전근)에 무리한 통증이 없는 적당한 벌림 각도(시작 위치)에서 고정한다 / 등받이에 엉덩이와 허리를 붙이고 양옆 손잡이를 잡아 상체를 안정시킨다"
+    },
+    {
+      "name": "concentric",
+      "captionKo": "1.5초 동안 다리를 모아요 (내쉬기)",
+      "t": [
+        0,
+        1
+      ],
+      "durationSec": 1.5,
+      "breath": "out",
+      "role": "concentric",
+      "cueKo": "숨을 내쉬며 발목이 아닌 허벅지 안쪽(무릎 안쪽 패드)으로 지그시 누르며 1.5초간 양다리를 모은다"
+    },
+    {
+      "name": "peak",
+      "captionKo": "패드가 닿기 직전 0.5초",
+      "t": [
+        1,
+        1
+      ],
+      "durationSec": 0.5,
+      "breath": "hold",
+      "role": "pause",
+      "cueKo": "양쪽 패드가 가까워진 수축 지점에서 허벅지 안쪽을 0.5~1초간 조인다"
+    },
+    {
+      "name": "eccentric",
+      "captionKo": "3초간 천천히 벌려요 (들이마시기)",
+      "t": [
+        1,
+        0
+      ],
+      "durationSec": 3,
+      "breath": "in",
+      "role": "eccentric",
+      "cueKo": "숨을 들이마시며 다리가 갑자기 벌어지지 않도록 내전근 힘으로 통제하며 3초간 천천히 시작 위치로 돌아간다"
+    }
+  ],
+  "muscleHighlight": {
+    "primary": [
+      "adductors"
+    ],
+    "secondary": [
+      "gracilis",
+      "pectineus",
+      "core_stabilizers"
+    ]
+  },
+  "mistakes": [
+    {
+      "id": "overwide_start_angle",
+      "labelKo": "처음부터 유연성을 넘어선 너무 넓은 각도로 세팅해…",
+      "poseDelta": {
+        "overStretchDeg": 15
+      },
+      "mistakeKo": "처음부터 유연성을 넘어선 너무 넓은 각도로 세팅해 사타구니(서혜부)에 무리가 간다",
+      "fixKo": "첫 세트는 가벼운 벌림 각도에서 시작해 근육이 풀린 뒤 통증이 없는 범위까지만 각도를 넓힌다",
+      "phase": "setup"
+    },
+    {
+      "id": "using_spine_momentum",
+      "labelKo": "다리를 모을 때 상체를 앞으로 숙이거나 허리를 둥글게 말아…",
+      "poseDelta": {
+        "thoracicFlexionDeg": 22,
+        "bounce": 1,
+        "lumbarFlexionDeg": 15
+      },
+      "mistakeKo": "다리를 모을 때 상체를 앞으로 숙이거나 허리를 둥글게 말아 반동을 준다",
+      "fixKo": "등과 골반을 시트에 단단히 붙이고 허벅지 안쪽 힘만으로 부드럽게 모은다",
+      "phase": "peak"
+    }
+  ],
+  "camera": {
+    "demo": [
+      {
+        "pos": [
+          2.2,
+          1.4,
+          1.6
+        ],
+        "target": "SeatAnchor",
+        "fov": 45
+      }
+    ],
+    "experience": "third_person_side"
+  },
+  "experience": {
+    "inputs": [
+      "hold",
+      "drag"
+    ],
+    "tempo": {
+      "concentric": 1.5,
+      "pause": 0.5,
+      "eccentric": 3
+    },
+    "defaultSets": 2,
+    "defaultReps": 12,
+    "loadOptionsKg": [
+      10,
+      15,
+      20,
+      25,
+      30,
+      40
+    ],
+    "beginnerLoadKg": 20,
+    "restSec": 45,
+    "loadKind": "pin_stack",
+    "loadUnit": "kg",
+    "loadGuideKo": "사타구니 불편함 없이 천천히 벌리고 모을 수 있는 가벼운 무게(15~30kg)"
+  },
+  "nameKo": "힙 어덕션 머신 (이너타이)",
+  "nameEn": "Seated Hip Adduction Machine",
+  "zone": "lower",
+  "category": "machine",
+  "equipmentType": "selectorized_dual_hip_machine",
+  "difficulty": "beginner",
+  "movement": "rep",
+  "trainerId": "trainer_lower",
+  "research": {
+    "setup": [
+      "무릎 패드가 안쪽을 향하도록 돌려 시트에 앉은 뒤 양다리를 패드 바깥쪽에 걸친다",
+      "조절 레버를 당겨 허벅지 안쪽(내전근)에 무리한 통증이 없는 적당한 벌림 각도(시작 위치)에서 고정한다",
+      "등받이에 엉덩이와 허리를 붙이고 양옆 손잡이를 잡아 상체를 안정시킨다"
+    ],
+    "safety": [
+      "내전근은 급격히 늘어날 때 염좌 위험이 있으므로 이완 구간에서 절대 힘을 한 번에 풀지 않는다",
+      "세트가 끝나면 다리를 모은 상태에서 레버를 당겨 스윙 암을 중앙으로 모은 뒤 안전하게 내린다"
+    ],
+    "beginnerPrescription": {
+      "sets": "3",
+      "reps": "15-20",
+      "restSec": [
+        45,
+        60
+      ],
+      "rir": 3,
+      "loadGuideKo": "사타구니 불편함 없이 천천히 벌리고 모을 수 있는 가벼운 무게(15~30kg)"
+    },
+    "consensusNotes": "Life Fitness·Technogym 매뉴얼과 ACE·NASM 모두 힙 어덕션 수행 시 과도한 초기 외전 각도 설정을 피하고 이완 구간(원심성 수축)을 3초간 엄격히 통제할 것을 강조."
+  },
+  "sources": [
+    "src_lifefitness_manual",
+    "src_technogym_manual",
+    "src_ace_exercise_lib",
+    "src_nasm_opt_guide"
+  ],
+  "reviewStatus": "draft",
+  "generatedBy": "web/scripts/build-sim-specs.ts"
+}
