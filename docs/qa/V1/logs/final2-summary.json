@@ -1,0 +1,11 @@
+{
+  "apiTrace": 0,
+  "contentValidate": 0,
+  "unit": 0,
+  "typecheck": 0,
+  "unitWorld": 0,
+  "e2e": 1,
+  "build": 0,
+  "lint": 0,
+  "install": 0
+}

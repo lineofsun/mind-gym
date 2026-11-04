@@ -1,0 +1,12 @@
+$ node docs/qa/V1/count-api-trace.cjs  [2026-11-04T16:15:33]
+{
+  "nft": "web\\.next\\server\\app\\api\\[...segments]\\route.js.nft.json",
+  "total": 214,
+  "exerciseJson": 47,
+  "envFiles": 0,
+  "sample": [
+    "../../../../../content/exercises/_sources.json",
+    "../../../../../content/exercises/adjustable_bench_dumbbell_row.json"
+  ]
+}
+exit=0 seconds=1 freeMB=1750

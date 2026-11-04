@@ -1,0 +1,214 @@
+$ pnpm -C web exec playwright test -c playwright.v1.config.ts --project=desktop-chromium --project=mobile-chromium tests/e2e/{v1-core-flow,world-preview,sim-experience,npc-beta,posing-room,t08b-graphics,home}.spec.ts [2026-11-04T16:16:34]
+[WebServer] (node:24524) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+[WebServer] (Use `node --trace-warnings ...` to show where the warning was created)
+[WebServer] $ next dev "--hostname" "127.0.0.1" "--port" "3310"
+[WebServer] (node:49736) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+[WebServer] (Use `node --trace-warnings ...` to show where the warning was created)
+[WebServer] (node:21952) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+[WebServer] (Use `node --trace-warnings ...` to show where the warning was created)
+[WebServer] (node:44384) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+[WebServer] (Use `node --trace-warnings ...` to show where the warning was created)
+[WebServer] (node:56704) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+[WebServer] (Use `node --trace-warnings ...` to show where the warning was created)
+[WebServer] (node:48212) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+[WebServer] (Use `node --trace-warnings ...` to show where the warning was created)
+[WebServer] (node:56276) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+[WebServer] (Use `node --trace-warnings ...` to show where the warning was created)
+
+Running 28 tests using 1 worker
+
+(node:39056) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+(Use `node --trace-warnings ...` to show where the warning was created)
+[WebServer] [browser] THREE.Clock: This module has been deprecated. Please use THREE.Timer instead.
+[WebServer] [browser] THREE.Clock: This module has been deprecated. Please use THREE.Timer instead.
+  ok  1 [desktop-chromium] › tests\e2e\home.spec.ts:4:5 › 홈에서 WebGL 장면을 표시하고 회전과 동작 줄이기를 지원한다 (5.0s)
+[WebServer] [browser] THREE.Clock: This module has been deprecated. Please use THREE.Timer instead.
+  ok  2 [desktop-chromium] › tests\e2e\npc-beta.spec.ts:42:5 › NPC profiles, keyboard focus, exact careers and UI bridge (41.6s)
+[WebServer] [browser] THREE.Clock: This module has been deprecated. Please use THREE.Timer instead.
+  x   3 [desktop-chromium] › tests\e2e\npc-beta.spec.ts:89:5 › KST reminder to full yoga attendance records one workout and growth (1.2m)
+(node:60616) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+(Use `node --trace-warnings ...` to show where the warning was created)
+[WebServer] [browser] THREE.Clock: This module has been deprecated. Please use THREE.Timer instead.
+  x   4 [desktop-chromium] › tests\e2e\npc-beta.spec.ts:143:5 › upper trainer gag and posing arrival use visible state machine (1.1m)
+(node:29604) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+(Use `node --trace-warnings ...` to show where the warning was created)
+[WebServer] [browser] THREE.Clock: This module has been deprecated. Please use THREE.Timer instead.
+  ok  5 [desktop-chromium] › tests\e2e\npc-beta.spec.ts:209:5 › Low and Medium NPC logic and frame metrics are captured (24.6s)
+[WebServer] [browser] THREE.Clock: This module has been deprecated. Please use THREE.Timer instead.
+  x   6 [desktop-chromium] › tests\e2e\posing-room.spec.ts:91:5 › 기본 포즈 선택 → 실제 거울 아바타 픽셀 → 유지 완료 → 원래 시점 복귀 (5.8m)
+(node:58364) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+(Use `node --trace-warnings ...` to show where the warning was created)
+[WebServer] [browser] THREE.Clock: This module has been deprecated. Please use THREE.Timer instead.
+  ok  7 [desktop-chromium] › tests\e2e\sim-experience.spec.ts:92:7 › 시연·체험 샌드박스 › 스쿼트 시연에서 자막·속도·일시정지·실수 고스트가 동작한다 (7.2s)
+[WebServer] [browser] THREE.Clock: This module has been deprecated. Please use THREE.Timer instead.
+[WebServer] [browser] THREE.Clock: This module has been deprecated. Please use THREE.Timer instead.
+  ok  8 [desktop-chromium] › tests\e2e\sim-experience.spec.ts:119:7 › 시연·체험 샌드박스 › 체험 모드 레슨 6단계를 끝내면 요약 카드가 뜬다 (47.0s)
+[WebServer] [browser] THREE.Clock: This module has been deprecated. Please use THREE.Timer instead.
+[WebServer] [browser] THREE.Clock: This module has been deprecated. Please use THREE.Timer instead.
+  ok  9 [desktop-chromium] › tests\e2e\t08b-graphics.spec.ts:44:5 › PC Medium·휴대폰 Low 기본과 간편 보기 설정이 새로고침 후 유지된다 (9.6s)
+  ok 10 [desktop-chromium] › tests\e2e\t08b-graphics.spec.ts:87:5 › WebGL이 없어도 가입·자동 출석·문의 패널을 사용할 수 있다 (3.7s)
+  ok 11 [desktop-chromium] › tests\e2e\t08b-graphics.spec.ts:133:5 › D9 루틴 처방이 기본 초급에서 중급으로 선택한 경력을 따라 바뀐다 (2.9s)
+[WebServer] [browser] THREE.Clock: This module has been deprecated. Please use THREE.Timer instead.
+[WebServer] [browser] THREE.Clock: This module has been deprecated. Please use THREE.Timer instead.
+[WebServer] [browser] THREE.Clock: This module has been deprecated. Please use THREE.Timer instead.
+[WebServer] [browser] THREE.Clock: This module has been deprecated. Please use THREE.Timer instead.
+  ok 12 [desktop-chromium] › tests\e2e\v1-core-flow.spec.ts:21:7 › V1 핵심 흐름 › 입장 → 이동 → 기구 → 시연 → 체험 (20.7s)
+[WebServer] [browser] THREE.Clock: This module has been deprecated. Please use THREE.Timer instead.
+[WebServer] [browser] THREE.Clock: This module has been deprecated. Please use THREE.Timer instead.
+  ok 13 [desktop-chromium] › tests\e2e\v1-core-flow.spec.ts:77:7 › V1 핵심 흐름 › 문의 목 흐름: 새 문의 작성 → PIN 설정 → 접수 → PIN 열람 (9.4s)
+[WebServer] [browser] THREE.Clock: This module has been deprecated. Please use THREE.Timer instead.
+  ok 14 [desktop-chromium] › tests\e2e\world-preview.spec.ts:26:7 › 월드 프리뷰 입장·이동 › 전체 뷰 → 입장 → 구역 걸어가기 → 1인칭 도착 (21.5s)
+(node:54776) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+(Use `node --trace-warnings ...` to show where the warning was created)
+[WebServer] [browser] THREE.Clock: This module has been deprecated. Please use THREE.Timer instead.
+[WebServer] [browser] THREE.Clock: This module has been deprecated. Please use THREE.Timer instead.
+  x  15 [mobile-chromium] › tests\e2e\home.spec.ts:4:5 › 홈에서 WebGL 장면을 표시하고 회전과 동작 줄이기를 지원한다 (4.1s)
+(node:46660) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+(Use `node --trace-warnings ...` to show where the warning was created)
+[WebServer] [browser] THREE.Clock: This module has been deprecated. Please use THREE.Timer instead.
+  ok 16 [mobile-chromium] › tests\e2e\npc-beta.spec.ts:42:5 › NPC profiles, keyboard focus, exact careers and UI bridge (11.2s)
+[WebServer] [browser] THREE.Clock: This module has been deprecated. Please use THREE.Timer instead.
+  ok 17 [mobile-chromium] › tests\e2e\npc-beta.spec.ts:89:5 › KST reminder to full yoga attendance records one workout and growth (24.8s)
+[WebServer] [browser] THREE.Clock: This module has been deprecated. Please use THREE.Timer instead.
+  ok 18 [mobile-chromium] › tests\e2e\npc-beta.spec.ts:143:5 › upper trainer gag and posing arrival use visible state machine (30.4s)
+[WebServer] [browser] THREE.Clock: This module has been deprecated. Please use THREE.Timer instead.
+  ok 19 [mobile-chromium] › tests\e2e\npc-beta.spec.ts:209:5 › Low and Medium NPC logic and frame metrics are captured (1.5m)
+[WebServer] [browser] THREE.Clock: This module has been deprecated. Please use THREE.Timer instead.
+  ok 20 [mobile-chromium] › tests\e2e\posing-room.spec.ts:91:5 › 기본 포즈 선택 → 실제 거울 아바타 픽셀 → 유지 완료 → 원래 시점 복귀 (13.9s)
+[WebServer] [browser] THREE.Clock: This module has been deprecated. Please use THREE.Timer instead.
+  ok 21 [mobile-chromium] › tests\e2e\sim-experience.spec.ts:92:7 › 시연·체험 샌드박스 › 스쿼트 시연에서 자막·속도·일시정지·실수 고스트가 동작한다 (4.2s)
+[WebServer] [browser] THREE.Clock: This module has been deprecated. Please use THREE.Timer instead.
+[WebServer] [browser] THREE.Clock: This module has been deprecated. Please use THREE.Timer instead.
+  ok 22 [mobile-chromium] › tests\e2e\sim-experience.spec.ts:119:7 › 시연·체험 샌드박스 › 체험 모드 레슨 6단계를 끝내면 요약 카드가 뜬다 (45.8s)
+[WebServer] [browser] THREE.Clock: This module has been deprecated. Please use THREE.Timer instead.
+[WebServer] [browser] THREE.Clock: This module has been deprecated. Please use THREE.Timer instead.
+  ok 23 [mobile-chromium] › tests\e2e\t08b-graphics.spec.ts:44:5 › PC Medium·휴대폰 Low 기본과 간편 보기 설정이 새로고침 후 유지된다 (11.1s)
+  ok 24 [mobile-chromium] › tests\e2e\t08b-graphics.spec.ts:87:5 › WebGL이 없어도 가입·자동 출석·문의 패널을 사용할 수 있다 (5.0s)
+  -  25 [mobile-chromium] › tests\e2e\t08b-graphics.spec.ts:133:5 › D9 루틴 처방이 기본 초급에서 중급으로 선택한 경력을 따라 바뀐다
+[WebServer] [browser] THREE.Clock: This module has been deprecated. Please use THREE.Timer instead.
+[WebServer] [browser] THREE.Clock: This module has been deprecated. Please use THREE.Timer instead.
+[WebServer] [browser] THREE.Clock: This module has been deprecated. Please use THREE.Timer instead.
+[WebServer] [browser] THREE.Clock: This module has been deprecated. Please use THREE.Timer instead.
+  ok 26 [mobile-chromium] › tests\e2e\v1-core-flow.spec.ts:21:7 › V1 핵심 흐름 › 입장 → 이동 → 기구 → 시연 → 체험 (19.6s)
+[WebServer] [browser] THREE.Clock: This module has been deprecated. Please use THREE.Timer instead.
+[WebServer] [browser] THREE.Clock: This module has been deprecated. Please use THREE.Timer instead.
+  ok 27 [mobile-chromium] › tests\e2e\v1-core-flow.spec.ts:77:7 › V1 핵심 흐름 › 문의 목 흐름: 새 문의 작성 → PIN 설정 → 접수 → PIN 열람 (11.2s)
+[WebServer] [browser] THREE.Clock: This module has been deprecated. Please use THREE.Timer instead.
+  ok 28 [mobile-chromium] › tests\e2e\world-preview.spec.ts:26:7 › 월드 프리뷰 입장·이동 › 전체 뷰 → 입장 → 구역 걸어가기 → 1인칭 도착 (14.6s)
+
+
+  1) [desktop-chromium] › tests\e2e\npc-beta.spec.ts:89:5 › KST reminder to full yoga attendance records one workout and growth 
+
+    Test timeout of 60000ms exceeded.
+
+    Error: expect(locator).toHaveAttribute(expected) failed
+
+    Locator:  getByTestId('yoga-class')
+    Expected: "saved"
+    Received: ""
+
+
+      111 |   });
+      112 |   await page.clock.runFor(179000);
+    > 113 |   await expect(page.getByTestId("yoga-class")).toHaveAttribute(
+          |                                                ^
+      114 |     "data-status",
+      115 |     "saved",
+      116 |     { timeout: 20000 },
+        at C:\Users\dohwa\orca\workspaces\MIND GYM\mg-verify\web\tests\e2e\npc-beta.spec.ts:113:48
+
+    Error Context: test-results\npc-beta-KST-reminder-to-f-daedd-ords-one-workout-and-growth-desktop-chromium\error-context.md
+
+    attachment #2: trace (application/zip) ─────────────────────────────────────────────────────────
+    test-results\npc-beta-KST-reminder-to-f-daedd-ords-one-workout-and-growth-desktop-chromium\trace.zip
+    Usage:
+
+        pnpm exec playwright show-trace test-results\npc-beta-KST-reminder-to-f-daedd-ords-one-workout-and-growth-desktop-chromium\trace.zip
+
+    ────────────────────────────────────────────────────────────────────────────────────────────────
+
+  2) [desktop-chromium] › tests\e2e\npc-beta.spec.ts:143:5 › upper trainer gag and posing arrival use visible state machine 
+
+    Test timeout of 60000ms exceeded.
+
+    Error Context: test-results\npc-beta-upper-trainer-gag-7940b-l-use-visible-state-machine-desktop-chromium\error-context.md
+
+    attachment #2: trace (application/zip) ─────────────────────────────────────────────────────────
+    test-results\npc-beta-upper-trainer-gag-7940b-l-use-visible-state-machine-desktop-chromium\trace.zip
+    Usage:
+
+        pnpm exec playwright show-trace test-results\npc-beta-upper-trainer-gag-7940b-l-use-visible-state-machine-desktop-chromium\trace.zip
+
+    ────────────────────────────────────────────────────────────────────────────────────────────────
+
+  3) [desktop-chromium] › tests\e2e\posing-room.spec.ts:91:5 › 기본 포즈 선택 → 실제 거울 아바타 픽셀 → 유지 완료 → 원래 시점 복귀 
+
+    Tearing down "context" exceeded the test timeout of 240000ms.
+
+    Error: browserContext.close: Test ended.
+    Browser logs:
+
+    <launching> C:\Users\dohwa\AppData\Local\ms-playwright\chromium_headless_shell-1248\chrome-headless-shell-win64\chrome-headless-shell.exe --disable-field-trial-config --disable-background-networking --disable-background-timer-throttling --disable-backgrounding-occluded-windows --disable-back-forward-cache --disable-breakpad --disable-client-side-phishing-detection --disable-component-extensions-with-background-pages --disable-component-update --no-default-browser-check --disable-default-apps --disable-dev-shm-usage --disable-edgeupdater --disable-extensions --disable-features=AvoidUnnecessaryBeforeUnloadCheckSync,DestroyProfileOnBrowserClose,DialMediaRouteProvider,GlobalMediaControls,HttpsUpgrades,LensOverlay,MediaRouter,PaintHolding,ThirdPartyStoragePartitioning,BlockOriginHeaderModificationOnRedirect,AvoidCorsURLLoaderRestartOnRedirect,Translate,AutoDeElevate,OptimizationHints,NetworkTimeServiceQuerying,AimEnabled,msForceBrowserSignIn,msEdgeUpdateLaunchServicesPreferredVersion --enable-features=CDPScreenshotNewSurface --allow-pre-commit-input --disable-hang-monitor --disable-ipc-flooding-protection --disable-popup-blocking --disable-prompt-on-repost --disable-renderer-backgrounding --disable-updater-scheduler --force-color-profile=srgb --metrics-recording-only --no-first-run --password-store=basic --use-mock-keychain --no-service-autorun --export-tagged-pdf --disable-search-engine-choice-screen --unsafely-disable-devtools-self-xss-warnings --edge-skip-compat-layer-relaunch --disable-infobars --disable-search-engine-choice-screen --disable-sync --enable-unsafe-swiftshader --headless --hide-scrollbars --mute-audio --blink-settings=primaryHoverType=2,availableHoverTypes=2,primaryPointerType=4,availablePointerTypes=4 --no-sandbox --use-angle=swiftshader --enable-unsafe-swiftshader --user-data-dir=C:\Users\dohwa\AppData\Local\Temp\playwright_chromiumdev_profile-Amu2TB --remote-debugging-pipe --no-startup-window
+    <launched> pid=20276
+    [pid=20276][err] [1104/161959.965:INFO:CONSOLE:761] "%cDownload the React DevTools for a better development experience: https://react.dev/link/react-devtools font-weight:bold", source: http://127.0.0.1:3310/_next/static/chunks/0f9w_next_dist_0mjv2_w5uudrx._.js (761)
+    [pid=20276][err] [1104/162000.131:INFO:CONSOLE:761] "[HMR] connected", source: http://127.0.0.1:3310/_next/static/chunks/0f9w_next_dist_0mjv2_w5uudrx._.js (761)
+    [pid=20276][err] [1104/162000.701:INFO:CONSOLE:761] "THREE.Clock: This module has been deprecated. Please use THREE.Timer instead.", source: http://127.0.0.1:3310/_next/static/chunks/0f9w_next_dist_0mjv2_w5uudrx._.js (761)
+    [pid=20276][err] [1104/162027.537:INFO:CONSOLE:761] "%cDownload the React DevTools for a better development experience: https://react.dev/link/react-devtools font-weight:bold", source: http://127.0.0.1:3310/_next/static/chunks/0f9w_next_dist_0mjv2_w5uudrx._.js (761)
+    [pid=20276][err] [1104/162027.643:INFO:CONSOLE:761] "[HMR] connected", source: http://127.0.0.1:3310/_next/static/chunks/0f9w_next_dist_0mjv2_w5uudrx._.js (761)
+    [pid=20276][err] [1104/162027.959:INFO:CONSOLE:761] "THREE.Clock: This module has been deprecated. Please use THREE.Timer instead.", source: http://127.0.0.1:3310/_next/static/chunks/0f9w_next_dist_0mjv2_w5uudrx._.js (761)
+    [pid=20276] <gracefully close start>
+
+    attachment #1: screenshot (image/png) ──────────────────────────────────────────────────────────
+    test-results\posing-room-기본-포즈-선택-→-실제-거울-아바타-픽셀-→-유지-완료-→-원래-시점-복귀-desktop-chromium\test-failed-1.png
+    ────────────────────────────────────────────────────────────────────────────────────────────────
+
+    Error Context: test-results\posing-room-기본-포즈-선택-→-실제-거울-아바타-픽셀-→-유지-완료-→-원래-시점-복귀-desktop-chromium\error-context.md
+
+    attachment #3: trace (application/zip) ─────────────────────────────────────────────────────────
+    test-results\posing-room-기본-포즈-선택-→-실제-거울-아바타-픽셀-→-유지-완료-→-원래-시점-복귀-desktop-chromium\trace.zip
+    Usage:
+
+        pnpm exec playwright show-trace test-results\posing-room-기본-포즈-선택-→-실제-거울-아바타-픽셀-→-유지-완료-→-원래-시점-복귀-desktop-chromium\trace.zip
+
+    ────────────────────────────────────────────────────────────────────────────────────────────────
+
+  4) [mobile-chromium] › tests\e2e\home.spec.ts:4:5 › 홈에서 WebGL 장면을 표시하고 회전과 동작 줄이기를 지원한다 ──────────
+
+    Error: expect(received).toBe(expected) // Object.is equality
+
+    Expected: true
+    Received: false
+
+      59 |   ).toBeDisabled();
+      60 |   const reducedMotionFrame = await canvas.screenshot();
+    > 61 |   expect((await canvas.screenshot()).equals(reducedMotionFrame)).toBe(true);
+         |                                                                  ^
+      62 |   expect(errors).toEqual([]);
+      63 | });
+      64 |
+        at C:\Users\dohwa\orca\workspaces\MIND GYM\mg-verify\web\tests\e2e\home.spec.ts:61:66
+
+    attachment #1: screenshot (image/png) ──────────────────────────────────────────────────────────
+    test-results\home-홈에서-WebGL-장면을-표시하고-회전과-동작-줄이기를-지원한다-mobile-chromium\test-failed-1.png
+    ────────────────────────────────────────────────────────────────────────────────────────────────
+
+    Error Context: test-results\home-홈에서-WebGL-장면을-표시하고-회전과-동작-줄이기를-지원한다-mobile-chromium\error-context.md
+
+    attachment #3: trace (application/zip) ─────────────────────────────────────────────────────────
+    test-results\home-홈에서-WebGL-장면을-표시하고-회전과-동작-줄이기를-지원한다-mobile-chromium\trace.zip
+    Usage:
+
+        pnpm exec playwright show-trace test-results\home-홈에서-WebGL-장면을-표시하고-회전과-동작-줄이기를-지원한다-mobile-chromium\trace.zip
+
+    ────────────────────────────────────────────────────────────────────────────────────────────────
+
+  Slow test file: [desktop-chromium] › tests\e2e\posing-room.spec.ts (5.8m)
+  Consider running tests from slow files in parallel. See: https://playwright.dev/docs/test-parallel
+  4 failed
+    [desktop-chromium] › tests\e2e\npc-beta.spec.ts:89:5 › KST reminder to full yoga attendance records one workout and growth 
+    [desktop-chromium] › tests\e2e\npc-beta.spec.ts:143:5 › upper trainer gag and posing arrival use visible state machine 
+    [desktop-chromium] › tests\e2e\posing-room.spec.ts:91:5 › 기본 포즈 선택 → 실제 거울 아바타 픽셀 → 유지 완료 → 원래 시점 복귀 
+    [mobile-chromium] › tests\e2e\home.spec.ts:4:5 › 홈에서 WebGL 장면을 표시하고 회전과 동작 줄이기를 지원한다 ───────────
+  1 skipped
+  23 passed (17.3m)
+exit=1 seconds=1039.3 finished=2026-11-04T16:33:53 freeMB=1071

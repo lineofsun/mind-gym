@@ -1,0 +1,69 @@
+{
+  "url": "http://127.0.0.1:3311",
+  "mode": "headless (SwiftShader software)",
+  "device": "desktop 1920x1080",
+  "startedAt": "2026-11-04T07:39:03.028Z",
+  "gpu": {
+    "renderer": "ANGLE (Google, Vulkan 1.3.0 (SwiftShader Device (Subzero) (0x0000C0DE)), SwiftShader driver)",
+    "vendor": "Google Inc. (Google)",
+    "version": "WebGL 2.0 (OpenGL ES 3.0 Chromium)",
+    "devicePixelRatio": 1,
+    "hardwareConcurrency": 20,
+    "userAgent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) HeadlessChrome/156.0.8078.4 Safari/537.36"
+  },
+  "autoTier": {
+    "quality": "low",
+    "qualityMode": "auto",
+    "calls": 112,
+    "triangles": 49491,
+    "buffer": [
+      1440,
+      810
+    ],
+    "dpr": 0.75,
+    "overlayFps": 18.30407172207695
+  },
+  "world": [
+    {
+      "tier": "low",
+      "quality": "low",
+      "qualityMode": "low",
+      "calls": 121,
+      "triangles": 25945,
+      "buffer": [
+        1440,
+        810
+      ],
+      "dpr": 0.75,
+      "overlayFps": 15.811318268598562,
+      "frames": 95,
+      "seconds": 6.01,
+      "avgFps": 15.8,
+      "p50ms": 66.6,
+      "p95ms": 116.7,
+      "maxMs": 150
+    },
+    {
+      "tier": "medium",
+      "quality": "medium",
+      "qualityMode": "medium",
+      "calls": 122,
+      "triangles": 50212,
+      "buffer": [
+        1920,
+        1080
+      ],
+      "dpr": 1,
+      "overlayFps": 9.503650265768105,
+      "frames": 41,
+      "seconds": 6.02,
+      "avgFps": 6.81,
+      "p50ms": 149.9,
+      "p95ms": 333.4,
+      "maxMs": 466.6
+    }
+  ],
+  "sim": null,
+  "pageErrors": [],
+  "finishedAt": "2026-11-04T07:39:28.750Z"
+}

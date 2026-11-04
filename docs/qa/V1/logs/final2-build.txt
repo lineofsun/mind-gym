@@ -1,0 +1,38 @@
+$ pnpm -C web build  [2026-11-04T16:15:11]
+$ next build
+▲ Next.js 16.4.5 (Turbopack)
+✓ Running next.config.ts took 152ms
+
+  Creating an optimized production build ...
+✓ Compiled successfully in 3.8s
+  Running TypeScript ...
+  Finished TypeScript in 13.2s ...
+  Collecting page data using 1 worker ...
+  Generating static pages using 1 worker (0/13) ...
+  Generating static pages using 1 worker (3/13) 
+  Generating static pages using 1 worker (6/13) 
+  Generating static pages using 1 worker (9/13) 
+✓ Generating static pages using 1 worker (13/13) in 348ms
+  Finalizing page optimization ...
+
+Route (app)
+┌ ○ /
+├ ○ /_not-found
+├ ○ /admin
+├ ƒ /api/[...segments]
+├ ○ /dev/npc
+├ ○ /dev/sim
+├ ○ /dev/sim/rig
+├ ○ /dev/smoke
+├ ○ /dev/ui
+├ ○ /icon.svg
+├ ○ /privacy
+├ ○ /terms
+├ ○ /trainer
+└ ƒ /trainer/inquiries/[code]
+
+
+○  (Static)   prerendered as static content
+ƒ  (Dynamic)  server-rendered on demand
+
+exit=0 seconds=21.4 freeMB=1820

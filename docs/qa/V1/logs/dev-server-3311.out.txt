@@ -1,8 +1,10 @@
 ▲ Next.js 16.4.5 (Turbopack)
 - Local:         http://127.0.0.1:3311
 - Network:       http://127.0.0.1:3311
-✓ Ready in 1751ms
-✓ Running next.config.ts took 237ms
+✓ Ready in 772ms
+✓ Running next.config.ts took 155ms
 
- GET /dev/smoke 200 in 550ms (next.js: 266ms, application-code: 284ms)
- GET /dev/smoke?world-preview=1 200 in 330ms (next.js: 36ms, application-code: 294ms)
+ GET /dev/smoke 200 in 343ms (next.js: 168ms, application-code: 175ms)
+ GET /dev/smoke?world-preview=1 200 in 77ms (next.js: 3ms, application-code: 75ms)
+ GET /dev/smoke?world-preview=1 200 in 86ms (next.js: 4ms, application-code: 82ms)
+[ELIFECYCLE] Command failed with exit code 4294967295.
