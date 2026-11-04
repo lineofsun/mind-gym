@@ -732,8 +732,8 @@ def main():
     if not out:
         base = report["input"]["file"]
         base = os.path.splitext(base)[0] if os.path.exists(base) else "measure"
-        suffix = f".{report['subject']}" if report.get("subject") else ""
-        out = f"{base}{suffix}.measure.json".replace(":", "-")
+        suffix = (f".{report['subject']}" if report.get("subject") else "").replace(":", "-")
+        out = f"{base}{suffix}.measure.json"
     C.write_json(out, report)
     print("\n=== MEASURE_BODY 리포트 ===")
     print(f"입력: {report['input']['file']} · 객체 {report['input']['object']} ({report['input']['object_selected_by']})"
