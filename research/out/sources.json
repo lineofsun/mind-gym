@@ -1,0 +1,156 @@
+{
+  "src_acsm_2026_rt": {
+    "title": "ACSM Guidelines for Exercise Testing and Prescription & Resistance Training Position Stand",
+    "publisher": "American College of Sports Medicine (ACSM)",
+    "url": "https://www.acsm.org/education-resources/trending-topics-resources/physical-activity-guidelines",
+    "accessed": "2026-11-04",
+    "tier": "Tier 1"
+  },
+  "src_acsm_2009_progression": {
+    "title": "Progression Models in Resistance Training for Healthy Adults (Position Stand)",
+    "publisher": "Medicine & Science in Sports & Exercise (ACSM)",
+    "url": "https://pubmed.ncbi.nlm.nih.gov/19204579/",
+    "accessed": "2026-11-04",
+    "tier": "Tier 1"
+  },
+  "src_nsca_2016_essentials": {
+    "title": "Essentials of Strength Training and Conditioning (4th ed.) & Exercise Technique Manual",
+    "publisher": "National Strength and Conditioning Association (NSCA)",
+    "url": "https://www.nsca.com/education/books/essentials-of-strength-training-and-conditioning-4th-edition/",
+    "accessed": "2026-11-04",
+    "tier": "Tier 1"
+  },
+  "src_nsca_basics_manual": {
+    "title": "NSCA Basics of Strength and Conditioning Manual",
+    "publisher": "National Strength and Conditioning Association (NSCA)",
+    "url": "https://www.nsca.com/contentassets/116c55d64e1343d2b264e05aaf158a91/basics_of_strength_and_conditioning_manual.pdf",
+    "accessed": "2026-11-04",
+    "tier": "Tier 1"
+  },
+  "src_who_2020_pa": {
+    "title": "WHO Guidelines on Physical Activity and Sedentary Behaviour",
+    "publisher": "World Health Organization (WHO)",
+    "url": "https://www.who.int/publications/i/item/9789240015128",
+    "accessed": "2026-11-04",
+    "tier": "Tier 1"
+  },
+  "src_kspo_nfa100": {
+    "title": "국민체력100 체력측정 및 맞춤형 운동처방 가이드라인 (근력·유산소·유연성)",
+    "publisher": "문화체육관광부 · 국민체육진흥공단 (KSPO)",
+    "url": "https://nfa.kspo.or.kr/",
+    "accessed": "2026-11-04",
+    "tier": "Tier 1"
+  },
+  "src_kdca_kssm_2023": {
+    "title": "한국인을 위한 신체활동 지침서 및 스포츠의학 근력·유산소 운동 권고안",
+    "publisher": "질병관리청 · 대한스포츠의학회 (KSSM)",
+    "url": "https://www.sportsmed.or.kr/",
+    "accessed": "2026-11-04",
+    "tier": "Tier 1"
+  },
+  "src_schoenfeld_2017_volume": {
+    "title": "Dose-response relationship between weekly resistance training volume and increases in muscle mass: A systematic review and meta-analysis",
+    "publisher": "Journal of Sports Sciences (PubMed)",
+    "url": "https://pubmed.ncbi.nlm.nih.gov/27433992/",
+    "accessed": "2026-11-04",
+    "tier": "Tier 1"
+  },
+  "src_schoenfeld_2019_freq": {
+    "title": "How many times per week should a muscle be trained to maximize muscle hypertrophy? A systematic review and meta-analysis",
+    "publisher": "Journal of Sports Sciences (PubMed)",
+    "url": "https://pubmed.ncbi.nlm.nih.gov/30558493/",
+    "accessed": "2026-11-04",
+    "tier": "Tier 1"
+  },
+  "src_iusca_2021_hypertrophy": {
+    "title": "Resistance Training Recommendations to Maximize Muscle Hypertrophy in an Athletic Population: Position Stand of the IUSCA",
+    "publisher": "International Journal of Strength and Conditioning (IUSCA)",
+    "url": "https://journal.iusca.org/index.php/Journal/article/view/81",
+    "accessed": "2026-11-04",
+    "tier": "Tier 1"
+  },
+  "src_escamilla_2001_squat": {
+    "title": "Knee biomechanics of the dynamic squat exercise",
+    "publisher": "Medicine & Science in Sports & Exercise (PubMed)",
+    "url": "https://pubmed.ncbi.nlm.nih.gov/11194098/",
+    "accessed": "2026-11-04",
+    "tier": "Tier 1"
+  },
+  "src_stastny_2017_bench": {
+    "title": "A systematic review of surface electromyography analyses of the bench press movement task",
+    "publisher": "PLOS ONE (PubMed)",
+    "url": "https://pubmed.ncbi.nlm.nih.gov/28170449/",
+    "accessed": "2026-11-04",
+    "tier": "Tier 1"
+  },
+  "src_martinfuentes_2020_deadlift": {
+    "title": "Electromyographic activity in deadlift exercise and its variants: A systematic review",
+    "publisher": "PLOS ONE (PubMed)",
+    "url": "https://pubmed.ncbi.nlm.nih.gov/32106216/",
+    "accessed": "2026-11-04",
+    "tier": "Tier 1"
+  },
+  "src_schwanbeck_2009_smith": {
+    "title": "A comparison of free weight squat to Smith machine squat using electromyography",
+    "publisher": "Journal of Strength and Conditioning Research (PubMed)",
+    "url": "https://pubmed.ncbi.nlm.nih.gov/19855308/",
+    "accessed": "2026-11-04",
+    "tier": "Tier 1"
+  },
+  "src_wiewelhove_2019_foam": {
+    "title": "A Meta-Analysis of the Effects of Foam Rolling on Performance and Recovery",
+    "publisher": "Frontiers in Physiology (PubMed)",
+    "url": "https://pubmed.ncbi.nlm.nih.gov/31024339/",
+    "accessed": "2026-11-04",
+    "tier": "Tier 1"
+  },
+  "src_ace_exercise_lib": {
+    "title": "ACE Exercise Library & Integrated Fitness Training (IFT) Technique Guides",
+    "publisher": "American Council on Exercise (ACE)",
+    "url": "https://www.acefitness.org/resources/everyone/exercise-library/",
+    "accessed": "2026-11-04",
+    "tier": "Tier 2"
+  },
+  "src_nasm_opt_guide": {
+    "title": "NASM Essentials of Personal Fitness Training & Kinetic Chain Checkpoints Guide",
+    "publisher": "National Academy of Sports Medicine (NASM)",
+    "url": "https://www.nasm.org/resources/exercise-library",
+    "accessed": "2026-11-04",
+    "tier": "Tier 2"
+  },
+  "src_issn_2017_bodycomp": {
+    "title": "International Society of Sports Nutrition Position Stand: Diets and Body Composition",
+    "publisher": "Journal of the International Society of Sports Nutrition (ISSN)",
+    "url": "https://pubmed.ncbi.nlm.nih.gov/28630601/",
+    "accessed": "2026-11-04",
+    "tier": "Tier 2"
+  },
+  "src_lifefitness_manual": {
+    "title": "Life Fitness Insignia & Axiom Series Selectorized/Cardio User & Biomechanics Manual",
+    "publisher": "Life Fitness",
+    "url": "https://www.lifefitness.com/en-us/support/manuals",
+    "accessed": "2026-11-04",
+    "tier": "Tier 2"
+  },
+  "src_technogym_manual": {
+    "title": "Technogym Selection & Pure Strength Equipment User & Ergonomics Guide",
+    "publisher": "Technogym",
+    "url": "https://www.technogym.com/en-INT/product-support/",
+    "accessed": "2026-11-04",
+    "tier": "Tier 2"
+  },
+  "src_hammer_strength_manual": {
+    "title": "Hammer Strength Plate-Loaded & HD Elite Rack Training Guide",
+    "publisher": "Hammer Strength (Life Fitness)",
+    "url": "https://www.lifefitness.com/en-us/brands/hammer-strength",
+    "accessed": "2026-11-04",
+    "tier": "Tier 2"
+  },
+  "src_concept2_technique": {
+    "title": "Concept2 Indoor Rower & BikeErg Technique and Training Guide",
+    "publisher": "Concept2",
+    "url": "https://www.concept2.com/training/rowing-technique",
+    "accessed": "2026-11-04",
+    "tier": "Tier 2"
+  }
+}
