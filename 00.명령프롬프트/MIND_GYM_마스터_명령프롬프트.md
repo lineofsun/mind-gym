@@ -5,7 +5,7 @@
 > | 역할 | 에이전트 · 모델 | 담당 |
 > |---|---|---|
 > | 디자인·구현 | **Codex** `gpt-6-astra` · effort max | 웹 디자인, 3D 월드, UI, 캐릭터 통합, 백엔드 구현 |
-> | 검증·오류수정 (+코디네이터) | **Claude Code** `claude-opus-5-5` · effort max | 코드 리뷰, 테스트, 보안, 성능, 버그 수정, 병합, 배포 검증, Orca 진행 관리 |
+> | 검증·오류수정 | **Claude Code** `claude-fable-5-1` · effort max (코디네이터는 `claude-opus-5-5` · max) | 코드 리뷰, 테스트, 보안, 성능, 버그 수정, 병합, 배포 검증 / 코디네이터는 Orca 진행 관리 |
 > | 리서치 → 시연·체험 | **Antigravity** `gemini-4-argon-high` | 머신 사용법·3대 운동·수준별 루틴 비교 조사 → 운동 시연 시뮬레이션·가상 체험 기능 구현. **주간 한도 약 20%** — 소진되면 남은 일을 Codex·Claude가 나눠 인계 |
 >
 > 실행 순서·Orca 명령어·작업 분할은 `00.명령프롬프트/MIND_GYM_Orca_실행_런북.md`를 따른다.

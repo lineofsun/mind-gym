@@ -8,7 +8,7 @@
    웹사이트 구축에 필요한 도구·스킬·플러그인·MCP 설치, Orca Run 생성.
 4. 런북 §3~§4대로 작업을 나눠 디스패치하라.
    - Codex (gpt-6-astra, max): 웹 디자인·구현
-   - Claude (claude-opus-5-5, max): 검증·오류수정·병합·배포 검증
+   - Claude 작업자 (claude-fable-5-1, max): 검증·오류수정·병합·배포 검증 (코디네이터 자신은 claude-opus-5-5 max)
    - Antigravity (gemini-4-argon-high): 머신 사용법·3대 운동·수준별 루틴 비교 조사 → 운동 시연 시뮬레이션·가상 체험 기능
      (주간 한도 약 20%. 소진되면 런북 §6대로 Codex·Claude에 분할 인계)
    - 사용자가 미리 띄운 Codex·Antigravity 터미널을 먼저 재사용하라(런북 §0 핸들, 바뀌었으면 재조회).

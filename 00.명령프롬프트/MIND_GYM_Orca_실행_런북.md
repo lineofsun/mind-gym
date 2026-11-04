@@ -14,7 +14,7 @@
 
 | 역할 | 에이전트 | 모델 | 터미널 핸들 |
 |---|---|---|---|
-| 코디네이터 + 검증 | Claude Code | `claude-opus-5-5` · max | `term_1fac3464-aa51-4e03-bfa1-7c11baf554a1` |
+| 코디네이터 | Claude Code | `claude-opus-5-5` · max | `term_1fac3464-aa51-4e03-bfa1-7c11baf554a1` |
 | 디자인·구현 A | Codex | `gpt-6-astra` · max | `term_7b59d0da-e19f-40b8-a957-8ebdbb66ba24` |
 | 리서치·시뮬레이션 | Antigravity | `gemini-4-argon` (high) | `term_0ead7b7f-7d7a-4570-b0f2-f301231d0452` |
 
@@ -28,7 +28,8 @@
 | 역할 | 새 워커 시작 인자 |
 |---|---|
 | Codex | `--agent codex --model gpt-6-astra --effort max` |
-| Claude | `--agent claude --model claude-opus-5-5 --effort max` (사용자가 말한 "ultra"는 최고 단계인 max로 해석) |
+| Claude 검증·오류수정 작업자 | `--agent claude --model claude-fable-5-1 --effort max` (2026-11-04 사용자 결정: 최대 사고 모델. V1~V5, D1, Argon 인계분, 추가 Claude 작업 모두) |
+| Claude 코디네이터 | 현재 세션 `claude-opus-5-5` · effort max (모델 변경은 사용자가 `/model`로) |
 | Antigravity | `--agent antigravity --model gemini-4-argon-high` |
 
 - **이미 열린 터미널을 쓸 때**: `--terminal <핸들> --worktree current`. 모델·effort는 이미 정해져 있으므로 `--model`/`--effort`를 함께 쓰지 않는다(Orca 규칙상 같이 쓸 수 없다).
@@ -185,7 +186,7 @@ orca orchestration check --wait --types "worker_done,escalation,question" --time
 ### 6.3 분할 인계 규칙
 `docs/handoff/argon-progress.md`의 남은 항목을 아래처럼 나눠 **새 Task**로 만든다(재시도가 아니라 분할이므로 `--retry-of`를 쓰지 않는다).
 
-| 남은 작업 | Codex(`gpt-6-astra`) | Claude(`claude-opus-5-5`) |
+| 남은 작업 | Codex(`gpt-6-astra` · max) | Claude(`claude-fable-5-1` · max) |
 |---|---|---|
 | T03 리서치 | 조사된 내용의 JSON 구조화·스키마 맞춤, 비교표 시각화 | 남은 항목의 웹 조사(출처 3개 이상 비교)·사실 검증·안전 검토 |
 | T09 시뮬레이션·체험 | 기구 리그 모델링(움직이는 부품 분리), 키프레임·IK 튜닝, 카메라 연출, 체험 HUD·근육 하이라이트 셰이더, 시각 폴리시 | `MachineSimulator` 상태 머신, 리서치 데이터로 sim JSON 작성, 템포·반복 판정, 자동 기록 연동, 단위·E2E 테스트, 성능 |
