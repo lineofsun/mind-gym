@@ -483,6 +483,13 @@
 ### 7.3 루틴 스키마 — `web/content/routines/<level>-<goal>-<days>.json`
 `level`, `goal`, `daysPerWeek`, `sessionMinutes`, `weeks[]`(요일 × `exerciseId` × 세트/반복/휴식/RIR), `progression`(증량 규칙), `deload`, `warmup`, `cooldown`, `notesKo`, `sources`, `consensusNotes`. 잘 알려진 프로그램(전신 3분할, 상하체 4분할, PPL, 5×5 등)은 비교표를 `docs/research/R1_비교리포트.md`에 둔다.
 
+**수준별 처방 값 (Fable D9, 2026-11-04)** — 루틴을 수준별로 복제하지 않고 필드 단위로 분기한다.
+- 처방 필드 `sets`·`reps`·`rir`·`restSec`·`tempo`는 `LevelValue<T> = T | { beginner?: T; intermediate?: T; advanced?: T }`를 허용한다. 기존 스칼라 값은 그대로 유효하다.
+- 해석 규칙: 사용자 수준 값 → 없으면 **가장 가까운 낮은 수준** 값 → 그것도 없으면 스칼라. 사용자 수준은 온보딩·프로필의 운동 경력에서 정하고, 없으면 `beginner`.
+- 루틴 상위의 `level`은 대상 라벨로 유지한다(예: `["beginner","intermediate"]`).
+- **초급 안전 린트**(검증기 `content:validate`, Node 직접 실행 TS): `level`에 beginner가 포함된 루틴은 beginner로 해석한 값이 D6 규칙을 만족해야 통과한다 — 3대 운동 RIR ≥ 2, 데드리프트 reps ≤ 10, 스쿼트·데드리프트 restSec ≥ 120, 벤치프레스 restSec ≥ 90. 위반은 오류(빌드 실패).
+- 적용 예: `persona-lower_lover-4d`의 머신 고립 운동만 `rir: { "beginner": 2, "intermediate": 1 }`, 나머지는 스칼라 유지.
+
 ### 7.4 시뮬레이션 스키마 — `web/content/sim/<id>.json`
 ```jsonc
 {
