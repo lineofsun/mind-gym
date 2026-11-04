@@ -1,0 +1,68 @@
+{
+  "id": "seated_row",
+  "nameKo": "시티드 로우",
+  "nameEn": "Seated Row",
+  "zone": "upper",
+  "category": "machine",
+  "equipmentType": "selectorized_or_cable_row",
+  "difficulty": "beginner",
+  "primaryMuscles": ["latissimus_dorsi", "rhomboids", "middle_trapezius"],
+  "secondaryMuscles": ["teres_major", "posterior_deltoid", "biceps_brachii", "erector_spinae"],
+  "setup": [
+    "시트에 앉아 양발을 발판에 올리고 무릎이 완전히 펴지지 않게 약 15~20도 살짝 구부린다",
+    "가슴 패드가 있는 머신은 가슴이 패드에 편하게 닿도록 거리를 맞추고, 케이블 로우는 허리를 곧게 세워 상체를 수직으로 고정한다",
+    "손잡이(뉴트럴 그립 또는 V-바)를 잡고 어깨를 귀에서 멀리 내린 상태로 팔을 앞으로 뻗어 시작한다"
+  ],
+  "execution": [
+    {
+      "phase": "concentric",
+      "cueKo": "숨을 내쉬며 날개뼈(견갑골)를 먼저 뒤로 모으고, 팔꿈치를 몸통 옆을 스치듯 뒤로 당겨 손잡이를 배꼽 위(명치 아래)로 1.5초간 가져온다",
+      "tempoSec": 1.5,
+      "breath": "out"
+    },
+    {
+      "phase": "peak",
+      "cueKo": "등 중앙(날개뼈 사이)이 단단히 조여진 상태에서 0.5초간 정지한다",
+      "tempoSec": 0.5,
+      "breath": "hold"
+    },
+    {
+      "phase": "eccentric",
+      "cueKo": "숨을 들이마시며 허리가 둥글게 말리지 않도록 코어를 잡은 채 3초간 천천히 팔과 날개뼈를 앞으로 늘려준다",
+      "tempoSec": 3,
+      "breath": "in"
+    }
+  ],
+  "commonMistakes": [
+    {
+      "id": "torso_swing_lumbar_flexion",
+      "mistakeKo": "팔을 뻗을 때 허리가 둥글게 말리고 당길 때 상체를 뒤로 크게 젖히는 반동을 쓴다",
+      "fixKo": "골반과 척추를 수직으로 단단히 고정하고 오직 날개뼈와 팔꿈치 움직임만으로 당긴다"
+    },
+    {
+      "id": "shoulder_elevation_bicep_pull",
+      "mistakeKo": "어깨가 으쓱 올라간 채 손목과 이두근 힘으로만 가슴 위쪽으로 당긴다",
+      "fixKo": "어깨를 아래로 눌러 고정하고 팔꿈치를 아랫배(배꼽 위) 방향으로 낮게 당긴다"
+    }
+  ],
+  "safety": [
+    "케이블 시티드 로우에서 처음 손잡이를 잡을 때는 허리만 숙이지 말고 다리를 굽힌 상태에서 손잡이를 잡은 뒤 다리 힘으로 밀어 시작 자세를 잡는다",
+    "세트가 끝날 때도 상체를 유지한 채 다리를 굽히며 손잡이를 제자리에 내려놓는다"
+  ],
+  "beginnerPrescription": {
+    "sets": "3",
+    "reps": "10-15",
+    "restSec": [60, 90],
+    "rir": 3,
+    "loadGuideKo": "상체 흔들림 없이 날개뼈를 끝까지 모아 0.5초 멈출 수 있는 무게(15~30kg)"
+  },
+  "alternatives": ["lat_pulldown", "cable_crossover"],
+  "sources": [
+    "src_ace_exercise_lib",
+    "src_nasm_opt_guide",
+    "src_nsca_2016_essentials",
+    "src_technogym_manual"
+  ],
+  "consensusNotes": "ACE·NASM·NSCA·Technogym 모두 ① 무릎 약간 굴곡(15~20도) ② 척추 중립 수직 고정(요추 굴곡/과신전 반동 금지) ③ 견갑골 후인(Retraction) 선행 후 팔꿈치 신전을 표준 큐로 일치.",
+  "reviewStatus": "draft"
+}

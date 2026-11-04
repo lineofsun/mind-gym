@@ -1,0 +1,68 @@
+{
+  "id": "smith_squat",
+  "nameKo": "스미스머신 스쿼트",
+  "nameEn": "Smith Machine Squat",
+  "zone": "free",
+  "category": "machine",
+  "equipmentType": "smith_machine",
+  "difficulty": "beginner",
+  "primaryMuscles": ["quadriceps", "gluteus_maximus"],
+  "secondaryMuscles": ["hamstrings", "adductors", "core_stabilizers"],
+  "setup": [
+    "스미스머신 하단 세이프티 스토퍼(안전 걸이)를 스쿼트 최저점 바로 아래 높이에 양쪽 똑같이 맞춘다",
+    "바벨 아래로 들어가 상부 승모근에 바를 얹고, 일반 프리웨이트 스쿼트보다 발을 바벨 수직선에서 반 뼘(약 10~15cm) 앞쪽에 어깨너비로 둔다",
+    "일어나면서 손목을 뒤로 돌려 바벨 안전 고리를 해제(언훅)하고 복부에 브레이싱을 잡는다"
+  ],
+  "execution": [
+    {
+      "phase": "eccentric",
+      "cueKo": "숨을 들이마시며 등을 곧게 편 채 레일을 따라 허벅지가 바닥과 평행(무릎 약 90도)할 때까지 3초간 천천히 앉는다",
+      "tempoSec": 3,
+      "breath": "in"
+    },
+    {
+      "phase": "bottom",
+      "cueKo": "하단에서 무릎이 발끝 방향과 일치하는지 확인하며 0.5초간 자세를 유지한다",
+      "tempoSec": 0.5,
+      "breath": "hold"
+    },
+    {
+      "phase": "concentric",
+      "cueKo": "발뒤꿈치와 발바닥 중앙으로 바닥을 밀며 1.5초 동안 일어나면서 숨을 내쉰다",
+      "tempoSec": 1.5,
+      "breath": "out"
+    }
+  ],
+  "commonMistakes": [
+    {
+      "id": "feet_too_far_forward_or_back",
+      "mistakeKo": "발을 바벨 아래 너무 뒤에 두어 무릎이 과도하게 밀리거나, 너무 앞에 두어 허리가 말린다",
+      "fixKo": "하단에서 무릎이 약 90도로 굽혀지도록 바벨 수직선보다 약 10~15cm 앞쪽에 발을 놓는다"
+    },
+    {
+      "id": "leaning_into_bar_relaxing_core",
+      "mistakeKo": "고정 레일에 몸을 완전히 기대어 복압을 풀고 골반이 말린다",
+      "fixKo": "레일이 균형을 잡아주더라도 프리웨이트와 동일하게 복부 브레이싱과 척추 중립을 유지한다"
+    }
+  ],
+  "safety": [
+    "운동 시작 전 반드시 양쪽 하단 안전 스토퍼(Safety Catch)를 자신의 최저점 바로 아래에 걸어 둔다",
+    "중간에 일어나기 힘들 때는 손목을 즉시 안쪽/앞쪽으로 돌려 바벨 고리를 가장 가까운 안전 걸이에 건다"
+  ],
+  "beginnerPrescription": {
+    "sets": "3",
+    "reps": "10-12",
+    "restSec": [60, 90],
+    "rir": 3,
+    "loadGuideKo": "스미스머신 기본 바 무게(기종에 따라 카운터밸런스 7~15kg 또는 20kg)로 시작"
+  },
+  "alternatives": ["goblet_squat", "back_squat", "leg_press"],
+  "sources": [
+    "src_schwanbeck_2009_smith",
+    "src_nsca_2016_essentials",
+    "src_ace_exercise_lib",
+    "src_lifefitness_manual"
+  ],
+  "consensusNotes": "Schwanbeck 등(2009)은 프리웨이트 스쿼트가 안정근 및 전체 하체 근활성도(평균 43% 높음)에서 우월함을 보였으나, NSCA·ACE·Life Fitness는 스미스머신이 전후 균형 부담을 줄여 입문자나 대퇴사두 고립 목적에 유용한 보조 기구임을 인정. 고정 수직(또는 7도 경사) 레일 특성상 발 위치를 바벨 수직선보다 10~15cm 앞에 두는 세팅을 채택.",
+  "reviewStatus": "draft"
+}

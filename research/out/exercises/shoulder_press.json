@@ -1,0 +1,62 @@
+{
+  "id": "shoulder_press",
+  "nameKo": "숄더 프레스 머신",
+  "nameEn": "Shoulder Press Machine",
+  "zone": "upper",
+  "category": "machine",
+  "equipmentType": "selectorized_machine",
+  "difficulty": "beginner",
+  "primaryMuscles": ["anterior_deltoid", "lateral_deltoid", "triceps_brachii"],
+  "secondaryMuscles": ["upper_trapezius", "serratus_anterior"],
+  "setup": [
+    "시트 높이를 조절해 앉았을 때 손잡이가 어깨 높이(또는 귀 아래 쇄골 높이)에 오도록 맞춘다",
+    "엉덩이와 등, 뒤통수를 등받이에 붙이고 양발을 바닥에 어깨너비로 단단히 딛는다",
+    "손잡이(오버핸드 넓은 그립 또는 어깨가 편한 뉴트럴 안쪽 그립)를 잡고 손목과 전완이 바닥과 수직을 이루게 세팅한다"
+  ],
+  "execution": [
+    {
+      "phase": "concentric",
+      "cueKo": "숨을 내쉬며 허리가 과도하게 뜨지 않게 복부에 힘을 준 채 머리 위로 손잡이를 1.5초간 밀어 올린다(팔꿈치는 완전히 잠그지 않는다)",
+      "tempoSec": 1.5,
+      "breath": "out"
+    },
+    {
+      "phase": "eccentric",
+      "cueKo": "숨을 들이마시며 손잡이가 귀~어깨 높이에 올 때까지 3초간 천천히 버티며 내린다",
+      "tempoSec": 3,
+      "breath": "in"
+    }
+  ],
+  "commonMistakes": [
+    {
+      "id": "excessive_lumbar_arch",
+      "mistakeKo": "무거운 무게를 밀어 올리려고 허리를 등받이에서 크게 띄워 체스트 프레스처럼 민다",
+      "fixKo": "갈비뼈를 아래로 닫고 복부에 힘을 주어 등 전체를 등받이에 밀착시킨 채 밀 수 있는 무게로 낮춘다"
+    },
+    {
+      "id": "seat_too_high_excessive_drop",
+      "mistakeKo": "시트가 너무 높아 시작 지점에서 손잡이가 어깨보다 훨씬 아래로 내려가 어깨 관절에 무리가 간다",
+      "fixKo": "시트를 살짝 낮춰 시작 위치에서 손잡이가 어깨~귀 아래 높이에 걸리도록 맞춘다"
+    }
+  ],
+  "safety": [
+    "어깨 회전근개 불편함이 있는 초보자는 손바닥이 서로 마주 보는 안쪽 손잡이(뉴트럴 그립, 스캡션 각도)를 사용하면 어깨 충돌 위험을 줄일 수 있다",
+    "마지막 반복 후 손잡이를 쾅 내려놓지 말고 어깨 높이까지 천천히 컨트롤하며 내려놓는다"
+  ],
+  "beginnerPrescription": {
+    "sets": "3",
+    "reps": "10-15",
+    "restSec": [60, 90],
+    "rir": 3,
+    "loadGuideKo": "허리가 등받이에서 떨어지지 않고 12회 밀어 올릴 수 있는 가벼운 무게(10~20kg)"
+  },
+  "alternatives": ["incline_chest_press", "cable_crossover"],
+  "sources": [
+    "src_lifefitness_manual",
+    "src_technogym_manual",
+    "src_ace_exercise_lib",
+    "src_nasm_opt_guide"
+  ],
+  "consensusNotes": "Life Fitness·Technogym 매뉴얼과 ACE·NASM 모두 ① 시작 핸들 높이를 어깨선과 일치시킬 것 ② 요추 과신전(허리 꺾임) 방지를 위해 코어 브레이싱과 등받이 밀착을 유지할 것 ③ 어깨 가동성이 부족한 초보자는 견갑면(Scapular Plane, 앞쪽 30도) 또는 뉴트럴 그립을 활용할 것에 일치.",
+  "reviewStatus": "draft"
+}

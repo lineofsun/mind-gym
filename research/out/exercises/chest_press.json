@@ -1,0 +1,62 @@
+{
+  "id": "chest_press",
+  "nameKo": "체스트 프레스 머신",
+  "nameEn": "Chest Press Machine",
+  "zone": "upper",
+  "category": "machine",
+  "equipmentType": "selectorized_machine",
+  "difficulty": "beginner",
+  "primaryMuscles": ["pectoralis_major", "anterior_deltoid", "triceps_brachii"],
+  "secondaryMuscles": ["serratus_anterior"],
+  "setup": [
+    "시트 높이를 조절해 양쪽 손잡이가 가슴 정중앙(유두선~아랫가슴 높이)과 수평이 되도록 맞춘다",
+    "엉덩이와 등 상부를 등받이에 완전히 붙이고 양발을 바닥에 평평하게 딛는다",
+    "어깨를 뒤로 모아 아래로 내린(견갑골 후인·하강) 상태에서 손잡이를 잡는다(팔꿈치는 어깨보다 살짝 아래 위치)"
+  ],
+  "execution": [
+    {
+      "phase": "concentric",
+      "cueKo": "숨을 내쉬며 등받이에서 어깨가 떨어지지 않게 유지하면서 1.5초 동안 손잡이를 앞으로 밀어낸다(팔꿈치를 끝에서 튕기듯 잠그지 않는다)",
+      "tempoSec": 1.5,
+      "breath": "out"
+    },
+    {
+      "phase": "eccentric",
+      "cueKo": "숨을 들이마시며 가슴이 넓어지는 느낌으로 손잡이가 가슴 옆선(팔꿈치가 몸통 수평선 부근)에 올 때까지 3초간 천천히 돌아온다",
+      "tempoSec": 3,
+      "breath": "in"
+    }
+  ],
+  "commonMistakes": [
+    {
+      "id": "seat_too_low_elbow_flare",
+      "mistakeKo": "시트가 너무 낮아 손잡이가 어깨 높이에 위치하고 팔꿈치가 90도로 들려 어깨에 무리가 간다",
+      "fixKo": "시트를 올려 손잡이가 가슴 중앙에 오게 하고 팔꿈치를 어깨보다 약간 낮은 각도(약 60~70도)로 유지한다"
+    },
+    {
+      "id": "shoulders_rolling_forward",
+      "mistakeKo": "밀어낼 때 날개뼈가 풀리면서 어깨가 등받이에서 앞으로 딸려 나간다",
+      "fixKo": "가슴을 내밀고 날개뼈를 등받이에 붙여 고정한 범위까지만 팔을 뻗는다"
+    }
+  ],
+  "safety": [
+    "보조 발판(풋 레버)이 있는 기구는 시작할 때 발판을 밟아 손잡이를 앞으로 내민 뒤 잡고, 끝날 때도 발판을 밟아 천천히 내려놓는다",
+    "시작 지점이 몸통보다 너무 뒤에 있으면 어깨 앞쪽에 무리가 가므로 시작 각도 조절 핀을 내 유연성에 맞게 설정한다"
+  ],
+  "beginnerPrescription": {
+    "sets": "3",
+    "reps": "10-15",
+    "restSec": [60, 90],
+    "rir": 3,
+    "loadGuideKo": "어깨가 들리지 않고 12~15회 부드럽게 밀 수 있는 무게(15~25kg)"
+  },
+  "alternatives": ["dumbbell_bench_press", "bench_press", "incline_chest_press"],
+  "sources": [
+    "src_ace_exercise_lib",
+    "src_lifefitness_manual",
+    "src_technogym_manual",
+    "src_nasm_opt_guide"
+  ],
+  "consensusNotes": "ACE·NASM·Life Fitness·Technogym 모두 ① 핸들 높이를 가슴 중앙에 맞추는 시트 조절 ② 견갑골을 등받이에 고정 ③ 이완 시 팔꿈치가 몸통 뒤로 과도하게 넘어가지 않도록 통제하는 것에 일치.",
+  "reviewStatus": "draft"
+}
