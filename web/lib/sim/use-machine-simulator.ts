@@ -1,128 +1,70 @@
 "use client";
 
 /**
- * 규약 스텁(1차 체크포인트): 고정 스펙으로 t를 왕복시키며 위상·자막·호흡을 노출한다.
- * 실제 상태 머신·판정·레슨은 다음 커밋에서 이 파일을 대체한다. 시그니처는 유지된다.
+ * `useMachineSimulator` — T09L↔T09V 규약 훅.
+ *
+ * - `spec`: zod 검증된 §7.4 스펙(`web/content/sim/<id>.json`)
+ * - `state`: 매 프레임 갱신되는 불변 스냅샷(useSyncExternalStore)
+ * - `input`/`controls`: 엔진으로 바로 전달되는 안정적인 함수 객체
+ * - `lesson`/`summary`: additive — 3대 운동 레슨 뷰와 완료 요약
+ *
+ * exerciseId·mode가 바뀌면 엔진을 새로 만든다. 렌더링 코드는 없다(three.js import 금지).
  */
-import { useCallback, useEffect, useMemo, useState } from "react";
-import { FALLBACK_SIM_SPEC } from "./fallback-spec";
-import type { SimSpec } from "./schema";
-import type {
-  SimSpeed,
-  SimState,
-  UseMachineSimulatorOptions,
-  UseMachineSimulatorResult,
-} from "./types";
+import { useEffect, useMemo, useState, useSyncExternalStore } from "react";
+import { createSimEngine, type SimEngine } from "./engine";
+import { getSimSpec } from "./spec-registry";
+import type { UseMachineSimulatorOptions, UseMachineSimulatorResult } from "./types";
 
-function initialState(
-  spec: SimSpec,
-  opts: UseMachineSimulatorOptions,
-): SimState {
-  return {
-    phaseIndex: 0,
-    phaseName: spec.phases[0].name,
-    t: 0,
-    captionKo: spec.phases[0].captionKo,
-    breath: spec.phases[0].breath ?? null,
-    set: 1,
-    rep: 0,
-    tempoAccuracy: 1,
-    formScore: 100,
-    feedbackKo: null,
-    lessonStep: null,
-    activeMistake: null,
-    speed: 1,
-    playing: opts.autoPlay ?? true,
-    mode: opts.mode,
-    phaseProgress: 0,
-    holding: false,
-    loadKg: opts.loadKg ?? spec.experience.beginnerLoadKg,
-    targetSets: spec.experience.defaultSets,
-    targetReps: spec.experience.defaultReps,
-    completed: false,
-    restRemainingSec: 0,
-    elapsedSec: 0,
-  };
+const MAX_FRAME_SEC = 0.1;
+
+interface EngineBox {
+  key: string;
+  engine: SimEngine;
 }
 
-export function useMachineSimulator(
-  opts: UseMachineSimulatorOptions,
-): UseMachineSimulatorResult {
-  const spec = FALLBACK_SIM_SPEC;
-  const [state, setState] = useState<SimState>(() => initialState(spec, opts));
+export function useMachineSimulator(opts: UseMachineSimulatorOptions): UseMachineSimulatorResult {
+  const { exerciseId, mode, loadKg, autoPlay, onComplete, logAdapter } = opts;
+  const spec = useMemo(() => getSimSpec(exerciseId), [exerciseId]);
+  const key = `${spec.id}:${mode}`;
+
+  const [box, setBox] = useState<EngineBox>(() => ({
+    key,
+    engine: createSimEngine({ spec, mode, loadKg, autoPlay }),
+  }));
+  let engine = box.engine;
+  if (box.key !== key) {
+    // 운동·모드가 바뀌면 엔진을 새로 만든다(React 문서의 "props 변화에 state 맞추기" 패턴)
+    const next = { key, engine: createSimEngine({ spec, mode, loadKg, autoPlay }) };
+    setBox(next);
+    engine = next.engine;
+  }
+
+  // 콜백·어댑터는 렌더마다 최신 값으로 바꿔 끼운다(엔진 재생성 없음)
+  useEffect(() => {
+    engine.setCallbacks({ onComplete, logAdapter });
+  }, [engine, onComplete, logAdapter]);
+
+  // 부모가 무게를 바꾸면 엔진에 반영한다(요약·HUD 표시용)
+  useEffect(() => {
+    if (loadKg !== undefined) engine.controls.setLoad(loadKg);
+  }, [engine, loadKg]);
 
   useEffect(() => {
-    if (!state.playing) return;
     let frame = 0;
     let last = performance.now();
-    const tick = (now: number) => {
-      const dt = ((now - last) / 1000) * state.speed;
+    const loop = (now: number) => {
+      const dt = Math.min(MAX_FRAME_SEC, (now - last) / 1000);
       last = now;
-      setState((prev) => {
-        const cycle = spec.phases.slice(1);
-        const total = cycle.reduce((sum, p) => sum + (p.durationSec ?? 0), 0);
-        const elapsed = (prev.elapsedSec + dt) % total;
-        let acc = 0;
-        for (let i = 0; i < cycle.length; i += 1) {
-          const phase = cycle[i];
-          const duration = phase.durationSec ?? 0;
-          if (elapsed < acc + duration || i === cycle.length - 1) {
-            const progress = duration > 0 ? (elapsed - acc) / duration : 1;
-            return {
-              ...prev,
-              elapsedSec: prev.elapsedSec + dt,
-              phaseIndex: i + 1,
-              phaseName: phase.name,
-              captionKo: phase.captionKo,
-              breath: phase.breath ?? null,
-              phaseProgress: progress,
-              t: phase.t[0] + (phase.t[1] - phase.t[0]) * progress,
-            };
-          }
-          acc += duration;
-        }
-        return prev;
-      });
-      frame = requestAnimationFrame(tick);
+      engine.tick(dt);
+      frame = requestAnimationFrame(loop);
     };
-    frame = requestAnimationFrame(tick);
+    frame = requestAnimationFrame(loop);
     return () => cancelAnimationFrame(frame);
-  }, [spec, state.playing, state.speed]);
+  }, [engine]);
 
-  const setPlaying = useCallback(
-    (playing: boolean) => setState((prev) => ({ ...prev, playing })),
-    [],
-  );
+  const state = useSyncExternalStore(engine.subscribe, engine.getState, engine.getState);
+  const lesson = useSyncExternalStore(engine.subscribe, engine.getLesson, engine.getLesson);
+  const summary = useSyncExternalStore(engine.subscribe, engine.getSummary, engine.getSummary);
 
-  const controls = useMemo(
-    () => ({
-      play: () => setPlaying(true),
-      pause: () => setPlaying(false),
-      setSpeed: (speed: SimSpeed) => setState((prev) => ({ ...prev, speed })),
-      toggleMistake: (id: string | null) =>
-        setState((prev) => ({
-          ...prev,
-          activeMistake: id === null || prev.activeMistake === id ? null : id,
-        })),
-      nextLessonStep: () => {},
-      prevLessonStep: () => {},
-      confirmLessonItem: () => {},
-      skipRest: () => {},
-      reset: () => setState(initialState(spec, opts)),
-      setLoad: (kg: number) => setState((prev) => ({ ...prev, loadKg: kg })),
-    }),
-    [opts, setPlaying, spec],
-  );
-
-  const input = useMemo(
-    () => ({
-      holdStart: () => setState((prev) => ({ ...prev, holding: true })),
-      holdEnd: () => setState((prev) => ({ ...prev, holding: false })),
-      drag: (t: number) =>
-        setState((prev) => ({ ...prev, t: Math.min(1, Math.max(0, t)) })),
-    }),
-    [],
-  );
-
-  return { spec, state, input, controls, lesson: null, summary: null };
+  return { spec, state, input: engine.input, controls: engine.controls, lesson, summary };
 }

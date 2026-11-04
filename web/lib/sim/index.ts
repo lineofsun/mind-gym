@@ -26,6 +26,8 @@ export {
   parseSimSpec,
   resolvePhaseRole,
   simSpecSchema,
+  VIRTUAL_CAMERA_TARGET_PELVIS,
+  type AvatarAnchorKey,
   type SimExperience,
   type SimLesson,
   type SimLessonStep,
@@ -38,10 +40,29 @@ export {
 } from "./schema";
 
 export { FALLBACK_SIM_SPEC } from "./fallback-spec";
+export { getSimSpec, hasSimSpec, listSimSpecIds, type SimSpecId } from "./spec-registry";
+export { buildPhaseCycle, type CyclePhase, type PhaseCycle } from "./phase-cycle";
 export {
-  getSimSpec,
-  hasSimSpec,
-  listSimSpecIds,
-  type SimSpecId,
-} from "./spec-registry";
+  cycleAccuracy,
+  deriveVerbs,
+  FEEDBACK,
+  formScore,
+  judgeCadence,
+  judgePhase,
+  summaryTips,
+  tempoAccuracy,
+  type PhaseJudgement,
+  type SessionStats,
+  type TempoVerdict,
+} from "./tempo-judge";
+export { MachineSimulator, type MachineSimulatorOptions } from "./simulator";
+export { LessonRunner, type LessonRunnerOptions } from "./lesson";
+export { createSimEngine, isLessonMode, type CreateSimEngineOptions, type SimEngine } from "./engine";
+export {
+  createMemoryWorkoutLogAdapter,
+  EXPERIENCE_GROWTH_POINTS,
+  noopWorkoutLogAdapter,
+  toExperienceLogEntry,
+  type MemoryWorkoutLogAdapter,
+} from "./log-adapter";
 export { useMachineSimulator } from "./use-machine-simulator";
