@@ -1,0 +1,105 @@
+{
+  "id": "back_squat",
+  "nameKo": "바벨 백스쿼트",
+  "nameEn": "Barbell Back Squat",
+  "zone": "free",
+  "category": "big3",
+  "equipmentType": "power_rack_barbell",
+  "difficulty": "intermediate",
+  "primaryMuscles": ["quadriceps", "gluteus_maximus"],
+  "secondaryMuscles": ["hamstrings", "adductors", "erector_spinae", "rectus_abdominis"],
+  "stance": "발 너비는 어깨너비~어깨너비 1.15배, 발끝은 바깥쪽 15~30도 회전, 삼각 지지대(뒤꿈치·엄지·새끼발가락 뿌리) 균등 접지",
+  "grip": "어깨보다 넓은 오버핸드 그립(하이바: 상부 승모근 위 거치 / 로우바: 후면 삼각근·견갑극 위 거치), 손목 중립 및 팔꿈치는 몸통 아래로 고정",
+  "levels": {
+    "beginner": [
+      "빈 바벨(20kg) 또는 고블릿 스쿼트로 시작해 세이프티 바 높이를 하단 정점 바로 아래(약 5cm)로 맞춘다",
+      "내려가기 전 복압(360도 브레이싱)을 채우고 허벅지가 바닥과 평행(무릎 굴곡 약 90~100도)할 때까지 통제하며 앉는다"
+    ],
+    "intermediate": [
+      "발바닥 중앙(미드풋) 수직 바 경로를 유지하며 고관절과 무릎을 동시에 굴곡한다",
+      "하단에서 반동을 쓰지 않고 둔근과 대퇴사두의 힘으로 바닥을 밀어낸다"
+    ],
+    "advanced": [
+      "개인의 고관절 해부학적 구조에 맞춘 스탠스·바 포지션(하이바/로우바)을 고정하고 발살바 호흡으로 고중량 척추 안정성을 극대화한다"
+    ]
+  },
+  "checkpoints": [
+    {
+      "id": "depth_parallel",
+      "nameKo": "스쿼트 깊이 (평행 기준)",
+      "criteriaKo": "대퇴골 상단 면이 바닥과 평행하거나 고관절 주름이 무릎 상단과 같은 높이에 도달(무릎 굴곡 90~110도)"
+    },
+    {
+      "id": "bar_path_midfoot",
+      "nameKo": "바벨 수직 경로",
+      "criteriaKo": "측면에서 보았을 때 바벨이 발바닥 중앙(미드풋) 수직선에서 전후 ±3cm 이내로 이동"
+    },
+    {
+      "id": "knee_tracking",
+      "nameKo": "무릎-발끝 정렬",
+      "criteriaKo": "하강 및 상승 구간 내내 슬개골 중심이 2~3번째 발가락 방향과 일치(내반/valgus 5도 미만)"
+    },
+    {
+      "id": "neutral_spine",
+      "nameKo": "척추 중립 유지",
+      "criteriaKo": "하단 구간에서 요추 과굴곡(벗윙크)이나 과신전 없이 흉추·요추 중립 각도 유지"
+    }
+  ],
+  "setup": [
+    "파워랙 J-컵 높이를 가슴 상단(쇄골 높이)에 맞추고 세이프티 핀을 스쿼트 최저점보다 3~5cm 낮게 설정한다",
+    "바벨 아래로 들어가 상부 승모근(하이바 기준)에 바를 얹고 견갑골을 모아 등 상부 선반을 만든다",
+    "양발을 바벨 바로 아래 두고 코어에 브레이싱을 한 뒤 다리 힘으로 바를 언랙(Unrack)하여 두세 걸음 뒤로 물러선다"
+  ],
+  "execution": [
+    {
+      "phase": "eccentric",
+      "cueKo": "숨을 들이마셔 복압을 단단히 잡은 뒤 고관절과 무릎을 동시에 굽히며 3초간 천천히 내려간다",
+      "tempoSec": 3,
+      "breath": "in"
+    },
+    {
+      "phase": "bottom",
+      "cueKo": "허벅지가 바닥과 평행한 지점에서 0.5초간 자세와 발바닥 접지를 유지한다",
+      "tempoSec": 0.5,
+      "breath": "hold"
+    },
+    {
+      "phase": "concentric",
+      "cueKo": "가슴과 엉덩이가 같은 속도로 올라오도록 발바닥 전체로 바닥을 강하게 밀며 일어나고 상단에서 숨을 내쉰다",
+      "tempoSec": 1.5,
+      "breath": "out"
+    }
+  ],
+  "commonMistakes": [
+    {
+      "id": "knee_valgus",
+      "mistakeKo": "일어날 때 무릎이 안쪽으로 모인다(Knee Valgus)",
+      "fixKo": "발바닥으로 바닥을 바깥쪽으로 찢듯 밀어내며 무릎을 두 번째·세 번째 발가락 방향으로 벌린다"
+    },
+    {
+      "id": "butt_wink_forward_lean",
+      "mistakeKo": "하단에서 골반이 말리거나(벗윙크) 상체가 과도하게 앞으로 쏠린다",
+      "fixKo": "가동범위를 골반 중립이 유지되는 깊이까지만 제한하고 복압과 발목 가동성을 확보한다"
+    }
+  ],
+  "safety": [
+    "혼자 수행할 때는 반드시 파워랙 세이프티 바(안전바)를 자신의 하단 깊이 바로 아래에 설치한다",
+    "무게를 처음 올릴 때는 빈 봉(20kg)부터 워밍업 세트를 거치며, 허리 통증 발생 시 즉시 중단하고 프리웨이트 트레이너에게 점검받는다"
+  ],
+  "beginnerPrescription": {
+    "sets": "3",
+    "reps": "8-10",
+    "restSec": [90, 120],
+    "rir": 3,
+    "loadGuideKo": "빈 올림픽 바벨(20kg)로 시작하며, 빈 봉이 무거우면 고블릿 스쿼트(8~12kg)로 먼저 연습"
+  },
+  "alternatives": ["goblet_squat", "smith_squat", "leg_press"],
+  "sources": [
+    "src_nsca_2016_essentials",
+    "src_escamilla_2001_squat",
+    "src_ace_exercise_lib",
+    "src_acsm_2026_rt"
+  ],
+  "consensusNotes": "NSCA·ACE·Escamilla(2001) 모두 척추 중립, 미드풋 바 경로, 무릎의 발끝 방향 정렬에 일치. 깊이는 역도/파워리프팅(고관절이 무릎 아래)과 일반 피트니스(허벅지 평행·무릎 약 90~100도) 간 차이가 있으나, 초보자 요추 말림(벗윙크) 및 슬개대퇴 관절 전단력 관리를 위해 허벅지 평행(무릎 90~100도, 통증 없는 범위)을 기본 기준으로 채택.",
+  "reviewStatus": "draft"
+}

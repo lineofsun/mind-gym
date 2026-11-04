@@ -1,0 +1,104 @@
+{
+  "id": "bench_press",
+  "nameKo": "바벨 벤치프레스",
+  "nameEn": "Barbell Bench Press",
+  "zone": "free",
+  "category": "big3",
+  "equipmentType": "power_rack_flat_bench_barbell",
+  "difficulty": "intermediate",
+  "primaryMuscles": ["pectoralis_major", "anterior_deltoid", "triceps_brachii"],
+  "secondaryMuscles": ["serratus_anterior", "latissimus_dorsi", "core_stabilizers"],
+  "stance": "5점 지지(뒤통수·상부 등/견갑·엉덩이·왼발·오른발)를 벤치와 바닥에 단단히 고정, 자연스러운 요추 아치 유지",
+  "grip": "어깨너비의 약 1.3~1.5배 오버핸드 풀그립(엄지로 바를 감싸 쥐는 폐쇄형 그립), 전완이 바닥과 수직, 손목 중립",
+  "levels": {
+    "beginner": [
+      "세이프티 암(안전바)을 가슴 높이보다 살짝 낮게 맞추고 빈 바벨(20kg)로 견갑골 후인·하강(어깨를 뒤로 모아 아래로 내림)을 먼저 익힌다",
+      "바벨을 쇄골이 아닌 가슴 중앙~아랫가슴(명치 위) 지점으로 완만한 사선 경로로 내린다"
+    ],
+    "intermediate": [
+      "하강 시 팔꿈치 각도를 몸통과 45~70도로 유지하여 어깨 충돌을 예방하고, 발로 바닥을 미는 레그 드라이브로 몸통 흔들림을 잡는다"
+    ],
+    "advanced": [
+      "견갑 고정과 브레이싱을 유지한 채 일관된 터치 지점과 J-커브(하단 아랫가슴 → 상단 어깨 수직 위) 궤적으로 폭발적인 수축을 수행한다"
+    ]
+  },
+  "checkpoints": [
+    {
+      "id": "five_point_contact",
+      "nameKo": "5점 지지 및 견갑 고정",
+      "criteriaKo": "머리·견갑·둔부가 벤치에 붙고 양발이 바닥에 평평히 접지되며 프레스 시 어깨가 앞으로 딸려 나가지 않음"
+    },
+    {
+      "id": "elbow_tuck_angle",
+      "nameKo": "팔꿈치 외전 각도 (45~75도)",
+      "criteriaKo": "상완골과 몸통 사이 각도가 90도로 벌어지지 않고 45~75도 범위를 유지해 견관절 부담 최소화"
+    },
+    {
+      "id": "bar_path_j_curve",
+      "nameKo": "완만한 사선(J-커브) 바 경로",
+      "criteriaKo": "어깨 수직 위에서 시작해 흉골 하단(아랫가슴)으로 내려왔다가 다시 어깨 수직 위로 복귀"
+    },
+    {
+      "id": "full_grip_wrist",
+      "nameKo": "풀그립 및 손목 중립",
+      "criteriaKo": "엄지를 감싼 풀그립을 유지하고 바벨이 손바닥 아래쪽(전완 수직선 위)에 놓여 손목 과신전이 없음"
+    }
+  ],
+  "setup": [
+    "벤치에 누웠을 때 눈이 바벨 바로 아래에 오도록 위치를 잡고 양발을 바닥에 단단히 딛는다",
+    "견갑골을 뒤로 모으고 아래로 내려(후인·하강) 등 상부를 벤치에 고정한다",
+    "어깨너비보다 약간 넓게 풀그립으로 바를 잡은 뒤 팔을 펴 바벨을 언랙하여 어깨 수직 위로 이동시킨다"
+  ],
+  "execution": [
+    {
+      "phase": "eccentric",
+      "cueKo": "숨을 들이마시며 팔꿈치를 몸통 쪽으로 약 45~70도 각도로 열어 3초간 아랫가슴(명치 위)을 향해 천천히 내린다",
+      "tempoSec": 3,
+      "breath": "in"
+    },
+    {
+      "phase": "bottom",
+      "cueKo": "바벨이 가슴에 가볍게 닿는 지점에서 튕기지 않고 0.5초간 긴장을 유지한다",
+      "tempoSec": 0.5,
+      "breath": "hold"
+    },
+    {
+      "phase": "concentric",
+      "cueKo": "견갑이 풀리지 않게 유지하며 가슴과 삼두의 힘으로 어깨 수직 위까지 1.5초 동안 밀어 올리며 숨을 내쉰다",
+      "tempoSec": 1.5,
+      "breath": "out"
+    }
+  ],
+  "commonMistakes": [
+    {
+      "id": "elbow_flare_90",
+      "mistakeKo": "팔꿈치가 어깨와 일직선(90도)으로 과도하게 벌어져 목·쇄골 쪽으로 바가 내려온다",
+      "fixKo": "팔꿈치를 몸통 쪽으로 살짝(약 45~70도) 접어 바벨이 아랫가슴에 닿도록 경로를 수정한다"
+    },
+    {
+      "id": "scapula_protraction_hip_lift",
+      "mistakeKo": "밀어 올릴 때 어깨가 벤치에서 들리거나 엉덩이가 벤치에서 떨어진다",
+      "fixKo": "어깨를 등 뒤로 고정한 상태를 끝까지 유지하고 다리 힘은 엉덩이를 띄우는 대신 벤치 쪽으로 밀어 넣는다"
+    }
+  ],
+  "safety": [
+    "반드시 엄지로 바벨을 감싸 쥐는 풀그립(Closed Grip)을 사용하고 썸리스 그립은 초보자에게 금지한다",
+    "혼자 운동할 때는 파워랙의 세이프티 바를 가슴 높이보다 약간 낮게(목을 지나가는 높이보다 위) 맞추거나 스포터와 함께 수행한다"
+  ],
+  "beginnerPrescription": {
+    "sets": "3",
+    "reps": "8-12",
+    "restSec": [90, 120],
+    "rir": 3,
+    "loadGuideKo": "빈 올림픽 바벨(20kg)로 시작하며, 무거울 경우 덤벨 벤치프레스(양손 각 4~8kg)나 체스트프레스 머신으로 대체"
+  },
+  "alternatives": ["dumbbell_bench_press", "chest_press"],
+  "sources": [
+    "src_nsca_2016_essentials",
+    "src_stastny_2017_bench",
+    "src_ace_exercise_lib",
+    "src_acsm_2026_rt"
+  ],
+  "consensusNotes": "NSCA(5점 지지·풀그립·스포터 필수), ACE(견갑 고정·중간~하단 가슴 터치), Stastny 등(2017, 그립 너비와 상완 외전 각도에 따른 대흉근·삼각근·삼두근 활성도 분석) 모두 일치. 어깨 충돌 증후군 예방을 위해 어깨너비 1.5배 이내 그립과 상완 외전 45~70도, J-커브 경로를 표준으로 채택.",
+  "reviewStatus": "draft"
+}

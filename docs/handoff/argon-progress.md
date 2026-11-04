@@ -5,10 +5,12 @@
 - **최종 갱신**: 2026-11-04
 
 ## 1. 완료 항목 (Completed)
-- [x] `research/out/sources.json`: Tier 1(ACSM, NSCA, WHO, KSPO 국민체력100, 대한스포츠의학회, PubMed 메타분석 6종) 및 Tier 2(ACE, NASM, ISSN, Life Fitness, Technogym, Hammer Strength, Concept2) 총 22개 핵심 출처 레지스트리 구축 완료
+- [x] `research/out/sources.json`: Tier 1·2 출처 22종 레지스트리 구축
+- [x] 우선순위 1 (3대 운동 및 초보 대안 6종 완료):
+  - `back_squat`, `bench_press`, `conventional_deadlift`, `goblet_squat`, `dumbbell_bench_press`, `romanian_deadlift` (`research/out/exercises/*.json` + `docs/research/sim-brainstorm/*.md`)
 
 ## 2. 진행 중 (In Progress)
-- [ ] 우선순위 1: P0 기구 + 3대 운동(대안 포함) 16종 (`research/out/exercises/<id>.json` + `docs/research/sim-brainstorm/<id>.md`)
+- [ ] 우선순위 1 나머지 P0 기구 10종: `leg_press`, `leg_extension`, `leg_curl`, `lat_pulldown`, `seated_row`, `chest_press`, `shoulder_press`, `pec_deck`, `treadmill`, `smith_squat`
 
 ## 3. 다음 할 일 (Remaining Queue)
 - [ ] 우선순위 2: 입문(0~3개월)·초급(3~12개월) × 목표 4종 × 주 2·3일 루틴 (`research/out/routines/*.json`)
@@ -18,7 +20,10 @@
 
 ## 4. 생성·수정 파일 목록
 - `research/out/sources.json`
+- `research/out/exercises/{back_squat,bench_press,conventional_deadlift,goblet_squat,dumbbell_bench_press,romanian_deadlift}.json`
+- `docs/research/sim-brainstorm/{back_squat,bench_press,conventional_deadlift,goblet_squat,dumbbell_bench_press,romanian_deadlift}.md`
 - `docs/handoff/argon-progress.md`
 
 ## 5. 알려진 이슈 / 할당량 상태
-- 할당량 정상 (주간 한도 절약을 위해 JSON 중심, 출처 레지스트리 재사용 적용 중)
+- 루트 `.gitignore`의 `out/` 규칙 때문에 `research/out/` 추가 시 `git add -f research/out/...` 사용 필요 (정상 커밋 확인됨)
+- 할당량 정상

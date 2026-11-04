@@ -1,0 +1,104 @@
+{
+  "id": "conventional_deadlift",
+  "nameKo": "컨벤셔널 데드리프트",
+  "nameEn": "Conventional Barbell Deadlift",
+  "zone": "free",
+  "category": "big3",
+  "equipmentType": "deadlift_platform_barbell",
+  "difficulty": "intermediate",
+  "primaryMuscles": ["gluteus_maximus", "hamstrings", "erector_spinae"],
+  "secondaryMuscles": ["quadriceps", "latissimus_dorsi", "trapezius", "forearms"],
+  "stance": "발 너비는 골반 너비(어깨보다 좁게), 발끝은 바깥쪽 5~15도, 바벨이 발바닥 한가운데(신발끈 매듭 위, 정강이에서 약 2~3cm 앞)를 가로지르도록 선다",
+  "grip": "양다리 바깥쪽에서 바벨을 잡는 더블 오버핸드 그립(초보·중등도 중량 기본, 얼터네이트/훅 그립은 고급 선택)",
+  "levels": {
+    "beginner": [
+      "바닥에서 뽑는 동작 전에 루마니안 데드리프트(RDL)로 고관절 경첩(힙 힌지)과 척추 중립 감각을 먼저 익힌다",
+      "가벼운 원판이 없다면 랙 풀(무릎 아래 세이프티 바)이나 범퍼 플레이트로 바벨 높이(바닥에서 22.5cm)를 맞춘다"
+    ],
+    "intermediate": [
+      "리프팅 직전 바벨의 유격을 빼는 '슬랙 풀(Slack Pull)'과 광배근 하강('겨드랑이에 오렌지 끼우기')으로 바벨을 정강이에 밀착시킨다"
+    ],
+    "advanced": [
+      "무릎까지는 하체 레그프레스 힘으로 바닥을 밀고, 바벨이 무릎을 지나는 순간 고관절을 강하게 신전하여 등·하체 협응을 완성한다"
+    ]
+  },
+  "checkpoints": [
+    {
+      "id": "bar_over_midfoot",
+      "nameKo": "바벨-정강이·허벅지 밀착",
+      "criteriaKo": "시작부터 완료까지 바벨이 정강이와 허벅지를 스치듯 수직 상승하며 몸에서 멀어지지 않음"
+    },
+    {
+      "id": "neutral_lumbar_spine",
+      "nameKo": "요추·흉추 중립 정렬",
+      "criteriaKo": "리프팅 전 구간에서 등이 둥글게 말리거나(요추 굴곡) 상단에서 허리를 과도하게 꺾지(요추 과신전) 않음"
+    },
+    {
+      "id": "hip_shoulder_sync",
+      "nameKo": "엉덩이-어깨 동시 상승",
+      "criteriaKo": "바닥에서 떨어질 때 엉덩이만 먼저 치솟지(Stripper Deadlift) 않고 엉덩이와 어깨가 같은 각속도로 상승"
+    },
+    {
+      "id": "glute_lockout",
+      "nameKo": "둔근 수축 락아웃",
+      "criteriaKo": "상단에서 무릎과 고관절을 완전히 펴고 둔근을 조여 직립하되 허리를 뒤로 젖히지 않음"
+    }
+  ],
+  "setup": [
+    "데드리프트 플랫폼 위에서 바벨이 발바닥 정중앙(정강이에서 약 2~3cm 거리) 위에 오도록 골반 너비로 선다",
+    "발을 움직이지 않고 엉덩이를 뒤로 빼며 숙여 양다리 바로 바깥쪽에서 바벨을 잡는다",
+    "정강이를 앞으로 기울여 바벨에 닿게 하고, 가슴을 들어 등을 평평하게 만든 뒤 광배근에 힘을 줘 바를 몸 쪽으로 당겨 고정한다"
+  ],
+  "execution": [
+    {
+      "phase": "concentric",
+      "cueKo": "복압을 채우고 바벨의 유격을 먼저 뺀 뒤, 발로 바닥을 밀어 바벨을 정강이와 허벅지에 붙인 채 1.5초 동안 일어난다",
+      "tempoSec": 1.5,
+      "breath": "out"
+    },
+    {
+      "phase": "top",
+      "cueKo": "무릎과 고관절을 완전히 펴고 둔근을 조여 0.5초간 바르게 선다(허리를 뒤로 꺾지 않는다)",
+      "tempoSec": 0.5,
+      "breath": "hold"
+    },
+    {
+      "phase": "eccentric",
+      "cueKo": "숨을 들이마시며 고관절을 먼저 뒤로 접어 바벨이 무릎을 지날 때까지 내린 뒤 무릎을 굽혀 2.5초간 플랫폼에 내려놓는다",
+      "tempoSec": 2.5,
+      "breath": "in"
+    }
+  ],
+  "commonMistakes": [
+    {
+      "id": "lumbar_rounding",
+      "mistakeKo": "바닥에서 들어 올릴 때 허리가 둥글게 말리고 바벨이 정강이에서 멀어진다",
+      "fixKo": "리프팅 전 가슴을 세우고 광배근으로 바를 몸에 붙이며, 중립 척추가 유지되는 무게로 낮춘다"
+    },
+    {
+      "id": "hips_shoot_up_hyperextension",
+      "mistakeKo": "시작 직후 엉덩이만 먼저 들리거나 상단 락아웃에서 허리를 뒤로 과도하게 꺾는다",
+      "fixKo": "시작 시 다리로 바닥을 밀어 어깨와 엉덩이를 함께 올리고 상단에서는 둔근만 조여 수직으로 선다"
+    }
+  ],
+  "safety": [
+    "데드리프트 전용 우드/고무 플랫폼 위에서 수행하고 원판 고정 클립(칼라)을 반드시 체결한다",
+    "고개를 과도하게 들지 말고 시선은 전방 바닥 3~4m 지점을 보며 경추·흉추·요추 일직선을 유지한다"
+  ],
+  "beginnerPrescription": {
+    "sets": "3",
+    "reps": "6-8",
+    "restSec": [120, 150],
+    "rir": 3,
+    "loadGuideKo": "입문자는 루마니안 데드리프트(빈 봉 20kg 또는 덤벨)로 힙 힌지를 먼저 익힌 후 범퍼 플레이트 세팅으로 진행"
+  },
+  "alternatives": ["romanian_deadlift", "leg_press", "glute_machine"],
+  "sources": [
+    "src_nsca_2016_essentials",
+    "src_martinfuentes_2020_deadlift",
+    "src_ace_exercise_lib",
+    "src_acsm_2026_rt"
+  ],
+  "consensusNotes": "NSCA·ACE·Martín-Fuentes 등(2020) 모두 미드풋 수직 바 경로, 정강이 밀착, 광배근·척추기립근 등척성 고정, 고관절·슬관절 협응 신전에 일치. 하강 시 무릎을 먼저 굽히면 바벨이 무릎에 걸려 전방 이탈하므로 '힙 힌지 선행 → 바벨 무릎 통과 후 무릎 굴곡' 순서를 표준 큐로 채택.",
+  "reviewStatus": "draft"
+}
