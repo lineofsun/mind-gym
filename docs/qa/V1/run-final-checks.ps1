@@ -6,7 +6,7 @@
 #>
 param([switch]$SkipPerf, [switch]$SkipHeaded)
 $ErrorActionPreference = 'Continue'
-$root = Split-Path -Parent (Split-Path -Parent (Split-Path -Parent $PSCommandPath))
+$root = Split-Path -Parent (Split-Path -Parent (Split-Path -Parent (Split-Path -Parent $PSCommandPath)))  # docs/qa/V1/<script> → repo root
 Set-Location $root
 $env:NEXT_TELEMETRY_DISABLED = '1'; $env:CIRCLE_NODE_TOTAL = '2'; $env:RAYON_NUM_THREADS = '1'
 $logDir = Join-Path $root "docs\qa\V1\logs"
@@ -52,7 +52,7 @@ Run-Stage 'unit' 'pnpm -C web exec vitest run --no-file-parallelism --maxWorkers
 Run-Stage 'unit-world' 'pnpm -C web exec vitest run --config lib/world/vitest.config.mts --pool=threads --maxWorkers=1' $true | Out-Null
 Run-Stage 'build' 'pnpm -C web build' $true | Out-Null
 # T05 메모: API route trace에 content/exercises/*.json 포함
-$nftCheck = 'node -e "const f=require(\"./web/.next/server/app/api/[...segments]/route.js.nft.json\").files;const ex=f.filter(p=>/content[\\\\/]exercises[\\\\/].*\\.json$/.test(p));const env=f.filter(p=>/\\.env/.test(p));console.log(\"total\",f.length,\"exerciseJson\",ex.length,\"envFiles\",env.length)"'
+$nftCheck = 'node docs/qa/V1/count-api-trace.cjs'
 Run-Stage 'api-trace' $nftCheck $false | Out-Null
 if (-not $SkipPerf) {
   $perf = "powershell -NoProfile -ExecutionPolicy Bypass -File docs/qa/V1/run-perf-screens.ps1" + $(if ($SkipHeaded) { " -SkipHeaded" } else { "" })

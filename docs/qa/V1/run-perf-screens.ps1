@@ -6,7 +6,7 @@
 #>
 param([int]$Port = 3311, [switch]$SkipHeaded)
 $ErrorActionPreference = 'Continue'
-$root = Split-Path -Parent (Split-Path -Parent (Split-Path -Parent $PSCommandPath))
+$root = Split-Path -Parent (Split-Path -Parent (Split-Path -Parent (Split-Path -Parent $PSCommandPath)))  # docs/qa/V1/<script> → repo root
 Set-Location $root
 $env:NEXT_TELEMETRY_DISABLED = '1'
 $url = "http://127.0.0.1:$Port"

@@ -9,7 +9,8 @@
  */
 const path = require("node:path");
 const fs = require("node:fs");
-const { chromium, devices } = require(path.join(__dirname, "../../../web/node_modules/playwright"));
+// pnpm은 playwright를 호이스팅하지 않으므로 @playwright/test(브라우저 API 재수출)를 web/node_modules에서 해석한다.
+const { chromium, devices } = require(require.resolve("@playwright/test", { paths: [path.join(__dirname, "../../../web")] }));
 
 const arg = (name, fallback) => {
   const i = process.argv.indexOf(`--${name}`);
