@@ -1,6 +1,6 @@
 # V-final — 최종 기기별 구동·UX/UI 점검
 
-Task `task_aeda3b93ab2c` · Dispatch `ctx_d9eac6f078ee` · 검증자 Claude Fable 5.1 · 공유 폴더 `main` · 2026-11-04 19:40~21:xx KST
+Task `task_aeda3b93ab2c` · Dispatch `ctx_d9eac6f078ee` · 검증자 Claude Fable 5.1 · 공유 폴더 `main` · 2026-11-04 19:40~21:05 KST · 최종 판정: **PC·패드·폰 구동 정상(콘솔 오류·네트워크 실패·axe 0), 겹침·불필요 요소 27건 중 23건 수정(커밋 `0b29088`)·4건 보류, T13 이후 캐릭터 단계 재실행은 후속**
 사용자 지시: "인테리어 작업이 끝났다면 최종으로 PC/모바일/패드 구동에 문제가 없는지, UX/UI에 불필요한 요소와 카드 겹침은 없는지 확인해."
 도구·실행 방법: `docs/qa/V-final/README.md` · 자동 요약: `docs/qa/V-final/summary.md`(HEAD) · `docs/qa/V-final/after-fix/summary.md`(수정 후) · `docs/qa/V-final/dev-cards/summary.md`(3D 카드) · 로그 `docs/qa/V-final/logs/`.
 
@@ -11,7 +11,7 @@ Task `task_aeda3b93ab2c` · Dispatch `ctx_d9eac6f078ee` · 검증자 Claude Fabl
 | A. 점검 도구 준비(기기 7종 × 화면 23단계, 자동 검사 ①~⑦, 단계 B 러너) | 완료, 커밋 `bac763d` | 19:40 |
 | B-1. HEAD `c14bcdb`(T14·T15 포함, T13 미커밋 제외) mock 빌드 → production(3808) 7기기 매트릭스 → dev(3809) 3D 카드 3기기 | 완료(빌드 37.9s · 매트릭스 27분 · 카드 6분) | 19:44~20:19 |
 | B-2. 코디네이터 결정 반영 + 작은 UI·조작 수정 → lint·typecheck·unit·build 통과 → 4기기 재실행 1 → 폰 2기기 재실행 2 → Galaxy 재실행 3 | 완료(§5), 커밋은 §5.5 | 20:19~20:55 |
-| B-3. T13 캐릭터 커밋 뒤 캐릭터 단계(NPC 프로필·Posing Room·시연·FPS) 재실행 | 코디네이터 별도 지시 대기 | – |
+| B-3. T13 커밋 `6942c77` 뒤 캐릭터 단계(NPC 프로필·Posing Room·시연·FPS·가로 포징 진입) 재실행 | **미실행(후속)** — HEAD `0b29088`로 4기기 재실행을 착수했으나 pc-1440 landing·signup 직후 세션 호스트의 시스템 메모리 부족 보호 조치로 강제 종료(산출물 없음). 코디네이터 결정(21:0x): B-3 생략·마감, 통합 빌드는 Vercel 프로덕션 빌드로 확인 | 21:00~21:05 |
 
 코디네이터 지시(ask 답변 msg_95d0ce4daeb5): HEAD 기준 분리 워크트리에서 빌드, lint·typecheck·unit은 T14가 `c14bcdb`에서 통과했으므로 1차는 생략, heavy.lock 단계별 해제. 결정 선제 회신(msg_08daf839fa95): ①~⑪ 수정 방향 승인, `/dev/*` production 404, 소리 버튼·이모트 바 숨김, 설정은 월드 설정으로 통일(HUD 진입점 숨김), '12/30 · 예시'는 mock만, 터치 키 안내 숨김, '8 fps' → '재생 중'.
 단계 B 시작 시점 공유 폴더 `git status --short`(T13 미커밋, 측정 대상에서 제외): ` M web/lib/characters/toon-material.ts`, ` M web/tests/unit/character-toon.test.ts`, `?? docs/handoff/progress/task_18e93d1887e1.md`, `?? docs/qa/T13/`. 측정은 `mg-verify` 워크트리(`…/orca/workspaces/MIND GYM/mg-verify`, `c14bcdb` detached, 작업 트리 clean, node_modules·lockfile 동일)에서 수행.
@@ -136,7 +136,7 @@ Task `task_aeda3b93ab2c` · Dispatch `ctx_d9eac6f078ee` · 검증자 Claude Fabl
 
 ## 6. 남은 문제·결정 요청
 
-- T13 캐릭터 커밋 뒤 캐릭터 관련 단계(NPC 프로필·Posing Room·시연·FPS) 재실행 — 코디네이터 지시 대기.
+- **후속 1(미실행)**: T13 캐릭터 커밋 `6942c77` 이후 캐릭터 관련 단계 재실행 — 메모리 부족으로 중단, 코디네이터 결정으로 생략. 재실행 명령: `powershell -NoProfile -ExecutionPolicy Bypass -File docs/qa/V-final/run-vfinal.ps1 -SkipInstall -SkipLint -SkipTypecheck -SkipUnit -SkipContent -SkipDevCards -Devices pc-1440,ipad-768,iphone-390,galaxy-360 -OutDir docs/qa/V-final/after-t13 -ExtraArgs "--steps landing,signup,enter,infodesk,zone,equipment,fps,rotate"`(가용 메모리 2GB 이상에서, 분리 워크트리 권장). 이때 §5.4의 가로 폰 CSS 2줄(미니맵 100px·포징 진입 하단 중앙)도 화면으로 확인.
 - 실기기 GPU 성능(ADR-007: PC Medium 60fps·폰 Low 30fps)은 헤드리스 소프트웨어 렌더러로 판정 불가 → 실기기 또는 headed GPU 측정 필요(V1 메모 동일).
 - #4 iPhone 포징 탭은 수정 후 재실행 1·2에서 tap으로 정상 열림(HEAD 1차 실패 원인은 이모트 바·조이스틱 겹침 상황으로 추정, 재현 불가).
 - 보류: #24 THREE.Clock 경고(라이브러리), #25 랜딩 스크롤 길이(T12 디자인), #26 포징룸 상자 몸 아바타(T07b·T14 설계), #27 HUD 시점 토글과 월드 "1인칭" 버튼 중복, 근처 트레이너 목록이 3D 카드를 가리는 상황적 겹침(#14 일부).
@@ -147,3 +147,4 @@ Task `task_aeda3b93ab2c` · Dispatch `ctx_d9eac6f078ee` · 검증자 Claude Fabl
 - 도구: `docs/qa/V-final/vfinal-matrix.cjs`, `run-vfinal.ps1`, `README.md`
 - 1차(HEAD): `docs/qa/V-final/summary.md`, `results.json`, `logs/{build,matrix-prod,matrix-dev-cards,runner,prod-3808.*,dev-3809.*}.txt`, 기기별 폴더 `pc-1440/ pc-1920/ ipad-768/ ipad-1024/ iphone-390/ galaxy-360/ iphone-375/`(227장, 디스크 보관 — 커밋은 `evidence/` 선별본), `dev-cards/`(3기기 3D 카드)
 - 수정 후: `docs/qa/V-final/after-fix/`(4기기), `after-fix2/`(폰 2기기), `after-fix3/`(Galaxy), `evidence/after-fix-*.png`, `logs/after-fix*/`
+- 커밋: 도구·뼈대 `bac763d`, 수정·보고서·증거 `0b29088`, 마감 문서(본 문서·원장) 후속 커밋
