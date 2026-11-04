@@ -1,0 +1,4002 @@
+{
+  "version": 1,
+  "units": "meter",
+  "basis": {
+    "reference": "layout-600m2.jpg / 마스터 §4 (2026-11-04)",
+    "referenceArea": 600,
+    "modelArea": 640,
+    "areaDefinition": "구역 총면적(통로 포함)",
+    "dimensions": "제조사 모델 미지정: 블록아웃용 근사 치수",
+    "storage": "운동 매트 18개와 배틀로프는 보관 상태, 바벨·원판·덤벨·스트랩은 지정 부모 기구에 장착"
+  },
+  "building": {
+    "width": 32,
+    "depth": 20,
+    "ceiling": 4.2,
+    "glassWalls": [
+      "north",
+      "west"
+    ]
+  },
+  "zones": [
+    {
+      "id": "cardio",
+      "nameKo": "유산소 Zone",
+      "nameEn": "CARDIO",
+      "color": "#22D3EE",
+      "npc": "ai_honeyram_holo",
+      "targetArea": 100,
+      "polygon": [
+        [
+          0,
+          0
+        ],
+        [
+          10,
+          0
+        ],
+        [
+          10,
+          10
+        ],
+        [
+          0,
+          10
+        ]
+      ],
+      "bgm": "gym_main",
+      "surface": "rubber"
+    },
+    {
+      "id": "lower",
+      "nameKo": "하체 Zone",
+      "nameEn": "LOWER BODY",
+      "color": "#FF6B5B",
+      "npc": "trainer_lower",
+      "targetArea": 75,
+      "polygon": [
+        [
+          10,
+          0
+        ],
+        [
+          17.5,
+          0
+        ],
+        [
+          17.5,
+          10
+        ],
+        [
+          10,
+          10
+        ]
+      ],
+      "bgm": "gym_main",
+      "surface": "rubber"
+    },
+    {
+      "id": "upper",
+      "nameKo": "상체 Zone",
+      "nameEn": "UPPER BODY",
+      "color": "#3D8BFF",
+      "npc": "trainer_upper",
+      "targetArea": 75,
+      "polygon": [
+        [
+          17.5,
+          0
+        ],
+        [
+          25,
+          0
+        ],
+        [
+          25,
+          10
+        ],
+        [
+          17.5,
+          10
+        ]
+      ],
+      "bgm": "gym_main",
+      "surface": "rubber"
+    },
+    {
+      "id": "conditioning",
+      "nameKo": "컨디셔닝",
+      "nameEn": "CONDITIONING",
+      "color": "#FFB627",
+      "npc": "trainer_free",
+      "targetArea": 80,
+      "polygon": [
+        [
+          25,
+          0
+        ],
+        [
+          32,
+          0
+        ],
+        [
+          32,
+          10
+        ],
+        [
+          25,
+          10
+        ]
+      ],
+      "bgm": "gym_main",
+      "surface": "rubber"
+    },
+    {
+      "id": "yoga",
+      "nameKo": "요가·명상 Zone",
+      "nameEn": "YOGA & MEDITATION",
+      "color": "#8FBF9F",
+      "npc": "trainer_yoga",
+      "targetArea": 60,
+      "polygon": [
+        [
+          0,
+          10
+        ],
+        [
+          10,
+          10
+        ],
+        [
+          10,
+          16
+        ],
+        [
+          0,
+          16
+        ]
+      ],
+      "bgm": "yoga_ambient",
+      "surface": "wood"
+    },
+    {
+      "id": "free",
+      "nameKo": "프리웨이트 Zone",
+      "nameEn": "FREE WEIGHTS",
+      "color": "#FFB627",
+      "npc": "trainer_free",
+      "targetArea": 80,
+      "polygon": [
+        [
+          10,
+          10
+        ],
+        [
+          25,
+          10
+        ],
+        [
+          25,
+          16
+        ],
+        [
+          10,
+          16
+        ]
+      ],
+      "bgm": "gym_main",
+      "surface": "rubber"
+    },
+    {
+      "id": "recovery",
+      "nameKo": "리커버리",
+      "nameEn": "RECOVERY",
+      "color": "#FFB627",
+      "npc": "trainer_free",
+      "targetArea": 40,
+      "polygon": [
+        [
+          25,
+          10
+        ],
+        [
+          32,
+          10
+        ],
+        [
+          32,
+          16
+        ],
+        [
+          25,
+          16
+        ]
+      ],
+      "bgm": "gym_main",
+      "surface": "rubber"
+    },
+    {
+      "id": "locker",
+      "nameKo": "락커룸",
+      "nameEn": "LOCKER",
+      "color": "#A7B8CB",
+      "npc": null,
+      "targetArea": 50,
+      "polygon": [
+        [
+          0,
+          16
+        ],
+        [
+          12.5,
+          16
+        ],
+        [
+          12.5,
+          20
+        ],
+        [
+          0,
+          20
+        ]
+      ],
+      "bgm": "gym_main",
+      "surface": "rubber"
+    },
+    {
+      "id": "reception",
+      "nameKo": "인포데스크·라운지",
+      "nameEn": "WELCOME",
+      "color": "#7C5CFF",
+      "npc": "ai_honeyram",
+      "targetArea": 40,
+      "polygon": [
+        [
+          12.5,
+          16
+        ],
+        [
+          22.5,
+          16
+        ],
+        [
+          22.5,
+          20
+        ],
+        [
+          12.5,
+          20
+        ]
+      ],
+      "bgm": "gym_main",
+      "surface": "rubber"
+    },
+    {
+      "id": "office",
+      "nameKo": "트레이너 오피스",
+      "nameEn": "TRAINERS",
+      "color": "#A7B8CB",
+      "npc": null,
+      "targetArea": 8,
+      "polygon": [
+        [
+          22.5,
+          16
+        ],
+        [
+          24.5,
+          16
+        ],
+        [
+          24.5,
+          20
+        ],
+        [
+          22.5,
+          20
+        ]
+      ],
+      "bgm": "gym_main",
+      "surface": "rubber"
+    },
+    {
+      "id": "posing",
+      "nameKo": "Posing Room · 포징 룸",
+      "nameEn": "POSING ROOM",
+      "color": "#E8B84A",
+      "npc": null,
+      "targetArea": 30,
+      "polygon": [
+        [
+          24.5,
+          16
+        ],
+        [
+          32,
+          16
+        ],
+        [
+          32,
+          20
+        ],
+        [
+          24.5,
+          20
+        ]
+      ],
+      "bgm": "posing_stage",
+      "surface": "rubber"
+    }
+  ],
+  "catalog": {
+    "treadmill": {
+      "nameKo": "트레드밀",
+      "kind": "treadmill",
+      "size": [
+        0.85,
+        1.4,
+        2
+      ],
+      "collidable": true
+    },
+    "elliptical": {
+      "nameKo": "일립티컬",
+      "kind": "cardio",
+      "size": [
+        0.7,
+        1.6,
+        1.8
+      ],
+      "collidable": true
+    },
+    "upright_bike": {
+      "nameKo": "업라이트 바이크",
+      "kind": "bike",
+      "size": [
+        0.6,
+        1.2,
+        1.1
+      ],
+      "collidable": true
+    },
+    "recumbent_bike": {
+      "nameKo": "리컴번트 바이크",
+      "kind": "bike",
+      "size": [
+        0.7,
+        1.1,
+        1.5
+      ],
+      "collidable": true
+    },
+    "stair_climber": {
+      "nameKo": "스텝밀",
+      "kind": "cardio",
+      "size": [
+        0.85,
+        2.1,
+        1.5
+      ],
+      "collidable": true
+    },
+    "rowing_machine": {
+      "nameKo": "로잉머신",
+      "kind": "bench",
+      "size": [
+        0.6,
+        0.7,
+        2.2
+      ],
+      "collidable": true
+    },
+    "spin_bike": {
+      "nameKo": "스핀바이크",
+      "kind": "bike",
+      "size": [
+        0.55,
+        1.15,
+        1.05
+      ],
+      "collidable": true
+    },
+    "leg_press": {
+      "nameKo": "레그프레스",
+      "kind": "machine",
+      "size": [
+        1.35,
+        1.85,
+        2.15
+      ],
+      "collidable": true
+    },
+    "leg_extension": {
+      "nameKo": "레그 익스텐션",
+      "kind": "machine",
+      "size": [
+        1.05,
+        1.85,
+        1.25
+      ],
+      "collidable": true
+    },
+    "leg_curl": {
+      "nameKo": "레그컬",
+      "kind": "machine",
+      "size": [
+        1.05,
+        1.85,
+        1.5
+      ],
+      "collidable": true
+    },
+    "glute_machine": {
+      "nameKo": "글루트 머신",
+      "kind": "machine",
+      "size": [
+        1.1,
+        1.85,
+        1.6
+      ],
+      "collidable": true
+    },
+    "hip_abduction": {
+      "nameKo": "힙 어브덕션/어덕션",
+      "kind": "machine",
+      "size": [
+        1.15,
+        1.85,
+        1.4
+      ],
+      "collidable": true
+    },
+    "calf_raise": {
+      "nameKo": "카프레이즈",
+      "kind": "machine",
+      "size": [
+        1,
+        1.85,
+        1.1
+      ],
+      "collidable": true
+    },
+    "hack_squat": {
+      "nameKo": "핵스쿼트",
+      "kind": "machine",
+      "size": [
+        1.35,
+        1.85,
+        1.9
+      ],
+      "collidable": true
+    },
+    "lat_pulldown": {
+      "nameKo": "랫풀다운",
+      "kind": "machine",
+      "size": [
+        1.15,
+        1.85,
+        1.5
+      ],
+      "collidable": true
+    },
+    "seated_row": {
+      "nameKo": "시티드 로우",
+      "kind": "machine",
+      "size": [
+        1.05,
+        1.85,
+        1.5
+      ],
+      "collidable": true
+    },
+    "chest_press": {
+      "nameKo": "체스트프레스",
+      "kind": "machine",
+      "size": [
+        1.15,
+        1.85,
+        1.35
+      ],
+      "collidable": true
+    },
+    "incline_press": {
+      "nameKo": "인클라인 체스트프레스",
+      "kind": "machine",
+      "size": [
+        1.2,
+        1.85,
+        1.5
+      ],
+      "collidable": true
+    },
+    "shoulder_press": {
+      "nameKo": "숄더프레스",
+      "kind": "machine",
+      "size": [
+        1.15,
+        1.85,
+        1.35
+      ],
+      "collidable": true
+    },
+    "pec_deck": {
+      "nameKo": "펙덱/리어델트",
+      "kind": "machine",
+      "size": [
+        1.25,
+        1.85,
+        1.4
+      ],
+      "collidable": true
+    },
+    "biceps_curl": {
+      "nameKo": "바이셉스 컬",
+      "kind": "machine",
+      "size": [
+        1,
+        1.85,
+        1.15
+      ],
+      "collidable": true
+    },
+    "triceps_extension": {
+      "nameKo": "트라이셉스 익스텐션",
+      "kind": "machine",
+      "size": [
+        1,
+        1.85,
+        1.15
+      ],
+      "collidable": true
+    },
+    "cable_crossover": {
+      "nameKo": "케이블 크로스오버",
+      "kind": "rack",
+      "size": [
+        3,
+        2.3,
+        0.9
+      ],
+      "collidable": true
+    },
+    "power_rack": {
+      "nameKo": "파워랙",
+      "kind": "rack",
+      "size": [
+        2.25,
+        2.3,
+        1.45
+      ],
+      "collidable": true
+    },
+    "smith_machine": {
+      "nameKo": "스미스머신",
+      "kind": "rack",
+      "size": [
+        2.25,
+        2.3,
+        1.45
+      ],
+      "collidable": true
+    },
+    "dumbbell_rack": {
+      "nameKo": "덤벨랙",
+      "kind": "storage",
+      "size": [
+        2,
+        0.9,
+        0.65
+      ],
+      "collidable": true
+    },
+    "dumbbell_set": {
+      "nameKo": "고무 덤벨 세트",
+      "kind": "accessory",
+      "size": [
+        1.8,
+        0.18,
+        0.4
+      ],
+      "collidable": false
+    },
+    "adjustable_bench": {
+      "nameKo": "조절식 벤치",
+      "kind": "bench",
+      "size": [
+        0.55,
+        0.65,
+        1.35
+      ],
+      "collidable": true
+    },
+    "flat_bench": {
+      "nameKo": "플랫 벤치",
+      "kind": "bench",
+      "size": [
+        0.5,
+        0.5,
+        1.25
+      ],
+      "collidable": true
+    },
+    "olympic_bar": {
+      "nameKo": "올림픽 바벨",
+      "kind": "bar",
+      "size": [
+        2.2,
+        0.06,
+        0.06
+      ],
+      "collidable": false
+    },
+    "plate_rack": {
+      "nameKo": "원판 랙",
+      "kind": "storage",
+      "size": [
+        0.65,
+        1.1,
+        0.65
+      ],
+      "collidable": true
+    },
+    "plate_set": {
+      "nameKo": "원판 600kg 세트",
+      "kind": "accessory",
+      "size": [
+        0.5,
+        0.45,
+        0.5
+      ],
+      "collidable": false
+    },
+    "kettlebell_set": {
+      "nameKo": "케틀벨 세트",
+      "kind": "storage",
+      "size": [
+        1,
+        0.6,
+        0.5
+      ],
+      "collidable": true
+    },
+    "deadlift_platform": {
+      "nameKo": "데드리프트 플랫폼",
+      "kind": "platform",
+      "size": [
+        2.4,
+        0.06,
+        2
+      ],
+      "collidable": false
+    },
+    "functional_trainer": {
+      "nameKo": "펑셔널 트레이너",
+      "kind": "rack",
+      "size": [
+        1.7,
+        2.3,
+        0.95
+      ],
+      "collidable": true
+    },
+    "multi_jungle": {
+      "nameKo": "멀티정글",
+      "kind": "rack",
+      "size": [
+        2.2,
+        2.3,
+        2
+      ],
+      "collidable": true
+    },
+    "functional_rig": {
+      "nameKo": "펑셔널 리그",
+      "kind": "rack",
+      "size": [
+        3,
+        2.6,
+        1.15
+      ],
+      "collidable": true
+    },
+    "battle_rope": {
+      "nameKo": "배틀로프(보관)",
+      "kind": "accessory",
+      "size": [
+        0.55,
+        0.15,
+        0.55
+      ],
+      "collidable": false
+    },
+    "plyo_box": {
+      "nameKo": "플라이오 박스",
+      "kind": "box",
+      "size": [
+        0.55,
+        0.6,
+        0.55
+      ],
+      "collidable": true
+    },
+    "suspension_trainer": {
+      "nameKo": "서스펜션 트레이너",
+      "kind": "strap",
+      "size": [
+        0.18,
+        1.6,
+        0.12
+      ],
+      "collidable": false
+    },
+    "medicine_ball_set": {
+      "nameKo": "메디신볼 세트",
+      "kind": "storage",
+      "size": [
+        0.7,
+        1.1,
+        0.45
+      ],
+      "collidable": true
+    },
+    "exercise_mat": {
+      "nameKo": "운동 매트(말아 보관)",
+      "kind": "roll",
+      "size": [
+        0.16,
+        0.6,
+        0.16
+      ],
+      "collidable": false
+    },
+    "sled": {
+      "nameKo": "슬레드",
+      "kind": "platform",
+      "size": [
+        0.8,
+        0.85,
+        1.1
+      ],
+      "collidable": true
+    },
+    "stretch_mat": {
+      "nameKo": "스트레칭 매트",
+      "kind": "mat",
+      "size": [
+        0.65,
+        0.025,
+        1.65
+      ],
+      "collidable": false
+    },
+    "foam_roller": {
+      "nameKo": "폼롤러",
+      "kind": "roll",
+      "size": [
+        0.16,
+        0.6,
+        0.16
+      ],
+      "collidable": false
+    },
+    "stretch_station": {
+      "nameKo": "스트레칭 스테이션",
+      "kind": "rack",
+      "size": [
+        1.4,
+        2.1,
+        0.9
+      ],
+      "collidable": true
+    },
+    "yoga_mat": {
+      "nameKo": "요가 매트",
+      "kind": "mat",
+      "size": [
+        0.65,
+        0.025,
+        1.7
+      ],
+      "collidable": false
+    },
+    "yoga_props": {
+      "nameKo": "블록·스트랩·볼스터·명상 쿠션",
+      "kind": "accessory",
+      "size": [
+        1,
+        0.5,
+        0.5
+      ],
+      "collidable": true
+    },
+    "instructor_stage": {
+      "nameKo": "요가 강사 무대",
+      "kind": "platform",
+      "size": [
+        1.6,
+        0.18,
+        1.3
+      ],
+      "collidable": false
+    },
+    "singing_bowl": {
+      "nameKo": "싱잉볼",
+      "kind": "bowl",
+      "size": [
+        0.25,
+        0.16,
+        0.25
+      ],
+      "collidable": false
+    },
+    "posing_stage": {
+      "nameKo": "원형 포징 무대",
+      "kind": "stage",
+      "size": [
+        2.1,
+        0.3,
+        2.1
+      ],
+      "collidable": false
+    },
+    "holo_projector": {
+      "nameKo": "하니램봇 홀로 프로젝터",
+      "kind": "projector",
+      "size": [
+        0.5,
+        0.28,
+        0.5
+      ],
+      "collidable": true
+    },
+    "reception_desk": {
+      "nameKo": "인포데스크",
+      "kind": "box",
+      "size": [
+        3,
+        1.05,
+        0.85
+      ],
+      "collidable": true
+    },
+    "locker_bank": {
+      "nameKo": "락커",
+      "kind": "storage",
+      "size": [
+        3.2,
+        2.1,
+        0.65
+      ],
+      "collidable": true
+    },
+    "lounge_seat": {
+      "nameKo": "라운지 벤치",
+      "kind": "bench",
+      "size": [
+        1.5,
+        0.65,
+        0.65
+      ],
+      "collidable": true
+    },
+    "office_desk": {
+      "nameKo": "트레이너 데스크",
+      "kind": "box",
+      "size": [
+        1.2,
+        0.8,
+        0.65
+      ],
+      "collidable": true
+    }
+  },
+  "inventory": [
+    {
+      "type": "treadmill",
+      "zone": "cardio",
+      "count": 12
+    },
+    {
+      "type": "elliptical",
+      "zone": "cardio",
+      "count": 4
+    },
+    {
+      "type": "upright_bike",
+      "zone": "cardio",
+      "count": 3
+    },
+    {
+      "type": "recumbent_bike",
+      "zone": "cardio",
+      "count": 2
+    },
+    {
+      "type": "stair_climber",
+      "zone": "cardio",
+      "count": 2
+    },
+    {
+      "type": "rowing_machine",
+      "zone": "cardio",
+      "count": 2
+    },
+    {
+      "type": "spin_bike",
+      "zone": "cardio",
+      "count": 10
+    },
+    {
+      "type": "leg_press",
+      "zone": "lower",
+      "count": 2
+    },
+    {
+      "type": "leg_extension",
+      "zone": "lower",
+      "count": 2
+    },
+    {
+      "type": "leg_curl",
+      "zone": "lower",
+      "count": 2
+    },
+    {
+      "type": "glute_machine",
+      "zone": "lower",
+      "count": 1
+    },
+    {
+      "type": "hip_abduction",
+      "zone": "lower",
+      "count": 2
+    },
+    {
+      "type": "calf_raise",
+      "zone": "lower",
+      "count": 1
+    },
+    {
+      "type": "hack_squat",
+      "zone": "lower",
+      "count": 1
+    },
+    {
+      "type": "lat_pulldown",
+      "zone": "upper",
+      "count": 2
+    },
+    {
+      "type": "seated_row",
+      "zone": "upper",
+      "count": 2
+    },
+    {
+      "type": "chest_press",
+      "zone": "upper",
+      "count": 2
+    },
+    {
+      "type": "incline_press",
+      "zone": "upper",
+      "count": 1
+    },
+    {
+      "type": "shoulder_press",
+      "zone": "upper",
+      "count": 2
+    },
+    {
+      "type": "pec_deck",
+      "zone": "upper",
+      "count": 1
+    },
+    {
+      "type": "biceps_curl",
+      "zone": "upper",
+      "count": 1
+    },
+    {
+      "type": "triceps_extension",
+      "zone": "upper",
+      "count": 1
+    },
+    {
+      "type": "cable_crossover",
+      "zone": "upper",
+      "count": 1
+    },
+    {
+      "type": "dumbbell_rack",
+      "zone": "free",
+      "count": 2
+    },
+    {
+      "type": "adjustable_bench",
+      "zone": "free",
+      "count": 8
+    },
+    {
+      "type": "power_rack",
+      "zone": "free",
+      "count": 4
+    },
+    {
+      "type": "smith_machine",
+      "zone": "free",
+      "count": 2
+    },
+    {
+      "type": "plate_rack",
+      "zone": "free",
+      "count": 4
+    },
+    {
+      "type": "kettlebell_set",
+      "zone": "free",
+      "count": 1
+    },
+    {
+      "type": "deadlift_platform",
+      "zone": "free",
+      "count": 2
+    },
+    {
+      "type": "functional_trainer",
+      "zone": "conditioning",
+      "count": 2
+    },
+    {
+      "type": "multi_jungle",
+      "zone": "conditioning",
+      "count": 1
+    },
+    {
+      "type": "functional_rig",
+      "zone": "conditioning",
+      "count": 1
+    },
+    {
+      "type": "battle_rope",
+      "zone": "conditioning",
+      "count": 2
+    },
+    {
+      "type": "plyo_box",
+      "zone": "conditioning",
+      "count": 5
+    },
+    {
+      "type": "medicine_ball_set",
+      "zone": "conditioning",
+      "count": 1
+    },
+    {
+      "type": "exercise_mat",
+      "zone": "conditioning",
+      "count": 18
+    },
+    {
+      "type": "sled",
+      "zone": "conditioning",
+      "count": 1
+    },
+    {
+      "type": "stretch_mat",
+      "zone": "recovery",
+      "count": 12
+    },
+    {
+      "type": "foam_roller",
+      "zone": "recovery",
+      "count": 10
+    },
+    {
+      "type": "stretch_station",
+      "zone": "recovery",
+      "count": 2
+    },
+    {
+      "type": "yoga_mat",
+      "zone": "yoga",
+      "count": 12
+    },
+    {
+      "type": "yoga_props",
+      "zone": "yoga",
+      "count": 1
+    },
+    {
+      "type": "instructor_stage",
+      "zone": "yoga",
+      "count": 1
+    },
+    {
+      "type": "singing_bowl",
+      "zone": "yoga",
+      "count": 1
+    },
+    {
+      "type": "flat_bench",
+      "zone": "free",
+      "count": 4
+    },
+    {
+      "type": "olympic_bar",
+      "zone": "free",
+      "count": 8
+    },
+    {
+      "type": "dumbbell_set",
+      "zone": "free",
+      "count": 1
+    },
+    {
+      "type": "plate_set",
+      "zone": "free",
+      "count": 1
+    },
+    {
+      "type": "suspension_trainer",
+      "zone": "conditioning",
+      "count": 4
+    }
+  ],
+  "equipment": [
+    {
+      "id": "posing_stage_01",
+      "type": "posing_stage",
+      "zone": "posing",
+      "pos": [
+        29.4,
+        0,
+        18.65
+      ],
+      "rotY": 0,
+      "interactive": true,
+      "demo": true,
+      "experience": true
+    },
+    {
+      "id": "holo_projector_01",
+      "type": "holo_projector",
+      "zone": "cardio",
+      "pos": [
+        8.5,
+        0,
+        7.8
+      ],
+      "rotY": 0,
+      "interactive": true,
+      "demo": false,
+      "experience": false
+    },
+    {
+      "id": "reception_desk_01",
+      "type": "reception_desk",
+      "zone": "reception",
+      "pos": [
+        17.5,
+        0,
+        18.6
+      ],
+      "rotY": 0,
+      "interactive": true,
+      "demo": false,
+      "experience": false
+    },
+    {
+      "id": "lounge_seat_01",
+      "type": "lounge_seat",
+      "zone": "reception",
+      "pos": [
+        21,
+        0,
+        18.7
+      ],
+      "rotY": 0,
+      "interactive": true,
+      "demo": true,
+      "experience": true
+    },
+    {
+      "id": "locker_bank_01",
+      "type": "locker_bank",
+      "zone": "locker",
+      "pos": [
+        2.2,
+        0,
+        19.4
+      ],
+      "rotY": 0,
+      "interactive": true,
+      "demo": false,
+      "experience": false
+    },
+    {
+      "id": "locker_bank_02",
+      "type": "locker_bank",
+      "zone": "locker",
+      "pos": [
+        6,
+        0,
+        19.4
+      ],
+      "rotY": 0,
+      "interactive": true,
+      "demo": false,
+      "experience": false
+    },
+    {
+      "id": "office_desk_01",
+      "type": "office_desk",
+      "zone": "office",
+      "pos": [
+        23.5,
+        0,
+        19.1
+      ],
+      "rotY": 0,
+      "interactive": true,
+      "demo": false,
+      "experience": false
+    },
+    {
+      "id": "treadmill_01",
+      "type": "treadmill",
+      "zone": "cardio",
+      "pos": [
+        0.625,
+        0,
+        1.2
+      ],
+      "rotY": 0,
+      "interactive": true,
+      "demo": true,
+      "experience": true
+    },
+    {
+      "id": "treadmill_02",
+      "type": "treadmill",
+      "zone": "cardio",
+      "pos": [
+        1.625,
+        0,
+        1.2
+      ],
+      "rotY": 0,
+      "interactive": true,
+      "demo": true,
+      "experience": true
+    },
+    {
+      "id": "treadmill_03",
+      "type": "treadmill",
+      "zone": "cardio",
+      "pos": [
+        2.625,
+        0,
+        1.2
+      ],
+      "rotY": 0,
+      "interactive": true,
+      "demo": true,
+      "experience": true
+    },
+    {
+      "id": "treadmill_04",
+      "type": "treadmill",
+      "zone": "cardio",
+      "pos": [
+        3.625,
+        0,
+        1.2
+      ],
+      "rotY": 0,
+      "interactive": true,
+      "demo": true,
+      "experience": true
+    },
+    {
+      "id": "treadmill_05",
+      "type": "treadmill",
+      "zone": "cardio",
+      "pos": [
+        4.625,
+        0,
+        1.2
+      ],
+      "rotY": 0,
+      "interactive": true,
+      "demo": true,
+      "experience": true
+    },
+    {
+      "id": "treadmill_06",
+      "type": "treadmill",
+      "zone": "cardio",
+      "pos": [
+        5.625,
+        0,
+        1.2
+      ],
+      "rotY": 0,
+      "interactive": true,
+      "demo": true,
+      "experience": true
+    },
+    {
+      "id": "treadmill_07",
+      "type": "treadmill",
+      "zone": "cardio",
+      "pos": [
+        6.625,
+        0,
+        1.2
+      ],
+      "rotY": 0,
+      "interactive": true,
+      "demo": true,
+      "experience": true
+    },
+    {
+      "id": "treadmill_08",
+      "type": "treadmill",
+      "zone": "cardio",
+      "pos": [
+        7.625,
+        0,
+        1.2
+      ],
+      "rotY": 0,
+      "interactive": true,
+      "demo": true,
+      "experience": true
+    },
+    {
+      "id": "treadmill_09",
+      "type": "treadmill",
+      "zone": "cardio",
+      "pos": [
+        0.625,
+        0,
+        3.4
+      ],
+      "rotY": 0,
+      "interactive": true,
+      "demo": true,
+      "experience": true
+    },
+    {
+      "id": "treadmill_10",
+      "type": "treadmill",
+      "zone": "cardio",
+      "pos": [
+        1.625,
+        0,
+        3.4
+      ],
+      "rotY": 0,
+      "interactive": true,
+      "demo": true,
+      "experience": true
+    },
+    {
+      "id": "treadmill_11",
+      "type": "treadmill",
+      "zone": "cardio",
+      "pos": [
+        2.625,
+        0,
+        3.4
+      ],
+      "rotY": 0,
+      "interactive": true,
+      "demo": true,
+      "experience": true
+    },
+    {
+      "id": "treadmill_12",
+      "type": "treadmill",
+      "zone": "cardio",
+      "pos": [
+        3.625,
+        0,
+        3.4
+      ],
+      "rotY": 0,
+      "interactive": true,
+      "demo": true,
+      "experience": true
+    },
+    {
+      "id": "rowing_machine_01",
+      "type": "rowing_machine",
+      "zone": "cardio",
+      "pos": [
+        8.5,
+        0,
+        1.3
+      ],
+      "rotY": 0,
+      "interactive": true,
+      "demo": true,
+      "experience": true
+    },
+    {
+      "id": "rowing_machine_02",
+      "type": "rowing_machine",
+      "zone": "cardio",
+      "pos": [
+        4.5,
+        0,
+        3.5
+      ],
+      "rotY": 0,
+      "interactive": true,
+      "demo": true,
+      "experience": true
+    },
+    {
+      "id": "stair_climber_01",
+      "type": "stair_climber",
+      "zone": "cardio",
+      "pos": [
+        5.425,
+        0,
+        3.15
+      ],
+      "rotY": 0,
+      "interactive": true,
+      "demo": true,
+      "experience": true
+    },
+    {
+      "id": "stair_climber_02",
+      "type": "stair_climber",
+      "zone": "cardio",
+      "pos": [
+        6.425,
+        0,
+        3.15
+      ],
+      "rotY": 0,
+      "interactive": true,
+      "demo": true,
+      "experience": true
+    },
+    {
+      "id": "elliptical_01",
+      "type": "elliptical",
+      "zone": "cardio",
+      "pos": [
+        7.35,
+        0,
+        3.3
+      ],
+      "rotY": 0,
+      "interactive": true,
+      "demo": true,
+      "experience": true
+    },
+    {
+      "id": "elliptical_02",
+      "type": "elliptical",
+      "zone": "cardio",
+      "pos": [
+        8.25,
+        0,
+        3.5
+      ],
+      "rotY": 0,
+      "interactive": true,
+      "demo": true,
+      "experience": true
+    },
+    {
+      "id": "elliptical_03",
+      "type": "elliptical",
+      "zone": "cardio",
+      "pos": [
+        5.35,
+        0,
+        5
+      ],
+      "rotY": 0,
+      "interactive": true,
+      "demo": true,
+      "experience": true
+    },
+    {
+      "id": "elliptical_04",
+      "type": "elliptical",
+      "zone": "cardio",
+      "pos": [
+        6.25,
+        0,
+        5
+      ],
+      "rotY": 0,
+      "interactive": true,
+      "demo": true,
+      "experience": true
+    },
+    {
+      "id": "recumbent_bike_01",
+      "type": "recumbent_bike",
+      "zone": "cardio",
+      "pos": [
+        7.15,
+        0,
+        5.15
+      ],
+      "rotY": 0,
+      "interactive": true,
+      "demo": true,
+      "experience": true
+    },
+    {
+      "id": "recumbent_bike_02",
+      "type": "recumbent_bike",
+      "zone": "cardio",
+      "pos": [
+        0.55,
+        0,
+        5.35
+      ],
+      "rotY": 0,
+      "interactive": true,
+      "demo": true,
+      "experience": true
+    },
+    {
+      "id": "upright_bike_01",
+      "type": "upright_bike",
+      "zone": "cardio",
+      "pos": [
+        1.4,
+        0,
+        5.15
+      ],
+      "rotY": 0,
+      "interactive": true,
+      "demo": true,
+      "experience": true
+    },
+    {
+      "id": "upright_bike_02",
+      "type": "upright_bike",
+      "zone": "cardio",
+      "pos": [
+        2.2,
+        0,
+        5.15
+      ],
+      "rotY": 0,
+      "interactive": true,
+      "demo": true,
+      "experience": true
+    },
+    {
+      "id": "upright_bike_03",
+      "type": "upright_bike",
+      "zone": "cardio",
+      "pos": [
+        3,
+        0,
+        5.15
+      ],
+      "rotY": 0,
+      "interactive": true,
+      "demo": true,
+      "experience": true
+    },
+    {
+      "id": "spin_bike_01",
+      "type": "spin_bike",
+      "zone": "cardio",
+      "pos": [
+        3.775,
+        0,
+        5.125
+      ],
+      "rotY": 0,
+      "interactive": true,
+      "demo": true,
+      "experience": true
+    },
+    {
+      "id": "spin_bike_02",
+      "type": "spin_bike",
+      "zone": "cardio",
+      "pos": [
+        7.975,
+        0,
+        5.125
+      ],
+      "rotY": 0,
+      "interactive": true,
+      "demo": true,
+      "experience": true
+    },
+    {
+      "id": "spin_bike_03",
+      "type": "spin_bike",
+      "zone": "cardio",
+      "pos": [
+        4.475,
+        0,
+        5.325
+      ],
+      "rotY": 0,
+      "interactive": true,
+      "demo": true,
+      "experience": true
+    },
+    {
+      "id": "spin_bike_04",
+      "type": "spin_bike",
+      "zone": "cardio",
+      "pos": [
+        3.775,
+        0,
+        6.325
+      ],
+      "rotY": 0,
+      "interactive": true,
+      "demo": true,
+      "experience": true
+    },
+    {
+      "id": "spin_bike_05",
+      "type": "spin_bike",
+      "zone": "cardio",
+      "pos": [
+        7.975,
+        0,
+        6.325
+      ],
+      "rotY": 0,
+      "interactive": true,
+      "demo": true,
+      "experience": true
+    },
+    {
+      "id": "spin_bike_06",
+      "type": "spin_bike",
+      "zone": "cardio",
+      "pos": [
+        1.375,
+        0,
+        6.425
+      ],
+      "rotY": 0,
+      "interactive": true,
+      "demo": true,
+      "experience": true
+    },
+    {
+      "id": "spin_bike_07",
+      "type": "spin_bike",
+      "zone": "cardio",
+      "pos": [
+        2.075,
+        0,
+        6.425
+      ],
+      "rotY": 0,
+      "interactive": true,
+      "demo": true,
+      "experience": true
+    },
+    {
+      "id": "spin_bike_08",
+      "type": "spin_bike",
+      "zone": "cardio",
+      "pos": [
+        2.775,
+        0,
+        6.425
+      ],
+      "rotY": 0,
+      "interactive": true,
+      "demo": true,
+      "experience": true
+    },
+    {
+      "id": "spin_bike_09",
+      "type": "spin_bike",
+      "zone": "cardio",
+      "pos": [
+        4.475,
+        0,
+        6.525
+      ],
+      "rotY": 0,
+      "interactive": true,
+      "demo": true,
+      "experience": true
+    },
+    {
+      "id": "spin_bike_10",
+      "type": "spin_bike",
+      "zone": "cardio",
+      "pos": [
+        5.175,
+        0,
+        6.625
+      ],
+      "rotY": 0,
+      "interactive": true,
+      "demo": true,
+      "experience": true
+    },
+    {
+      "id": "leg_press_01",
+      "type": "leg_press",
+      "zone": "lower",
+      "pos": [
+        11.775,
+        0,
+        1.275
+      ],
+      "rotY": 0,
+      "interactive": true,
+      "demo": true,
+      "experience": true
+    },
+    {
+      "id": "leg_press_02",
+      "type": "leg_press",
+      "zone": "lower",
+      "pos": [
+        13.275,
+        0,
+        1.275
+      ],
+      "rotY": 0,
+      "interactive": true,
+      "demo": true,
+      "experience": true
+    },
+    {
+      "id": "hack_squat_01",
+      "type": "hack_squat",
+      "zone": "lower",
+      "pos": [
+        14.775,
+        0,
+        1.15
+      ],
+      "rotY": 0,
+      "interactive": true,
+      "demo": true,
+      "experience": true
+    },
+    {
+      "id": "glute_machine_01",
+      "type": "glute_machine",
+      "zone": "lower",
+      "pos": [
+        16.15,
+        0,
+        1
+      ],
+      "rotY": 0,
+      "interactive": true,
+      "demo": true,
+      "experience": true
+    },
+    {
+      "id": "hip_abduction_01",
+      "type": "hip_abduction",
+      "zone": "lower",
+      "pos": [
+        16.175,
+        0,
+        2.7
+      ],
+      "rotY": 0,
+      "interactive": true,
+      "demo": true,
+      "experience": true
+    },
+    {
+      "id": "hip_abduction_02",
+      "type": "hip_abduction",
+      "zone": "lower",
+      "pos": [
+        14.675,
+        0,
+        3
+      ],
+      "rotY": 0,
+      "interactive": true,
+      "demo": true,
+      "experience": true
+    },
+    {
+      "id": "leg_curl_01",
+      "type": "leg_curl",
+      "zone": "lower",
+      "pos": [
+        11.625,
+        0,
+        3.25
+      ],
+      "rotY": 0,
+      "interactive": true,
+      "demo": true,
+      "experience": true
+    },
+    {
+      "id": "leg_curl_02",
+      "type": "leg_curl",
+      "zone": "lower",
+      "pos": [
+        12.825,
+        0,
+        3.25
+      ],
+      "rotY": 0,
+      "interactive": true,
+      "demo": true,
+      "experience": true
+    },
+    {
+      "id": "leg_extension_01",
+      "type": "leg_extension",
+      "zone": "lower",
+      "pos": [
+        15.925,
+        0,
+        4.225
+      ],
+      "rotY": 0,
+      "interactive": true,
+      "demo": true,
+      "experience": true
+    },
+    {
+      "id": "leg_extension_02",
+      "type": "leg_extension",
+      "zone": "lower",
+      "pos": [
+        14.025,
+        0,
+        4.525
+      ],
+      "rotY": 0,
+      "interactive": true,
+      "demo": true,
+      "experience": true
+    },
+    {
+      "id": "calf_raise_01",
+      "type": "calf_raise",
+      "zone": "lower",
+      "pos": [
+        11.6,
+        0,
+        4.75
+      ],
+      "rotY": 0,
+      "interactive": true,
+      "demo": true,
+      "experience": true
+    },
+    {
+      "id": "cable_crossover_01",
+      "type": "cable_crossover",
+      "zone": "upper",
+      "pos": [
+        19.2,
+        0,
+        0.65
+      ],
+      "rotY": 0,
+      "interactive": true,
+      "demo": true,
+      "experience": true
+    },
+    {
+      "id": "incline_press_01",
+      "type": "incline_press",
+      "zone": "upper",
+      "pos": [
+        21.5,
+        0,
+        0.95
+      ],
+      "rotY": 0,
+      "interactive": true,
+      "demo": true,
+      "experience": true
+    },
+    {
+      "id": "pec_deck_01",
+      "type": "pec_deck",
+      "zone": "upper",
+      "pos": [
+        22.925,
+        0,
+        0.9
+      ],
+      "rotY": 0,
+      "interactive": true,
+      "demo": true,
+      "experience": true
+    },
+    {
+      "id": "lat_pulldown_01",
+      "type": "lat_pulldown",
+      "zone": "upper",
+      "pos": [
+        18.275,
+        0,
+        2.05
+      ],
+      "rotY": 0,
+      "interactive": true,
+      "demo": true,
+      "experience": true
+    },
+    {
+      "id": "lat_pulldown_02",
+      "type": "lat_pulldown",
+      "zone": "upper",
+      "pos": [
+        19.575,
+        0,
+        2.05
+      ],
+      "rotY": 0,
+      "interactive": true,
+      "demo": true,
+      "experience": true
+    },
+    {
+      "id": "seated_row_01",
+      "type": "seated_row",
+      "zone": "upper",
+      "pos": [
+        22.825,
+        0,
+        2.55
+      ],
+      "rotY": 0,
+      "interactive": true,
+      "demo": true,
+      "experience": true
+    },
+    {
+      "id": "seated_row_02",
+      "type": "seated_row",
+      "zone": "upper",
+      "pos": [
+        20.825,
+        0,
+        2.65
+      ],
+      "rotY": 0,
+      "interactive": true,
+      "demo": true,
+      "experience": true
+    },
+    {
+      "id": "chest_press_01",
+      "type": "chest_press",
+      "zone": "upper",
+      "pos": [
+        18.275,
+        0,
+        3.675
+      ],
+      "rotY": 0,
+      "interactive": true,
+      "demo": true,
+      "experience": true
+    },
+    {
+      "id": "chest_press_02",
+      "type": "chest_press",
+      "zone": "upper",
+      "pos": [
+        19.575,
+        0,
+        3.675
+      ],
+      "rotY": 0,
+      "interactive": true,
+      "demo": true,
+      "experience": true
+    },
+    {
+      "id": "shoulder_press_01",
+      "type": "shoulder_press",
+      "zone": "upper",
+      "pos": [
+        22.075,
+        0,
+        4.175
+      ],
+      "rotY": 0,
+      "interactive": true,
+      "demo": true,
+      "experience": true
+    },
+    {
+      "id": "shoulder_press_02",
+      "type": "shoulder_press",
+      "zone": "upper",
+      "pos": [
+        18.275,
+        0,
+        5.175
+      ],
+      "rotY": 0,
+      "interactive": true,
+      "demo": true,
+      "experience": true
+    },
+    {
+      "id": "biceps_curl_01",
+      "type": "biceps_curl",
+      "zone": "upper",
+      "pos": [
+        23.3,
+        0,
+        4.075
+      ],
+      "rotY": 0,
+      "interactive": true,
+      "demo": true,
+      "experience": true
+    },
+    {
+      "id": "triceps_extension_01",
+      "type": "triceps_extension",
+      "zone": "upper",
+      "pos": [
+        20.8,
+        0,
+        4.175
+      ],
+      "rotY": 0,
+      "interactive": true,
+      "demo": true,
+      "experience": true
+    },
+    {
+      "id": "deadlift_platform_01",
+      "type": "deadlift_platform",
+      "zone": "free",
+      "pos": [
+        12.3,
+        0,
+        11.3
+      ],
+      "rotY": 0,
+      "interactive": true,
+      "demo": true,
+      "experience": true
+    },
+    {
+      "id": "deadlift_platform_02",
+      "type": "deadlift_platform",
+      "zone": "free",
+      "pos": [
+        14.9,
+        0,
+        11.3
+      ],
+      "rotY": 0,
+      "interactive": true,
+      "demo": true,
+      "experience": true
+    },
+    {
+      "id": "power_rack_01",
+      "type": "power_rack",
+      "zone": "free",
+      "pos": [
+        17.425,
+        0,
+        11.025
+      ],
+      "rotY": 0,
+      "interactive": true,
+      "demo": true,
+      "experience": true
+    },
+    {
+      "id": "power_rack_02",
+      "type": "power_rack",
+      "zone": "free",
+      "pos": [
+        19.825,
+        0,
+        11.025
+      ],
+      "rotY": 0,
+      "interactive": true,
+      "demo": true,
+      "experience": true
+    },
+    {
+      "id": "power_rack_03",
+      "type": "power_rack",
+      "zone": "free",
+      "pos": [
+        22.225,
+        0,
+        11.025
+      ],
+      "rotY": 0,
+      "interactive": true,
+      "demo": true,
+      "experience": true
+    },
+    {
+      "id": "power_rack_04",
+      "type": "power_rack",
+      "zone": "free",
+      "pos": [
+        17.425,
+        0,
+        12.625
+      ],
+      "rotY": 0,
+      "interactive": true,
+      "demo": true,
+      "experience": true
+    },
+    {
+      "id": "smith_machine_01",
+      "type": "smith_machine",
+      "zone": "free",
+      "pos": [
+        19.825,
+        0,
+        12.625
+      ],
+      "rotY": 0,
+      "interactive": true,
+      "demo": true,
+      "experience": true
+    },
+    {
+      "id": "smith_machine_02",
+      "type": "smith_machine",
+      "zone": "free",
+      "pos": [
+        22.225,
+        0,
+        12.625
+      ],
+      "rotY": 0,
+      "interactive": true,
+      "demo": true,
+      "experience": true
+    },
+    {
+      "id": "dumbbell_rack_01",
+      "type": "dumbbell_rack",
+      "zone": "free",
+      "pos": [
+        12.1,
+        0,
+        12.825
+      ],
+      "rotY": 0,
+      "interactive": true,
+      "demo": false,
+      "experience": false
+    },
+    {
+      "id": "dumbbell_rack_02",
+      "type": "dumbbell_rack",
+      "zone": "free",
+      "pos": [
+        14.3,
+        0,
+        12.825
+      ],
+      "rotY": 0,
+      "interactive": true,
+      "demo": false,
+      "experience": false
+    },
+    {
+      "id": "adjustable_bench_01",
+      "type": "adjustable_bench",
+      "zone": "free",
+      "pos": [
+        15.775,
+        0,
+        13.175
+      ],
+      "rotY": 0,
+      "interactive": true,
+      "demo": true,
+      "experience": true
+    },
+    {
+      "id": "adjustable_bench_02",
+      "type": "adjustable_bench",
+      "zone": "free",
+      "pos": [
+        11.375,
+        0,
+        13.975
+      ],
+      "rotY": 0,
+      "interactive": true,
+      "demo": true,
+      "experience": true
+    },
+    {
+      "id": "adjustable_bench_03",
+      "type": "adjustable_bench",
+      "zone": "free",
+      "pos": [
+        12.075,
+        0,
+        13.975
+      ],
+      "rotY": 0,
+      "interactive": true,
+      "demo": true,
+      "experience": true
+    },
+    {
+      "id": "adjustable_bench_04",
+      "type": "adjustable_bench",
+      "zone": "free",
+      "pos": [
+        12.775,
+        0,
+        13.975
+      ],
+      "rotY": 0,
+      "interactive": true,
+      "demo": true,
+      "experience": true
+    },
+    {
+      "id": "adjustable_bench_05",
+      "type": "adjustable_bench",
+      "zone": "free",
+      "pos": [
+        13.475,
+        0,
+        13.975
+      ],
+      "rotY": 0,
+      "interactive": true,
+      "demo": true,
+      "experience": true
+    },
+    {
+      "id": "adjustable_bench_06",
+      "type": "adjustable_bench",
+      "zone": "free",
+      "pos": [
+        14.175,
+        0,
+        13.975
+      ],
+      "rotY": 0,
+      "interactive": true,
+      "demo": true,
+      "experience": true
+    },
+    {
+      "id": "kettlebell_set_01",
+      "type": "kettlebell_set",
+      "zone": "free",
+      "pos": [
+        14.85,
+        0,
+        13.8
+      ],
+      "rotY": 90,
+      "interactive": true,
+      "demo": false,
+      "experience": false
+    },
+    {
+      "id": "plate_rack_01",
+      "type": "plate_rack",
+      "zone": "free",
+      "pos": [
+        16.525,
+        0,
+        13.825
+      ],
+      "rotY": 0,
+      "interactive": true,
+      "demo": false,
+      "experience": false
+    },
+    {
+      "id": "plate_rack_02",
+      "type": "plate_rack",
+      "zone": "free",
+      "pos": [
+        17.325,
+        0,
+        13.825
+      ],
+      "rotY": 0,
+      "interactive": true,
+      "demo": false,
+      "experience": false
+    },
+    {
+      "id": "plate_rack_03",
+      "type": "plate_rack",
+      "zone": "free",
+      "pos": [
+        18.125,
+        0,
+        13.825
+      ],
+      "rotY": 0,
+      "interactive": true,
+      "demo": false,
+      "experience": false
+    },
+    {
+      "id": "plate_rack_04",
+      "type": "plate_rack",
+      "zone": "free",
+      "pos": [
+        18.925,
+        0,
+        13.825
+      ],
+      "rotY": 0,
+      "interactive": true,
+      "demo": false,
+      "experience": false
+    },
+    {
+      "id": "multi_jungle_01",
+      "type": "multi_jungle",
+      "zone": "conditioning",
+      "pos": [
+        27.2,
+        0,
+        1.2
+      ],
+      "rotY": 0,
+      "interactive": true,
+      "demo": true,
+      "experience": true
+    },
+    {
+      "id": "functional_rig_01",
+      "type": "functional_rig",
+      "zone": "conditioning",
+      "pos": [
+        30,
+        0,
+        0.775
+      ],
+      "rotY": 0,
+      "interactive": true,
+      "demo": true,
+      "experience": true
+    },
+    {
+      "id": "functional_trainer_01",
+      "type": "functional_trainer",
+      "zone": "conditioning",
+      "pos": [
+        29.35,
+        0,
+        1.975
+      ],
+      "rotY": 0,
+      "interactive": true,
+      "demo": true,
+      "experience": true
+    },
+    {
+      "id": "functional_trainer_02",
+      "type": "functional_trainer",
+      "zone": "conditioning",
+      "pos": [
+        30.875,
+        0,
+        2.35
+      ],
+      "rotY": 90,
+      "interactive": true,
+      "demo": true,
+      "experience": true
+    },
+    {
+      "id": "sled_01",
+      "type": "sled",
+      "zone": "conditioning",
+      "pos": [
+        26.5,
+        0,
+        2.95
+      ],
+      "rotY": 0,
+      "interactive": true,
+      "demo": true,
+      "experience": true
+    },
+    {
+      "id": "medicine_ball_set_01",
+      "type": "medicine_ball_set",
+      "zone": "conditioning",
+      "pos": [
+        27.45,
+        0,
+        2.625
+      ],
+      "rotY": 0,
+      "interactive": true,
+      "demo": false,
+      "experience": false
+    },
+    {
+      "id": "battle_rope_01",
+      "type": "battle_rope",
+      "zone": "conditioning",
+      "pos": [
+        28.275,
+        0,
+        2.875
+      ],
+      "rotY": 0,
+      "interactive": true,
+      "demo": true,
+      "experience": false
+    },
+    {
+      "id": "battle_rope_02",
+      "type": "battle_rope",
+      "zone": "conditioning",
+      "pos": [
+        28.975,
+        0,
+        2.875
+      ],
+      "rotY": 0,
+      "interactive": true,
+      "demo": true,
+      "experience": false
+    },
+    {
+      "id": "plyo_box_01",
+      "type": "plyo_box",
+      "zone": "conditioning",
+      "pos": [
+        29.675,
+        0,
+        2.875
+      ],
+      "rotY": 0,
+      "interactive": true,
+      "demo": false,
+      "experience": false
+    },
+    {
+      "id": "plyo_box_02",
+      "type": "plyo_box",
+      "zone": "conditioning",
+      "pos": [
+        27.375,
+        0,
+        3.275
+      ],
+      "rotY": 0,
+      "interactive": true,
+      "demo": false,
+      "experience": false
+    },
+    {
+      "id": "plyo_box_03",
+      "type": "plyo_box",
+      "zone": "conditioning",
+      "pos": [
+        28.075,
+        0,
+        3.575
+      ],
+      "rotY": 0,
+      "interactive": true,
+      "demo": false,
+      "experience": false
+    },
+    {
+      "id": "plyo_box_04",
+      "type": "plyo_box",
+      "zone": "conditioning",
+      "pos": [
+        28.775,
+        0,
+        3.575
+      ],
+      "rotY": 0,
+      "interactive": true,
+      "demo": false,
+      "experience": false
+    },
+    {
+      "id": "plyo_box_05",
+      "type": "plyo_box",
+      "zone": "conditioning",
+      "pos": [
+        29.475,
+        0,
+        3.575
+      ],
+      "rotY": 0,
+      "interactive": true,
+      "demo": false,
+      "experience": false
+    },
+    {
+      "id": "exercise_mat_01",
+      "type": "exercise_mat",
+      "zone": "conditioning",
+      "pos": [
+        31.58,
+        0,
+        1.58
+      ],
+      "rotY": 0,
+      "interactive": true,
+      "demo": true,
+      "experience": false
+    },
+    {
+      "id": "exercise_mat_02",
+      "type": "exercise_mat",
+      "zone": "conditioning",
+      "pos": [
+        31.58,
+        0,
+        1.88
+      ],
+      "rotY": 0,
+      "interactive": true,
+      "demo": true,
+      "experience": false
+    },
+    {
+      "id": "exercise_mat_03",
+      "type": "exercise_mat",
+      "zone": "conditioning",
+      "pos": [
+        31.58,
+        0,
+        2.18
+      ],
+      "rotY": 0,
+      "interactive": true,
+      "demo": true,
+      "experience": false
+    },
+    {
+      "id": "exercise_mat_04",
+      "type": "exercise_mat",
+      "zone": "conditioning",
+      "pos": [
+        31.58,
+        0,
+        2.48
+      ],
+      "rotY": 0,
+      "interactive": true,
+      "demo": true,
+      "experience": false
+    },
+    {
+      "id": "exercise_mat_05",
+      "type": "exercise_mat",
+      "zone": "conditioning",
+      "pos": [
+        30.18,
+        0,
+        2.68
+      ],
+      "rotY": 0,
+      "interactive": true,
+      "demo": true,
+      "experience": false
+    },
+    {
+      "id": "exercise_mat_06",
+      "type": "exercise_mat",
+      "zone": "conditioning",
+      "pos": [
+        31.58,
+        0,
+        2.78
+      ],
+      "rotY": 0,
+      "interactive": true,
+      "demo": true,
+      "experience": false
+    },
+    {
+      "id": "exercise_mat_07",
+      "type": "exercise_mat",
+      "zone": "conditioning",
+      "pos": [
+        30.18,
+        0,
+        2.98
+      ],
+      "rotY": 0,
+      "interactive": true,
+      "demo": true,
+      "experience": false
+    },
+    {
+      "id": "exercise_mat_08",
+      "type": "exercise_mat",
+      "zone": "conditioning",
+      "pos": [
+        31.58,
+        0,
+        3.08
+      ],
+      "rotY": 0,
+      "interactive": true,
+      "demo": true,
+      "experience": false
+    },
+    {
+      "id": "exercise_mat_09",
+      "type": "exercise_mat",
+      "zone": "conditioning",
+      "pos": [
+        30.18,
+        0,
+        3.28
+      ],
+      "rotY": 0,
+      "interactive": true,
+      "demo": true,
+      "experience": false
+    },
+    {
+      "id": "exercise_mat_10",
+      "type": "exercise_mat",
+      "zone": "conditioning",
+      "pos": [
+        31.58,
+        0,
+        3.38
+      ],
+      "rotY": 0,
+      "interactive": true,
+      "demo": true,
+      "experience": false
+    },
+    {
+      "id": "exercise_mat_11",
+      "type": "exercise_mat",
+      "zone": "conditioning",
+      "pos": [
+        30.48,
+        0,
+        3.48
+      ],
+      "rotY": 0,
+      "interactive": true,
+      "demo": true,
+      "experience": false
+    },
+    {
+      "id": "exercise_mat_12",
+      "type": "exercise_mat",
+      "zone": "conditioning",
+      "pos": [
+        30.78,
+        0,
+        3.48
+      ],
+      "rotY": 0,
+      "interactive": true,
+      "demo": true,
+      "experience": false
+    },
+    {
+      "id": "exercise_mat_13",
+      "type": "exercise_mat",
+      "zone": "conditioning",
+      "pos": [
+        31.08,
+        0,
+        3.48
+      ],
+      "rotY": 0,
+      "interactive": true,
+      "demo": true,
+      "experience": false
+    },
+    {
+      "id": "exercise_mat_14",
+      "type": "exercise_mat",
+      "zone": "conditioning",
+      "pos": [
+        29.98,
+        0,
+        3.58
+      ],
+      "rotY": 0,
+      "interactive": true,
+      "demo": true,
+      "experience": false
+    },
+    {
+      "id": "exercise_mat_15",
+      "type": "exercise_mat",
+      "zone": "conditioning",
+      "pos": [
+        31.38,
+        0,
+        3.68
+      ],
+      "rotY": 0,
+      "interactive": true,
+      "demo": true,
+      "experience": false
+    },
+    {
+      "id": "exercise_mat_16",
+      "type": "exercise_mat",
+      "zone": "conditioning",
+      "pos": [
+        31.68,
+        0,
+        3.68
+      ],
+      "rotY": 0,
+      "interactive": true,
+      "demo": true,
+      "experience": false
+    },
+    {
+      "id": "exercise_mat_17",
+      "type": "exercise_mat",
+      "zone": "conditioning",
+      "pos": [
+        26.18,
+        0,
+        3.78
+      ],
+      "rotY": 0,
+      "interactive": true,
+      "demo": true,
+      "experience": false
+    },
+    {
+      "id": "exercise_mat_18",
+      "type": "exercise_mat",
+      "zone": "conditioning",
+      "pos": [
+        26.48,
+        0,
+        3.78
+      ],
+      "rotY": 0,
+      "interactive": true,
+      "demo": true,
+      "experience": false
+    },
+    {
+      "id": "stretch_station_01",
+      "type": "stretch_station",
+      "zone": "recovery",
+      "pos": [
+        26.8,
+        0,
+        10.75
+      ],
+      "rotY": 0,
+      "interactive": true,
+      "demo": true,
+      "experience": true
+    },
+    {
+      "id": "stretch_station_02",
+      "type": "stretch_station",
+      "zone": "recovery",
+      "pos": [
+        28.4,
+        0,
+        10.75
+      ],
+      "rotY": 0,
+      "interactive": true,
+      "demo": true,
+      "experience": true
+    },
+    {
+      "id": "stretch_mat_01",
+      "type": "stretch_mat",
+      "zone": "recovery",
+      "pos": [
+        29.625,
+        0,
+        11.125
+      ],
+      "rotY": 0,
+      "interactive": true,
+      "demo": true,
+      "experience": true
+    },
+    {
+      "id": "stretch_mat_02",
+      "type": "stretch_mat",
+      "zone": "recovery",
+      "pos": [
+        30.425,
+        0,
+        11.125
+      ],
+      "rotY": 0,
+      "interactive": true,
+      "demo": true,
+      "experience": true
+    },
+    {
+      "id": "stretch_mat_03",
+      "type": "stretch_mat",
+      "zone": "recovery",
+      "pos": [
+        31.225,
+        0,
+        11.125
+      ],
+      "rotY": 0,
+      "interactive": true,
+      "demo": true,
+      "experience": true
+    },
+    {
+      "id": "stretch_mat_04",
+      "type": "stretch_mat",
+      "zone": "recovery",
+      "pos": [
+        26.425,
+        0,
+        12.225
+      ],
+      "rotY": 0,
+      "interactive": true,
+      "demo": true,
+      "experience": true
+    },
+    {
+      "id": "stretch_mat_05",
+      "type": "stretch_mat",
+      "zone": "recovery",
+      "pos": [
+        27.225,
+        0,
+        12.225
+      ],
+      "rotY": 0,
+      "interactive": true,
+      "demo": true,
+      "experience": true
+    },
+    {
+      "id": "stretch_mat_06",
+      "type": "stretch_mat",
+      "zone": "recovery",
+      "pos": [
+        28.025,
+        0,
+        12.225
+      ],
+      "rotY": 0,
+      "interactive": true,
+      "demo": true,
+      "experience": true
+    },
+    {
+      "id": "stretch_mat_07",
+      "type": "stretch_mat",
+      "zone": "recovery",
+      "pos": [
+        28.825,
+        0,
+        12.225
+      ],
+      "rotY": 0,
+      "interactive": true,
+      "demo": true,
+      "experience": true
+    },
+    {
+      "id": "stretch_mat_08",
+      "type": "stretch_mat",
+      "zone": "recovery",
+      "pos": [
+        29.625,
+        0,
+        12.925
+      ],
+      "rotY": 0,
+      "interactive": true,
+      "demo": true,
+      "experience": true
+    },
+    {
+      "id": "stretch_mat_09",
+      "type": "stretch_mat",
+      "zone": "recovery",
+      "pos": [
+        30.425,
+        0,
+        12.925
+      ],
+      "rotY": 0,
+      "interactive": true,
+      "demo": true,
+      "experience": true
+    },
+    {
+      "id": "stretch_mat_10",
+      "type": "stretch_mat",
+      "zone": "recovery",
+      "pos": [
+        31.225,
+        0,
+        12.925
+      ],
+      "rotY": 0,
+      "interactive": true,
+      "demo": true,
+      "experience": true
+    },
+    {
+      "id": "stretch_mat_11",
+      "type": "stretch_mat",
+      "zone": "recovery",
+      "pos": [
+        26.925,
+        0,
+        13.525
+      ],
+      "rotY": 90,
+      "interactive": true,
+      "demo": true,
+      "experience": true
+    },
+    {
+      "id": "stretch_mat_12",
+      "type": "stretch_mat",
+      "zone": "recovery",
+      "pos": [
+        28.725,
+        0,
+        14.225
+      ],
+      "rotY": 90,
+      "interactive": true,
+      "demo": true,
+      "experience": true
+    },
+    {
+      "id": "foam_roller_01",
+      "type": "foam_roller",
+      "zone": "recovery",
+      "pos": [
+        27.98,
+        0,
+        13.28
+      ],
+      "rotY": 0,
+      "interactive": true,
+      "demo": true,
+      "experience": false
+    },
+    {
+      "id": "foam_roller_02",
+      "type": "foam_roller",
+      "zone": "recovery",
+      "pos": [
+        28.28,
+        0,
+        13.28
+      ],
+      "rotY": 0,
+      "interactive": true,
+      "demo": true,
+      "experience": false
+    },
+    {
+      "id": "foam_roller_03",
+      "type": "foam_roller",
+      "zone": "recovery",
+      "pos": [
+        28.58,
+        0,
+        13.28
+      ],
+      "rotY": 0,
+      "interactive": true,
+      "demo": true,
+      "experience": false
+    },
+    {
+      "id": "foam_roller_04",
+      "type": "foam_roller",
+      "zone": "recovery",
+      "pos": [
+        28.88,
+        0,
+        13.28
+      ],
+      "rotY": 0,
+      "interactive": true,
+      "demo": true,
+      "experience": false
+    },
+    {
+      "id": "foam_roller_05",
+      "type": "foam_roller",
+      "zone": "recovery",
+      "pos": [
+        27.98,
+        0,
+        13.58
+      ],
+      "rotY": 0,
+      "interactive": true,
+      "demo": true,
+      "experience": false
+    },
+    {
+      "id": "foam_roller_06",
+      "type": "foam_roller",
+      "zone": "recovery",
+      "pos": [
+        28.28,
+        0,
+        13.58
+      ],
+      "rotY": 0,
+      "interactive": true,
+      "demo": true,
+      "experience": false
+    },
+    {
+      "id": "foam_roller_07",
+      "type": "foam_roller",
+      "zone": "recovery",
+      "pos": [
+        28.58,
+        0,
+        13.58
+      ],
+      "rotY": 0,
+      "interactive": true,
+      "demo": true,
+      "experience": false
+    },
+    {
+      "id": "foam_roller_08",
+      "type": "foam_roller",
+      "zone": "recovery",
+      "pos": [
+        28.88,
+        0,
+        13.58
+      ],
+      "rotY": 0,
+      "interactive": true,
+      "demo": true,
+      "experience": false
+    },
+    {
+      "id": "foam_roller_09",
+      "type": "foam_roller",
+      "zone": "recovery",
+      "pos": [
+        29.78,
+        0,
+        13.98
+      ],
+      "rotY": 0,
+      "interactive": true,
+      "demo": true,
+      "experience": false
+    },
+    {
+      "id": "foam_roller_10",
+      "type": "foam_roller",
+      "zone": "recovery",
+      "pos": [
+        30.08,
+        0,
+        13.98
+      ],
+      "rotY": 0,
+      "interactive": true,
+      "demo": true,
+      "experience": false
+    },
+    {
+      "id": "instructor_stage_01",
+      "type": "instructor_stage",
+      "zone": "yoga",
+      "pos": [
+        7.2,
+        0,
+        10.95
+      ],
+      "rotY": 0,
+      "interactive": true,
+      "demo": true,
+      "experience": true
+    },
+    {
+      "id": "yoga_mat_01",
+      "type": "yoga_mat",
+      "zone": "yoga",
+      "pos": [
+        8.525,
+        0,
+        11.15
+      ],
+      "rotY": 0,
+      "interactive": true,
+      "demo": true,
+      "experience": true
+    },
+    {
+      "id": "yoga_mat_02",
+      "type": "yoga_mat",
+      "zone": "yoga",
+      "pos": [
+        0.525,
+        0,
+        11.95
+      ],
+      "rotY": 0,
+      "interactive": true,
+      "demo": true,
+      "experience": true
+    },
+    {
+      "id": "yoga_mat_03",
+      "type": "yoga_mat",
+      "zone": "yoga",
+      "pos": [
+        1.325,
+        0,
+        11.95
+      ],
+      "rotY": 0,
+      "interactive": true,
+      "demo": true,
+      "experience": true
+    },
+    {
+      "id": "yoga_mat_04",
+      "type": "yoga_mat",
+      "zone": "yoga",
+      "pos": [
+        2.125,
+        0,
+        11.95
+      ],
+      "rotY": 0,
+      "interactive": true,
+      "demo": true,
+      "experience": true
+    },
+    {
+      "id": "yoga_mat_05",
+      "type": "yoga_mat",
+      "zone": "yoga",
+      "pos": [
+        2.925,
+        0,
+        11.95
+      ],
+      "rotY": 0,
+      "interactive": true,
+      "demo": true,
+      "experience": true
+    },
+    {
+      "id": "yoga_mat_06",
+      "type": "yoga_mat",
+      "zone": "yoga",
+      "pos": [
+        3.725,
+        0,
+        11.95
+      ],
+      "rotY": 0,
+      "interactive": true,
+      "demo": true,
+      "experience": true
+    },
+    {
+      "id": "yoga_mat_07",
+      "type": "yoga_mat",
+      "zone": "yoga",
+      "pos": [
+        4.525,
+        0,
+        11.95
+      ],
+      "rotY": 0,
+      "interactive": true,
+      "demo": true,
+      "experience": true
+    },
+    {
+      "id": "yoga_mat_08",
+      "type": "yoga_mat",
+      "zone": "yoga",
+      "pos": [
+        5.325,
+        0,
+        11.95
+      ],
+      "rotY": 0,
+      "interactive": true,
+      "demo": true,
+      "experience": true
+    },
+    {
+      "id": "yoga_mat_09",
+      "type": "yoga_mat",
+      "zone": "yoga",
+      "pos": [
+        6.125,
+        0,
+        12.65
+      ],
+      "rotY": 0,
+      "interactive": true,
+      "demo": true,
+      "experience": true
+    },
+    {
+      "id": "yoga_mat_10",
+      "type": "yoga_mat",
+      "zone": "yoga",
+      "pos": [
+        6.925,
+        0,
+        12.65
+      ],
+      "rotY": 0,
+      "interactive": true,
+      "demo": true,
+      "experience": true
+    },
+    {
+      "id": "yoga_mat_11",
+      "type": "yoga_mat",
+      "zone": "yoga",
+      "pos": [
+        7.725,
+        0,
+        12.65
+      ],
+      "rotY": 0,
+      "interactive": true,
+      "demo": true,
+      "experience": true
+    },
+    {
+      "id": "yoga_mat_12",
+      "type": "yoga_mat",
+      "zone": "yoga",
+      "pos": [
+        8.525,
+        0,
+        13.05
+      ],
+      "rotY": 0,
+      "interactive": true,
+      "demo": true,
+      "experience": true
+    },
+    {
+      "id": "yoga_props_01",
+      "type": "yoga_props",
+      "zone": "yoga",
+      "pos": [
+        0.7,
+        0,
+        10.55
+      ],
+      "rotY": 0,
+      "interactive": true,
+      "demo": true,
+      "experience": false
+    },
+    {
+      "id": "singing_bowl_01",
+      "type": "singing_bowl",
+      "zone": "yoga",
+      "pos": [
+        1.525,
+        0,
+        10.425
+      ],
+      "rotY": 0,
+      "interactive": true,
+      "demo": true,
+      "experience": false
+    },
+    {
+      "id": "flat_bench_01",
+      "type": "flat_bench",
+      "zone": "free",
+      "pos": [
+        17.425,
+        0,
+        11.025
+      ],
+      "rotY": 0,
+      "interactive": true,
+      "demo": true,
+      "experience": true,
+      "mountedOn": "power_rack_01"
+    },
+    {
+      "id": "flat_bench_02",
+      "type": "flat_bench",
+      "zone": "free",
+      "pos": [
+        19.825,
+        0,
+        11.025
+      ],
+      "rotY": 0,
+      "interactive": true,
+      "demo": true,
+      "experience": true,
+      "mountedOn": "power_rack_02"
+    },
+    {
+      "id": "flat_bench_03",
+      "type": "flat_bench",
+      "zone": "free",
+      "pos": [
+        22.225,
+        0,
+        11.025
+      ],
+      "rotY": 0,
+      "interactive": true,
+      "demo": true,
+      "experience": true,
+      "mountedOn": "power_rack_03"
+    },
+    {
+      "id": "flat_bench_04",
+      "type": "flat_bench",
+      "zone": "free",
+      "pos": [
+        17.425,
+        0,
+        12.625
+      ],
+      "rotY": 0,
+      "interactive": true,
+      "demo": true,
+      "experience": true,
+      "mountedOn": "power_rack_04"
+    },
+    {
+      "id": "adjustable_bench_07",
+      "type": "adjustable_bench",
+      "zone": "free",
+      "pos": [
+        19.825,
+        0,
+        12.625
+      ],
+      "rotY": 0,
+      "interactive": true,
+      "demo": true,
+      "experience": true,
+      "mountedOn": "smith_machine_01"
+    },
+    {
+      "id": "adjustable_bench_08",
+      "type": "adjustable_bench",
+      "zone": "free",
+      "pos": [
+        22.225,
+        0,
+        12.625
+      ],
+      "rotY": 0,
+      "interactive": true,
+      "demo": true,
+      "experience": true,
+      "mountedOn": "smith_machine_02"
+    },
+    {
+      "id": "olympic_bar_01",
+      "type": "olympic_bar",
+      "zone": "free",
+      "pos": [
+        17.425,
+        1.2,
+        11.025
+      ],
+      "rotY": 0,
+      "interactive": true,
+      "demo": true,
+      "experience": true,
+      "mountedOn": "power_rack_01"
+    },
+    {
+      "id": "olympic_bar_02",
+      "type": "olympic_bar",
+      "zone": "free",
+      "pos": [
+        19.825,
+        1.2,
+        11.025
+      ],
+      "rotY": 0,
+      "interactive": true,
+      "demo": true,
+      "experience": true,
+      "mountedOn": "power_rack_02"
+    },
+    {
+      "id": "olympic_bar_03",
+      "type": "olympic_bar",
+      "zone": "free",
+      "pos": [
+        22.225,
+        1.2,
+        11.025
+      ],
+      "rotY": 0,
+      "interactive": true,
+      "demo": true,
+      "experience": true,
+      "mountedOn": "power_rack_03"
+    },
+    {
+      "id": "olympic_bar_04",
+      "type": "olympic_bar",
+      "zone": "free",
+      "pos": [
+        17.425,
+        1.2,
+        12.625
+      ],
+      "rotY": 0,
+      "interactive": true,
+      "demo": true,
+      "experience": true,
+      "mountedOn": "power_rack_04"
+    },
+    {
+      "id": "olympic_bar_05",
+      "type": "olympic_bar",
+      "zone": "free",
+      "pos": [
+        19.825,
+        1.2,
+        12.625
+      ],
+      "rotY": 0,
+      "interactive": true,
+      "demo": true,
+      "experience": true,
+      "mountedOn": "smith_machine_01"
+    },
+    {
+      "id": "olympic_bar_06",
+      "type": "olympic_bar",
+      "zone": "free",
+      "pos": [
+        22.225,
+        1.2,
+        12.625
+      ],
+      "rotY": 0,
+      "interactive": true,
+      "demo": true,
+      "experience": true,
+      "mountedOn": "smith_machine_02"
+    },
+    {
+      "id": "olympic_bar_07",
+      "type": "olympic_bar",
+      "zone": "free",
+      "pos": [
+        12.3,
+        0.25,
+        11.3
+      ],
+      "rotY": 0,
+      "interactive": true,
+      "demo": true,
+      "experience": true,
+      "mountedOn": "deadlift_platform_01"
+    },
+    {
+      "id": "olympic_bar_08",
+      "type": "olympic_bar",
+      "zone": "free",
+      "pos": [
+        14.9,
+        0.25,
+        11.3
+      ],
+      "rotY": 0,
+      "interactive": true,
+      "demo": true,
+      "experience": true,
+      "mountedOn": "deadlift_platform_02"
+    },
+    {
+      "id": "dumbbell_set_01",
+      "type": "dumbbell_set",
+      "zone": "free",
+      "pos": [
+        12.1,
+        0.94,
+        12.825
+      ],
+      "rotY": 0,
+      "interactive": true,
+      "demo": true,
+      "experience": false,
+      "mountedOn": "dumbbell_rack_01"
+    },
+    {
+      "id": "plate_set_01",
+      "type": "plate_set",
+      "zone": "free",
+      "pos": [
+        16.525,
+        0.35,
+        13.825
+      ],
+      "rotY": 0,
+      "interactive": true,
+      "demo": true,
+      "experience": false,
+      "mountedOn": "plate_rack_01"
+    },
+    {
+      "id": "suspension_trainer_01",
+      "type": "suspension_trainer",
+      "zone": "conditioning",
+      "pos": [
+        29,
+        0.5,
+        0.775
+      ],
+      "rotY": 0,
+      "interactive": true,
+      "demo": true,
+      "experience": false,
+      "mountedOn": "functional_rig_01"
+    },
+    {
+      "id": "suspension_trainer_02",
+      "type": "suspension_trainer",
+      "zone": "conditioning",
+      "pos": [
+        29.67,
+        0.5,
+        0.775
+      ],
+      "rotY": 0,
+      "interactive": true,
+      "demo": true,
+      "experience": false,
+      "mountedOn": "functional_rig_01"
+    },
+    {
+      "id": "suspension_trainer_03",
+      "type": "suspension_trainer",
+      "zone": "conditioning",
+      "pos": [
+        30.33,
+        0.5,
+        0.775
+      ],
+      "rotY": 0,
+      "interactive": true,
+      "demo": true,
+      "experience": false,
+      "mountedOn": "functional_rig_01"
+    },
+    {
+      "id": "suspension_trainer_04",
+      "type": "suspension_trainer",
+      "zone": "conditioning",
+      "pos": [
+        31,
+        0.5,
+        0.775
+      ],
+      "rotY": 0,
+      "interactive": true,
+      "demo": true,
+      "experience": false,
+      "mountedOn": "functional_rig_01"
+    }
+  ],
+  "aisles": [
+    {
+      "id": "main-cross",
+      "width": 2,
+      "from": [
+        0.25,
+        9.2
+      ],
+      "to": [
+        31.75,
+        9.2
+      ]
+    },
+    {
+      "id": "south-cross",
+      "width": 2.4,
+      "from": [
+        0.25,
+        16
+      ],
+      "to": [
+        31.75,
+        16
+      ]
+    },
+    {
+      "id": "west-spine",
+      "width": 2,
+      "from": [
+        10,
+        0.25
+      ],
+      "to": [
+        10,
+        19.75
+      ]
+    },
+    {
+      "id": "east-spine",
+      "width": 2,
+      "from": [
+        25,
+        0.25
+      ],
+      "to": [
+        25,
+        14.8
+      ]
+    },
+    {
+      "id": "entrance",
+      "width": 2,
+      "from": [
+        26,
+        17.2
+      ],
+      "to": [
+        26,
+        19.75
+      ]
+    }
+  ],
+  "walls": [
+    {
+      "id": "north",
+      "from": [
+        0,
+        0
+      ],
+      "to": [
+        32,
+        0
+      ],
+      "height": 4.2,
+      "thickness": 0.12,
+      "material": "glass"
+    },
+    {
+      "id": "west",
+      "from": [
+        0,
+        0
+      ],
+      "to": [
+        0,
+        20
+      ],
+      "height": 4.2,
+      "thickness": 0.12,
+      "material": "glass"
+    },
+    {
+      "id": "east",
+      "from": [
+        32,
+        0
+      ],
+      "to": [
+        32,
+        20
+      ],
+      "height": 4.2,
+      "thickness": 0.16,
+      "material": "solid"
+    },
+    {
+      "id": "south-left",
+      "from": [
+        0,
+        20
+      ],
+      "to": [
+        24.8,
+        20
+      ],
+      "height": 4.2,
+      "thickness": 0.16,
+      "material": "solid"
+    },
+    {
+      "id": "south-right",
+      "from": [
+        27.2,
+        20
+      ],
+      "to": [
+        32,
+        20
+      ],
+      "height": 4.2,
+      "thickness": 0.16,
+      "material": "solid"
+    },
+    {
+      "id": "yoga-glass",
+      "from": [
+        0.15,
+        10.98
+      ],
+      "to": [
+        6.2,
+        10.98
+      ],
+      "height": 2.9,
+      "thickness": 0.08,
+      "material": "glass"
+    },
+    {
+      "id": "posing-west",
+      "from": [
+        24.5,
+        17.3
+      ],
+      "to": [
+        24.5,
+        19.9
+      ],
+      "height": 3.2,
+      "thickness": 0.12,
+      "material": "solid"
+    },
+    {
+      "id": "posing-north",
+      "from": [
+        27.2,
+        17.3
+      ],
+      "to": [
+        31.9,
+        17.3
+      ],
+      "height": 3.2,
+      "thickness": 0.12,
+      "material": "solid"
+    }
+  ],
+  "npcAreas": {
+    "trainer_lower": {
+      "zone": "lower"
+    },
+    "trainer_upper": {
+      "zone": "upper",
+      "avoidZones": [
+        "lower"
+      ]
+    },
+    "trainer_free": {
+      "zone": "free",
+      "allowedZones": [
+        "free",
+        "conditioning",
+        "recovery"
+      ]
+    },
+    "trainer_yoga": {
+      "zone": "yoga",
+      "displayName": "헐크호건"
+    },
+    "ai_honeyram": {
+      "zone": "reception"
+    },
+    "ai_honeyram_holo": {
+      "zone": "cardio",
+      "stationary": true,
+      "pos": [
+        8.5,
+        0,
+        7.8
+      ]
+    }
+  },
+  "mirrors": [
+    {
+      "id": "upper-mirror",
+      "zone": "upper",
+      "from": [
+        18,
+        0.12
+      ],
+      "to": [
+        23.5,
+        0.12
+      ],
+      "height": 2.4,
+      "bottom": 0.3,
+      "facing": "south"
+    },
+    {
+      "id": "posing-west",
+      "zone": "posing",
+      "from": [
+        24.58,
+        17.45
+      ],
+      "to": [
+        24.58,
+        19.8
+      ],
+      "height": 2.8,
+      "bottom": 0.15,
+      "facing": "east"
+    },
+    {
+      "id": "posing-north",
+      "zone": "posing",
+      "from": [
+        27.3,
+        17.38
+      ],
+      "to": [
+        31.8,
+        17.38
+      ],
+      "height": 2.8,
+      "bottom": 0.15,
+      "facing": "south"
+    },
+    {
+      "id": "posing-east",
+      "zone": "posing",
+      "from": [
+        31.9,
+        17.4
+      ],
+      "to": [
+        31.9,
+        19.8
+      ],
+      "height": 2.8,
+      "bottom": 0.15,
+      "facing": "west"
+    }
+  ],
+  "spawn": {
+    "pos": [
+      26,
+      0,
+      19
+    ],
+    "rotY": 180
+  },
+  "tour": [
+    "entrance",
+    "reception",
+    "cardio",
+    "lower",
+    "upper",
+    "conditioning",
+    "recovery",
+    "free",
+    "yoga",
+    "locker",
+    "office",
+    "posing"
+  ],
+  "waypoints": {
+    "entrance": [
+      26,
+      0,
+      19
+    ],
+    "reception": [
+      17.5,
+      0,
+      16.7
+    ],
+    "cardio": [
+      8.2,
+      0,
+      9.6
+    ],
+    "lower": [
+      13.8,
+      0,
+      9.6
+    ],
+    "upper": [
+      21,
+      0,
+      9.6
+    ],
+    "conditioning": [
+      28,
+      0,
+      9.6
+    ],
+    "recovery": [
+      30.7,
+      0,
+      13.8
+    ],
+    "free": [
+      24.6,
+      0,
+      13.8
+    ],
+    "yoga": [
+      7.8,
+      0,
+      13.4
+    ],
+    "locker": [
+      6,
+      0,
+      16.7
+    ],
+    "office": [
+      23.5,
+      0,
+      16.7
+    ],
+    "posing": [
+      29.4,
+      0,
+      18.65
+    ]
+  }
+}

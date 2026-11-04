@@ -1,0 +1,14 @@
+{
+  "at": "2026-11-04T03:09:52.801Z",
+  "browserArgs": [
+    "--use-angle=d3d11",
+    "--enable-gpu-rasterization",
+    "--ignore-gpu-blocklist"
+  ],
+  "headed": true,
+  "desktop": null,
+  "mobile": null,
+  "errors": [
+    "browserType.launch: spawn UNKNOWN\nCall log:\n\u001b[2m  - <launching> C:\\Users\\dohwa\\AppData\\Local\\ms-playwright\\chromium-1248\\chrome-win64\\chrome.exe --disable-field-trial-config --disable-background-networking --disable-background-timer-throttling --disable-backgrounding-occluded-windows --disable-back-forward-cache --disable-breakpad --disable-client-side-phishing-detection --disable-component-extensions-with-background-pages --disable-component-update --no-default-browser-check --disable-default-apps --disable-dev-shm-usage --disable-edgeupdater --disable-extensions --disable-features=AvoidUnnecessaryBeforeUnloadCheckSync,DestroyProfileOnBrowserClose,DialMediaRouteProvider,GlobalMediaControls,HttpsUpgrades,LensOverlay,MediaRouter,PaintHolding,ThirdPartyStoragePartitioning,BlockOriginHeaderModificationOnRedirect,AvoidCorsURLLoaderRestartOnRedirect,Translate,AutoDeElevate,OptimizationHints,NetworkTimeServiceQuerying,AimEnabled,msForceBrowserSignIn,msEdgeUpdateLaunchServicesPreferredVersion --enable-features=CDPScreenshotNewSurface --allow-pre-commit-input --disable-hang-monitor --disable-ipc-flooding-protection --disable-popup-blocking --disable-prompt-on-repost --disable-renderer-backgrounding --disable-updater-scheduler --force-color-profile=srgb --metrics-recording-only --no-first-run --password-store=basic --use-mock-keychain --no-service-autorun --export-tagged-pdf --disable-search-engine-choice-screen --unsafely-disable-devtools-self-xss-warnings --edge-skip-compat-layer-relaunch --disable-infobars --disable-search-engine-choice-screen --disable-sync --enable-unsafe-swiftshader --no-sandbox --use-angle=d3d11 --enable-gpu-rasterization --ignore-gpu-blocklist --user-data-dir=C:\\Users\\dohwa\\AppData\\Local\\Temp\\playwright_chromiumdev_profile-5HVTyQ --remote-debugging-pipe --no-startup-window\u001b[22m\n\n    at C:\\Users\\dohwa\\orca\\workspaces\\MIND GYM\\mg-world\\docs\\qa\\T02\\qa-world.cjs:58:51\n    at Object.<anonymous> (C:\\Users\\dohwa\\orca\\workspaces\\MIND GYM\\mg-world\\docs\\qa\\T02\\qa-world.cjs:58:490)"
+  ]
+}

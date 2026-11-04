@@ -1,0 +1,375 @@
+{
+  "at": "2026-11-04T03:31:11.963Z",
+  "browserArgs": [],
+  "headed": false,
+  "browserChannel": "chromium-headless-shell",
+  "desktop": {
+    "overview": {
+      "durationMs": 10015.3,
+      "frames": 240,
+      "meanFps": 23.963336095773467,
+      "p95FrameMs": 50.10000000000218,
+      "p99FrameMs": 66.70000000000073,
+      "view": "dollhouse",
+      "quality": "low",
+      "qualityMode": "auto",
+      "mobile": false,
+      "ready": true,
+      "locked": false,
+      "flying": false,
+      "moving": false,
+      "reducedMotion": false,
+      "status": "바닥을 누르거나 방향키로 걸어 보세요.",
+      "selected": null,
+      "zone": "posing",
+      "position": [
+        26,
+        0,
+        19
+      ],
+      "yaw": 0,
+      "fps": 19.2435301924353,
+      "frameP95": 51.30000001192093,
+      "calls": 60,
+      "triangles": 10100,
+      "renderer": "ANGLE (Google, Vulkan 1.3.0 (SwiftShader Device (Subzero) (0x0000C0DE)), SwiftShader driver)",
+      "fov": 72,
+      "vignette": true,
+      "contextLost": false,
+      "zoom": 3.4,
+      "rendererInfo": {
+        "geometries": 50,
+        "textures": 16,
+        "pixelRatio": 0.75,
+        "drawingBuffer": [
+          1440,
+          810
+        ]
+      },
+      "pathLength": 0
+    },
+    "firstPerson": {
+      "durationMs": 10024.90000004768,
+      "frames": 156,
+      "meanFps": 15.561252481247497,
+      "p95FrameMs": 83.40000000000146,
+      "p99FrameMs": 100.09999999999854,
+      "view": "first",
+      "quality": "low",
+      "qualityMode": "auto",
+      "mobile": false,
+      "ready": true,
+      "locked": false,
+      "flying": false,
+      "moving": false,
+      "reducedMotion": false,
+      "status": "어서 오세요. 바닥을 눌러 걸어 보세요.",
+      "selected": null,
+      "zone": "posing",
+      "position": [
+        26,
+        0,
+        19
+      ],
+      "yaw": 0,
+      "fps": 15.842629876808845,
+      "frameP95": 75.10000002384186,
+      "calls": 42,
+      "triangles": 9230,
+      "renderer": "ANGLE (Google, Vulkan 1.3.0 (SwiftShader Device (Subzero) (0x0000C0DE)), SwiftShader driver)",
+      "fov": 72,
+      "vignette": true,
+      "contextLost": false,
+      "zoom": 3.4,
+      "rendererInfo": {
+        "geometries": 54,
+        "textures": 16,
+        "pixelRatio": 0.75,
+        "drawingBuffer": [
+          1440,
+          810
+        ]
+      },
+      "pathLength": 0
+    },
+    "floorClick": {
+      "view": "first",
+      "quality": "low",
+      "qualityMode": "auto",
+      "mobile": false,
+      "ready": true,
+      "locked": true,
+      "flying": false,
+      "moving": true,
+      "reducedMotion": false,
+      "status": "도착했어요. 주변 기구를 눌러 보세요.",
+      "selected": null,
+      "zone": "recovery",
+      "position": [
+        26,
+        0,
+        15.34823999986653
+      ],
+      "yaw": 0,
+      "fps": 14.069759832252176,
+      "frameP95": 95.80000001192093,
+      "calls": 42,
+      "triangles": 9230,
+      "renderer": "ANGLE (Google, Vulkan 1.3.0 (SwiftShader Device (Subzero) (0x0000C0DE)), SwiftShader driver)",
+      "fov": 72,
+      "vignette": true,
+      "contextLost": false,
+      "zoom": 3.4,
+      "rendererInfo": {
+        "geometries": 54,
+        "textures": 16,
+        "pixelRatio": 0.75,
+        "drawingBuffer": [
+          1440,
+          810
+        ]
+      },
+      "pathLength": 0
+    },
+    "keyboardDistance": 0.5849999999999866,
+    "thirdPerson": "third",
+    "visits": [
+      {
+        "id": "reception",
+        "position": [
+          17.590293031250837,
+          0,
+          16.68458009625293
+        ],
+        "zone": "reception"
+      },
+      {
+        "id": "cardio",
+        "position": [
+          8.228233806602052,
+          0,
+          9.659978170367364
+        ],
+        "zone": "cardio"
+      },
+      {
+        "id": "lower",
+        "position": [
+          13.77191262505217,
+          0,
+          9.600302732639719
+        ],
+        "zone": "lower"
+      },
+      {
+        "id": "upper",
+        "position": [
+          20.949432618705888,
+          0,
+          9.600002496705212
+        ],
+        "zone": "upper"
+      },
+      {
+        "id": "conditioning",
+        "position": [
+          28,
+          0,
+          9.600000381469727
+        ],
+        "zone": "conditioning"
+      },
+      {
+        "id": "recovery",
+        "position": [
+          30.661419936630395,
+          0,
+          13.756060912541983
+        ],
+        "zone": "recovery"
+      },
+      {
+        "id": "free",
+        "position": [
+          24.600000381469727,
+          0,
+          13.800000190734863
+        ],
+        "zone": "free"
+      },
+      {
+        "id": "yoga",
+        "position": [
+          7.868946920083862,
+          0,
+          13.437971635443645
+        ],
+        "zone": "yoga"
+      },
+      {
+        "id": "locker",
+        "position": [
+          6,
+          0,
+          16.700000762939453
+        ],
+        "zone": "locker"
+      },
+      {
+        "id": "office",
+        "position": [
+          23.464440000033306,
+          0,
+          16.700000762939453
+        ],
+        "zone": "office"
+      },
+      {
+        "id": "posing",
+        "position": [
+          29.399999618530273,
+          0.3,
+          18.649999618530273
+        ],
+        "zone": "posing"
+      }
+    ],
+    "posingMedium": {
+      "durationMs": 7033.399999999994,
+      "frames": 38,
+      "meanFps": 5.402792390593459,
+      "p95FrameMs": 250,
+      "p99FrameMs": 450,
+      "view": "first",
+      "quality": "medium",
+      "qualityMode": "medium",
+      "mobile": false,
+      "ready": true,
+      "locked": false,
+      "flying": false,
+      "moving": false,
+      "reducedMotion": false,
+      "status": "도착했어요. 주변 기구를 눌러 보세요.",
+      "selected": null,
+      "zone": "posing",
+      "position": [
+        29.399999618530273,
+        0.3,
+        18.649999618530273
+      ],
+      "yaw": 0,
+      "fps": 4.9950049950049955,
+      "frameP95": 254.60000002384186,
+      "calls": 66,
+      "triangles": 15782,
+      "renderer": "ANGLE (Google, Vulkan 1.3.0 (SwiftShader Device (Subzero) (0x0000C0DE)), SwiftShader driver)",
+      "fov": 72,
+      "vignette": true,
+      "contextLost": false,
+      "zoom": 3.4,
+      "rendererInfo": {
+        "geometries": 54,
+        "textures": 17,
+        "pixelRatio": 1,
+        "drawingBuffer": [
+          1920,
+          1080
+        ]
+      },
+      "pathLength": 0
+    }
+  },
+  "mobile": {
+    "performance": {
+      "durationMs": 10014.099999999999,
+      "frames": 593,
+      "meanFps": 59.21650472833306,
+      "p95FrameMs": 16.799999999999272,
+      "p99FrameMs": 33.29999999999927,
+      "view": "first",
+      "quality": "low",
+      "qualityMode": "auto",
+      "mobile": true,
+      "ready": true,
+      "locked": false,
+      "flying": false,
+      "moving": false,
+      "reducedMotion": false,
+      "status": "어서 오세요. 바닥을 눌러 걸어 보세요.",
+      "selected": null,
+      "zone": "posing",
+      "position": [
+        26,
+        0,
+        19
+      ],
+      "yaw": 0,
+      "fps": 59.7728631194336,
+      "frameP95": 22.19999998807907,
+      "calls": 31,
+      "triangles": 8654,
+      "renderer": "ANGLE (Google, Vulkan 1.3.0 (SwiftShader Device (Subzero) (0x0000C0DE)), SwiftShader driver)",
+      "fov": 72,
+      "vignette": true,
+      "contextLost": false,
+      "zoom": 3.4,
+      "rendererInfo": {
+        "geometries": 54,
+        "textures": 16,
+        "pixelRatio": 0.75,
+        "drawingBuffer": [
+          281,
+          609
+        ]
+      },
+      "pathLength": 0
+    },
+    "joystickDistance": 2.338700000000003,
+    "dragYawDelta": -0.125,
+    "tap": {
+      "view": "third",
+      "quality": "low",
+      "qualityMode": "auto",
+      "mobile": true,
+      "ready": true,
+      "locked": false,
+      "flying": false,
+      "moving": true,
+      "reducedMotion": false,
+      "status": "도착했어요. 주변 기구를 눌러 보세요.",
+      "selected": null,
+      "zone": "posing",
+      "position": [
+        26.650409156043178,
+        0,
+        16.05484567504721
+      ],
+      "yaw": -0.125,
+      "fps": 58.31000932983311,
+      "frameP95": 26.5,
+      "calls": 25,
+      "triangles": 8622,
+      "renderer": "ANGLE (Google, Vulkan 1.3.0 (SwiftShader Device (Subzero) (0x0000C0DE)), SwiftShader driver)",
+      "fov": 72,
+      "vignette": true,
+      "contextLost": false,
+      "zoom": 3.4,
+      "rendererInfo": {
+        "geometries": 54,
+        "textures": 16,
+        "pixelRatio": 0.75,
+        "drawingBuffer": [
+          281,
+          609
+        ]
+      },
+      "pathLength": 0
+    },
+    "viewport": {
+      "width": 375,
+      "height": 812
+    },
+    "device": "Pixel 7 Playwright 에뮬레이션"
+  },
+  "errors": []
+}

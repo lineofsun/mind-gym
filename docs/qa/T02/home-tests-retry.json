@@ -1,0 +1,6 @@
+{
+  "command": "pnpm -C web exec vitest run --pool=threads --maxWorkers=1",
+  "exitCode": 0,
+  "at": "2026-11-04T12:49:48.0499089+09:00",
+  "reason": "Original forks worker startup timed out during low system memory; retry one worker using threads."
+}
