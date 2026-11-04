@@ -1,0 +1,577 @@
+{
+  "id": "novice-health-2d",
+  "nameKo": "입문 (0~3개월) 건강·체력 증진 주 2일 루틴",
+  "nameEn": "Novice (0-3 Months) General Health & Vitality 2-Day Routine",
+  "level": "novice",
+  "levelKo": "입문 (0~3개월)",
+  "goal": "health",
+  "goalKo": "건강·체력 증진",
+  "daysPerWeek": 2,
+  "sessionMinutes": 50,
+  "weeks": [
+    {
+      "week": 1,
+      "focusKo": "1주 차: 기구 세팅 및 목표 반복수 기준 중량 탐색 (RIR +1 여유)",
+      "sessions": [
+        {
+          "day": "Day 1 (월/화 권장) — 전신 A (무릎 우세 + 수평 밀기/당기기)",
+          "exercises": [
+            {
+              "exerciseId": "leg_press",
+              "sets": "3",
+              "reps": "10-12",
+              "restSec": [
+                60,
+                90
+              ],
+              "rir": 3
+            },
+            {
+              "exerciseId": "chest_press",
+              "sets": "3",
+              "reps": "10-12",
+              "restSec": [
+                60,
+                90
+              ],
+              "rir": 3
+            },
+            {
+              "exerciseId": "seated_row",
+              "sets": "3",
+              "reps": "10-12",
+              "restSec": [
+                60,
+                90
+              ],
+              "rir": 3
+            },
+            {
+              "exerciseId": "leg_curl",
+              "sets": "2-3",
+              "reps": "12-15",
+              "restSec": [
+                60,
+                75
+              ],
+              "rir": 3
+            },
+            {
+              "exerciseId": "shoulder_press",
+              "sets": "2-3",
+              "reps": "12-15",
+              "restSec": [
+                60,
+                75
+              ],
+              "rir": 3
+            },
+            {
+              "exerciseId": "treadmill",
+              "sets": "1",
+              "reps": "15분 (RPE 5-6 빠른 걸음/가벼운 조깅)",
+              "restSec": [
+                0,
+                0
+              ],
+              "rir": 3
+            }
+          ]
+        },
+        {
+          "day": "Day 2 (목/금 권장) — 전신 B (고관절 우세 + 수직 당기기/밀기)",
+          "exercises": [
+            {
+              "exerciseId": "romanian_deadlift",
+              "sets": "3",
+              "reps": "10-12",
+              "restSec": [
+                60,
+                90
+              ],
+              "rir": 3
+            },
+            {
+              "exerciseId": "lat_pulldown",
+              "sets": "3",
+              "reps": "10-12",
+              "restSec": [
+                60,
+                90
+              ],
+              "rir": 3
+            },
+            {
+              "exerciseId": "smith_squat",
+              "sets": "3",
+              "reps": "10-12",
+              "restSec": [
+                60,
+                90
+              ],
+              "rir": 3
+            },
+            {
+              "exerciseId": "pec_deck",
+              "sets": "2-3",
+              "reps": "12-15",
+              "restSec": [
+                60,
+                75
+              ],
+              "rir": 3
+            },
+            {
+              "exerciseId": "leg_extension",
+              "sets": "2-3",
+              "reps": "12-15",
+              "restSec": [
+                60,
+                75
+              ],
+              "rir": 3
+            },
+            {
+              "exerciseId": "treadmill",
+              "sets": "1",
+              "reps": "15분 (RPE 5-6 빠른 걸음/가벼운 조깅)",
+              "restSec": [
+                0,
+                0
+              ],
+              "rir": 3
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "week": 2,
+      "focusKo": "2주 차: 목표 반복수 상한 달성 및 정석 템포(이완 3초-수축 1.5초) 유지",
+      "sessions": [
+        {
+          "day": "Day 1 (월/화 권장) — 전신 A (무릎 우세 + 수평 밀기/당기기)",
+          "exercises": [
+            {
+              "exerciseId": "leg_press",
+              "sets": "3",
+              "reps": "10-12",
+              "restSec": [
+                60,
+                90
+              ],
+              "rir": 3
+            },
+            {
+              "exerciseId": "chest_press",
+              "sets": "3",
+              "reps": "10-12",
+              "restSec": [
+                60,
+                90
+              ],
+              "rir": 3
+            },
+            {
+              "exerciseId": "seated_row",
+              "sets": "3",
+              "reps": "10-12",
+              "restSec": [
+                60,
+                90
+              ],
+              "rir": 3
+            },
+            {
+              "exerciseId": "leg_curl",
+              "sets": "2-3",
+              "reps": "12-15",
+              "restSec": [
+                60,
+                75
+              ],
+              "rir": 3
+            },
+            {
+              "exerciseId": "shoulder_press",
+              "sets": "2-3",
+              "reps": "12-15",
+              "restSec": [
+                60,
+                75
+              ],
+              "rir": 3
+            },
+            {
+              "exerciseId": "treadmill",
+              "sets": "1",
+              "reps": "15분 (RPE 5-6 빠른 걸음/가벼운 조깅)",
+              "restSec": [
+                0,
+                0
+              ],
+              "rir": 3
+            }
+          ]
+        },
+        {
+          "day": "Day 2 (목/금 권장) — 전신 B (고관절 우세 + 수직 당기기/밀기)",
+          "exercises": [
+            {
+              "exerciseId": "romanian_deadlift",
+              "sets": "3",
+              "reps": "10-12",
+              "restSec": [
+                60,
+                90
+              ],
+              "rir": 3
+            },
+            {
+              "exerciseId": "lat_pulldown",
+              "sets": "3",
+              "reps": "10-12",
+              "restSec": [
+                60,
+                90
+              ],
+              "rir": 3
+            },
+            {
+              "exerciseId": "smith_squat",
+              "sets": "3",
+              "reps": "10-12",
+              "restSec": [
+                60,
+                90
+              ],
+              "rir": 3
+            },
+            {
+              "exerciseId": "pec_deck",
+              "sets": "2-3",
+              "reps": "12-15",
+              "restSec": [
+                60,
+                75
+              ],
+              "rir": 3
+            },
+            {
+              "exerciseId": "leg_extension",
+              "sets": "2-3",
+              "reps": "12-15",
+              "restSec": [
+                60,
+                75
+              ],
+              "rir": 3
+            },
+            {
+              "exerciseId": "treadmill",
+              "sets": "1",
+              "reps": "15분 (RPE 5-6 빠른 걸음/가벼운 조깅)",
+              "restSec": [
+                0,
+                0
+              ],
+              "rir": 3
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "week": 3,
+      "focusKo": "3주 차: 목표 반복수 달성 종목 소폭 증량 (+1~2.5kg) 또는 세트 완성도 강화",
+      "sessions": [
+        {
+          "day": "Day 1 (월/화 권장) — 전신 A (무릎 우세 + 수평 밀기/당기기)",
+          "exercises": [
+            {
+              "exerciseId": "leg_press",
+              "sets": "3",
+              "reps": "10-12",
+              "restSec": [
+                60,
+                90
+              ],
+              "rir": 3
+            },
+            {
+              "exerciseId": "chest_press",
+              "sets": "3",
+              "reps": "10-12",
+              "restSec": [
+                60,
+                90
+              ],
+              "rir": 3
+            },
+            {
+              "exerciseId": "seated_row",
+              "sets": "3",
+              "reps": "10-12",
+              "restSec": [
+                60,
+                90
+              ],
+              "rir": 3
+            },
+            {
+              "exerciseId": "leg_curl",
+              "sets": "2-3",
+              "reps": "12-15",
+              "restSec": [
+                60,
+                75
+              ],
+              "rir": 3
+            },
+            {
+              "exerciseId": "shoulder_press",
+              "sets": "2-3",
+              "reps": "12-15",
+              "restSec": [
+                60,
+                75
+              ],
+              "rir": 3
+            },
+            {
+              "exerciseId": "treadmill",
+              "sets": "1",
+              "reps": "15분 (RPE 5-6 빠른 걸음/가벼운 조깅)",
+              "restSec": [
+                0,
+                0
+              ],
+              "rir": 3
+            }
+          ]
+        },
+        {
+          "day": "Day 2 (목/금 권장) — 전신 B (고관절 우세 + 수직 당기기/밀기)",
+          "exercises": [
+            {
+              "exerciseId": "romanian_deadlift",
+              "sets": "3",
+              "reps": "10-12",
+              "restSec": [
+                60,
+                90
+              ],
+              "rir": 3
+            },
+            {
+              "exerciseId": "lat_pulldown",
+              "sets": "3",
+              "reps": "10-12",
+              "restSec": [
+                60,
+                90
+              ],
+              "rir": 3
+            },
+            {
+              "exerciseId": "smith_squat",
+              "sets": "3",
+              "reps": "10-12",
+              "restSec": [
+                60,
+                90
+              ],
+              "rir": 3
+            },
+            {
+              "exerciseId": "pec_deck",
+              "sets": "2-3",
+              "reps": "12-15",
+              "restSec": [
+                60,
+                75
+              ],
+              "rir": 3
+            },
+            {
+              "exerciseId": "leg_extension",
+              "sets": "2-3",
+              "reps": "12-15",
+              "restSec": [
+                60,
+                75
+              ],
+              "rir": 3
+            },
+            {
+              "exerciseId": "treadmill",
+              "sets": "1",
+              "reps": "15분 (RPE 5-6 빠른 걸음/가벼운 조깅)",
+              "restSec": [
+                0,
+                0
+              ],
+              "rir": 3
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "week": 4,
+      "focusKo": "4주 차: 디로드(Deload) 및 자세 점검 주간 (세트 수 1세트 감량 또는 중량 10% 감량)",
+      "sessions": [
+        {
+          "day": "Day 1 (월/화 권장) — 전신 A (무릎 우세 + 수평 밀기/당기기)",
+          "exercises": [
+            {
+              "exerciseId": "leg_press",
+              "sets": "3",
+              "reps": "10-12",
+              "restSec": [
+                60,
+                90
+              ],
+              "rir": 4
+            },
+            {
+              "exerciseId": "chest_press",
+              "sets": "3",
+              "reps": "10-12",
+              "restSec": [
+                60,
+                90
+              ],
+              "rir": 4
+            },
+            {
+              "exerciseId": "seated_row",
+              "sets": "3",
+              "reps": "10-12",
+              "restSec": [
+                60,
+                90
+              ],
+              "rir": 4
+            },
+            {
+              "exerciseId": "leg_curl",
+              "sets": "2-3",
+              "reps": "12-15",
+              "restSec": [
+                60,
+                75
+              ],
+              "rir": 4
+            },
+            {
+              "exerciseId": "shoulder_press",
+              "sets": "2-3",
+              "reps": "12-15",
+              "restSec": [
+                60,
+                75
+              ],
+              "rir": 4
+            },
+            {
+              "exerciseId": "treadmill",
+              "sets": "1",
+              "reps": "15분 (RPE 5-6 빠른 걸음/가벼운 조깅)",
+              "restSec": [
+                0,
+                0
+              ],
+              "rir": 4
+            }
+          ]
+        },
+        {
+          "day": "Day 2 (목/금 권장) — 전신 B (고관절 우세 + 수직 당기기/밀기)",
+          "exercises": [
+            {
+              "exerciseId": "romanian_deadlift",
+              "sets": "3",
+              "reps": "10-12",
+              "restSec": [
+                60,
+                90
+              ],
+              "rir": 4
+            },
+            {
+              "exerciseId": "lat_pulldown",
+              "sets": "3",
+              "reps": "10-12",
+              "restSec": [
+                60,
+                90
+              ],
+              "rir": 4
+            },
+            {
+              "exerciseId": "smith_squat",
+              "sets": "3",
+              "reps": "10-12",
+              "restSec": [
+                60,
+                90
+              ],
+              "rir": 4
+            },
+            {
+              "exerciseId": "pec_deck",
+              "sets": "2-3",
+              "reps": "12-15",
+              "restSec": [
+                60,
+                75
+              ],
+              "rir": 4
+            },
+            {
+              "exerciseId": "leg_extension",
+              "sets": "2-3",
+              "reps": "12-15",
+              "restSec": [
+                60,
+                75
+              ],
+              "rir": 4
+            },
+            {
+              "exerciseId": "treadmill",
+              "sets": "1",
+              "reps": "15분 (RPE 5-6 빠른 걸음/가벼운 조깅)",
+              "restSec": [
+                0,
+                0
+              ],
+              "rir": 4
+            }
+          ]
+        }
+      ]
+    }
+  ],
+  "progression": "주간 단위로 목표 반복수 상한(예: 12~15회)을 모든 세트에서 정확한 자세(RIR 3)로 달성하면 다음 주에 하체 2.5~5kg, 상체 1~2.5kg 증량(Double Progression). 자세가 흔들리면 중량을 유지한다.",
+  "deload": "4주 차마다 총 세트 수를 평소 대비 40% 줄이거나(예: 3세트→2세트) 사용 중량을 10~15% 낮춰 관절·결합조직 회복과 동작 숙련도를 점검한다.",
+  "warmup": [
+    "트레드밀 가벼운 걷기 5분 (시속 4.5~5.0km, 체온 및 심박수 상승)",
+    "고관절·흉추·견관절 동적 가동성 스트레칭 5분 (암서클, 월드 그레이티스트 스트레치, 맨몸 스쿼트 10회)",
+    "첫 복합운동 본 세트 전 빈 봉 또는 50% 중량으로 워밍업 1~2세트 수행"
+  ],
+  "cooldown": [
+    "트레드밀 저속 걷기 3~5분 (시속 3.5~4.0km, 심박수 안정화)",
+    "운동한 주요 근육군(대퇴사두·햄스트링·대흉근·광배근) 정적 스트레칭 각 20~30초 × 2회"
+  ],
+  "notesKo": "국민체력100 및 스포츠의학 권고안에 맞춘 무리 없는 전신 순환 머신 근력운동 + 심폐 유산소 균형 건강 루틴입니다.",
+  "sources": [
+    "src_who_2020_pa",
+    "src_kspo_nfa100",
+    "src_kdca_kssm_2023",
+    "src_acsm_2026_rt"
+  ],
+  "consensusNotes": "WHO(2020)·KSPO 국민체력100·대한스포츠의학회(KSSM)·ACSM 모두 성인 만성질환 예방과 대사 건강을 위해 주 2일 이상 대근육군 근력운동(8~15회, 2~3세트, RIR 3)과 주 150분 이상 중강도 유산소, 전후 준비·정리 스트레칭의 균형 결합에 일치.",
+  "reviewStatus": "draft"
+}
